@@ -1,0 +1,9 @@
+{
+  "theme": "thanh-pho-kcn",
+  "port": 3939,
+  "host": "0.0.0.0",
+  "allowLan": true,
+  "playerTtlMinutes": 0.5,
+  "provider": "auto",
+  "tikfinityUrl": "ws://127.0.0.1:21213"
+}

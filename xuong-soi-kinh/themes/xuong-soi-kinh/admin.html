@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Điều Khiển Xưởng Soi Kính (LAN)</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 14px;
+    background: #0d1526;
+    color: #f8fafc;
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  }
+  .wrap { max-width: 540px; margin: 0 auto; display: grid; gap: 14px; }
+  h1 { margin: 0; font-size: 21px; color: #5eead4; text-align: center; }
+  .card {
+    background: linear-gradient(180deg, rgba(20, 34, 58, 0.94), rgba(13, 22, 40, 0.98));
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    border-radius: 18px;
+    padding: 14px;
+    display: grid;
+    gap: 10px;
+  }
+  .card h2 { margin: 0; font-size: 17px; color: #fde047; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button {
+    flex: 1 1 auto;
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    background: #162947;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 10px 12px;
+    cursor: pointer;
+  }
+  button:active { transform: scale(0.97); }
+  button.primary { background: linear-gradient(90deg, #0d9488, #0284c7); border-color: #5eead4; }
+  button.gold { background: linear-gradient(90deg, #d97706, #eab308); color: #091320; border-color: #fde047; }
+  button.pink { background: linear-gradient(90deg, #be185d, #9333ea); border-color: #f472b6; }
+  select, input[type="range"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(148, 163, 184, 0.4);
+    background: #0b1424;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 15px;
+  }
+  .status { font-size: 13px; color: #94a3b8; text-align: center; }
+  .pill { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.08); font-size: 13px; }
+  .mention-wrap { position: relative; }
+  .cmd-input {
+    width: 100%; padding: 11px 12px; border-radius: 12px;
+    border: 1.5px solid rgba(56, 189, 248, 0.55); background: #091222;
+    color: #f8fafc; font-family: inherit; font-size: 15px; outline: none;
+  }
+  .cmd-input:focus { border-color: #fde047; }
+  .mention-list {
+    position: absolute; left: 0; right: 0; top: 100%; margin-top: 4px; z-index: 50;
+    background: #0b1629; border: 1.5px solid rgba(56, 189, 248, 0.75); border-radius: 12px;
+    max-height: 220px; overflow-y: auto; display: none; box-shadow: 0 14px 32px rgba(0,0,0,0.65);
+  }
+  .mention-list.show { display: block; }
+  .mention-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 12px; font-size: 14px; cursor: pointer; border-bottom: 1px solid rgba(148,163,184,0.14);
+  }
+  .mention-item:last-child { border-bottom: 0; }
+  .mention-item:hover { background: rgba(56, 189, 248, 0.18); }
+  .chip-btn { flex: 0 1 auto; min-height: 34px; padding: 6px 10px; font-size: 13px; border-radius: 999px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔬 ĐIỀU KHIỂN XƯỞNG SOI KÍNH</h1>
+  <div class="status" id="statusBar">Đang kết nối...</div>
+
+  <div class="card">
+    <h2>💬 Gõ Lệnh Nhanh (Gõ @ để hiện list người xem)</h2>
+    <div class="row">
+      <button class="chip-btn" onclick="prefillCmd('thưởng @')">💰 thưởng @</button>
+      <button class="chip-btn" onclick="prefillCmd('phạt @')">⚠️ phạt @</button>
+      <button class="chip-btn" onclick="prefillCmd('đuổi @')">🪑 đuổi @</button>
+      <button class="chip-btn" onclick="prefillCmd('tăng lương @')">📈 tăng lương @</button>
+      <button class="chip-btn" onclick="prefillCmd('đánh sếp @')">🥊 đánh sếp @</button>
+      <button class="chip-btn" onclick="prefillCmd('sa thải @')">🧳 sa thải @</button>
+      <button class="chip-btn" onclick="prefillCmd('bổ nhiệm @')">👑 bổ nhiệm @</button>
+      <button class="chip-btn" onclick="prefillCmd('giải tán xưởng')">💥 giải tán xưởng</button>
+    </div>
+    <div class="mention-wrap">
+      <div class="row">
+        <input id="cmdInput" class="cmd-input" style="flex:1" placeholder="Ví dụ: thưởng @An hoặc gõ @ để chọn..." autocomplete="off">
+        <button class="primary" style="flex:0 0 auto" onclick="sendCmd()">Gửi</button>
+      </div>
+      <div id="mentionList" class="mention-list"></div>
+    </div>
+    <div id="cmdResult" class="status" style="text-align:left"></div>
+  </div>
+
+  <div class="card">
+    <h2>🏭 Bố Cục Xưởng (Chuyển Trực Tiếp)</h2>
+    <div class="row">
+      <button class="primary" id="btnLayoutAssembly" onclick="setLayoutMode('assembly')">🏭 Chạy Chuyền Lắp Ráp</button>
+      <button id="btnLayoutDesks" onclick="setLayoutMode('desks')">🔬 Ngồi Bàn Soi Kính</button>
+      <button id="btnLayoutCleanroom" onclick="setLayoutMode('cleanroom')">🧪 Phòng Sạch (Đồ Cách Ly)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📢 Thông Báo Người Vào Live</h2>
+    <div class="row">
+      <button class="primary" id="btnJoinText" onclick="setJoinMode('text')">💬 Chỉ Hiện Chữ (Không đọc tên)</button>
+      <button id="btnJoinVoice" onclick="setJoinMode('voice')">🔊 Đọc Tên + Hiện Chữ</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎵 Nhạc Nền Trong Xưởng</h2>
+    <div class="status" id="musicStatus" style="text-align:left;color:#cbd5e1;">Đang phát: ...</div>
+    <div class="row">
+      <button class="primary" onclick="music({action:'toggle'})" id="btnMusicToggle">Bật / Tắt Nhạc</button>
+      <button onclick="music({action:'next'})">⏭️ Đổi Bài</button>
+    </div>
+    <div class="row">
+      <button id="btnModeLofi" onclick="music({action:'mode',mode:'lofi'})">🎧 Lo-fi</button>
+      <button id="btnModeChill" onclick="music({action:'mode',mode:'chill'})">☕ Chill</button>
+      <button id="btnModeUpbeat" onclick="music({action:'mode',mode:'upbeat'})">⚡ Tăng Ca</button>
+    </div>
+    <label style="font-size:13px;color:#cbd5e1;">Âm lượng nhạc: <span id="volLbl">35%</span>
+      <input type="range" min="0" max="100" value="35" id="volSlider" oninput="setVol(this.value)">
+    </label>
+  </div>
+
+  <div class="card">
+    <h2>👑 Bổ Nhiệm Nhân Sự (Hiện Giấy Quyết Định)</h2>
+    <select id="workerSelect">
+      <option value="">🎲 Chọn ngẫu nhiên 1 công nhân đang live</option>
+    </select>
+    <label style="font-size:13px;color:#cbd5e1;">Thời hạn nhiệm kỳ:
+      <select id="appointDuration" style="margin-top:4px;">
+        <option value="5">⏱️ 5 phút</option>
+        <option value="10">⏱️ 10 phút</option>
+        <option value="15" selected>⏱️ 15 phút (mặc định)</option>
+        <option value="30">⏱️ 30 phút</option>
+      </select>
+    </label>
+    <div class="row">
+      <button class="gold" onclick="appoint('ceo')">👑 Quản Lý Xưởng</button>
+      <button class="primary" onclick="appoint('leader')">🎖️ Leader Ca</button>
+    </div>
+    <div class="row">
+      <button onclick="appoint('qc')">🔬 Trưởng QC</button>
+      <button class="pink" onclick="appoint('tea')">🧋 Thủ Quỹ Trà Sữa</button>
+    </div>
+    <div class="row" id="currentRoles"></div>
+  </div>
+
+  <div class="card">
+    <h2>⚖️ Thưởng / Phạt / Phát Lương (Quản Lý Xưởng)</h2>
+    <div class="row">
+      <button class="primary" onclick="social('reward')">💰 Thưởng Nóng (+50đ)</button>
+      <button class="pink" onclick="social('punish')">⚠️ Phạt Đứng Góc (-15đ)</button>
+    </div>
+    <div class="row">
+      <button class="gold" onclick="social('payroll')">💸 Phát Lương Cả Xưởng (+15đ)</button>
+      <button onclick="social('treat')">🧋 Khao Trà Sữa Cả Xưởng</button>
+    </div>
+    <div class="row">
+      <button onclick="social('evict')">🪑 Bắt Đứng Khỏi Bàn</button>
+      <button class="gold" onclick="social('inspect')">🔍 Kiểm Tra Đột Xuất</button>
+    </div>
+    <div class="row">
+      <button class="primary" onclick="social('salaryRaise')">📈 Tăng Lương</button>
+      <button class="gold" onclick="social('kpiAward')">🏆 Trao Thưởng KPI</button>
+    </div>
+    <div class="row">
+      <button onclick="social('slapBoss')">🥊 Đánh Sếp (Test)</button>
+      <button class="pink" onclick="social('blackout')">⚡ Sập Cầu Dao (5s)</button>
+    </div>
+    <div class="row">
+      <button class="pink" onclick="disbandWorkshop()">💥 Giải Tán Xưởng (Xếp Lại Từ Đầu)</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🦶 Điều Khiển Nhanh (Thay Bàn Đạp)</h2>
+    <div class="row">
+      <button class="primary" onclick="pedal('shift')">F13 · Mở / Kết Ca</button>
+      <button onclick="pedal('thank-gift')">F14 · Cảm ơn Gift</button>
+    </div>
+    <div class="row">
+      <button class="gold" onclick="pedal('boost-random')">F15 · Tặng ×2 (5p)</button>
+      <button class="pink" onclick="pedal('confirm-minigame')">F16 · Mở / Chốt Cứu Kít</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🎁 Bảng Quy Đổi Quà → Tim (7 bậc) &amp; Giải Tán (5.000❤️)</h2>
+    <div class="row" style="flex-wrap:wrap;gap:6px;">
+      <span class="pill">🌹 1–4 xu = 50❤️/xu</span>
+      <span class="pill">🧋 5–9 xu = 55❤️/xu</span>
+      <span class="pill">🧢 10–29 xu = 60❤️/xu +1 Phạt</span>
+      <span class="pill">💐 30–99 xu = 70❤️/xu +2 Phạt</span>
+      <span class="pill">👑 100–299 xu = 80❤️/xu +3 Phạt</span>
+      <span class="pill">💎 300–999 xu = 90❤️/xu +5 Phạt</span>
+      <span class="pill">🚀 1.000+ xu = 100❤️/xu +10 Phạt</span>
+      <span class="pill" style="border-color:rgba(244,114,182,0.7);color:#fbcfe8;">💥 Chiêu 6 / "giải tán xưởng": 5.000❤️</span>
+    </div>
+  </div>
+</div>
+
+<script>
+async function api(url, method = 'GET', body = null) {
+  const res = await fetch(url, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  return res.json();
+}
+
+let workersCache = [];
+let mp3Count = 0;
+const plainText = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+
+async function refresh() {
+  try {
+    const [data, filesRes] = await Promise.all([
+      api('/api/workshop/workers'),
+      api('/api/theme-files?dir=music').catch(() => ({ files: [] })),
+    ]);
+    if (!data.enabled) {
+      document.getElementById('statusBar').textContent = 'Theme Xưởng Soi Kính chưa được kích hoạt.';
+      return;
+    }
+    workersCache = data.workers || [];
+    mp3Count = (filesRes.files || []).filter((f) => /\.(mp3|ogg|wav|m4a)$/i.test(f)).length;
+    const sel = document.getElementById('workerSelect');
+    const prev = sel.value;
+    sel.innerHTML = '<option value="">🎲 Chọn ngẫu nhiên 1 công nhân</option>' +
+      workersCache.map((w) => `<option value="${w.id}">${w.active ? '🟢 ' : ''}${w.name} (${w.productivity}đ · ${w.rankLabel})</option>`).join('');
+    if (prev) sel.value = prev;
+
+    const m = data.music || {};
+    document.getElementById('btnMusicToggle').textContent = m.playing ? `⏸️ Tạm dừng (${m.trackName})` : '▶️ Bật Nhạc Xưởng';
+    document.getElementById('musicStatus').textContent = m.playing
+      ? `Đang phát: ${m.trackName} (${mp3Count ? mp3Count + ' file MP3' : 'Nhạc synth tích hợp — thả MP3 vào assets/music để phát nhạc riêng'})`
+      : 'Nhạc đang tạm dừng';
+    document.getElementById('btnModeLofi')?.classList.toggle('primary', m.mode === 'lofi');
+    document.getElementById('btnModeChill')?.classList.toggle('primary', m.mode === 'chill');
+    document.getElementById('btnModeUpbeat')?.classList.toggle('primary', m.mode === 'upbeat');
+    document.getElementById('volSlider').value = m.volume ?? 35;
+    document.getElementById('volLbl').textContent = `${m.volume ?? 35}%`;
+
+    const apps = data.appointments || {};
+    document.getElementById('currentRoles').innerHTML = Object.values(apps).filter(Boolean)
+      .map((a) => {
+        const s = a.remainingMs > 0 ? Math.ceil(a.remainingMs / 1000) : 0;
+        const left = s > 0 ? ` (${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')})` : '';
+        return `<span class="pill">${a.icon} ${a.roleLabel}: <b>${a.name}</b>${left}</span>`;
+      }).join('') || '<span class="pill">Chưa bổ nhiệm ai</span>';
+    const mode = data.joinAnnouncementMode === 'voice' ? 'voice' : 'text';
+    document.getElementById('btnJoinText')?.classList.toggle('primary', mode === 'text');
+    document.getElementById('btnJoinVoice')?.classList.toggle('primary', mode === 'voice');
+    const lMode = data.layoutMode === 'desks' ? 'desks' : data.layoutMode === 'cleanroom' ? 'cleanroom' : 'assembly';
+    document.getElementById('btnLayoutAssembly')?.classList.toggle('primary', lMode === 'assembly');
+    document.getElementById('btnLayoutDesks')?.classList.toggle('primary', lMode === 'desks');
+    document.getElementById('btnLayoutCleanroom')?.classList.toggle('primary', lMode === 'cleanroom');
+    const activeCount = workersCache.filter((w) => w.active).length;
+    document.getElementById('statusBar').textContent = `Đã kết nối · ${activeCount} đang hoạt động / ${workersCache.length} trong sổ tuần`;
+  } catch (e) {
+    document.getElementById('statusBar').textContent = 'Mất kết nối tới server.';
+  }
+}
+
+const cmdInput = document.getElementById('cmdInput');
+const mentionList = document.getElementById('mentionList');
+
+function renderMentions() {
+  const val = cmdInput.value || '';
+  const m = val.match(/@([^\s]*)$/);
+  if (!m) { mentionList.classList.remove('show'); return; }
+  const q = plainText(m[1]);
+  const list = workersCache.filter((w) => !q || plainText(w.name).includes(q)).slice(0, 12);
+  if (!list.length) {
+    mentionList.innerHTML = '<div class="mention-item" style="opacity:0.65">Chưa có người xem live phù hợp</div>';
+  } else {
+    mentionList.innerHTML = list.map((w) =>
+      `<div class="mention-item" data-name="${String(w.name).replace(/"/g, '&quot;')}"><span>${w.active ? '🟢 ' : ''}${w.name}</span><span class="pill">${w.productivity}đ · ${w.rankLabel}</span></div>`
+    ).join('');
+  }
+  mentionList.classList.add('show');
+}
+
+mentionList.addEventListener('click', (e) => {
+  const item = e.target.closest('.mention-item[data-name]');
+  if (!item) return;
+  const name = item.getAttribute('data-name');
+  cmdInput.value = cmdInput.value.replace(/@([^\s]*)$/, `@${name} `);
+  mentionList.classList.remove('show');
+  cmdInput.focus();
+});
+
+cmdInput.addEventListener('input', renderMentions);
+cmdInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); sendCmd(); }
+  if (e.key === 'Escape') mentionList.classList.remove('show');
+});
+
+function prefillCmd(prefix) {
+  cmdInput.value = prefix;
+  cmdInput.focus();
+  renderMentions();
+}
+
+async function sendCmd() {
+  const text = cmdInput.value.trim();
+  if (!text) return;
+  mentionList.classList.remove('show');
+  const r = await api('/api/workshop/command', 'POST', { text });
+  const el = document.getElementById('cmdResult');
+  el.style.color = r.ok ? '#5eead4' : '#fca5a5';
+  el.textContent = r.ok ? `✅ Đã thực thi lệnh: ${text}` : `⚠️ ${r.error || 'Lỗi thực thi'}`;
+  if (r.ok) cmdInput.value = '';
+  refresh();
+}
+
+async function music(payload) {
+  await api('/api/workshop/music', 'POST', payload);
+  refresh();
+}
+
+let volTimer = null;
+function setVol(v) {
+  document.getElementById('volLbl').textContent = `${v}%`;
+  clearTimeout(volTimer);
+  volTimer = setTimeout(() => music({ action: 'volume', volume: Number(v) }), 180);
+}
+
+async function appoint(roleId) {
+  const userId = document.getElementById('workerSelect').value;
+  const durationMinutes = Number(document.getElementById('appointDuration')?.value || 15);
+  const r = await api('/api/workshop/appoint', 'POST', { userId, roleId, random: !userId, durationMinutes });
+  if (!r.ok && r.error) alert(r.error);
+  refresh();
+}
+
+async function pedal(name) {
+  await api(`/api/pedal/${name}`, 'POST', {});
+  refresh();
+}
+
+async function social(action) {
+  const userId = document.getElementById('workerSelect').value;
+  const r = await api('/api/workshop/social', 'POST', { action, userId });
+  if (!r.ok && r.error) alert(r.error);
+  refresh();
+}
+
+async function disbandWorkshop() {
+  if (!confirm('Giải tán toàn bộ xưởng hiện tại và sắp xếp lại nhân sự từ đầu?')) return;
+  const r = await api('/api/workshop/social', 'POST', { action: 'disband' });
+  if (!r.ok && r.error) alert(r.error);
+  refresh();
+}
+
+async function setJoinMode(mode) {
+  await api('/api/workshop/settings', 'POST', { joinAnnouncementMode: mode });
+  refresh();
+}
+
+async function setLayoutMode(layoutMode) {
+  await api('/api/workshop/settings', 'POST', { layoutMode });
+  refresh();
+}
+
+refresh();
+setInterval(refresh, 4000);
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "renderer": "3d",
+  "facing": "camera",
+  "camera": {
+    "position": [0, 14.2, 24.4],
+    "target": [0, 0.4, 2.2],
+    "fov": 51
+  },
+  "background": "/themes/xuong-soi-kinh/assets/factory-bg.png",
+  "lights": {
+    "ambient": 0.98,
+    "sun": {
+      "color": "#fffdf7",
+      "intensity": 0.72,
+      "position": [6, 14, 12],
+      "shadows": false
+    },
+    "points": []
+  },
+  "floor": {
+    "x": [-8.0, 8.0],
+    "z": [-6.5, 14.0],
+    "color": "#8fa3b0",
+    "hidden": true
+  },
+  "aisle": {
+    "x": 0,
+    "half": 0.65
+  },
+  "spacing": 1.3,
+  "seats": [],
+  "points": {
+    "stage": [0, -5.8],
+    "focus": [0, 0.9, 1.5],
+    "entry": [0, 14.5]
+  },
+  "emitters": [],
+  "maxAnimated": 100,
+  "maxTags": 12,
+  "fill": {
+    "rows": 0
+  },
+  "fps": 30
+}

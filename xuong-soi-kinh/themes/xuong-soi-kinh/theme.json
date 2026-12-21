@@ -1,0 +1,311 @@
+{
+  "name": "Xưởng Soi Kính Online 3D",
+  "description": "Phòng sạch ESD thoáng sáng: gõ lệnh trà sữa/lương/quẩy, 24 bàn soi kính + khu chờ bàn, thăng chức 500/2000/5000 tim, Top 3 Sếp tuần tra.",
+  "width": 1080,
+  "height": 1920,
+  "workshop": {
+    "enabled": true,
+    "shiftMinutes": 40,
+    "breakMinutes": 10,
+    "minigameSeconds": 60,
+    "minigameTarget": 20,
+    "bigGiftWarningMs": 5000,
+    "ttsUserCooldownMs": 5000,
+    "smallGiftBoostMs": 60000,
+    "pedalBoostMs": 300000,
+    "blackoutLikesThreshold": 50,
+    "blackoutDurationMs": 5000,
+    "appointmentDurationMinutes": 15,
+    "joinAnnouncementMode": "text",
+    "layoutMode": "assembly",
+    "kpiKitsTarget": 40,
+    "kpiAutoCooldownMs": 90000,
+    "payrollBonus": 30,
+    "payrollHearts": 30,
+    "giftFastTrack": {
+      "enabled": true
+    },
+    "heartShop": {
+      "enabled": true,
+      "disbandCost": 5000
+    },
+    "autoPromote": {
+      "enabled": true,
+      "chatPoints": 5,
+      "chatCooldownMs": 10000,
+      "followPoints": 50,
+      "sharePoints": 30,
+      "giftCoinsMultiplier": 5,
+      "tenureIntervalMs": 60000,
+      "tenurePoints": 10,
+      "autoCrownCeo": true
+    },
+    "initialKitCode": "Kít #12",
+    "ranks": [
+      { "min": 0, "id": "worker", "label": "Công nhân", "color": "#38bdf8" },
+      { "min": 500, "id": "leader", "label": "Tổ trưởng", "color": "#34d399" },
+      { "min": 2000, "id": "manager", "label": "Quản lý", "color": "#a78bfa" },
+      { "min": 5000, "id": "boss", "label": "Sếp", "color": "#fbbf24" }
+    ]
+  },
+  "actions": [
+    {
+      "id": "small-boost",
+      "label": "Trạm vàng x2 (60s)",
+      "icon": "⚡",
+      "card": "1 XU",
+      "description": "Trạm người tặng sáng vàng 60s, năng suất x2",
+      "steps": [
+        { "aura": 1 },
+        { "fx3d": "ring", "at": "person", "color": "#fbbf24" },
+        { "play": "nod" },
+        { "fx": "text", "at": "head", "text": "x2 NĂNG SUẤT!" }
+      ]
+    },
+    {
+      "id": "medium-boost",
+      "label": "Thưởng kít vàng x2",
+      "icon": "🔬",
+      "card": "10 XU",
+      "description": "Chiếu cột sáng trạm kính, năng suất x2 trong 60s",
+      "steps": [
+        { "aura": 1 },
+        { "fx3d": "beam", "at": "person", "color": "#fbbf24", "duration": 2600 },
+        { "fx3d": "ring", "at": "person", "color": "#34d399" },
+        { "play": "cheer", "times": 2 },
+        { "fx": "text", "at": "head", "text": "⚡ x2 +{total}" }
+      ]
+    },
+    {
+      "id": "big-break",
+      "label": "Cảnh báo 5s -> Giải lao",
+      "icon": "☕",
+      "card": "100+ XU",
+      "description": "Cảnh báo nhạc êm 5s rồi cả xưởng nghỉ giải lao (không flash đột ngột)",
+      "steps": [
+        { "aura": 1 },
+        { "play": "cheer" }
+      ]
+    },
+    {
+      "id": "rescue",
+      "label": "Cứu kít hàng",
+      "icon": "🛠️",
+      "description": "Tham gia cứu kít hàng khi có cảnh báo lỗi",
+      "steps": [
+        { "play": "cheer" },
+        { "fx3d": "ring", "at": "person", "color": "#fb923c" },
+        { "fx": "text", "at": "head", "text": "+1 CỨU KÍT" }
+      ]
+    },
+    {
+      "id": "tea-break",
+      "label": "Mời trà sữa",
+      "icon": "🧋",
+      "description": "Nạp năng lượng trà sữa tại trạm kính",
+      "steps": [
+        { "fx3d": "ring", "at": "person", "color": "#f472b6" },
+        { "say": "Nạp trà sữa +100% 🧋" },
+        { "play": "cheer", "times": 1 },
+        { "js": "fx-tea" }
+      ]
+    },
+    {
+      "id": "check-salary",
+      "label": "Check phiếu lương",
+      "icon": "💸",
+      "description": "Xem điểm năng suất & số tim còn thiếu để lên cấp",
+      "steps": [
+        { "fx3d": "ring", "at": "person", "color": "#fbbf24" },
+        { "play": "nod" },
+        { "js": "fx-salary" }
+      ]
+    },
+    {
+      "id": "party-dance",
+      "label": "Quẩy cuối ca",
+      "icon": "💃",
+      "description": "Nhún nhảy vui nhộn cổ vũ cả xưởng",
+      "steps": [
+        { "fx3d": "ring", "at": "person", "color": "#c084fc" },
+        { "say": "Quẩy lên anh em ơi! 🎵" },
+        { "play": "cheer", "times": 2 },
+        { "js": "fx-dance" }
+      ]
+    },
+    {
+      "id": "gacha",
+      "label": "Rút thẻ nhân phẩm",
+      "icon": "🃏",
+      "description": "Bốc thẻ nhân phẩm công nhân nhận điểm thưởng ngẫu nhiên",
+      "steps": [
+        { "fx3d": "ring", "at": "person", "color": "#f472b6" },
+        { "play": "cheer" }
+      ]
+    },
+    {
+      "id": "music-next",
+      "label": "Đổi nhạc xưởng",
+      "icon": "🎵",
+      "description": "Người xem yêu cầu mở/đổi nhạc Lo-fi/Chill trong xưởng",
+      "steps": [
+        { "play": "nod" },
+        { "say": "🎵 Lên nhạc nào!" }
+      ]
+    },
+    {
+      "id": "apply-boss",
+      "label": "Ứng cử Sếp",
+      "icon": "🙋",
+      "description": "Xin ứng cử chức Quản Lý Xưởng / Leader Ca",
+      "steps": [
+        { "fx3d": "ring", "at": "person", "color": "#fbbf24" },
+        { "play": "cheer" },
+        { "say": "🙋 Tôi xin ứng cử làm Sếp!" },
+        { "js": "fx-apply" }
+      ]
+    }
+  ],
+  "bigGift": {
+    "steps": [
+      { "camera": "person", "zoom": 1.35, "duration": 4200 },
+      { "aura": 1 }
+    ]
+  },
+  "rules": {
+    "joinMode": "all",
+    "joinKeywords": ["vao ca", "xin chao", "cuu", "tra sua", "luong", "quay", "nhan pham", "doi nhac", "ung cu"],
+    "bigGiftCoins": 100,
+    "giftTiers": [
+      { "minCoins": 1, "action": "small-boost", "label": "Trạm vàng x2" },
+      { "minCoins": 10, "action": "medium-boost", "label": "Thưởng kít vàng" },
+      { "minCoins": 100, "action": "big-break", "label": "Nghỉ giải lao" }
+    ],
+    "giftOverrides": [],
+    "chatCommands": [
+      {
+        "keywords": ["cứu", "cuu"],
+        "match": "contains",
+        "action": "rescue",
+        "label": "Cứu kít hàng",
+        "cooldownMs": 5000
+      },
+      {
+        "keywords": ["trà sữa", "tra sua", "cà phê", "ca phe", "uống nước", "nạp pin"],
+        "match": "contains",
+        "action": "tea-break",
+        "label": "Mời trà sữa",
+        "cooldownMs": 6000
+      },
+      {
+        "keywords": ["lương", "luong", "chấm công", "cham cong", "check rank"],
+        "match": "contains",
+        "action": "check-salary",
+        "label": "Check phiếu lương",
+        "cooldownMs": 5000
+      },
+      {
+        "keywords": ["quẩy", "quay", "múa", "mua", "nhảy", "chill"],
+        "match": "contains",
+        "action": "party-dance",
+        "label": "Quẩy cuối ca",
+        "cooldownMs": 6000
+      },
+      {
+        "keywords": ["nhân phẩm", "nhan pham", "bốc thăm", "boc tham", "thẻ lương", "the luong", "vận may"],
+        "match": "contains",
+        "action": "gacha",
+        "label": "Thẻ nhân phẩm",
+        "cooldownMs": 30000
+      },
+      {
+        "keywords": ["đổi nhạc", "doi nhac", "mở nhạc", "mo nhac", "lên nhạc", "len nhac", "nhạc chill"],
+        "match": "contains",
+        "action": "music-next",
+        "label": "Đổi nhạc xưởng",
+        "cooldownMs": 20000
+      },
+      {
+        "keywords": ["ứng cử", "ung cu", "làm sếp", "lam sep", "làm leader", "xin chức"],
+        "match": "contains",
+        "action": "apply-boss",
+        "label": "Ứng cử Sếp",
+        "cooldownMs": 15000
+      }
+    ]
+  },
+  "characters": [],
+  "animations": {},
+  "npcs": [],
+  "titles": [
+    { "minCoins": 0, "label": "Thực tập" },
+    { "minCoins": 50, "label": "Nhà tài trợ" },
+    { "minCoins": 300, "label": "Cổ đông xưởng" }
+  ],
+  "goals": [
+    { "id": "follows", "metric": "follows", "label": "Mục tiêu follower", "every": 20 }
+  ],
+  "voice": {
+    "enabled": true,
+    "voice": "vi-VN-HoaiMyNeural",
+    "fallback": "local",
+    "nameFallback": "công nhân mới",
+    "giftMinCoins": 5,
+    "minGapMs": 25000,
+    "join": [
+      "Chào mừng {ten} vào xưởng soi kính."
+    ],
+    "gift": [
+      "Cảm ơn {ten} đã tặng {qua} cho xưởng."
+    ],
+    "follow": [
+      "Cảm ơn {ten} đã ký cam kết làm việc."
+    ],
+    "share": [
+      "Cảm ơn {ten} đã rủ bạn vào xưởng."
+    ],
+    "cooldown": {
+      "join": 20000,
+      "follow": 30000,
+      "share": 30000
+    },
+    "fallbackWords": []
+  },
+  "periodic": {
+    "everyMinutes": 12,
+    "quietSeconds": 90,
+    "title": "✨ LOA PHƯỜNG XƯỞNG SOI KÍNH",
+    "items": [
+      { "text": "Xưởng có 24 vị trí chuyền lắp ráp/bàn: gõ bất kỳ để vào làm, Follow để ký Hợp Đồng LĐ (+50đ)!", "speak": false },
+      { "text": "🎁 Tặng quà lên chức & nhận Phạt nhanh! Chat: đánh sếp, nghỉ việc, phát lương, tăng lương!", "speak": false }
+    ]
+  },
+  "prompts": {
+    "everySeconds": 240,
+    "quietSeconds": 90,
+    "items": [
+      { "text": "🎁 Quà nhỏ lên chức + Phạt nhanh! Hoặc tích tim gõ 1–5 (1 Sập át · 2 Đuổi · 3 Phạt · 4 Trà sữa · 5 Quẩy)!", "speak": false },
+      { "text": "💙 Follow để ký Hợp Đồng LĐ (+50đ)! Chat 'đánh sếp' (-20đ sếp) hoặc 'nghỉ việc' khi tan ca!", "speak": false },
+      { "text": "🏆 Đủ 40 Kít trao thưởng KPI toàn xưởng! Top 3 Sếp tuần tra nhớ 'phát lương' & 'tăng lương'!", "speak": false }
+    ]
+  },
+  "hud": {
+    "title": { "text": "XƯỞNG SOI KÍNH ONLINE", "sub": "Phòng sạch ESD · Ca 40p" }
+  },
+  "colors": {
+    "accent": "#2dd4bf",
+    "border": "rgba(56, 189, 248, 0.55)",
+    "panel": "linear-gradient(180deg, rgba(16,28,48,.90), rgba(11,18,34,.94))",
+    "glow": "rgba(244, 114, 182, 0.65)"
+  },
+  "sounds": {
+    "like": false
+  },
+  "reactions": {
+    "join": [{ "fx3d": "ring", "at": "person", "color": "#38bdf8" }],
+    "like": [{ "fx": "emit", "preset": "heart", "at": "head", "count": "likes" }],
+    "follow": [{ "say": "📄 Đã ký Hợp Đồng LĐ!" }, { "fx3d": "ring", "at": "person", "color": "#34d399" }],
+    "share": [{ "say": "🔗 Đã rủ bạn vào xưởng" }, { "fx3d": "ring", "at": "person", "color": "#c084fc" }],
+    "chat": [{ "play": "nod" }]
+  }
+}

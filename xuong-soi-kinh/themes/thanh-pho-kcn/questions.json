@@ -1,0 +1,112 @@
+{
+  "topics": [
+    { "id": "bac_ninh", "name": "KCN Bắc Ninh", "icon": "🏭", "color": "#38bdf8" },
+    { "id": "bac_giang", "name": "KCN Bắc Giang", "icon": "⚡", "color": "#34d399" },
+    { "id": "hai_phong", "name": "KCN Hải Phòng", "icon": "🚢", "color": "#a78bfa" },
+    { "id": "luong_ca", "name": "Lương & Ca Kíp", "icon": "💰", "color": "#fbbf24" },
+    { "id": "luat_ld", "name": "Luật Lao Động", "icon": "⚖️", "color": "#fb7185" },
+    { "id": "phong_van", "name": "Mẹo Phỏng Vấn", "icon": "🎯", "color": "#2dd4bf" }
+  ],
+  "questions": [
+    {
+      "id": "bn_01",
+      "topic": "bac_ninh",
+      "question": "Khu công nghiệp Yên Phong (Bắc Ninh) nổi tiếng là tổ hợp sản xuất lớn bậc nhất của tập đoàn nào?",
+      "options": ["Samsung Electronics", "VinFast", "LG Display", "Foxconn"],
+      "correctIndex": 0,
+      "eliminateIndices": [1, 3],
+      "hint": "Tập đoàn điện tử hàng đầu đến từ Hàn Quốc sản xuất dòng điện thoại Galaxy.",
+      "funFact": "HR Partner tuyển dụng công nhân KCN Yên Phong Bắc Ninh miễn phí 100%, không thu bất kỳ khoản phí giới thiệu nào."
+    },
+    {
+      "id": "bn_02",
+      "topic": "bac_ninh",
+      "question": "Huyện nào của Bắc Ninh là nơi tọa lạc của KCN Quế Võ I và II sầm uất nhất tỉnh?",
+      "options": ["Yên Phong", "Quế Võ", "Tiên Du", "Gia Bình"],
+      "correctIndex": 1,
+      "eliminateIndices": [0, 3],
+      "hint": "Tên khu công nghiệp trùng khớp với tên thị xã nằm phía đông TP Bắc Ninh.",
+      "funFact": "Ứng viên đi làm qua HR Partner tại Bắc Ninh được hỗ trợ tư vấn tuyến xe đưa đón tận nơi hoàn toàn miễn phí."
+    },
+    {
+      "id": "bg_01",
+      "topic": "bac_giang",
+      "question": "Khu công nghiệp Quang Châu (Bắc Giang) tập trung nhiều nhà máy lắp ráp linh kiện cho hãng công nghệ nào?",
+      "options": ["Apple (chuỗi Foxconn/Luxshare)", "Sony Nhật Bản", "Nokia Phần Lan", "Motorola"],
+      "correctIndex": 0,
+      "eliminateIndices": [2, 3],
+      "hint": "Biểu tượng của hãng là quả táo cắn dở.",
+      "funFact": "HR Partner luôn cập nhật lịch phỏng vấn KCN Quang Châu, Vân Trung, Đình Trám mỗi ngày và miễn phí 100%."
+    },
+    {
+      "id": "bg_02",
+      "topic": "bac_giang",
+      "question": "Ba khu công nghiệp lớn liên kề nhau tại Việt Yên (Bắc Giang) gồm Quang Châu, Đình Trám và khu nào?",
+      "options": ["Song Khê - Nội Hoàng", "Vân Trung", "Hòa Phú", "Tân Hưng"],
+      "correctIndex": 1,
+      "eliminateIndices": [2, 3],
+      "hint": "Tên khu công nghiệp có hai chữ, bắt đầu bằng chữ V.",
+      "funFact": "Đăng ký phỏng vấn qua HR Partner tại Bắc Giang cam kết nhận việc trực tiếp nhà máy, không qua cò phí."
+    },
+    {
+      "id": "hp_01",
+      "topic": "hai_phong",
+      "question": "Khu công nghiệp Tràng Duệ (Hải Phòng) nổi bật với tổ hợp sản xuất màn hình và thiết bị của tập đoàn nào?",
+      "options": ["LG (Display / Innotek)", "Panasonic", "Bosch", "Philips"],
+      "correctIndex": 0,
+      "eliminateIndices": [2, 3],
+      "hint": "Thương hiệu Hàn Quốc có slogan 'Life's Good'.",
+      "funFact": "HR Partner hỗ trợ ứng viên tìm việc KCN Tràng Duệ, VSIP Hải Phòng, An Dương nhanh chóng và miễn phí trọn gói."
+    },
+    {
+      "id": "hp_02",
+      "topic": "hai_phong",
+      "question": "Khu công nghiệp nào tại Thủy Nguyên (Hải Phòng) là liên doanh giữa Việt Nam và Singapore?",
+      "options": ["KCN Nam Cầu Kiền", "KCN VSIP Hải Phòng", "KCN Nomura", "KCN Đình Vũ"],
+      "correctIndex": 1,
+      "eliminateIndices": [0, 3],
+      "hint": "Viết tắt là Vietnam - Singapore Industrial Park.",
+      "funFact": "Ứng viên ứng tuyển qua HR Partner được cung cấp thông tin lương cơ bản, phụ cấp và ký túc xá minh bạch ngay từ đầu."
+    },
+    {
+      "id": "lc_01",
+      "topic": "luong_ca",
+      "question": "Theo Bộ luật Lao động Việt Nam, làm thêm giờ vào ngày thường được trả ít nhất bằng bao nhiêu % đơn giá tiền lương?",
+      "options": ["100%", "150%", "200%", "300%"],
+      "correctIndex": 1,
+      "eliminateIndices": [0, 3],
+      "hint": "Tăng thêm một nửa so với mức lương giờ bình thường.",
+      "funFact": "Các vị trí HR Partner kết nối đều nêu rõ chế độ tăng ca 150% - 200% - 300% theo đúng quy định nhà nước."
+    },
+    {
+      "id": "lc_02",
+      "topic": "luong_ca",
+      "question": "Làm việc vào ban đêm (từ 22h00 đến 06h00 hôm sau) được trả thêm tối thiểu bao nhiêu % tiền lương ngày bình thường?",
+      "options": ["15%", "20%", "30%", "50%"],
+      "correctIndex": 2,
+      "eliminateIndices": [0, 3],
+      "hint": "Bằng ba phần mười tiền lương giờ làm ban ngày.",
+      "funFact": "HR Partner giúp người lao động so sánh minh bạch thu nhập ca ngày/ca đêm giữa nhiều nhà máy miễn phí 100%."
+    },
+    {
+      "id": "ld_01",
+      "topic": "luat_ld",
+      "question": "Người lao động làm đủ 12 tháng trong điều kiện bình thường được hưởng tối thiểu bao nhiêu ngày nghỉ phép năm có hưởng lương?",
+      "options": ["6 ngày", "10 ngày", "12 ngày", "18 ngày"],
+      "correctIndex": 2,
+      "eliminateIndices": [0, 3],
+      "hint": "Mỗi tháng làm việc tương ứng 1 ngày phép năm.",
+      "funFact": "Đi làm chính thức qua HR Partner luôn được ký hợp đồng lao động trực tiếp, đóng BHXH và hưởng đủ ngày phép năm."
+    },
+    {
+      "id": "pv_01",
+      "topic": "phong_van",
+      "question": "Khi đi phỏng vấn trực tiếp tại nhà máy KCN, giấy tờ gốc quan trọng nhất luôn phải mang theo là gì?",
+      "options": ["CCCD gắn chip bản gốc", "Sổ hộ khẩu cũ", "Giấy phép lái xe", "Thẻ sinh viên"],
+      "correctIndex": 0,
+      "eliminateIndices": [1, 3],
+      "hint": "Dùng để đối chiếu thông tin cá nhân và check-in tại cổng bảo vệ.",
+      "funFact": "Mẹo HR Partner: Chỉ mang CCCD gốc và ăn mặc gọn gàng. Tuyệt đối cảnh giác nếu ai đó yêu cầu đóng tiền đặt cọc phỏng vấn!"
+    }
+  ]
+}

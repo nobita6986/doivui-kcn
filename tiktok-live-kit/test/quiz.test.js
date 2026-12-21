@@ -1,0 +1,402 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createQuizBank, parseCsv, toCsv, isPrivateIp, resolveAndValidateHttpsUrl } from '../src/core/quiz-bank.js';
+import { createQuiz, parseAnswerChoice } from '../src/core/quiz.js';
+
+function tmpDir(prefix = 'quiz-test-') {
+  return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+}
+
+const SEED_PATH = path.resolve(import.meta.dirname, '../../xuong-soi-kinh/themes/thanh-pho-kcn/questions.json');
+
+test('parseAnswerChoice: accepts valid A-D/1-4 variants and rejects normal Vietnamese words', () => {
+  assert.equal(parseAnswerChoice('A'), 0);
+  assert.equal(parseAnswerChoice('b'), 1);
+  assert.equal(parseAnswerChoice('C.'), 2);
+  assert.equal(parseAnswerChoice('d!'), 3);
+  assert.equal(parseAnswerChoice('1'), 0);
+  assert.equal(parseAnswerChoice('2'), 1);
+  assert.equal(parseAnswerChoice('3'), 2);
+  assert.equal(parseAnswerChoice('4'), 3);
+  assert.equal(parseAnswerChoice('chon A'), 0);
+  assert.equal(parseAnswerChoice('chọn b!'), 1);
+  assert.equal(parseAnswerChoice('đáp án B'), 1);
+  assert.equal(parseAnswerChoice('dap an 4'), 3);
+  assert.equal(parseAnswerChoice('(C)'), 2);
+  assert.equal(parseAnswerChoice('a!!'), 0);
+
+  // Rejects words & ambiguous phrases
+  assert.equal(parseAnswerChoice('anh'), null);
+  assert.equal(parseAnswerChoice('bao'), null);
+  assert.equal(parseAnswerChoice('cá'), null);
+  assert.equal(parseAnswerChoice('đáp án anh'), null);
+  assert.equal(parseAnswerChoice('A B'), null);
+  assert.equal(parseAnswerChoice('12'), null);
+  assert.equal(parseAnswerChoice(''), null);
+  assert.equal(parseAnswerChoice(null), null);
+});
+
+test('seed questions.json exists with 6 topics and 10 valid KCN questions', () => {
+  const dir = tmpDir();
+  const file = path.join(dir, 'quiz-bank.json');
+  const bank = createQuizBank({ file, seedFile: SEED_PATH });
+  const snap = bank.getSnapshot();
+  assert.equal(snap.topics.length, 6);
+  assert.equal(snap.questions.length, 10);
+  assert.ok(fs.existsSync(file), 'persisted bank file from seed');
+  for (const q of snap.questions) {
+    assert.equal(q.options.length, 4);
+    assert.ok(q.correctIndex >= 0 && q.correctIndex <= 3);
+    assert.equal(q.eliminateIndices.length, 2);
+    assert.ok(!q.eliminateIndices.includes(q.correctIndex));
+    assert.notEqual(q.eliminateIndices[0], q.eliminateIndices[1]);
+    assert.ok(q.hint.length > 0);
+    assert.ok(q.funFact.length > 0);
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('createQuizBank: CRUD + onUpdate + resetToSeed + CSV BOM roundtrip', () => {
+  const dir = tmpDir();
+  const file = path.join(dir, 'bank.json');
+  const updates = [];
+  const bank = createQuizBank({ file, seedFile: SEED_PATH, onUpdate: (s) => updates.push(s.stats.totalQuestions) });
+
+  // Add
+  const added = bank.addQuestion({
+    id: 'test_q1',
+    topic: 'bac_ninh',
+    question: 'KCN nào ở Bắc Ninh có nhà máy Canon?',
+    options: ['Quế Võ', 'Tiên Sơn', 'Yên Phong', 'Cả A và B'],
+    correctIndex: 3,
+    hint: 'Có cả Quế Võ và Tiên Sơn.',
+    funFact: 'HR Partner tuyển dụng miễn phí 100%.',
+  });
+  assert.equal(added.ok, true);
+  assert.equal(added.stats.totalQuestions, 11);
+  assert.equal(added.question.eliminateIndices.length, 2);
+  assert.ok(!added.question.eliminateIndices.includes(3));
+
+  // Update
+  const updated = bank.updateQuestion('test_q1', { question: 'Câu hỏi đã cập nhật?', correctIndex: 0 });
+  assert.equal(updated.ok, true);
+  assert.equal(updated.question.question, 'Câu hỏi đã cập nhật?');
+  assert.equal(updated.question.correctIndex, 0);
+  assert.ok(!updated.question.eliminateIndices.includes(0));
+
+  // CSV export includes UTF-8 BOM & RFC-4180 escaping
+  const csv = bank.exportData('csv');
+  assert.ok(csv.startsWith('\uFEFF'), 'CSV must start with UTF-8 BOM');
+  const parsed = parseCsv(csv);
+  assert.equal(parsed.length, 11);
+  assert.equal(parsed.find((r) => r.id === 'test_q1').correct, 'A');
+
+  // Re-export helper roundtrip with comma & quotes
+  const specialCsv = toCsv({
+    topics: [{ id: 't1', name: 'Chủ đề, "đặc biệt"', icon: '⭐', color: '#38bdf8' }],
+    questions: [{
+      id: 's1', topic: 't1', question: 'Câu hỏi có dấu phẩy, và "ngoặc kép"?',
+      options: ['1,000', '2,000', '3,000', '4,000'], correctIndex: 2, hint: 'Gợi ý, A', funFact: 'Sự thật "hay"',
+    }],
+  });
+  const round = parseCsv(specialCsv);
+  assert.equal(round[0].question, 'Câu hỏi có dấu phẩy, và "ngoặc kép"?');
+  assert.equal(round[0].option_c, '3,000');
+  assert.equal(round[0].correct, 'C');
+
+  // Delete
+  const deleted = bank.deleteQuestion('test_q1');
+  assert.equal(deleted.ok, true);
+  assert.equal(deleted.stats.totalQuestions, 10);
+
+  // Set topics
+  const st = bank.setTopics([{ id: 'new_t', name: 'Mới', icon: '🔥', color: '#f97316' }]);
+  assert.equal(st.ok, true);
+  assert.equal(bank.getSnapshot().topics.length, 1);
+
+  // Reset to seed
+  const reset = bank.resetToSeed();
+  assert.equal(reset.ok, true);
+  assert.equal(reset.stats.totalTopics, 6);
+  assert.equal(reset.stats.totalQuestions, 10);
+  assert.ok(updates.length >= 5);
+
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('createQuizBank: CSV & JSON importData (merge vs replace, auto-create topic, validation)', () => {
+  const dir = tmpDir();
+  const bank = createQuizBank({ file: path.join(dir, 'bank.json'), seedFile: SEED_PATH });
+
+  // CSV merge with numeric 1-4 and letter A-D, auto-creating missing topic
+  const csvInput = [
+    'id,topic,topic_name,question,option_a,option_b,option_c,option_d,correct,hint,fun_fact',
+    'imp_1,hai_duong,KCN Hải Dương,KCN Đại An nằm ở tỉnh nào?,Bắc Ninh,Hải Dương,Hưng Yên,Hà Nam,2,Tỉnh có bánh đậu xanh,Miễn phí',
+    'imp_2,hai_duong,KCN Hải Dương,Hải Dương giáp tỉnh nào?,Quảng Ninh,Cà Mau,Đà Nẵng,Cần Thơ,a,Miền Bắc,HR Partner',
+    'bad_row,hai_duong,,Thiếu đáp án,A,B,C,,B,,',
+  ].join('\n');
+
+  const resCsv = bank.importData({ format: 'csv', data: csvInput, mode: 'merge' });
+  assert.equal(resCsv.ok, true);
+  assert.equal(resCsv.added, 2);
+  assert.equal(resCsv.skipped, 1);
+  assert.equal(resCsv.errors.length, 1);
+  assert.equal(resCsv.stats.totalQuestions, 12);
+  assert.ok(bank.getSnapshot().topics.some((t) => t.id === 'hai_duong' && t.name === 'KCN Hải Dương'));
+  assert.equal(bank.getSnapshot().questions.find((q) => q.id === 'imp_1').correctIndex, 1);
+  assert.equal(bank.getSnapshot().questions.find((q) => q.id === 'imp_2').correctIndex, 0);
+
+  // CSV with 0-based indices
+  const csvZero = [
+    'id,topic,topic_name,question,option_a,option_b,option_c,option_d,correct,hint,fun_fact',
+    'z_0,luong_ca,,Zero index check?,A,B,C,D,0,h,f',
+    'z_3,luong_ca,,Three index check?,A,B,C,D,3,h,f',
+  ].join('\n');
+  const resZero = bank.importData({ format: 'csv', data: csvZero, mode: 'merge' });
+  assert.equal(resZero.ok, true);
+  assert.equal(bank.getSnapshot().questions.find((q) => q.id === 'z_0').correctIndex, 0);
+  assert.equal(bank.getSnapshot().questions.find((q) => q.id === 'z_3').correctIndex, 3);
+
+  // Bare JSON array replace
+  const resReplace = bank.importData({
+    format: 'json',
+    mode: 'replace',
+    data: [
+      { id: 'r1', topic: 'bac_ninh', question: 'Q1?', options: ['a', 'b', 'c', 'd'], correctIndex: 2 },
+      { id: 'r2', topic: 'bac_giang', question: 'Q2?', options: ['a', 'b', 'c', 'd'], correctIndex: 1 },
+    ],
+  });
+  assert.equal(resReplace.ok, true);
+  assert.equal(resReplace.added, 2);
+  assert.equal(resReplace.stats.totalQuestions, 2);
+  assert.equal(resReplace.stats.totalTopics, 2);
+
+  // Refuses replace with invalid-only payload (does not wipe bank)
+  const badReplace = bank.importData({ format: 'json', mode: 'replace', data: [{ question: 'Missing opts' }] });
+  assert.equal(badReplace.ok, false);
+  assert.equal(bank.getStats().totalQuestions, 2);
+
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('createQuizBank: SSRF protection rejects HTTP and private/loopback/metadata IPs', async () => {
+  for (const ip of ['127.0.0.1', '10.0.0.5', '172.16.0.1', '172.31.255.254', '192.168.1.1', '169.254.169.254', '0.0.0.0', '::1', '::ffff:127.0.0.1', 'fc00::1', 'fd12::1', 'fe80::1']) {
+    assert.equal(isPrivateIp(ip), true, `expected private: ${ip}`);
+  }
+  assert.equal(isPrivateIp('8.8.8.8'), false);
+  assert.equal(isPrivateIp('1.1.1.1'), false);
+
+  await assert.rejects(() => resolveAndValidateHttpsUrl('http://example.com/q.csv'), /HTTPS/);
+  await assert.rejects(() => resolveAndValidateHttpsUrl('https://127.0.0.1/q.csv'), /IP nội bộ/);
+  await assert.rejects(() => resolveAndValidateHttpsUrl('https://169.254.169.254/latest/meta-data/'), /IP nội bộ/);
+  await assert.rejects(() => resolveAndValidateHttpsUrl('https://localhost/q.csv'), /nội bộ/);
+  await assert.rejects(() => resolveAndValidateHttpsUrl('https://evil.test/q.csv', async () => [{ address: '10.1.2.3', family: 4 }]), /IP nội bộ/);
+
+  const dir = tmpDir();
+  const bank = createQuizBank({
+    file: path.join(dir, 'bank.json'),
+    seedFile: SEED_PATH,
+    fetchFn: async () => ({
+      contentType: 'application/json',
+      body: JSON.stringify([{ id: 'sync_1', topic: 'bac_ninh', question: 'Synced Q?', options: ['A', 'B', 'C', 'D'], correctIndex: 1 }]),
+    }),
+  });
+  const blocked = await bank.syncFromUrl({ url: 'http://example.com/x.json' });
+  assert.equal(blocked.ok, false);
+
+  const ok = await bank.syncFromUrl({ url: 'https://8.8.8.8/questions.json', mode: 'merge', saveUrl: true });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.added, 1);
+  assert.equal(bank.getSnapshot().syncUrl, 'https://8.8.8.8/questions.json');
+
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('createQuiz: full lifecycle, hidden correctIndex, 50/50, hint, X2/VIP shield, scoring, hot-reload, weekly persistence', () => {
+  const dir = tmpDir();
+  const bankFile = path.join(dir, 'bank.json');
+  const weeklyFile = path.join(dir, 'weekly.json');
+  const events = [];
+  const spoken = [];
+  let now = 1_700_000_000_000;
+
+  const bank = createQuizBank({ file: bankFile, seedFile: SEED_PATH });
+  // Set deterministic 2-question bank for predictable tests
+  bank.importData({
+    format: 'json',
+    mode: 'replace',
+    data: {
+      topics: [
+        { id: 't1', name: 'Chủ đề 1', icon: '🏭', color: '#38bdf8' },
+      ],
+      questions: [
+        { id: 'q1', topic: 't1', question: 'Q1?', options: ['A0', 'B1', 'C2', 'D3'], correctIndex: 2, eliminateIndices: [0, 1], hint: 'Là C2', funFact: 'Fun 1' },
+        { id: 'q2', topic: 't1', question: 'Q2?', options: ['A0', 'B1', 'C2', 'D3'], correctIndex: 0, eliminateIndices: [1, 3], hint: 'Là A0', funFact: 'Fun 2' },
+      ],
+    },
+  });
+
+  const quiz = createQuiz({
+    config: {
+      intermissionMs: 5000,
+      spinningMs: 4500,
+      questionMs: 20000,
+      revealMs: 8000,
+      leaderboardMs: 7000,
+      podiumMs: 12000,
+      questionsPerBlock: 2,
+      totalBlocks: 2,
+      likesTarget: 50,
+      sharesTarget: 3,
+    },
+    bank,
+    weeklyFile,
+    emit: (ev) => events.push(ev),
+    speak: (t) => spoken.push(t),
+    nowFn: () => now,
+  });
+
+  assert.equal(quiz.getState().phase, 'intermission');
+
+  // Advance to spinning
+  now += 5000;
+  quiz.tick();
+  assert.equal(quiz.getState().phase, 'spinning');
+
+  // Pause & resume preserves remaining time
+  now += 1500;
+  quiz.handleAction({ action: 'pause' });
+  assert.equal(quiz.getState().paused, true);
+  assert.equal(quiz.getState().timeLeftMs, 3000);
+  now += 10000;
+  quiz.tick();
+  assert.equal(quiz.getState().phase, 'spinning', 'paused quiz does not advance');
+  quiz.handleAction({ action: 'resume' });
+  now += 3000;
+  quiz.tick();
+  assert.equal(quiz.getState().phase, 'question');
+
+  // During question phase, correctIndex & funFact & hint must be hidden
+  const qState = quiz.getState();
+  assert.equal(qState.question.correctIndex, null);
+  assert.equal(qState.question.funFact, null);
+  assert.equal(qState.question.hint, null);
+
+  const curId = qState.question.id;
+  const correctIdx = curId === 'q1' ? 2 : 0;
+  const elimIdx = curId === 'q1' ? 0 : 1;
+
+  // Trigger 50/50 via likes
+  quiz.handleLike({ id: 'l1', name: 'Fan' }, 49);
+  assert.equal(quiz.getState().fiftyFiftyTriggered, false);
+  quiz.handleLike({ id: 'l1', name: 'Fan' }, 1);
+  assert.equal(quiz.getState().fiftyFiftyTriggered, true);
+  assert.equal(quiz.getState().question.eliminated.length, 2);
+  assert.ok(events.some((e) => e.kind === 'quiz.fiftyFifty'));
+
+  // Vote on eliminated option is ignored
+  const ignoredVote = quiz.handleChat({ id: 'u_bad', name: 'Bad' }, String(elimIdx + 1));
+  assert.equal(ignoredVote, null);
+
+  // Trigger hint via 3 shares
+  quiz.handleShare({ id: 's1', name: 'S1' });
+  quiz.handleShare({ id: 's2', name: 'S2' });
+  assert.equal(quiz.getState().shareHintTriggered, false);
+  quiz.handleShare({ id: 's3', name: 'S3' });
+  assert.equal(quiz.getState().shareHintTriggered, true);
+  assert.ok(quiz.getState().question.hint.length > 0);
+  assert.ok(events.some((e) => e.kind === 'quiz.hint'));
+
+  // Gift >= 100 activates VIP X2 (+5) + streak shield
+  quiz.handleGift({ id: 'vip1', name: 'Đại Gia' }, { giftName: 'Galaxy', total: 100 });
+  assert.equal(quiz.getState().roomX2QuestionsLeft, 5);
+  assert.equal(quiz.getState().roomX2Sponsor, 'Đại Gia');
+  assert.ok(quiz.getState().vipBanner?.vip === true);
+  assert.ok(events.some((e) => e.kind === 'quiz.x2' && e.vip === true && e.shield === true));
+
+  // Valid votes (fast vs slower)
+  now += 2000;
+  quiz.handleChat({ id: 'u1', name: 'Nhanh', avatar: 'a1' }, ['A', 'B', 'C', 'D'][correctIdx]);
+  now += 8000;
+  quiz.handleChat({ id: 'u2', name: 'Chậm', avatar: 'a2' }, `chon ${['A', 'B', 'C', 'D'][correctIdx]}`);
+  quiz.handleChat({ id: 'vip1', name: 'Đại Gia', avatar: 'av' }, ['A', 'B', 'C', 'D'][correctIdx]);
+  assert.equal(quiz.getState().responderCount, 3);
+  assert.equal(quiz.getState().optionCounts[correctIdx], 3);
+
+  // Reveal exposes correctIndex & funFact, applies X2 scoring, decrements roomX2QuestionsLeft
+  quiz.handleAction({ action: 'skip' });
+  const rev = quiz.getState();
+  assert.equal(rev.phase, 'reveal');
+  assert.equal(rev.question.correctIndex, correctIdx);
+  assert.ok(rev.question.funFact.length > 0);
+  assert.equal(rev.roomX2QuestionsLeft, 4);
+  assert.equal(rev.correctSolverCount, 3);
+  assert.equal(rev.fastestSolvers[0].id, 'u1');
+  assert.ok(rev.leaderboard[0].score > rev.leaderboard[1].score, 'faster answer gets higher speed bonus');
+  assert.equal(rev.leaderboard[0].score % 2, 0, 'X2 applied');
+  assert.ok(fs.existsSync(weeklyFile), 'weekly file saved atomically');
+
+  // Hot-reload bank preserves live scores
+  const prevScore = rev.leaderboard[0].score;
+  bank.addQuestion({ id: 'q3', topic: 't1', question: 'Q3?', options: ['1', '2', '3', '4'], correctIndex: 1 });
+  quiz.reloadBank(bank.getSnapshot());
+  assert.equal(quiz.getState().bankStats.totalQuestions, 3);
+  assert.equal(quiz.getState().leaderboard[0].score, prevScore);
+
+  // Question 2 of block 1 -> VIP answers wrong but keeps streak because of shield!
+  quiz.handleAction({ action: 'skip' }); // spinning
+  quiz.handleAction({ action: 'skip' }); // question 2
+  const q2 = quiz.getState().question;
+  const wrongIdx = (q2.id === 'q1' ? 2 : q2.id === 'q2' ? 0 : 1) === 0 ? 3 : 0;
+  quiz.handleChat({ id: 'vip1', name: 'Đại Gia' }, ['A', 'B', 'C', 'D'][wrongIdx]);
+  quiz.handleChat({ id: 'u2', name: 'Chậm' }, ['A', 'B', 'C', 'D'][wrongIdx]);
+  quiz.handleAction({ action: 'skip' }); // reveal 2
+  const vipRow = quiz.getState().leaderboard.find((p) => p.id === 'vip1');
+  const u2Row = quiz.getState().leaderboard.find((p) => p.id === 'u2');
+  assert.equal(vipRow.streak, 1, 'VIP shield protected streak');
+  assert.equal(vipRow.shield, false, 'shield consumed after protecting');
+  assert.equal(u2Row.streak, 0, 'non-shield player lost streak');
+
+  // End of block 1 -> leaderboard
+  quiz.handleAction({ action: 'skip' });
+  assert.equal(quiz.getState().phase, 'leaderboard');
+
+  // Reset weekly
+  quiz.handleAction({ action: 'resetWeekly' });
+  assert.equal(quiz.getState().weeklyTop.length, 0);
+
+  // Advance block 2 -> podium -> auto new match
+  quiz.handleAction({ action: 'skip' }); // spinning B2 Q1
+  quiz.handleAction({ action: 'skip' }); // question B2 Q1
+  quiz.handleAction({ action: 'skip' }); // reveal B2 Q1
+  quiz.handleAction({ action: 'skip' }); // spinning B2 Q2
+  quiz.handleAction({ action: 'skip' }); // question B2 Q2
+  quiz.handleAction({ action: 'skip' }); // reveal B2 Q2
+  quiz.handleAction({ action: 'skip' }); // podium
+  assert.equal(quiz.getState().phase, 'podium');
+  quiz.handleAction({ action: 'skip' }); // auto new match intermission
+  assert.equal(quiz.getState().phase, 'intermission');
+  assert.equal(quiz.getState().matchNumber, 2);
+
+  // Ensure spoken TTS lines fired
+  assert.ok(spoken.length >= 3);
+
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('normalizeConnectorError turns verbose TikTok/Euler errors into concise Vietnamese messages', async () => {
+  const { normalizeConnectorError } = await import('../src/providers/connector.js');
+  assert.equal(normalizeConnectorError(new Error('UserOfflineError: not live'), 'hrponline'), '@hrponline chưa bật LIVE');
+  const blocked = normalizeConnectorError(
+    new Error('[fetchRoomIdRoute] Failed to retrieve Room ID from all sources.\n1. [fetchRoomInfoHtmlRoute] Failed to extract SIGI_STATE\n3. Euler Stream Business plan'),
+    'songdoi.annhien',
+  );
+  assert.ok(blocked.includes('Room ID'));
+  assert.ok(!blocked.includes('Business plan'));
+  assert.ok(blocked.length < 160);
+  const limited = normalizeConnectorError(new Error('HTTP 429 Too Many Requests'), 'songdoi.annhien');
+  assert.ok(limited.includes('429'));
+});

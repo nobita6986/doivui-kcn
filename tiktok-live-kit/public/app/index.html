@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đố vui KCN — HR Partner LIVE</title>
+<link rel="icon" type="image/png" href="/app/icon.png">
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --bar-bg: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #0284c7;
+    --accent-soft: #e0f2fe;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --rose: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+  }
+  .app-bar {
+    height: 60px;
+    flex: none;
+    background: var(--bar-bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    gap: 12px;
+    z-index: 20;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    padding: 3px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+    flex: none;
+  }
+  .brand-title {
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+  }
+  .status-dot.ok {
+    background: var(--green);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+  }
+  .status-dot.err {
+    background: var(--rose);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+  }
+
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+  .tab-btn {
+    border: 0;
+    background: transparent;
+    color: #475569;
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: #0f172a; background: rgba(255, 255, 255, 0.6); }
+  .tab-btn.active {
+    background: #ffffff;
+    color: var(--accent);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #0d9488);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25);
+  }
+  .btn-primary:hover { filter: brightness(1.06); }
+
+  .workspace {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    background: var(--bg);
+  }
+  .pane {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+  .pane.active {
+    display: flex;
+  }
+  iframe.full-frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #ffffff;
+  }
+
+  /* Tab Xem Trước 9:16 */
+  .preview-pane {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    gap: 12px;
+    background: radial-gradient(circle at 50% 25%, #e0f2fe 0%, #cbd5e1 100%);
+  }
+  .preview-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 8px 14px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+  }
+  .phone-bezel {
+    height: calc(100% - 58px);
+    aspect-ratio: 9 / 16;
+    max-width: 100%;
+    background: #0f172a;
+    border-radius: 24px;
+    padding: 8px;
+    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28);
+    display: flex;
+  }
+  .phone-bezel iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 17px;
+    background: #dff0fb;
+  }
+
+  .toast {
+    position: fixed;
+    top: 72px;
+    right: 18px;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24);
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 60;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 80;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 560px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 22px 24px;
+    box-shadow: 0 24px 50px rgba(15, 23, 42, 0.28);
+    user-select: text;
+  }
+  .modal h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: #0f172a;
+  }
+  .step-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #334155;
+  }
+  .step-box b { color: #0369a1; }
+  .link-box {
+    margin-top: 6px;
+    padding: 8px 10px;
+    background: #e0f2fe;
+    border-radius: 8px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    color: #0c4a6e;
+    word-break: break-all;
+  }
+  .modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand">
+      <div class="brand-logo"><img src="/app/icon.png" alt="HR Partner" style="width:100%;height:100%;object-fit:contain;display:block;"></div>
+      <div>
+        <div class="brand-title">Đố vui KCN — HR Partner LIVE</div>
+        <div class="status-pill">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Đang kiểm tra kết nối...</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Điều hướng">
+      <button class="tab-btn active" data-tab="control">🎮 Điều Khiển Live</button>
+      <button class="tab-btn" data-tab="quiz">📚 Ngân Hàng Câu Hỏi</button>
+      <button class="tab-btn" data-tab="preview">📱 Xem Trước 9:16</button>
+      <button class="tab-btn" data-tab="admin">👑 Xưởng Soi Kính</button>
+    </nav>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btnCopyLive" title="Sao chép link để dán vào TikTok LIVE Studio">📋 Copy Link TikTok LIVE</button>
+      <button class="btn" id="btnReload">🔄 Tải lại</button>
+      <button class="btn" id="btnHelp">❓ Hướng Dẫn</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="pane active" id="pane-control">
+      <iframe class="full-frame" id="frame-control" src="/control/"></iframe>
+    </section>
+
+    <section class="pane" id="pane-quiz">
+      <iframe class="full-frame" id="frame-quiz" data-src="/quiz-admin/"></iframe>
+    </section>
+
+    <section class="pane" id="pane-admin">
+      <iframe class="full-frame" id="frame-admin" data-src="/themes/xuong-soi-kinh/admin.html"></iframe>
+    </section>
+
+    <section class="pane preview-pane" id="pane-preview">
+      <div class="preview-toolbar">
+        <span>Khung xem thử tỷ lệ dọc 9:16 (đã tắt tiếng để tránh vọng mic)</span>
+        <button class="btn" id="btnRefreshPreview">🔄 Làm mới khung Live</button>
+        <button class="btn" id="btnPopoutPreview">↗️ Mở toàn màn</button>
+      </div>
+      <div class="phone-bezel">
+        <iframe id="frame-preview" data-src="/overlay?obs=1&amp;fit=cover&amp;mute=1"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast">✅ Đã sao chép link!</div>
+
+  <div class="modal-backdrop" id="helpModal">
+    <div class="modal">
+      <h2>📘 Hướng dẫn phát LIVE trong 3 bước</h2>
+      <div class="step-box">
+        <b>Bước 1 — Đưa game lên TikTok LIVE Studio:</b><br>
+        Bấm nút <b>📋 Copy Link TikTok LIVE</b> ở góc trên → mở <b>TikTok LIVE Studio</b> → Chọn <b>Thêm Nguồn (Add Source) → Liên kết (Link)</b> → Dán đường dẫn sau và kéo kín khung:
+        <div class="link-box" id="liveLinkText"></div>
+      </div>
+      <div class="step-box">
+        <b>Bước 2 — Kết nối kênh TikTok của bạn:</b><br>
+        Ở tab <b>🎮 Điều Khiển Live</b>, nhập tên kênh TikTok (ví dụ: <code>hrponline</code>) rồi bấm <b>Kết nối</b>. Nếu dùng TikFinity, hãy mở app TikFinity và nối đúng tên kênh đang live.
+      </div>
+      <div class="step-box">
+        <b>Bước 3 — Quản lý câu hỏi & Tương tác khi đang LIVE:</b><br>
+        Dùng tab <b>📚 Ngân Hàng Câu Hỏi</b> để thêm/sửa/nạp CSV/Google Sheets câu hỏi nóng ngay khi đang live, hoặc dùng tab <b>👑 Xưởng Soi Kính</b> nếu chuyển về theme Xưởng 3D.
+        <br><i>Lưu ý: luôn giữ cửa sổ ứng dụng này mở trong suốt phiên LIVE.</i>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-primary" id="btnCloseHelp">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const overlayUrl = `${location.origin}/overlay?obs=1&fit=cover`;
+  document.getElementById('liveLinkText').textContent = overlayUrl;
+
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+
+  let activeTab = 'control';
+  function switchTab(name) {
+    activeTab = name;
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('active', p.id === `pane-${name}`));
+    const frame = document.getElementById(`frame-${name}`);
+    if (frame && !frame.getAttribute('src') && frame.dataset.src) {
+      frame.setAttribute('src', frame.dataset.src);
+    }
+  }
+
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  document.getElementById('btnCopyLive').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(overlayUrl);
+      showToast('✅ Đã sao chép link! Dán vào TikTok LIVE Studio nhé');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = overlayUrl;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('✅ Đã sao chép link!');
+    }
+  });
+
+  document.getElementById('btnReload').addEventListener('click', () => {
+    const frame = document.getElementById(`frame-${activeTab}`);
+    if (frame) frame.src = frame.src || frame.dataset.src;
+    showToast('🔄 Đã tải lại giao diện');
+  });
+
+  document.getElementById('btnRefreshPreview').addEventListener('click', () => {
+    const f = document.getElementById('frame-preview');
+    f.src = f.dataset.src + '&t=' + Date.now();
+  });
+
+  document.getElementById('btnPopoutPreview').addEventListener('click', () => {
+    window.open(overlayUrl, '_blank', 'width=460,height=820');
+  });
+
+  const helpModal = document.getElementById('helpModal');
+  document.getElementById('btnHelp').addEventListener('click', () => helpModal.classList.add('open'));
+  document.getElementById('btnCloseHelp').addEventListener('click', () => helpModal.classList.remove('open'));
+  helpModal.addEventListener('click', (e) => {
+    if (e.target === helpModal) helpModal.classList.remove('open');
+  });
+
+  const statusDot = document.getElementById('statusDot');
+  const statusText = document.getElementById('statusText');
+  async function pollHealth() {
+    try {
+      const res = await fetch('/api/health', { cache: 'no-store' });
+      const data = await res.json();
+      const connected = data.live === 'connected';
+      statusDot.className = 'status-dot ' + (connected ? 'ok' : '');
+      statusText.textContent = connected
+        ? 'Đang chạy · Đã kết nối LIVE'
+        : 'Đang chạy · Chờ kết nối TikTok';
+    } catch {
+      statusDot.className = 'status-dot err';
+      statusText.textContent = 'Mất kết nối máy chủ nội bộ';
+    }
+  }
+  pollHealth();
+  setInterval(pollHealth, 5000);
+</script>
+</body>
+</html>

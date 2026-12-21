@@ -1,0 +1,100 @@
+{
+  "name": "Đố vui KCN",
+  "description": "Game show đố vui trắc nghiệm tương tác TikTok LIVE chủ đề khu công nghiệp miền Bắc — HR Partner tuyển dụng miễn phí 100%.",
+  "width": 1080,
+  "height": 1920,
+  "quiz": {
+    "enabled": true,
+    "intermissionMs": 5000,
+    "spinningMs": 4500,
+    "questionMs": 20000,
+    "revealMs": 8000,
+    "leaderboardMs": 7000,
+    "podiumMs": 12000,
+    "questionsPerBlock": 5,
+    "totalBlocks": 3,
+    "likesTarget": 50,
+    "sharesTarget": 3,
+    "basePoints": 100,
+    "maxSpeedBonus": 80,
+    "streakStep": 20,
+    "maxStreakBonus": 100
+  },
+  "actions": [
+    { "id": "hint", "label": "Mở gợi ý", "icon": "💡", "card": "1 XU", "description": "Mở gợi ý câu hỏi hiện tại" },
+    { "id": "x2", "label": "Kích hoạt X2 điểm (3 câu)", "icon": "⚡", "card": "10 XU", "description": "Nhân đôi điểm toàn phòng trong 3 câu" },
+    { "id": "vip-x2", "label": "VIP X2 điểm (5 câu) + Khiên", "icon": "👑", "card": "100+ XU", "description": "Nhân đôi điểm 5 câu và cấp khiên giữ chuỗi" }
+  ],
+  "rules": {
+    "joinMode": "all",
+    "joinKeywords": ["a", "b", "c", "d", "1", "2", "3", "4", "chon", "dap an"],
+    "bigGiftCoins": 100,
+    "giftTiers": [
+      { "minCoins": 1, "action": "hint", "label": "Mở gợi ý" },
+      { "minCoins": 10, "action": "x2", "label": "X2 điểm (3 câu)" },
+      { "minCoins": 100, "action": "vip-x2", "label": "VIP X2 (5 câu) + Khiên" }
+    ],
+    "giftOverrides": [],
+    "chatCommands": []
+  },
+  "titles": [
+    { "minCoins": 0, "label": "Thí sinh" },
+    { "minCoins": 10, "label": "Nhà tài trợ X2" },
+    { "minCoins": 100, "label": "VIP KCN" }
+  ],
+  "goals": [
+    { "id": "likes", "metric": "likes", "label": "Mở khóa 50/50", "every": 50 }
+  ],
+  "voice": {
+    "enabled": true,
+    "voice": "vi-VN-HoaiMyNeural",
+    "fallback": "local",
+    "nameFallback": "bạn",
+    "giftMinCoins": 10,
+    "minGapMs": 3000,
+    "join": [],
+    "gift": [],
+    "follow": [],
+    "share": [],
+    "cooldown": { "join": 30000, "follow": 30000, "share": 30000 },
+    "fallbackWords": []
+  },
+  "periodic": {
+    "everyMinutes": 4,
+    "quietSeconds": 45,
+    "title": "📢 HR PARTNER TUYỂN DỤNG MIỄN PHÍ 100%",
+    "items": [
+      { "text": "HR Partner tuyển dụng KCN Bắc Ninh · Bắc Giang · Hải Phòng miễn phí 100% — Không thu bất kỳ khoản phí nào!", "speak": false },
+      { "text": "Thả đủ 50 tim mở quyền trợ giúp 50/50 · Chia sẻ 3 lần mở gợi ý · Bình luận A/B/C/D để tranh Top 1!", "speak": false },
+      { "text": "Lịch phỏng vấn trực tiếp nhà máy cập nhật mỗi ngày tại HR Partner — Ký HĐLĐ chính thức, đóng BHXH đầy đủ.", "speak": false }
+    ]
+  },
+  "prompts": {
+    "everySeconds": 90,
+    "quietSeconds": 35,
+    "items": [
+      { "text": "💬 Gõ A, B, C hoặc D (hoặc 1, 2, 3, 4) để trả lời nhanh và ăn trọn điểm tốc độ!", "speak": false },
+      { "text": "❤️ 50 tim mở 50/50 · 🔗 3 chia sẻ mở gợi ý · 🎁 Tặng 10 xu bật X2 điểm cả phòng!", "speak": false }
+    ]
+  },
+  "hud": {
+    "title": { "text": "ĐỐ VUI KCN", "sub": "HR Partner LIVE · Miễn phí 100%" },
+    "ticker": [
+      "HR Partner tuyển dụng KCN Bắc Ninh · Bắc Giang · Hải Phòng — MIỄN PHÍ 100%",
+      "Ký HĐLĐ trực tiếp nhà máy · Hỗ trợ xe đưa đón & ký túc xá minh bạch",
+      "Bình luận A / B / C / D trả lời nhanh · 50 tim mở 50/50 · 3 share mở gợi ý",
+      "Cảnh giác lừa đảo thu phí giới thiệu — HR Partner KHÔNG BAO GIỜ thu phí ứng viên"
+    ]
+  },
+  "colors": {
+    "accent": "#38bdf8",
+    "gold": "#fbbf24",
+    "border": "rgba(56, 189, 248, 0.45)",
+    "panel": "linear-gradient(180deg, rgba(11, 22, 42, 0.88), rgba(6, 13, 28, 0.94))",
+    "glow": "rgba(56, 189, 248, 0.55)"
+  },
+  "sounds": {
+    "like": false
+  },
+  "reactions": {}
+}

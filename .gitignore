@@ -1,0 +1,40 @@
+# Dependencies & runtime data
+node_modules/
+data/
+**/data/
+
+# Secrets & signing keys
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.pem
+*.key
+keystore.properties
+local.properties
+
+# Build outputs & binaries
+dist/
+build/
+**/build/
+.gradle/
+**/.gradle/
+*.apk
+*.aab
+*.exe
+*.zip
+
+# Tooling / OS
+.wrangler/
+.DS_Store
+Thumbs.db
+*.log
+
+# Unrelated sibling folders in local workspace
+/Game-Tiktok/
+/goc-khuat-studio/
+/stickman-video-director/
+/studio-gateway/
+/xuong-studio/
+/standalone-rust/

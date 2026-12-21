@@ -1,0 +1,1231 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Đố vui KCN">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="/mobile/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/app/icon.png">
+<link rel="apple-touch-icon" href="/app/icon.png">
+<title>Đố vui KCN — Mobile LIVE</title>
+<style>
+  :root {
+    --panel-bg: rgba(15, 23, 42, 0.94);
+    --card-bg: rgba(30, 41, 59, 0.9);
+    --border: rgba(148, 163, 184, 0.24);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --rose: #ef4444;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; height: 100dvh;
+    overflow: hidden;
+    background: #071124;
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+  #stageFrame {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #071124;
+    z-index: 1;
+    transition: background 0.25s ease;
+  }
+  body.cam-bg-active #stageFrame {
+    background: transparent !important;
+  }
+
+  /* Camera MC Background layer (behind transparent overlay iframe) */
+  #camBgWrap {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: none;
+    overflow: hidden;
+    background: #071124;
+    pointer-events: none;
+  }
+  #camBgWrap.show { display: block; }
+  #camBgVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #camBgVideo.mirrored { transform: scaleX(-1); }
+
+  /* Camera MC Floating Draggable PiP Bubble/Card */
+  #camPipWrap {
+    position: fixed;
+    top: 112px;
+    right: 12px;
+    z-index: 30;
+    display: none;
+    overflow: hidden;
+    background: #0f172a;
+    border: 2.5px solid rgba(56, 189, 248, 0.9);
+    box-shadow:
+      0 10px 28px rgba(2, 6, 23, 0.6),
+      0 0 0 2px rgba(251, 191, 36, 0.35),
+      0 0 18px rgba(56, 189, 248, 0.32);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  #camPipWrap.show { display: block; }
+  #camPipWrap.dragging { cursor: grabbing; opacity: 0.94; }
+  #camPipWrap.shape-circle { border-radius: 50%; }
+  #camPipWrap.shape-card { border-radius: 20px; }
+  #camPipWrap.shape-circle.size-sm { width: 104px; height: 104px; }
+  #camPipWrap.shape-circle.size-md { width: 136px; height: 136px; }
+  #camPipWrap.shape-circle.size-lg { width: 172px; height: 172px; }
+  #camPipWrap.shape-card.size-sm { width: 96px; height: 128px; }
+  #camPipWrap.shape-card.size-md { width: 122px; height: 162px; }
+  #camPipWrap.shape-card.size-lg { width: 150px; height: 200px; }
+  #camPipVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+  }
+  #camPipVideo.mirrored { transform: scaleX(-1); }
+  .cam-pip-badge {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(7, 17, 36, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    color: #f8fafc;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .cam-pip-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #10b981;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  /* Thanh trạng thái LIVE gọn nhẹ dưới cùng khi đã ẩn menu (không che logo & MC) */
+  #liveStatusBar {
+    position: fixed;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(7, 17, 36, 0.82);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    backdrop-filter: blur(8px);
+    font-size: 11px;
+    font-weight: 800;
+    color: #f1f5f9;
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+  #liveStatusBar.show { display: inline-flex; }
+
+  /* Vùng nhấn giữ 2 giây góc trên trái để mở lại Menu */
+  #unlockHotspot {
+    position: fixed;
+    top: 0; left: 0;
+    width: 96px; height: 96px;
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #unlockHotspot.active { display: flex; }
+  .hold-ring {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.82);
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+  #unlockHotspot.holding .hold-ring { opacity: 1; transform: scale(1); }
+  .hold-ring svg { width: 48px; height: 48px; transform: rotate(-90deg); }
+  .hold-ring circle.bg { fill: none; stroke: rgba(255,255,255,0.2); stroke-width: 4; }
+  .hold-ring circle.fg {
+    fill: none; stroke: #38bdf8; stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 125.66;
+    stroke-dashoffset: 125.66;
+  }
+  .hold-hint {
+    position: fixed;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.88);
+    color: #e2e8f0;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 80;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+  }
+  .hold-hint.show { opacity: 1; }
+
+  /* Bảng điều khiển nổi */
+  #drawerWrap {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(2, 6, 23, 0.56);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+    transition: opacity 0.22s ease;
+  }
+  #drawerWrap.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .sheet {
+    width: 100%;
+    max-width: 460px;
+    max-height: calc(100dvh - 28px);
+    overflow-y: auto;
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .brand > div {
+    min-width: 0;
+    flex: 1;
+  }
+  .brand img {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: #fff;
+    padding: 3px;
+    object-fit: contain;
+    flex: none;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    max-width: 100%;
+    overflow: hidden;
+  }
+  #liveText {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #64748b; flex: none; }
+  .dot.ok { background: var(--green); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25); }
+  .dot.wait { background: var(--gold); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25); }
+  .dot.err { background: var(--rose); }
+
+  .sec {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .sec-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .row { display: flex; gap: 8px; align-items: center; }
+  input[type="text"], select {
+    width: 100%;
+    height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(148, 163, 184, 0.3);
+    background: rgba(15, 23, 42, 0.85);
+    color: #fff;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+  }
+  input[type="text"]:focus, select:focus { border-color: var(--accent); }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: rgba(51, 65, 85, 0.72);
+    color: #fff;
+    border-radius: 12px;
+    height: 44px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-gold {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border-color: transparent;
+    color: #fff;
+    flex: 1;
+  }
+  .btn-sky {
+    background: linear-gradient(135deg, #0284c7, #0d9488);
+    border-color: transparent;
+    color: #fff;
+  }
+  .btn-clean {
+    width: 100%;
+    height: 50px;
+    font-size: 15.5px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-color: transparent;
+    box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
+  }
+  .btn-sm { height: 39px; font-size: 12.5px; padding: 0 9px; flex: 1; }
+  .btn-sm.active { background: #0284c7; border-color: #38bdf8; }
+  .btn-danger { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+
+  .error-banner {
+    display: none;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(252, 165, 165, 0.45);
+    color: #fecaca;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .error-banner.show { display: block; }
+
+  .tip-note {
+    font-size: 12px;
+    line-height: 1.45;
+    color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.55);
+    padding: 8px 10px;
+    border-radius: 10px;
+  }
+
+  #toast {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    left: 50%;
+    transform: translate(-50%, -10px);
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    z-index: 95;
+    white-space: nowrap;
+    max-width: 92vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+  <div id="camBgWrap">
+    <video id="camBgVideo" autoplay playsinline muted></video>
+  </div>
+
+  <iframe id="stageFrame" src="/overlay?obs=1&fit=contain" allow="autoplay" allowtransparency="true"></iframe>
+
+  <div id="camPipWrap" class="shape-circle size-md" title="Kéo thả để di chuyển khung Camera MC">
+    <video id="camPipVideo" autoplay playsinline muted></video>
+    <div class="cam-pip-badge"><span class="cam-pip-dot"></span>MC</div>
+  </div>
+
+  <div id="liveStatusBar"></div>
+
+  <div id="unlockHotspot" title="Nhấn giữ 2 giây để mở lại Menu">
+    <div class="hold-ring">
+      <svg viewBox="0 0 48 48">
+        <circle class="bg" cx="24" cy="24" r="20"></circle>
+        <circle class="fg" id="holdCircle" cx="24" cy="24" r="20"></circle>
+      </svg>
+    </div>
+  </div>
+  <div class="hold-hint" id="holdHint">💡 Nhấn giữ 2 giây góc trên bên trái để mở lại Menu</div>
+
+  <div id="drawerWrap">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="brand">
+          <img src="/app/icon.png" alt="HR Partner">
+          <div>
+            <h1>Đố vui KCN — Mobile LIVE</h1>
+            <div class="live-badge">
+              <span class="dot" id="liveDot"></span>
+              <span id="liveText">Đang kết nối máy chủ...</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn" id="btnTtsToggle" style="height:36px;font-size:12px;padding:0 9px;" title="Bật/tắt tiếng MC & SFX">🔊 Tiếng</button>
+          <button class="btn" id="btnServerSetup" style="display:none;height:36px;font-size:12px;padding:0 9px;">🌐 VPS</button>
+        </div>
+      </div>
+
+      <div class="error-banner" id="smartErr"></div>
+
+      <div class="sec">
+        <div class="sec-title"><span>1. Chọn Game cho phiên LIVE</span></div>
+        <select id="themeSelect">
+          <option value="thanh-pho-kcn">🌆 Đố vui KCN</option>
+          <option value="xuong-soi-kinh">🏭 Xưởng Soi Kính Online 3D</option>
+        </select>
+      </div>
+
+      <div class="sec">
+        <div class="sec-title"><span>2. Kết nối kênh TikTok LIVE</span><span id="proxyBadge" style="font-size:11px;color:#94a3b8;"></span></div>
+        <input type="text" id="channelInput" placeholder="Nhập @tên_kênh (ví dụ: hrponline)" autocomplete="off" autocapitalize="none">
+        <div class="row">
+          <button class="btn btn-gold" id="btnConnect">🚀 Kết nối LIVE</button>
+          <button class="btn" id="btnDisconnect" style="flex:0 0 auto;">⏹ Ngắt</button>
+          <button class="btn" id="btnDemo" style="flex:0 0 auto;">🎮 Thử</button>
+        </div>
+      </div>
+
+      <!-- Quiz Controls (auto-shown when quiz theme is active) -->
+      <div class="sec" id="quizSection" style="display:none;">
+        <div class="sec-title">
+          <span>3. Điều khiển Game Show nhanh</span>
+          <span id="quizPhaseMini" style="font-size:11px;color:#fde68a;"></span>
+        </div>
+        <div class="grid-3">
+          <button class="btn btn-sm" data-qact="skip">⏭ Bỏ qua</button>
+          <button class="btn btn-sm" id="btnQuizPause">⏸ Tạm dừng</button>
+          <button class="btn btn-sm" data-qact="fiftyFifty">½ 50/50</button>
+        </div>
+        <div class="grid-3">
+          <button class="btn btn-sm" data-qact="hint">💡 Gợi ý</button>
+          <button class="btn btn-sm" data-qact="x2">⚡ X2</button>
+          <button class="btn btn-sm" data-qact="newMatch">🔄 Trận mới</button>
+        </div>
+        <a class="btn btn-sky" href="/quiz-admin/" style="height:40px;font-size:13px;">📚 Sửa Câu Hỏi (CSV / Google Sheets)</a>
+      </div>
+
+      <!-- Workshop Controls (auto-shown when workshop theme is active) -->
+      <div class="sec" id="workshopSection" style="display:none;">
+        <div class="sec-title"><span>3. Điều khiển Xưởng nhanh</span></div>
+        <div class="grid-3">
+          <button class="btn btn-sm" data-layout="assembly">🏭 Lắp Ráp</button>
+          <button class="btn btn-sm" data-layout="desks">🔬 Bàn Soi</button>
+          <button class="btn btn-sm" data-layout="cleanroom">🧪 Phòng Sạch</button>
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-sm" data-social="payroll">💸 Phát lương</button>
+          <button class="btn btn-sm" data-social="kpiAward">🏆 Thưởng KPI</button>
+          <button class="btn btn-sm btn-danger" id="btnDisband">💥 Giải tán xưởng</button>
+          <button class="btn btn-sm" id="btnResetSession">🔄 Phiên mới</button>
+        </div>
+      </div>
+
+      <div class="sec" id="cameraSection">
+        <div class="sec-title">
+          <span>📷 Camera MC (Mặt người thật)</span>
+          <span id="camStateBadge" style="font-size:11px;color:#94a3b8;">Đang tắt</span>
+        </div>
+        <div class="grid-3">
+          <button class="btn btn-sm active" data-cam-mode="off">🚫 Tắt Cam</button>
+          <button class="btn btn-sm" data-cam-mode="pip">🟢 Khung MC</button>
+          <button class="btn btn-sm" data-cam-mode="bg">🖼️ Nền Cam</button>
+        </div>
+        <div class="grid-2" id="camSubControls" style="display:none;">
+          <button class="btn btn-sm" id="btnCamShape">⭕ Tròn</button>
+          <button class="btn btn-sm" id="btnCamSize">📐 Cỡ: M</button>
+          <button class="btn btn-sm active" id="btnCamMirror">🪞 Gương: Bật</button>
+          <button class="btn btn-sm" id="btnCamFacing">🔄 Cam Trước</button>
+        </div>
+        <div class="tip-note" style="font-size:11.5px;">
+          <b>Lưu ý:</b> Camera chỉ lấy hình (không lấy mic) để giữ mic cho TikTok LIVE. Khi bật Camera ở đây, hãy <b>tắt Camera phụ của TikTok</b> để tránh 2 app tranh quyền. Ở chế độ <b>Khung MC</b> có thể kéo thả tự do.
+        </div>
+      </div>
+
+      <button class="btn btn-clean" id="btnCleanStage">🎬 Lên Sóng Sạch (Ẩn Menu)</button>
+
+      <div class="tip-note">
+        <b>Mẹo:</b> Kết nối kênh rồi bấm <b>Lên Sóng Sạch</b>. Cần chỉnh lại chỉ cần <b>nhấn giữ 2 giây góc trên trái</b> (vòng tròn xanh sẽ chạy đầy).
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+<script>
+  const drawerWrap = document.getElementById('drawerWrap');
+  const unlockHotspot = document.getElementById('unlockHotspot');
+  const holdCircle = document.getElementById('holdCircle');
+  const holdHint = document.getElementById('holdHint');
+  const stageFrame = document.getElementById('stageFrame');
+  const liveStatusBar = document.getElementById('liveStatusBar');
+  const themeSelect = document.getElementById('themeSelect');
+  const channelInput = document.getElementById('channelInput');
+  const liveDot = document.getElementById('liveDot');
+  const liveText = document.getElementById('liveText');
+  const smartErr = document.getElementById('smartErr');
+  const btnDemo = document.getElementById('btnDemo');
+  const btnTtsToggle = document.getElementById('btnTtsToggle');
+  const btnServerSetup = document.getElementById('btnServerSetup');
+  const quizSection = document.getElementById('quizSection');
+  const quizPhaseMini = document.getElementById('quizPhaseMini');
+  const btnQuizPause = document.getElementById('btnQuizPause');
+  const workshopSection = document.getElementById('workshopSection');
+  const proxyBadge = document.getElementById('proxyBadge');
+  const toastEl = document.getElementById('toast');
+
+  if (window.AndroidBridge && typeof window.AndroidBridge.openServerSetup === 'function') {
+    btnServerSetup.style.display = 'inline-flex';
+    btnServerSetup.addEventListener('click', () => window.AndroidBridge.openServerSetup());
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+
+  function friendlyViError(raw) {
+    const msg = String(raw || '').trim();
+    const low = msg.toLowerCase();
+    if (!low) return '';
+    if (low.includes('429') || low.includes('rate') || low.includes('too many') || low.includes('cooldown')) {
+      return '⏳ TikTok đang giới hạn tần suất (429). Chờ 30–60 giây rồi bấm Kết nối lại nhé!';
+    }
+    if (low.includes('offline') || low.includes('not live') || low.includes('ended') || low.includes("isn't live") || low.includes('chưa live') || low.includes('chưa lên live') || low.includes('chưa bật live')) {
+      return '📴 Kênh hiện chưa phát LIVE trên TikTok. Hãy bấm Phát LIVE trước rồi kết nối lại!';
+    }
+    if (low.includes('not found') || low.includes('invalid user') || low.includes('uniqueid')) {
+      return '🔎 Không tìm thấy @tên_kênh này. Kiểm tra lại chính tả (không có dấu cách).';
+    }
+    if (low.includes('fetchroomidroute') || low.includes('sigi_state') || low.includes('euler') || low.includes('ip máy chủ') || low.includes('room_id') || low.includes('room id') || low.includes('captcha') || low.includes('sign') || low.includes('401')) {
+      return '🛡️ TikTok đang chặn tra Room ID từ IP máy chủ. Hãy bấm Kết nối trực tiếp trên app Android (4G/WiFi) để lấy Room ID từ điện thoại, hoặc bật Proxy VN.';
+    }
+    return '⚠️ ' + msg.split(/\r?\n/)[0].slice(0, 140);
+  }
+
+  function showSmartError(raw) {
+    const txt = friendlyViError(raw);
+    if (!txt) { smartErr.classList.remove('show'); return; }
+    smartErr.textContent = txt;
+    smartErr.classList.add('show');
+  }
+
+  // TTS Mute toggle via iframe URL
+  let ttsMuted = false;
+  function notifyCamBgToFrame() {
+    try {
+      stageFrame.contentWindow?.postMessage(
+        { type: 'kcn-cam-bg', enabled: camPrefs.mode === 'bg' },
+        location.origin
+      );
+    } catch {}
+  }
+  function applyStageSrc(extra = '') {
+    const muteQ = ttsMuted ? '&mute=1' : '';
+    const camQ = camPrefs.mode === 'bg' ? '&camBg=1' : '';
+    stageFrame.src = `/overlay?obs=1&fit=contain${muteQ}${camQ}${extra}`;
+  }
+  stageFrame.addEventListener('load', () => notifyCamBgToFrame());
+  btnTtsToggle.addEventListener('click', () => {
+    ttsMuted = !ttsMuted;
+    btnTtsToggle.textContent = ttsMuted ? '🔇 Tắt' : '🔊 Tiếng';
+    applyStageSrc('&t=' + Date.now());
+    showToast(ttsMuted ? '🔇 Đã tắt tiếng MC & SFX trên máy này' : '🔊 Đã bật lại tiếng MC & SFX');
+  });
+
+  // ===== Camera MC (PiP + Fullscreen Background) =====
+  const CAM_PREFS_KEY = 'kcn_cam_prefs';
+  const camBgWrap = document.getElementById('camBgWrap');
+  const camBgVideo = document.getElementById('camBgVideo');
+  const camPipWrap = document.getElementById('camPipWrap');
+  const camPipVideo = document.getElementById('camPipVideo');
+  const camSubControls = document.getElementById('camSubControls');
+  const camStateBadge = document.getElementById('camStateBadge');
+  const btnCamShape = document.getElementById('btnCamShape');
+  const btnCamSize = document.getElementById('btnCamSize');
+  const btnCamMirror = document.getElementById('btnCamMirror');
+  const btnCamFacing = document.getElementById('btnCamFacing');
+
+  const defaultCamPrefs = {
+    mode: 'off',       // 'off' | 'pip' | 'bg'
+    shape: 'circle',   // 'circle' | 'card'
+    size: 'md',        // 'sm' | 'md' | 'lg'
+    mirror: true,
+    facing: 'user',    // 'user' | 'environment'
+    x: null,
+    y: null,
+  };
+  let camPrefs = { ...defaultCamPrefs };
+  try {
+    const saved = JSON.parse(localStorage.getItem(CAM_PREFS_KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      camPrefs = {
+        ...defaultCamPrefs,
+        ...saved,
+        mode: ['off', 'pip', 'bg'].includes(saved.mode) ? saved.mode : 'off',
+        shape: ['circle', 'card'].includes(saved.shape) ? saved.shape : 'circle',
+        size: ['sm', 'md', 'lg'].includes(saved.size) ? saved.size : 'md',
+        mirror: typeof saved.mirror === 'boolean' ? saved.mirror : true,
+        facing: ['user', 'environment'].includes(saved.facing) ? saved.facing : 'user',
+      };
+    }
+  } catch {}
+  function saveCamPrefs() {
+    try { localStorage.setItem(CAM_PREFS_KEY, JSON.stringify(camPrefs)); } catch {}
+  }
+
+  let camStream = null;
+  let camStreamFacing = null;
+
+  function stopCameraStream() {
+    if (camStream) {
+      camStream.getTracks().forEach((t) => { try { t.stop(); } catch {} });
+      camStream = null;
+      camStreamFacing = null;
+    }
+    camBgVideo.srcObject = null;
+    camPipVideo.srcObject = null;
+  }
+
+  function friendlyCamError(err) {
+    const name = String(err?.name || '');
+    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+      return '📷 Trình duyệt chưa hỗ trợ Camera hoặc trang không chạy HTTPS.';
+    }
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+      return '📷 Bạn đã từ chối quyền Camera. Hãy vào Cài đặt ứng dụng → Quyền → bật Camera nhé!';
+    }
+    if (name === 'NotReadableError' || name === 'TrackStartError') {
+      return '📷 Camera đang được app khác sử dụng (ví dụ TikTok). Hãy tắt Camera trong TikTok trước!';
+    }
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+      return '📷 Không tìm thấy Camera trên thiết bị này.';
+    }
+    return '📷 Không mở được Camera: ' + (err?.message || name || 'Lỗi không xác định');
+  }
+
+  function clampPipPosition(x, y) {
+    const pad = 8;
+    const rect = camPipWrap.getBoundingClientRect();
+    const w = rect.width || 136;
+    const h = rect.height || 136;
+    const maxX = Math.max(pad, window.innerWidth - w - pad);
+    const maxY = Math.max(pad, window.innerHeight - h - pad);
+    return {
+      x: Math.round(Math.min(maxX, Math.max(pad, x))),
+      y: Math.round(Math.min(maxY, Math.max(pad, y))),
+    };
+  }
+
+  function applyPipPosition() {
+    if (typeof camPrefs.x === 'number' && typeof camPrefs.y === 'number') {
+      const pos = clampPipPosition(camPrefs.x, camPrefs.y);
+      camPrefs.x = pos.x;
+      camPrefs.y = pos.y;
+      camPipWrap.style.left = pos.x + 'px';
+      camPipWrap.style.top = pos.y + 'px';
+      camPipWrap.style.right = 'auto';
+    } else {
+      camPipWrap.style.left = 'auto';
+      camPipWrap.style.top = '112px';
+      camPipWrap.style.right = '12px';
+    }
+  }
+
+  function renderCameraUI() {
+    const active = camPrefs.mode !== 'off' && Boolean(camStream);
+    document.querySelectorAll('[data-cam-mode]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.camMode === (active ? camPrefs.mode : 'off'));
+    });
+    camSubControls.style.display = active ? 'grid' : 'none';
+    const showPipControls = active && camPrefs.mode === 'pip';
+    btnCamShape.style.display = showPipControls ? 'inline-flex' : 'none';
+    btnCamSize.style.display = showPipControls ? 'inline-flex' : 'none';
+    btnCamShape.textContent = camPrefs.shape === 'circle' ? '⭕ Tròn' : '🪪 Bo góc';
+    btnCamSize.textContent = '📐 Cỡ: ' + camPrefs.size.toUpperCase();
+    btnCamMirror.textContent = camPrefs.mirror ? '🪞 Gương: Bật' : '🪞 Gương: Tắt';
+    btnCamMirror.classList.toggle('active', camPrefs.mirror);
+    btnCamFacing.textContent = camPrefs.facing === 'user' ? '🔄 Cam Trước' : '🔄 Cam Sau';
+
+    camBgVideo.classList.toggle('mirrored', camPrefs.mirror);
+    camPipVideo.classList.toggle('mirrored', camPrefs.mirror);
+    camPipWrap.classList.remove('shape-circle', 'shape-card', 'size-sm', 'size-md', 'size-lg');
+    camPipWrap.classList.add('shape-' + camPrefs.shape, 'size-' + camPrefs.size);
+
+    const isBg = active && camPrefs.mode === 'bg';
+    const isPip = active && camPrefs.mode === 'pip';
+    camBgWrap.classList.toggle('show', isBg);
+    camPipWrap.classList.toggle('show', isPip);
+    document.body.classList.toggle('cam-bg-active', isBg);
+
+    if (isBg) {
+      if (camBgVideo.srcObject !== camStream) camBgVideo.srcObject = camStream;
+      camPipVideo.srcObject = null;
+      camBgVideo.play?.().catch(() => {});
+      camStateBadge.textContent = 'Nền Cam đang bật';
+      camStateBadge.style.color = '#34d399';
+    } else if (isPip) {
+      if (camPipVideo.srcObject !== camStream) camPipVideo.srcObject = camStream;
+      camBgVideo.srcObject = null;
+      camPipVideo.play?.().catch(() => {});
+      requestAnimationFrame(applyPipPosition);
+      camStateBadge.textContent = 'Khung MC đang bật';
+      camStateBadge.style.color = '#34d399';
+    } else {
+      camStateBadge.textContent = 'Đang tắt';
+      camStateBadge.style.color = '#94a3b8';
+    }
+    notifyCamBgToFrame();
+  }
+
+  async function ensureCameraStream(facing) {
+    if (camStream && camStreamFacing === facing && camStream.getVideoTracks().some((t) => t.readyState === 'live')) {
+      return camStream;
+    }
+    stopCameraStream();
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw new Error('Thiết bị không hỗ trợ getUserMedia');
+    }
+    // Strictly audio: false so TikTok LIVE keeps exclusive microphone access
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: { ideal: facing },
+        width: { ideal: 720 },
+        height: { ideal: 1280 },
+      },
+      audio: false,
+    });
+    camStream = stream;
+    camStreamFacing = facing;
+    return stream;
+  }
+
+  async function setCameraMode(mode, { silent = false } = {}) {
+    if (mode === 'off') {
+      camPrefs.mode = 'off';
+      saveCamPrefs();
+      stopCameraStream();
+      renderCameraUI();
+      if (!silent) showToast('🚫 Đã tắt Camera MC');
+      return;
+    }
+    try {
+      await ensureCameraStream(camPrefs.facing);
+      camPrefs.mode = mode;
+      saveCamPrefs();
+      renderCameraUI();
+      if (!silent) {
+        showToast(mode === 'bg' ? '🖼️ Đã bật Nền Camera toàn màn' : '🟢 Đã bật Khung MC — kéo thả để đổi chỗ');
+      }
+    } catch (err) {
+      camPrefs.mode = 'off';
+      saveCamPrefs();
+      stopCameraStream();
+      renderCameraUI();
+      if (!silent) {
+        const msg = friendlyCamError(err);
+        showSmartError(msg);
+        showToast(msg);
+      }
+    }
+  }
+
+  document.querySelectorAll('[data-cam-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => setCameraMode(btn.dataset.camMode));
+  });
+  btnCamShape.addEventListener('click', () => {
+    camPrefs.shape = camPrefs.shape === 'circle' ? 'card' : 'circle';
+    saveCamPrefs();
+    renderCameraUI();
+  });
+  btnCamSize.addEventListener('click', () => {
+    const order = ['sm', 'md', 'lg'];
+    camPrefs.size = order[(order.indexOf(camPrefs.size) + 1) % order.length];
+    saveCamPrefs();
+    renderCameraUI();
+  });
+  btnCamMirror.addEventListener('click', () => {
+    camPrefs.mirror = !camPrefs.mirror;
+    saveCamPrefs();
+    renderCameraUI();
+  });
+  btnCamFacing.addEventListener('click', async () => {
+    const nextFacing = camPrefs.facing === 'user' ? 'environment' : 'user';
+    const prevFacing = camPrefs.facing;
+    camPrefs.facing = nextFacing;
+    camPrefs.mirror = nextFacing === 'user';
+    saveCamPrefs();
+    if (camPrefs.mode !== 'off') {
+      try {
+        await ensureCameraStream(nextFacing);
+        renderCameraUI();
+        showToast(nextFacing === 'user' ? '🤳 Đã chuyển Camera trước' : '📷 Đã chuyển Camera sau');
+      } catch (err) {
+        camPrefs.facing = prevFacing;
+        camPrefs.mirror = prevFacing === 'user';
+        saveCamPrefs();
+        showToast(friendlyCamError(err));
+      }
+    } else {
+      renderCameraUI();
+    }
+  });
+
+  // Drag handler for floating MC PiP bubble/card (works even in Clean Stage mode)
+  let pipDrag = null;
+  camPipWrap.addEventListener('pointerdown', (e) => {
+    if (camPrefs.mode !== 'pip') return;
+    const rect = camPipWrap.getBoundingClientRect();
+    pipDrag = { id: e.pointerId, dx: e.clientX - rect.left, dy: e.clientY - rect.top };
+    camPipWrap.classList.add('dragging');
+    try { camPipWrap.setPointerCapture(e.pointerId); } catch {}
+    e.preventDefault();
+  });
+  camPipWrap.addEventListener('pointermove', (e) => {
+    if (!pipDrag || e.pointerId !== pipDrag.id) return;
+    const pos = clampPipPosition(e.clientX - pipDrag.dx, e.clientY - pipDrag.dy);
+    camPrefs.x = pos.x;
+    camPrefs.y = pos.y;
+    camPipWrap.style.left = pos.x + 'px';
+    camPipWrap.style.top = pos.y + 'px';
+    camPipWrap.style.right = 'auto';
+  });
+  function endPipDrag(e) {
+    if (!pipDrag || (e && e.pointerId !== pipDrag.id)) return;
+    pipDrag = null;
+    camPipWrap.classList.remove('dragging');
+    saveCamPrefs();
+  }
+  camPipWrap.addEventListener('pointerup', endPipDrag);
+  camPipWrap.addEventListener('pointercancel', endPipDrag);
+  window.addEventListener('resize', () => {
+    if (camPrefs.mode === 'pip') applyPipPosition();
+  });
+  window.addEventListener('pagehide', () => stopCameraStream());
+
+  // Attempt silent restore if user previously enabled Camera MC
+  if (camPrefs.mode === 'pip' || camPrefs.mode === 'bg') {
+    setCameraMode(camPrefs.mode, { silent: true });
+  } else {
+    renderCameraUI();
+  }
+
+  // Keep screen awake
+  let wakeLock = null;
+  async function keepAwake() {
+    try {
+      if ('wakeLock' in navigator && !wakeLock) {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wakeLock.addEventListener('release', () => { wakeLock = null; });
+      }
+    } catch {}
+  }
+
+  let isClean = false;
+  function setCleanMode(clean) {
+    isClean = clean;
+    drawerWrap.classList.toggle('hidden', clean);
+    unlockHotspot.classList.toggle('active', clean);
+    liveStatusBar.classList.toggle('show', clean && liveStatusBar.textContent.trim().length > 0);
+    if (clean) {
+      keepAwake();
+      holdHint.classList.add('show');
+      setTimeout(() => holdHint.classList.remove('show'), 3200);
+    }
+  }
+  document.getElementById('btnCleanStage').addEventListener('click', () => setCleanMode(true));
+
+  // Long-press 2s ở góc trên trái để mở lại Menu
+  const CIRC = 125.66;
+  const HOLD_MS = 2000;
+  let holdRaf = null;
+  let holdStart = 0;
+  function cancelHold() {
+    if (holdRaf) cancelAnimationFrame(holdRaf);
+    holdRaf = null;
+    unlockHotspot.classList.remove('holding');
+    holdCircle.style.strokeDashoffset = String(CIRC);
+  }
+  function stepHold(ts) {
+    if (!holdStart) holdStart = ts;
+    const pct = Math.min(1, (ts - holdStart) / HOLD_MS);
+    holdCircle.style.strokeDashoffset = String(CIRC * (1 - pct));
+    if (pct >= 1) {
+      cancelHold();
+      setCleanMode(false);
+      showToast('⚙️ Đã mở lại bảng điều khiển');
+      return;
+    }
+    holdRaf = requestAnimationFrame(stepHold);
+  }
+  unlockHotspot.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    cancelHold();
+    holdStart = 0;
+    unlockHotspot.classList.add('holding');
+    holdRaf = requestAnimationFrame(stepHold);
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((evt) => {
+    unlockHotspot.addEventListener(evt, cancelHold);
+  });
+
+  // WebSocket Control connection
+  let ws = null;
+  let demoRunning = false;
+  let quizPaused = false;
+  const fmt = (n) => Number(n || 0).toLocaleString('vi-VN');
+
+  function sendWs(payload) {
+    if (ws && ws.readyState === 1) {
+      ws.send(JSON.stringify(payload));
+      return true;
+    }
+    showToast('⚠️ Chưa nối được server, đang thử lại...');
+    return false;
+  }
+
+  function renderState(st) {
+    if (!st) return;
+    const live = st.live || {};
+    const s = live.state || 'idle';
+    const viewers = st.viewers ?? live.viewerCount ?? 0;
+    const likes = st.totals?.likes ?? live.likeCount ?? 0;
+
+    liveDot.className = 'dot ' + (s === 'connected' ? 'ok' : s === 'connecting' || s === 'reconnecting' ? 'wait' : s === 'error' ? 'err' : '');
+    if (s === 'connected') {
+      const txt = `🟢 Đang LIVE @${live.username || ''} · 👁️ ${fmt(viewers)} · ❤️ ${fmt(likes)}`;
+      liveText.textContent = txt;
+      liveStatusBar.textContent = txt;
+      showSmartError('');
+    } else if (s === 'connecting' || s === 'reconnecting') {
+      liveText.textContent = s === 'reconnecting'
+        ? `Đang thử nối lại @${live.username || ''}...`
+        : `Đang kết nối @${live.username || ''}...`;
+      liveStatusBar.textContent = `🟡 Đang kết nối @${live.username || ''}…`;
+      if (live.message) showSmartError(live.message);
+    } else if (s === 'error') {
+      liveText.textContent = 'Lỗi kết nối TikTok';
+      liveStatusBar.textContent = '🔴 Mất kết nối LIVE';
+      if (live.message) showSmartError(live.message);
+    } else {
+      liveText.textContent = 'Sẵn sàng · Chưa kết nối TikTok';
+      liveStatusBar.textContent = demoRunning ? `🎮 Đang chạy thử · 👁️ ${fmt(viewers)}` : '';
+    }
+    liveStatusBar.classList.toggle('show', isClean && liveStatusBar.textContent.trim().length > 0);
+
+    demoRunning = Boolean(st.demo);
+    btnDemo.textContent = demoRunning ? '⏹ Tắt Thử' : '🎮 Thử';
+
+    // Auto-detect Quiz vs Workshop controls
+    if (st.quiz && st.quiz.enabled) {
+      quizSection.style.display = 'flex';
+      workshopSection.style.display = 'none';
+      quizPaused = Boolean(st.quiz.paused);
+      btnQuizPause.textContent = quizPaused ? '▶️ Tiếp' : '⏸ Tạm dừng';
+      quizPhaseMini.textContent = `Trận #${st.quiz.matchNumber || 1} · ${st.quiz.phase || ''}`;
+    } else if (st.workshop) {
+      workshopSection.style.display = 'flex';
+      quizSection.style.display = 'none';
+      const mode = st.workshop?.layoutMode;
+      document.querySelectorAll('[data-layout]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.layout === mode);
+      });
+    }
+  }
+
+  function connectWs() {
+    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+    ws = new WebSocket(`${proto}://${location.host}/ws`);
+    ws.onopen = () => ws.send(JSON.stringify({ type: 'hello', role: 'control' }));
+    ws.onmessage = (e) => {
+      let msg;
+      try { msg = JSON.parse(e.data); } catch { return; }
+      if (msg.type === 'init') {
+        if (msg.config?.tiktokUsername && !channelInput.value) {
+          channelInput.value = msg.config.tiktokUsername;
+        }
+        if (Array.isArray(msg.themes) && msg.themes.length) {
+          themeSelect.innerHTML = msg.themes
+            .map((t) => `<option value="${t.id}">${t.name || t.id}</option>`)
+            .join('');
+        }
+        if (msg.theme?.id) {
+          themeSelect.value = msg.theme.id;
+          const isQuiz = Boolean(msg.theme?.quiz?.enabled || msg.state?.quiz?.enabled);
+          const isWk = Boolean(msg.theme?.workshop?.enabled);
+          quizSection.style.display = isQuiz ? 'flex' : 'none';
+          workshopSection.style.display = !isQuiz && isWk ? 'flex' : 'none';
+        }
+        renderState(msg.state);
+      } else if (msg.type === 'state') {
+        renderState(msg);
+      } else if (msg.type === 'error' && msg.message) {
+        if (/giọng đọc|tts/i.test(msg.message)) {
+          console.warn('[TTS]', msg.message);
+          return;
+        }
+        showSmartError(msg.message);
+        if (!isClean) showToast(friendlyViError(msg.message));
+      }
+    };
+    ws.onclose = () => {
+      liveDot.className = 'dot err';
+      liveText.textContent = 'Mất kết nối server, đang nối lại...';
+      setTimeout(connectWs, 2000);
+    };
+  }
+  connectWs();
+
+  fetch('/api/health', { cache: 'no-store' })
+    .then((r) => r.json())
+    .then((h) => {
+      const tags = [];
+      if (h.proxyEnabled) tags.push('Proxy VN');
+      if (h.eulerKeyEnabled) tags.push('Euler Key');
+      proxyBadge.textContent = tags.length ? `(${tags.join(' + ')})` : '';
+    })
+    .catch(() => {});
+
+  themeSelect.addEventListener('change', () => {
+    const id = themeSelect.value;
+    if (sendWs({ type: 'setTheme', id })) {
+      showToast('🎮 Đang chuyển game...');
+      setTimeout(() => applyStageSrc('&t=' + Date.now()), 450);
+    }
+  });
+
+  // Resolve TikTok Room ID directly from Android phone's 4G/WiFi residential IP to bypass VPS datacenter blocks
+  const roomIdWaiters = new Map();
+  let roomIdSeq = 0;
+  window.__onAndroidRoomId = (reqId, rawJson) => {
+    const fn = roomIdWaiters.get(reqId);
+    if (!fn) return;
+    roomIdWaiters.delete(reqId);
+    try { fn(JSON.parse(rawJson || '{}')); } catch { fn({ ok: false, error: 'Dữ liệu Room ID không hợp lệ' }); }
+  };
+  function resolveRoomIdFromPhone(username) {
+    if (!window.AndroidBridge || typeof window.AndroidBridge.fetchTikTokRoomIdAsync !== 'function') {
+      return Promise.resolve({ ok: false, skipped: true });
+    }
+    const reqId = `rid_${Date.now()}_${++roomIdSeq}`;
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => {
+        if (roomIdWaiters.has(reqId)) {
+          roomIdWaiters.delete(reqId);
+          resolve({ ok: false, error: 'Quá thời gian tìm phòng LIVE từ điện thoại' });
+        }
+      }, 9500);
+      roomIdWaiters.set(reqId, (res) => { clearTimeout(timer); resolve(res); });
+      try {
+        window.AndroidBridge.fetchTikTokRoomIdAsync(reqId, username);
+      } catch {
+        clearTimeout(timer);
+        roomIdWaiters.delete(reqId);
+        resolve({ ok: false, skipped: true });
+      }
+    });
+  }
+
+  document.getElementById('btnConnect').addEventListener('click', async () => {
+    const username = channelInput.value.trim().replace(/^@/, '');
+    if (!username) return showToast('⚠️ Hãy nhập tên kênh TikTok');
+    showSmartError('');
+    const btn = document.getElementById('btnConnect');
+    btn.disabled = true;
+    try {
+      let roomId = '';
+      if (window.AndroidBridge && typeof window.AndroidBridge.fetchTikTokRoomIdAsync === 'function') {
+        liveDot.className = 'dot wait';
+        liveText.textContent = `Đang tìm phòng @${username} từ ĐT...`;
+        const rid = await resolveRoomIdFromPhone(username);
+        if (rid && rid.offline) {
+          liveDot.className = 'dot err';
+          liveText.textContent = `@${username} chưa bật LIVE`;
+          showSmartError(rid.error || `@${username} chưa phát LIVE trên TikTok`);
+          showToast(`📴 @${username} chưa bật LIVE`);
+          return;
+        }
+        if (rid && rid.ok && rid.roomId) {
+          roomId = rid.roomId;
+          showToast(`✅ Đã lấy phòng LIVE từ ĐT (${roomId.slice(-6)})`);
+        }
+      }
+      if (sendWs({ type: 'connect', username, provider: 'connector', ...(roomId ? { roomId } : {}) })) {
+        showToast(`🚀 Đang kết nối tới @${username}...`);
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('btnDisconnect').addEventListener('click', () => {
+    showSmartError('');
+    if (sendWs({ type: 'disconnect' })) showToast('⏹ Đã ngắt kết nối LIVE');
+  });
+
+  btnDemo.addEventListener('click', () => {
+    const next = demoRunning ? 0 : 1;
+    if (sendWs({ type: 'demo', rate: next })) {
+      showToast(next ? '🎮 Đang chạy thử giả lập' : '⏹ Đã tắt giả lập');
+    }
+  });
+
+  async function postJson(url, body, okMsg) {
+    try {
+      const r = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (r.status === 401) {
+        location.href = '/login?next=/mobile/';
+        return;
+      }
+      const d = await r.json();
+      if (d.ok === false) showToast('⚠️ ' + (d.error || 'Thao tác thất bại'));
+      else if (okMsg) showToast(okMsg);
+    } catch {
+      showToast('❌ Lỗi gọi máy chủ');
+    }
+  }
+
+  // Quiz buttons
+  document.querySelectorAll('[data-qact]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const action = btn.dataset.qact;
+      if (action === 'newMatch' && !confirm('Bắt đầu trận mới?')) return;
+      postJson('/api/quiz/action', { action }, '✅ Đã gửi lệnh Game Show');
+    });
+  });
+  btnQuizPause.addEventListener('click', () => {
+    postJson('/api/quiz/action', { action: quizPaused ? 'resume' : 'pause' }, quizPaused ? '▶️ Đã tiếp tục' : '⏸ Đã tạm dừng');
+  });
+
+  // Workshop buttons
+  document.querySelectorAll('[data-layout]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      postJson('/api/workshop/settings', { layoutMode: btn.dataset.layout }, '✅ Đã chuyển không gian xưởng');
+    });
+  });
+  document.querySelectorAll('[data-social]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      postJson('/api/workshop/social', { action: btn.dataset.social }, '✅ Đã gửi lệnh xưởng');
+    });
+  });
+  document.getElementById('btnDisband').addEventListener('click', () => {
+    if (confirm('Giải tán xưởng và xếp lại nhân sự từ đầu?')) {
+      postJson('/api/workshop/social', { action: 'disband' }, '💥 Đã giải tán xưởng!');
+    }
+  });
+  document.getElementById('btnResetSession').addEventListener('click', () => {
+    if (confirm('Tạo phiên mới và xóa sạch BXH hiện tại?')) {
+      if (sendWs({ type: 'reset' })) showToast('🔄 Đã làm mới phiên LIVE');
+    }
+  });
+</script>
+</body>
+</html>

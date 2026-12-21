@@ -1,0 +1,744 @@
+// Đố vui KCN — 9:16 Game Show Overlay (ESD-safe, zero flash/strobe)
+(function () {
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  const TIMER_CIRC = 276.46; // 2 * PI * 44
+  const SPIN_DURATION_MS = 4100;
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmt = (n) => Number(n || 0).toLocaleString('vi-VN');
+  const initialOf = (name) => (String(name || '?').trim()[0] || '?').toUpperCase();
+  const avatarBg = (name) => {
+    let h = 0;
+    for (const c of String(name || 'u')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const palette = ['#0284c7', '#059669', '#d97706', '#7c3aed', '#db2777', '#0891b2'];
+    return palette[h % palette.length];
+  };
+
+  function avatarMarkup(user, cls, style = '') {
+    const bg = avatarBg(user?.name || user?.id);
+    const letter = esc(initialOf(user?.name));
+    if (user?.avatar) {
+      return `<img class="${cls}" src="${esc(user.avatar)}" referrerpolicy="no-referrer" alt="" style="background:${bg};${style}" onerror="this.outerHTML='<div class=&quot;${cls}&quot; style=&quot;background:${bg};${style}&quot;>${letter}</div>'">`;
+    }
+    return `<div class="${cls}" style="background:${bg};${style}">${letter}</div>`;
+  }
+
+  // ===== DOM =====
+  const stage = document.getElementById('stage');
+  const bgPhoto = document.getElementById('bgPhoto');
+  const fxCanvas = document.getElementById('fxCanvas');
+  const fxCtx = fxCanvas.getContext('2d');
+  const flyLayer = document.getElementById('flyLayer');
+  const muteBtn = document.getElementById('muteBtn');
+  const audioUnlockBtn = document.getElementById('audioUnlockBtn');
+  const matchPill = document.getElementById('matchPill');
+  const viewerPill = document.getElementById('viewerPill');
+  const brandSubText = document.getElementById('brandSubText');
+  const tickerTrack = document.getElementById('tickerTrack');
+  const vipBanner = document.getElementById('vipBanner');
+
+  const views = {
+    intermission: document.getElementById('view-intermission'),
+    spinning: document.getElementById('view-spinning'),
+    question: document.getElementById('view-question'),
+    leaderboard: document.getElementById('view-leaderboard'),
+    podium: document.getElementById('view-podium'),
+  };
+
+  const interTitle = document.getElementById('interTitle');
+  const interSub = document.getElementById('interSub');
+  const interTopics = document.getElementById('interTopics');
+  const interCountdown = document.getElementById('interCountdown');
+
+  const wheelSvg = document.getElementById('wheelSvg');
+  const spinResultPill = document.getElementById('spinResultPill');
+
+  const qTopicBadge = document.getElementById('qTopicBadge');
+  const x2Badge = document.getElementById('x2Badge');
+  const timerArc = document.getElementById('timerArc');
+  const timerNum = document.getElementById('timerNum');
+  const qText = document.getElementById('qText');
+  const likesGoalBar = document.getElementById('likesGoalBar');
+  const likesGoalText = document.getElementById('likesGoalText');
+  const likesGoalFill = document.getElementById('likesGoalFill');
+  const sharesGoalBar = document.getElementById('sharesGoalBar');
+  const sharesGoalText = document.getElementById('sharesGoalText');
+  const sharesGoalFill = document.getElementById('sharesGoalFill');
+  const hintBox = document.getElementById('hintBox');
+  const optionsList = document.getElementById('optionsList');
+  const optCards = Array.from(optionsList.querySelectorAll('.opt-card'));
+  const qFoot = document.getElementById('qFoot');
+  const responderText = document.getElementById('responderText');
+  const revealExtras = document.getElementById('revealExtras');
+  const funFactCard = document.getElementById('funFactCard');
+  const correctCountText = document.getElementById('correctCountText');
+  const fastestRow = document.getElementById('fastestRow');
+
+  const lbRoundList = document.getElementById('lbRoundList');
+  const lbWeeklyList = document.getElementById('lbWeeklyList');
+  const lbCountdown = document.getElementById('lbCountdown');
+  const podiumStage = document.getElementById('podiumStage');
+  const honorRoll = document.getElementById('honorRoll');
+  const podiumCountdown = document.getElementById('podiumCountdown');
+
+  const mcStrip = document.getElementById('mcStrip');
+  const mcText = document.getElementById('mcText');
+
+  bgPhoto.addEventListener('error', () => { bgPhoto.style.opacity = '0'; });
+
+  if (window.Live) {
+    Live.stage(stage, 1080, 1920);
+  }
+
+  // ===== AUDIO & TTS =====
+  let localMuted = Boolean(window.Live?.muted);
+  let lastTickSec = -1;
+  const ttsQueue = [];
+  let ttsPlaying = false;
+  let ttsSubtitle = '';
+  let lastTtsEl = null;
+
+  function isMuted() {
+    return localMuted || Boolean(window.Live?.muted);
+  }
+  function updateMuteIcon() {
+    muteBtn.textContent = isMuted() ? '🔇' : '🔊';
+  }
+  updateMuteIcon();
+
+  muteBtn.addEventListener('click', () => {
+    localMuted = !localMuted;
+    if (window.Live) Live.muted = localMuted;
+    updateMuteIcon();
+    if (localMuted && lastTtsEl) {
+      try { lastTtsEl.pause(); } catch {}
+    } else if (!localMuted) {
+      playSfx('tick');
+    }
+  });
+
+  audioUnlockBtn.addEventListener('click', () => {
+    localMuted = false;
+    if (window.Live) Live.muted = false;
+    updateMuteIcon();
+    const ctx = getAudioCtx();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+    audioUnlockBtn.style.display = 'none';
+    playSfx('hint');
+    drainTts();
+  });
+
+  let fallbackCtx = null;
+  function getAudioCtx() {
+    if (isMuted()) return null;
+    if (window.Live?.audio) {
+      const c = Live.audio();
+      if (c) return c;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!fallbackCtx) fallbackCtx = new AC();
+    if (fallbackCtx.state === 'suspended') {
+      fallbackCtx.resume().catch(() => {});
+    }
+    return fallbackCtx;
+  }
+
+  function sfxGainMul() {
+    const v = Number(window.Live?.settings?.sfxVolume ?? 65);
+    return Math.max(0.05, Math.min(1, v / 100));
+  }
+
+  function tone(ctx, freq, startOffset, dur, type = 'sine', peak = 0.14, freqEnd = null) {
+    const now = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    if (freqEnd !== null) osc.frequency.exponentialRampToValueAtTime(freqEnd, now + dur);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(peak * sfxGainMul(), now + Math.min(0.025, dur * 0.25));
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + dur + 0.04);
+  }
+
+  function playSfx(kind) {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      if (kind === 'tick') {
+        tone(ctx, 740, 0, 0.075, 'triangle', 0.09);
+      } else if (kind === 'spinTick') {
+        tone(ctx, 980, 0, 0.045, 'sine', 0.085, 620);
+      } else if (kind === 'fiftyFifty') {
+        tone(ctx, 523.25, 0, 0.16, 'triangle', 0.11);
+        tone(ctx, 392.0, 0.1, 0.18, 'triangle', 0.1);
+        tone(ctx, 659.25, 0.22, 0.34, 'sine', 0.13);
+      } else if (kind === 'hint') {
+        [659.25, 783.99, 987.77, 1318.5].forEach((f, i) => tone(ctx, f, i * 0.075, 0.42, 'sine', 0.1));
+      } else if (kind === 'correct') {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(ctx, f, i * 0.09, 0.6, 'sine', 0.13));
+      } else if (kind === 'x2') {
+        [440, 554.37, 659.25, 880, 1108.73].forEach((f, i) => tone(ctx, f, i * 0.065, 0.52, 'triangle', 0.11));
+      } else if (kind === 'podium') {
+        [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => {
+          const t = i < 4 ? i * 0.11 : 0.48 + (i - 4) * 0.14;
+          tone(ctx, f, t, i === 5 ? 0.95 : 0.45, 'sine', 0.13);
+        });
+      }
+    } catch {}
+  }
+
+  function enqueueTts(ev) {
+    if (!ev || !ev.url) return;
+    if (isMuted()) {
+      if (ev.text) setMcSubtitle(ev.text, false);
+      return;
+    }
+    if (ttsQueue.length >= 6) ttsQueue.shift();
+    ttsQueue.push({ url: ev.url, text: ev.text || '' });
+    drainTts();
+  }
+
+  function drainTts() {
+    if (ttsPlaying || !ttsQueue.length || isMuted()) return;
+    ttsPlaying = true;
+    const item = ttsQueue.shift();
+    ttsSubtitle = item.text;
+    if (ttsSubtitle) setMcSubtitle(ttsSubtitle, true);
+    const el = new Audio(item.url);
+    lastTtsEl = el;
+    const v = Number(window.Live?.settings?.voiceVolume ?? 90);
+    el.volume = Math.max(0.05, Math.min(1, v / 100));
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      if (lastTtsEl === el) lastTtsEl = null;
+      ttsPlaying = false;
+      ttsSubtitle = '';
+      mcStrip.classList.remove('speaking');
+      if (latestQuiz?.mcSubtitle) setMcSubtitle(latestQuiz.mcSubtitle, false);
+      setTimeout(drainTts, 220);
+    };
+    el.onended = el.onerror = finish;
+    el.play()
+      .then(() => { audioUnlockBtn.style.display = 'none'; })
+      .catch(() => {
+        if (!isMuted()) audioUnlockBtn.style.display = 'inline-flex';
+        finish();
+      });
+  }
+
+  function setMcSubtitle(text, speaking = false) {
+    if (!text) return;
+    mcText.textContent = text;
+    mcStrip.classList.toggle('speaking', speaking);
+  }
+
+  // ===== AMBIENT PARTICLES & GENTLE CONFETTI CANVAS (ZERO FLASH/STROBE) =====
+  const bokeh = Array.from({ length: 34 }, (_, i) => ({
+    x: Math.random() * 1080,
+    y: Math.random() * 1920,
+    r: 1.8 + Math.random() * 4.2,
+    vy: -12 - Math.random() * 20,
+    vx: (Math.random() - 0.5) * 14,
+    a: 0.14 + Math.random() * 0.28,
+    c: i % 3 === 0 ? '#fbbf24' : '#38bdf8',
+  }));
+  const confetti = [];
+
+  function spawnConfetti(count = 70) {
+    const colors = ['#fbbf24', '#38bdf8', '#34d399', '#a78bfa', '#fb7185', '#fef08a'];
+    for (let i = 0; i < count; i++) {
+      confetti.push({
+        x: Math.random() * 1080,
+        y: -20 - Math.random() * 240,
+        w: 8 + Math.random() * 9,
+        h: 5 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 90,
+        vy: 110 + Math.random() * 140,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 4.5,
+        c: colors[i % colors.length],
+        life: 6 + Math.random() * 4,
+      });
+    }
+    if (confetti.length > 220) confetti.splice(0, confetti.length - 220);
+  }
+
+  let lastFxT = performance.now();
+  function fxLoop(now) {
+    const dt = Math.min(0.05, (now - lastFxT) / 1000);
+    lastFxT = now;
+    fxCtx.clearRect(0, 0, 1080, 1920);
+
+    for (const p of bokeh) {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.y < -20) { p.y = 1940; p.x = Math.random() * 1080; }
+      if (p.x < -20) p.x = 1100;
+      if (p.x > 1100) p.x = -20;
+      fxCtx.globalAlpha = p.a;
+      fxCtx.fillStyle = p.c;
+      fxCtx.beginPath();
+      fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      fxCtx.fill();
+    }
+
+    for (let i = confetti.length - 1; i >= 0; i--) {
+      const c = confetti[i];
+      c.x += c.vx * dt;
+      c.y += c.vy * dt;
+      c.rot += c.vrot * dt;
+      c.life -= dt;
+      if (c.life <= 0 || c.y > 1960) { confetti.splice(i, 1); continue; }
+      fxCtx.save();
+      fxCtx.globalAlpha = Math.min(0.9, c.life * 0.45);
+      fxCtx.translate(c.x, c.y);
+      fxCtx.rotate(c.rot);
+      fxCtx.fillStyle = c.c;
+      fxCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+      fxCtx.restore();
+    }
+    fxCtx.globalAlpha = 1;
+    requestAnimationFrame(fxLoop);
+  }
+  requestAnimationFrame(fxLoop);
+
+  // ===== FLYING VOTER AVATAR BUBBLES =====
+  function spawnFlyVoter(user, optIdx) {
+    const card = optCards[optIdx];
+    if (!card || !flyLayer) return;
+    const stageRect = stage.getBoundingClientRect();
+    const scale = stageRect.width / 1080 || 1;
+    const r = card.getBoundingClientRect();
+    const targetX = (r.left - stageRect.left + r.width * (0.28 + Math.random() * 0.42)) / scale;
+    const targetY = (r.top - stageRect.top + r.height * 0.5) / scale;
+    const startX = 180 + Math.random() * 720;
+    const startY = 1520;
+
+    const el = document.createElement('div');
+    el.innerHTML = avatarMarkup(user, 'fly-bubble');
+    const node = el.firstElementChild;
+    node.style.left = `${startX - 23}px`;
+    node.style.top = `${startY - 23}px`;
+    node.style.opacity = '0.95';
+    flyLayer.appendChild(node);
+
+    const dx = targetX - startX;
+    const dy = targetY - startY;
+    const anim = node.animate([
+      { transform: 'translate3d(0,0,0) scale(0.72)', opacity: 0.9 },
+      { transform: `translate3d(${dx * 0.6}px, ${dy * 0.55 - 40}px, 0) scale(1.12)`, opacity: 1, offset: 0.55 },
+      { transform: `translate3d(${dx}px, ${dy}px, 0) scale(0.55)`, opacity: 0 },
+    ], { duration: 760, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+    anim.onfinish = () => node.remove();
+    if (flyLayer.children.length > 18) flyLayer.firstElementChild.remove();
+  }
+
+  // ===== SVG TOPIC ROULETTE WHEEL (1 - (1-t)^3.85 easing + tick) =====
+  let wheelTopicsKey = '';
+  let wheelAngle = 0;
+  let spinRaf = null;
+  let lastSpinKey = '';
+
+  function buildWheel(topics) {
+    const key = topics.map((t) => `${t.id}:${t.name}:${t.color}`).join('|');
+    if (key === wheelTopicsKey && wheelSvg.childNodes.length) return;
+    wheelTopicsKey = key;
+    const n = Math.max(1, topics.length);
+    const cx = 300, cy = 300, R = 286;
+    const step = (Math.PI * 2) / n;
+    let markup = `<circle cx="${cx}" cy="${cy}" r="${R + 8}" fill="#0b1730" stroke="#38bdf8" stroke-width="5"/>`;
+
+    topics.forEach((t, i) => {
+      const a0 = -Math.PI / 2 + i * step;
+      const a1 = a0 + step;
+      const x0 = cx + R * Math.cos(a0);
+      const y0 = cy + R * Math.sin(a0);
+      const x1 = cx + R * Math.cos(a1);
+      const y1 = cy + R * Math.sin(a1);
+      const large = step > Math.PI ? 1 : 0;
+      const color = t.color || ['#0284c7', '#059669', '#d97706', '#7c3aed', '#db2777', '#0891b2'][i % 6];
+      const midDeg = ((i + 0.5) * 360) / n - 90;
+      const rawName = String(t.name || t.id || '');
+      const label = esc(rawName.length > 14 ? rawName.slice(0, 13) + '…' : rawName);
+      const icon = esc(t.icon || '🏭');
+      markup += `
+        <path d="M ${cx} ${cy} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${R} ${R} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z"
+              fill="${esc(color)}" fill-opacity="0.92" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
+        <g transform="translate(${cx},${cy}) rotate(${midDeg.toFixed(2)})">
+          <text x="236" y="1" font-size="28" text-anchor="middle" dominant-baseline="central">${icon}</text>
+          <text x="130" y="2" font-family="Be Vietnam Pro, sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle" dominant-baseline="central">${label}</text>
+        </g>`;
+    });
+
+    // Rim studs
+    for (let i = 0; i < Math.max(12, n * 2); i++) {
+      const a = (i / Math.max(12, n * 2)) * Math.PI * 2;
+      const px = cx + (R - 2) * Math.cos(a);
+      const py = cy + (R - 2) * Math.sin(a);
+      markup += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${i % 2 === 0 ? '#fef08a' : '#ffffff'}" opacity="0.88"/>`;
+    }
+    wheelSvg.innerHTML = markup;
+  }
+
+  function startWheelSpin(topics, selectedTopic, spinKey) {
+    if (!topics?.length || spinKey === lastSpinKey) return;
+    lastSpinKey = spinKey;
+    buildWheel(topics);
+    if (spinRaf) cancelAnimationFrame(spinRaf);
+
+    const n = topics.length;
+    const stepDeg = 360 / n;
+    let targetIdx = topics.findIndex((t) => selectedTopic && t.id === selectedTopic.id);
+    if (targetIdx < 0) targetIdx = Math.floor(Math.random() * n);
+
+    const targetCenterDeg = (targetIdx + 0.5) * stepDeg;
+    const currentMod = ((wheelAngle % 360) + 360) % 360;
+    const deltaToTarget = (360 - targetCenterDeg - currentMod + 360) % 360;
+    const startAngle = wheelAngle;
+    const totalDelta = 360 * 5 + deltaToTarget;
+    const t0 = performance.now();
+    let lastWedge = Math.floor(((wheelAngle % 360) + 360) % 360 / stepDeg);
+
+    spinResultPill.textContent = 'Đang quay chọn chủ đề…';
+
+    const frame = (now) => {
+      const t = Math.min(1, (now - t0) / SPIN_DURATION_MS);
+      const eased = 1 - Math.pow(1 - t, 3.85);
+      wheelAngle = startAngle + totalDelta * eased;
+      wheelSvg.style.transform = `rotate(${wheelAngle.toFixed(2)}deg)`;
+
+      const wedge = Math.floor((((360 - (wheelAngle % 360)) % 360) + 360) % 360 / stepDeg);
+      if (wedge !== lastWedge) {
+        lastWedge = wedge;
+        if (t < 0.96) playSfx('spinTick');
+      }
+
+      if (t < 1) {
+        spinRaf = requestAnimationFrame(frame);
+      } else {
+        spinRaf = null;
+        const win = topics[targetIdx];
+        spinResultPill.textContent = `${win.icon || '🎯'} ${win.name}`;
+        playSfx('hint');
+      }
+    };
+    spinRaf = requestAnimationFrame(frame);
+  }
+
+  // ===== RENDER HELPERS =====
+  let latestQuiz = null;
+  let lastPhase = '';
+  let lastQuestionId = '';
+  let localEndsAt = 0;
+  let lastFifty = false;
+  let lastHint = false;
+  let lastX2 = 0;
+
+  function applyThemeMeta(theme) {
+    if (!theme) return;
+    if (theme.name && !latestQuiz) interTitle.textContent = theme.name.toUpperCase();
+    const lines = Array.isArray(theme.hud?.ticker) && theme.hud.ticker.length
+      ? theme.hud.ticker
+      : Array.isArray(theme.ticker) && theme.ticker.length ? theme.ticker : null;
+    if (lines) {
+      const doubled = [...lines, ...lines];
+      tickerTrack.innerHTML = doubled.map((l) => `<span>${esc(l)}</span>`).join('');
+    }
+    const sub = theme.hud?.title?.sub || theme.subtitle;
+    if (sub) brandSubText.textContent = sub;
+  }
+
+  function showPhase(name) {
+    const viewKey = name === 'reveal' ? 'question' : name;
+    Object.entries(views).forEach(([k, el]) => el.classList.toggle('active', k === viewKey));
+  }
+
+  function renderLeaderboardRows(target, list, emptyMsg) {
+    if (!Array.isArray(list) || !list.length) {
+      target.innerHTML = `<div class="lb-empty">${esc(emptyMsg)}</div>`;
+      return;
+    }
+    const medals = ['🥇', '🥈', '🥉'];
+    target.innerHTML = list.slice(0, 8).map((u, idx) => {
+      const cls = idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '';
+      const rank = medals[idx] || String(idx + 1);
+      const streak = u.streak >= 2 ? `<span class="lb-streak">🔥${u.streak}</span>` : '';
+      return `
+        <div class="lb-row ${cls}">
+          <div class="lb-rank">${rank}</div>
+          ${avatarMarkup(u, 'lb-av')}
+          <div class="lb-name">${esc(u.name || 'Người chơi')}</div>
+          ${streak}
+          <div class="lb-score">${fmt(u.score ?? u.points ?? 0)}</div>
+        </div>`;
+    }).join('');
+  }
+
+  function renderPodium(list) {
+    const top = Array.isArray(list) ? list : [];
+    const order = [
+      { idx: 1, cls: 'p2', medal: '2', crown: '🥈' },
+      { idx: 0, cls: 'p1', medal: '1', crown: '👑' },
+      { idx: 2, cls: 'p3', medal: '3', crown: '🥉' },
+    ];
+    podiumStage.innerHTML = order.map((slot) => {
+      const u = top[slot.idx];
+      if (!u) {
+        return `<div class="pod-col ${slot.cls}"><div class="pod-crown">${slot.crown}</div><div class="pod-av">?</div><div class="pod-name">Trống</div><div class="pod-score">0 đ</div><div class="pod-step">${slot.medal}</div></div>`;
+      }
+      const shield = u.shield ? ' 🛡️' : '';
+      return `
+        <div class="pod-col ${slot.cls}">
+          <div class="pod-crown">${slot.crown}</div>
+          ${avatarMarkup(u, 'pod-av')}
+          <div class="pod-name">${esc(u.name || 'Người chơi')}${shield}</div>
+          <div class="pod-score">${fmt(u.score ?? u.points ?? 0)} đ</div>
+          <div class="pod-step">${slot.medal}</div>
+        </div>`;
+    }).join('');
+
+    const rest = top.slice(3, 8);
+    if (rest.length) {
+      honorRoll.style.display = 'flex';
+      honorRoll.innerHTML = rest.map((u, i) => `<span class="honor-chip">#${i + 4} ${esc(u.name)} · ${fmt(u.score ?? u.points ?? 0)} đ</span>`).join('');
+    } else {
+      honorRoll.style.display = 'none';
+    }
+  }
+
+  function renderQuiz(q) {
+    if (!q || !q.enabled) {
+      showPhase('intermission');
+      interCountdown.textContent = 'Đang kết nối dữ liệu câu hỏi…';
+      return;
+    }
+
+    latestQuiz = q;
+    const phase = q.phase || 'intermission';
+    if (q.timeLeftMs > 0) localEndsAt = Date.now() + Number(q.timeLeftMs);
+    else if (q.phaseEndsAt) localEndsAt = Number(q.phaseEndsAt);
+
+    matchPill.textContent = `TRẬN #${q.matchNumber || 1} · CHẶNG ${q.blockNumber || 1}/${q.totalBlocks || 3}${q.questionInBlock ? ` · CÂU ${q.questionInBlock}/${q.questionsPerBlock || 5}` : ''}`;
+
+    // VIP / X2 Banner
+    if (q.vipBanner) {
+      vipBanner.textContent = q.vipBanner;
+      vipBanner.classList.add('show');
+    } else if (q.roomX2QuestionsLeft > 0) {
+      vipBanner.textContent = `⚡ TOÀN PHÒNG X2 ĐIỂM · Còn ${q.roomX2QuestionsLeft} câu${q.roomX2Sponsor ? ` · Tài trợ: ${q.roomX2Sponsor}` : ''}`;
+      vipBanner.classList.add('show');
+    } else {
+      vipBanner.classList.remove('show');
+    }
+
+    const phaseChanged = phase !== lastPhase;
+    const itemPreview = q.question || {};
+    const questionChanged = Boolean(itemPreview.id && itemPreview.id !== lastQuestionId);
+
+    // Clear stale TTS subtitle/audio whenever phase or question changes so MC strip never freezes on old answers
+    if (phaseChanged || questionChanged) {
+      ttsQueue.length = 0;
+      if (lastTtsEl) {
+        try { lastTtsEl.pause(); } catch {}
+        lastTtsEl = null;
+      }
+      ttsPlaying = false;
+      ttsSubtitle = '';
+      mcStrip.classList.remove('speaking');
+    }
+
+    // MC Subtitle (don't clobber active TTS sentence)
+    if (!ttsPlaying && q.mcSubtitle) {
+      setMcSubtitle(q.mcSubtitle, false);
+    }
+
+    // SFX on phase/milestone transitions
+    if (phaseChanged) {
+      if (phase === 'reveal') { playSfx('correct'); spawnConfetti(42); }
+      if (phase === 'podium') { playSfx('podium'); spawnConfetti(140); }
+      lastPhase = phase;
+      lastTickSec = -1;
+    }
+    if (q.fiftyFiftyTriggered && !lastFifty) playSfx('fiftyFifty');
+    if (q.shareHintTriggered && !lastHint) playSfx('hint');
+    if ((q.roomX2QuestionsLeft || 0) > lastX2) playSfx('x2');
+    lastFifty = Boolean(q.fiftyFiftyTriggered);
+    lastHint = Boolean(q.shareHintTriggered);
+    lastX2 = Number(q.roomX2QuestionsLeft || 0);
+
+    showPhase(phase);
+
+    if (phase === 'intermission') {
+      const topics = Array.isArray(q.topics) ? q.topics : [];
+      interTopics.innerHTML = topics.map((t) => `<span class="topic-chip" style="border-color:${esc(t.color || '#38bdf8')}">${esc(t.icon || '🏭')} ${esc(t.name)}</span>`).join('');
+      const qCount = q.bankStats?.questionCount ?? q.bankStats?.totalQuestions;
+      interSub.innerHTML = qCount
+        ? `Ngân hàng <b>${fmt(qCount)} câu hỏi</b> · <b>${topics.length} chủ đề</b> KCN miền Bắc.<br>Comment <b>A · B · C · D</b> để trả lời và ghi điểm đua Top!`
+        : `Sẵn sàng chinh phục tri thức khu công nghiệp miền Bắc!<br>Comment <b>A · B · C · D</b> để trả lời và ghi điểm đua Top!`;
+    } else if (phase === 'spinning') {
+      const topics = Array.isArray(q.topics) ? q.topics : [];
+      const spinKey = `${q.matchNumber}-${q.blockNumber}-${q.questionInBlock}-${q.selectedTopic?.id || ''}`;
+      startWheelSpin(topics, q.selectedTopic, spinKey);
+    } else if (phase === 'question' || phase === 'reveal') {
+      const isReveal = phase === 'reveal';
+      const item = q.question || {};
+      if (item.id && item.id !== lastQuestionId) {
+        lastQuestionId = item.id;
+        lastTickSec = -1;
+      }
+      const topic = q.selectedTopic || (q.topics || []).find((t) => t.id === item.topic) || { icon: '🏭', name: 'KCN Miền Bắc', color: '#38bdf8' };
+      qTopicBadge.textContent = `${topic.icon || '🏭'} ${topic.name}`;
+      qTopicBadge.style.borderColor = topic.color || '#38bdf8';
+
+      if (q.roomX2QuestionsLeft > 0) {
+        x2Badge.textContent = `⚡ X2 ĐIỂM (${q.roomX2QuestionsLeft} câu)`;
+        x2Badge.classList.add('show');
+      } else {
+        x2Badge.classList.remove('show');
+      }
+
+      const textStr = item.text || item.question || 'Đang tải câu hỏi…';
+      qText.textContent = textStr;
+      qText.className = 'q-text' + (textStr.length > 130 ? ' long' : textStr.length > 88 ? ' compact' : '');
+
+      // Dual progress bars
+      const likesTarget = Math.max(1, Number(q.likesTarget || 50));
+      const likesNow = Number(q.questionLikes || 0);
+      likesGoalBar.classList.toggle('unlocked', Boolean(q.fiftyFiftyTriggered));
+      likesGoalText.textContent = q.fiftyFiftyTriggered ? 'ĐÃ MỞ!' : `${fmt(likesNow)} / ${fmt(likesTarget)}`;
+      likesGoalFill.style.width = `${q.fiftyFiftyTriggered ? 100 : Math.min(100, (likesNow / likesTarget) * 100)}%`;
+
+      const sharesTarget = Math.max(1, Number(q.sharesTarget || 3));
+      const sharesNow = Number(q.questionShares || 0);
+      sharesGoalBar.classList.toggle('unlocked', Boolean(q.shareHintTriggered));
+      sharesGoalText.textContent = q.shareHintTriggered ? 'ĐÃ MỞ!' : `${fmt(sharesNow)} / ${fmt(sharesTarget)}`;
+      sharesGoalFill.style.width = `${q.shareHintTriggered ? 100 : Math.min(100, (sharesNow / sharesTarget) * 100)}%`;
+
+      if (q.shareHintTriggered && item.hint) {
+        hintBox.textContent = `💡 Gợi ý: ${item.hint}`;
+        hintBox.classList.add('show');
+      } else {
+        hintBox.classList.remove('show');
+      }
+
+      // Options
+      const counts = Array.isArray(q.optionCounts) ? q.optionCounts : [0, 0, 0, 0];
+      const voters = Array.isArray(q.optionVoters) ? q.optionVoters : [[], [], [], []];
+      const totalVotes = counts.reduce((a, b) => a + Number(b || 0), 0);
+      const elim = new Set(Array.isArray(item.eliminated) ? item.eliminated : []);
+      const correctIdx = typeof item.correctIndex === 'number' ? item.correctIndex : -1;
+
+      optCards.forEach((card, i) => {
+        const label = item.options?.[i] ?? '—';
+        const c = Number(counts[i] || 0);
+        const pct = totalVotes > 0 ? Math.round((c / totalVotes) * 100) : 0;
+        card.querySelector('.opt-label').textContent = label;
+        card.querySelector('.opt-fill').style.width = `${pct}%`;
+        card.querySelector('.opt-pct').textContent = `${pct}%`;
+        card.querySelector('.opt-cnt').textContent = `${c} phiếu`;
+
+        const vs = Array.isArray(voters[i]) ? voters[i].slice(-6) : [];
+        card.querySelector('.opt-voters').innerHTML = vs.map((u) => avatarMarkup(u, 'voter-av')).join('');
+
+        card.classList.toggle('eliminated', !isReveal && elim.has(i));
+        card.classList.toggle('correct', isReveal && i === correctIdx);
+        card.classList.toggle('wrong-dim', isReveal && i !== correctIdx);
+      });
+
+      responderText.textContent = `👥 ${fmt(q.responderCount ?? totalVotes)} người đã chọn`;
+      qFoot.style.display = isReveal ? 'none' : 'flex';
+      revealExtras.classList.toggle('show', isReveal);
+
+      if (isReveal) {
+        if (item.funFact) {
+          funFactCard.style.display = 'block';
+          funFactCard.textContent = `✨ ${item.funFact}`;
+        } else {
+          funFactCard.style.display = 'none';
+        }
+        correctCountText.textContent = `✅ ${fmt(q.correctSolverCount || 0)} trả lời đúng`;
+        const fastest = Array.isArray(q.fastestSolvers) ? q.fastestSolvers.slice(0, 3) : [];
+        if (fastest.length) {
+          fastestRow.innerHTML = fastest.map((u, idx) => `
+            <div class="fast-item r${idx + 1}">
+              ${avatarMarkup(u, 'fast-av')}
+              <div class="fast-info">
+                <div class="fast-name">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉'} ${esc(u.name || 'Người chơi')}</div>
+                <div class="fast-pts">+${fmt(u.gain ?? u.points ?? u.score ?? 0)} đ${u.timeSec != null ? ` · ${Number(u.timeSec).toFixed(1)}s` : ''}</div>
+              </div>
+            </div>`).join('');
+        } else {
+          fastestRow.innerHTML = `<div style="grid-column:1/-1;text-align:center;font-size:20px;color:#94a3b8;padding:10px;">Chưa có ai chọn đúng câu này — thử lại ở câu sau nhé!</div>`;
+        }
+      }
+    } else if (phase === 'leaderboard') {
+      renderLeaderboardRows(lbRoundList, q.leaderboard, 'Chưa có điểm trong trận này');
+      renderLeaderboardRows(lbWeeklyList, q.weeklyTop, 'Chưa có bảng xếp hạng tuần');
+    } else if (phase === 'podium') {
+      renderPodium(q.leaderboard);
+    }
+  }
+
+  // Smooth local countdown clock
+  setInterval(() => {
+    const q = latestQuiz;
+    if (!q) return;
+    if (q.paused) {
+      interCountdown.textContent = '⏸ ĐANG TẠM DỪNG';
+      lbCountdown.textContent = '⏸ ĐANG TẠM DỪNG';
+      podiumCountdown.textContent = '⏸ ĐANG TẠM DỪNG';
+      return;
+    }
+    const leftMs = Math.max(0, localEndsAt - Date.now());
+    const leftSec = Math.ceil(leftMs / 1000);
+    if (q.phase === 'intermission') {
+      interCountdown.textContent = leftSec > 0 ? `Bắt đầu vòng quay sau ${leftSec}s…` : 'Đang mở vòng quay…';
+    } else if (q.phase === 'question') {
+      const total = Math.max(1000, Number(q.questionDurationMs || window.Live?.theme?.quiz?.questionMs || 20000));
+      const pct = Math.max(0, Math.min(1, leftMs / total));
+      timerNum.textContent = String(leftSec);
+      timerArc.style.strokeDashoffset = String(TIMER_CIRC * (1 - pct));
+      timerArc.style.stroke = leftSec <= 5 ? '#fb7185' : leftSec <= 10 ? '#fbbf24' : '#38bdf8';
+      if (leftSec > 0 && leftSec <= 5 && leftSec !== lastTickSec) {
+        lastTickSec = leftSec;
+        playSfx('tick');
+      }
+    } else if (q.phase === 'reveal') {
+      timerNum.textContent = '✓';
+      timerArc.style.strokeDashoffset = '0';
+      timerArc.style.stroke = '#34d399';
+    } else if (q.phase === 'leaderboard') {
+      lbCountdown.textContent = leftSec > 0 ? `Chặng tiếp theo sau ${leftSec}s…` : 'Sắp bắt đầu…';
+    } else if (q.phase === 'podium') {
+      podiumCountdown.textContent = leftSec > 0 ? `Trận mới bắt đầu sau ${leftSec}s…` : 'Đang mở trận mới…';
+    }
+  }, 150);
+
+  // ===== LIVE SDK HOOKS =====
+  if (window.Live) {
+    Live.on('ready', ({ theme, state }) => {
+      applyThemeMeta(theme);
+      if (state?.viewers != null) viewerPill.textContent = `👁️ ${fmt(state.viewers)}`;
+      if (state?.quiz) renderQuiz(state.quiz);
+    });
+    Live.on('state', (s) => {
+      if (s?.viewers != null) viewerPill.textContent = `👁️ ${fmt(s.viewers)}`;
+      if (s?.quiz) renderQuiz(s.quiz);
+    });
+    Live.on('tts', (ev) => enqueueTts(ev));
+    Live.on('quiz.vote', (ev) => {
+      const idx = Number(ev?.optionIndex ?? ev?.choice);
+      if (ev?.user && idx >= 0 && idx <= 3) spawnFlyVoter(ev.user, idx);
+    });
+    Live.on('quiz.fiftyFifty', () => playSfx('fiftyFifty'));
+    Live.on('quiz.hint', () => playSfx('hint'));
+    Live.on('quiz.x2', () => { playSfx('x2'); spawnConfetti(34); });
+  }
+})();
