@@ -68,8 +68,9 @@
   /* Camera MC Floating Draggable PiP Bubble/Card */
   #camPipWrap {
     position: fixed;
-    top: 112px;
-    right: 12px;
+    top: 12px;
+    left: 44px;
+    right: auto;
     z-index: 30;
     display: none;
     overflow: hidden;
@@ -721,6 +722,22 @@
     };
   }
 
+  function defaultPipLeft() {
+    const w = camPipWrap.getBoundingClientRect().width || 136;
+    const hotspot = unlockHotspot.getBoundingClientRect().width || 96;
+    // Keep the drag centre outside the "hold to reopen menu" hotspot.
+    const minLeft = hotspot - w / 2 + 4;
+    let maxLeft = window.innerWidth - w - 8;
+    try {
+      const stats = stageFrame.contentDocument?.querySelector('.top-stats');
+      if (stats) {
+        const frameRect = stageFrame.getBoundingClientRect();
+        maxLeft = Math.min(maxLeft, frameRect.left + stats.getBoundingClientRect().left - w - 8);
+      }
+    } catch {}
+    return Math.round(Math.max(12, minLeft, Math.min(44, maxLeft)));
+  }
+
   function applyPipPosition() {
     if (typeof camPrefs.x === 'number' && typeof camPrefs.y === 'number') {
       const pos = clampPipPosition(camPrefs.x, camPrefs.y);
@@ -730,9 +747,11 @@
       camPipWrap.style.top = pos.y + 'px';
       camPipWrap.style.right = 'auto';
     } else {
-      camPipWrap.style.left = 'auto';
-      camPipWrap.style.top = '112px';
-      camPipWrap.style.right = '12px';
+      // Default spot: top-left, clear of the match status / mute button (top
+      // right), the question/answer panels and the bottom 18% comments area.
+      camPipWrap.style.left = defaultPipLeft() + 'px';
+      camPipWrap.style.right = 'auto';
+      camPipWrap.style.top = '12px';
     }
   }
 
