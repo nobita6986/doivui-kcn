@@ -370,7 +370,9 @@
     const slots = new Map();
     [...topics].sort((a, b) => String(a.id).localeCompare(String(b.id))).forEach((t) => {
       let slot = hashTopic(t.id) % GATE_PALETTE.length;
-      while (taken.has(slot)) slot = (slot + 1) % GATE_PALETTE.length;
+      if (taken.size < GATE_PALETTE.length) {
+        while (taken.has(slot)) slot = (slot + 1) % GATE_PALETTE.length;
+      }
       taken.add(slot);
       slots.set(t.id, slot);
     });
@@ -400,8 +402,7 @@
     return lines;
   }
 
-  // Icon và chữ nằm ở hai vành khác nhau và luôn được trả về phương ngang,
-  // nên khi vòng dừng nhãn đọc được mà không bị xoay/ngược.
+  // Mỗi múi giữ icon phía trên chữ và xoay ngược cụm này để nhãn luôn nằm ngang.
   function syncWheelContent() {
     wheelItems.forEach((el) => {
       const mid = Number(el.dataset.mid);
@@ -411,7 +412,7 @@
   }
 
   function buildWheel(topics) {
-    const key = topics.map((t) => `${t.id}:${t.name}`).join('|');
+    const key = JSON.stringify(topics.map(({ id, name, icon }) => [id, name, icon]));
     if (key === wheelTopicsKey && wheelSvg.childNodes.length) return;
     wheelTopicsKey = key;
     const n = Math.max(1, topics.length);
@@ -419,9 +420,8 @@
     const step = (Math.PI * 2) / n;
     const slots = assignTopicSlots(topics);
     const rimKey = Math.max(16, n * 4);
-    const ICON_R = 204;
-    const LABEL_R = 142;
-    const LINE_GAP = 26;
+    const showLabels = n <= GATE_PALETTE.length;
+    const iconSize = Math.min(42, Math.floor(900 / n));
 
     let wedges = '';
     let content = '';
@@ -435,21 +435,19 @@
       const large = step > Math.PI ? 1 : 0;
       const [color, ink] = GATE_PALETTE[slots.get(t.id) ?? i % GATE_PALETTE.length];
       const midDeg = ((i + 0.5) * 360) / n - 90;
-      const lines = shortWheelLabel(String(t.name || t.id || ''));
+      const name = String(t.name || t.id || '');
       const icon = esc(t.icon || '🏭');
-      const startY = lines.length > 1 ? -LINE_GAP / 2 : 0;
-      const labelSpans = lines
-        .map((line, li) => `<tspan x="0" y="${startY + li * LINE_GAP}">${esc(line)}</tspan>`)
-        .join('');
-      wedges += `
+      const label = showLabels ? `<text font-family="Be Vietnam Pro, sans-serif" font-size="20" font-weight="800" fill="${ink}" text-anchor="middle" dominant-baseline="central">
+        ${shortWheelLabel(name).map((line, i) => `<tspan x="0" y="${18 + i * 24}">${esc(line)}</tspan>`).join('')}
+      </text>` : '';
+      wedges += n === 1 ? `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${color}"/>` : `
         <path d="M ${cx} ${cy} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${R} ${R} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z"
               fill="${esc(color)}" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>`;
       content += `
-        <g class="wz" data-mid="${midDeg.toFixed(2)}" data-r="${ICON_R}">
-          <text y="0" font-size="42" text-anchor="middle" dominant-baseline="central">${icon}</text>
-        </g>
-        <g class="wz" data-mid="${midDeg.toFixed(2)}" data-r="${LABEL_R}">
-          <text font-family="Be Vietnam Pro, sans-serif" font-size="20" font-weight="800" fill="${ink}" text-anchor="middle" dominant-baseline="central">${labelSpans}</text>
+        <g class="wz" data-mid="${midDeg.toFixed(2)}" data-r="178">
+          <title>${esc(name)}</title>
+          <text y="${showLabels ? -24 : 0}" font-size="${iconSize}" text-anchor="middle" dominant-baseline="central">${icon}</text>
+          ${label}
         </g>`;
     });
 
