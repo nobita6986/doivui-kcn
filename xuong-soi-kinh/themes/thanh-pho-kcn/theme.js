@@ -702,7 +702,7 @@
 
       const textStr = item.text || item.question || 'Đang tải câu hỏi…';
       qText.textContent = textStr;
-      qText.className = 'q-text' + (textStr.length > 130 ? ' long' : textStr.length > 88 ? ' compact' : '');
+      qText.className = 'q-text' + (textStr.length > 110 ? ' long' : textStr.length > 70 ? ' compact' : '');
 
       // Dual progress bars
       const likesTarget = Math.max(1, Number(q.likesTarget || 50));
@@ -747,6 +747,10 @@
         card.classList.toggle('correct', isReveal && i === correctIdx);
         card.classList.toggle('wrong-dim', isReveal && i !== correctIdx);
       });
+
+      const longestOption = (Array.isArray(item.options) ? item.options : [])
+        .reduce((max, opt) => Math.max(max, String(opt ?? '').length), 0);
+      optionsList.classList.toggle('long-answers', longestOption > 22);
 
       responderText.textContent = `👥 ${fmt(q.responderCount ?? totalVotes)} người đã chọn`;
       qFoot.style.display = isReveal ? 'none' : 'flex';
@@ -801,7 +805,7 @@
       const pct = Math.max(0, Math.min(1, leftMs / total));
       timerNum.textContent = String(leftSec);
       timerArc.style.strokeDashoffset = String(TIMER_CIRC * (1 - pct));
-      timerArc.style.stroke = leftSec <= 5 ? '#fb7185' : leftSec <= 10 ? '#fbbf24' : '#38bdf8';
+      timerArc.style.stroke = leftSec <= 5 ? '#fb7185' : leftSec <= 10 ? '#fbbf24' : '#f97316';
       if (leftSec > 0 && leftSec <= 5 && leftSec !== lastTickSec) {
         lastTickSec = leftSec;
         playSfx('tick');
