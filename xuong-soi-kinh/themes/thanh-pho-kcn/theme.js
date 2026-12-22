@@ -342,22 +342,50 @@
   let wheelAngle = 0;
   let spinRaf = null;
   let lastSpinKey = '';
+  let wheelItems = [];
 
-  function isLightColor(hex) {
-    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
-    if (!m) return false;
-    const v = parseInt(m[1], 16);
-    const r = (v >> 16) & 255, g = (v >> 8) & 255, b = v & 255;
-    return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.62;
+  // Bảng màu Cổng KCN: [màu múi, màu chữ] — gán theo topic.id nên đổi thứ tự chủ đề vẫn giữ màu
+  const GATE_PALETTE = [
+    ['#f97316', '#ffffff'],
+    ['#f3e3c3', '#3f1d0b'],
+    ['#b91c1c', '#ffffff'],
+    ['#0f766e', '#f0fdfa'],
+    ['#134e4a', '#ecfeff'],
+    ['#b45309', '#fff7ed'],
+  ];
+
+  function hashTopic(id) {
+    let h = 2166136261;
+    const s = String(id || '');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h;
   }
 
-  function wrapWheelLabel(raw) {
-    const words = String(raw || '').split(/\s+/).filter(Boolean);
+  // Duyệt theo id đã sắp nên kết quả không phụ thuộc thứ tự chủ đề trong ngân hàng câu hỏi
+  function assignTopicSlots(topics) {
+    const taken = new Set();
+    const slots = new Map();
+    [...topics].sort((a, b) => String(a.id).localeCompare(String(b.id))).forEach((t) => {
+      let slot = hashTopic(t.id) % GATE_PALETTE.length;
+      while (taken.has(slot)) slot = (slot + 1) % GATE_PALETTE.length;
+      taken.add(slot);
+      slots.set(t.id, slot);
+    });
+    return slots;
+  }
+
+  // Nhãn trên múi được rút gọn (bỏ tiền tố "KCN"); tên đầy đủ vẫn hiện ở ô kết quả
+  function shortWheelLabel(raw) {
+    const name = String(raw || '').replace(/^KCN\s+/i, '').trim() || String(raw || '');
+    const words = name.split(/\s+/).filter(Boolean);
     const lines = [];
     let cur = '';
     words.forEach((w) => {
       const next = cur ? `${cur} ${w}` : w;
-      if (next.length > 11 && cur) {
+      if (next.length > 9 && cur) {
         lines.push(cur);
         cur = w;
       } else {
@@ -367,23 +395,36 @@
     if (cur) lines.push(cur);
     if (lines.length > 2) {
       lines.length = 2;
-      lines[1] = `${lines[1].slice(0, 9)}…`;
+      lines[1] = `${lines[1].slice(0, 8)}…`;
     }
     return lines;
   }
 
+  // Icon và chữ nằm ở hai vành khác nhau và luôn được trả về phương ngang,
+  // nên khi vòng dừng nhãn đọc được mà không bị xoay/ngược.
+  function syncWheelContent() {
+    wheelItems.forEach((el) => {
+      const mid = Number(el.dataset.mid);
+      const radius = Number(el.dataset.r);
+      el.setAttribute('transform', `translate(300,300) rotate(${mid.toFixed(2)}) translate(${radius},0) rotate(${(-(mid + wheelAngle)).toFixed(2)})`);
+    });
+  }
+
   function buildWheel(topics) {
-    const key = topics.map((t) => `${t.id}:${t.name}:${t.color}`).join('|');
+    const key = topics.map((t) => `${t.id}:${t.name}`).join('|');
     if (key === wheelTopicsKey && wheelSvg.childNodes.length) return;
     wheelTopicsKey = key;
     const n = Math.max(1, topics.length);
     const cx = 300, cy = 300, R = 268;
     const step = (Math.PI * 2) / n;
-    const fallback = ['#ea580c', '#f3e3c3', '#b91c1c', '#0f766e', '#0b3b3a', '#d97706'];
+    const slots = assignTopicSlots(topics);
     const rimKey = Math.max(16, n * 4);
+    const ICON_R = 204;
+    const LABEL_R = 142;
+    const LINE_GAP = 26;
 
     let wedges = '';
-    let labels = '';
+    let content = '';
     topics.forEach((t, i) => {
       const a0 = -Math.PI / 2 + i * step;
       const a1 = a0 + step;
@@ -392,30 +433,23 @@
       const x1 = cx + R * Math.cos(a1);
       const y1 = cy + R * Math.sin(a1);
       const large = step > Math.PI ? 1 : 0;
-      const color = t.color || fallback[i % fallback.length];
+      const [color, ink] = GATE_PALETTE[slots.get(t.id) ?? i % GATE_PALETTE.length];
       const midDeg = ((i + 0.5) * 360) / n - 90;
-      const lines = wrapWheelLabel(String(t.name || t.id || ''));
+      const lines = shortWheelLabel(String(t.name || t.id || ''));
       const icon = esc(t.icon || '🏭');
-      const ink = isLightColor(color) ? '#3f1d0b' : '#ffffff';
-      // Wedges on the left half would render upside-down, so their label is flipped locally
-      const flipped = midDeg > 90 && midDeg < 270;
-      const labelX = 150;
-      const lineStep = 22;
-      const firstDy = lines.length > 1 ? -11 : 0;
+      const startY = lines.length > 1 ? -LINE_GAP / 2 : 0;
       const labelSpans = lines
-        .map((line, li) => `<tspan x="0" dy="${firstDy + li * lineStep}">${esc(line)}</tspan>`)
+        .map((line, li) => `<tspan x="0" y="${startY + li * LINE_GAP}">${esc(line)}</tspan>`)
         .join('');
       wedges += `
         <path d="M ${cx} ${cy} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${R} ${R} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z"
               fill="${esc(color)}" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>`;
-      labels += `
-        <g transform="translate(${cx},${cy}) rotate(${midDeg.toFixed(2)})">
-          <g transform="translate(212,0) rotate(${(-midDeg).toFixed(2)})">
-            <text y="0" font-size="38" text-anchor="middle" dominant-baseline="central">${icon}</text>
-          </g>
-          <g transform="translate(${labelX},1)${flipped ? ' rotate(180)' : ''}">
-            <text font-family="Be Vietnam Pro, sans-serif" font-size="17" font-weight="800" fill="${ink}" text-anchor="middle" dominant-baseline="central">${labelSpans}</text>
-          </g>
+      content += `
+        <g class="wz" data-mid="${midDeg.toFixed(2)}" data-r="${ICON_R}">
+          <text y="0" font-size="42" text-anchor="middle" dominant-baseline="central">${icon}</text>
+        </g>
+        <g class="wz" data-mid="${midDeg.toFixed(2)}" data-r="${LABEL_R}">
+          <text font-family="Be Vietnam Pro, sans-serif" font-size="20" font-weight="800" fill="${ink}" text-anchor="middle" dominant-baseline="central">${labelSpans}</text>
         </g>`;
     });
 
@@ -445,10 +479,12 @@
       <circle cx="${cx}" cy="${cy}" r="${R + 22}" fill="none" stroke="url(#wheelRim)" stroke-width="20"/>
       ${wedges}
       <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#wheelFace)" pointer-events="none"/>
-      ${labels}
+      ${content}
       ${studs}
       <circle cx="${cx}" cy="${cy}" r="${R + 30}" fill="none" stroke="#7c2d12" stroke-width="3"/>`;
+    wheelItems = Array.from(wheelSvg.querySelectorAll('.wz'));
     wheelSvg.style.transform = `rotate(${wheelAngle.toFixed(2)}deg)`;
+    syncWheelContent();
   }
 
   function startWheelSpin(topics, selectedTopic, spinKey) {
@@ -477,6 +513,7 @@
       const eased = 1 - Math.pow(1 - t, 3.85);
       wheelAngle = startAngle + totalDelta * eased;
       wheelSvg.style.transform = `rotate(${wheelAngle.toFixed(2)}deg)`;
+      syncWheelContent();
 
       const wedge = Math.floor((((360 - (wheelAngle % 360)) % 360) + 360) % 360 / stepDeg);
       if (wedge !== lastWedge) {
