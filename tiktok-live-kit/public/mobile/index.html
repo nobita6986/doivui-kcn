@@ -68,9 +68,14 @@
   /* Camera MC Floating Draggable PiP Bubble/Card */
   #camPipWrap {
     position: fixed;
-    top: 12px;
-    left: 44px;
-    right: auto;
+    top: 0;
+    right: 12px;
+    left: auto;
+    /* Camera MC slot reserved by the overlay theme in the 1080x1920
+       stage: x 736..1036, y 28..368 (300x340). Sizes follow fit=contain. */
+    --cam-stage-w: min(100vw, 56.25vh);
+    --cam-slot-w: calc(var(--cam-stage-w) * 0.27778);
+    --cam-slot-h: calc(var(--cam-slot-w) * 1.13333);
     z-index: 30;
     display: none;
     overflow: hidden;
@@ -89,12 +94,12 @@
   #camPipWrap.dragging { cursor: grabbing; opacity: 0.94; }
   #camPipWrap.shape-circle { border-radius: 50%; }
   #camPipWrap.shape-card { border-radius: 20px; }
-  #camPipWrap.shape-circle.size-sm { width: 104px; height: 104px; }
-  #camPipWrap.shape-circle.size-md { width: 136px; height: 136px; }
-  #camPipWrap.shape-circle.size-lg { width: 172px; height: 172px; }
-  #camPipWrap.shape-card.size-sm { width: 96px; height: 128px; }
-  #camPipWrap.shape-card.size-md { width: 122px; height: 162px; }
-  #camPipWrap.shape-card.size-lg { width: 150px; height: 200px; }
+  #camPipWrap.shape-circle.size-sm { width: calc(var(--cam-slot-w) * 0.78); height: calc(var(--cam-slot-w) * 0.78); }
+  #camPipWrap.shape-circle.size-md { width: var(--cam-slot-w); height: var(--cam-slot-w); }
+  #camPipWrap.shape-circle.size-lg { width: calc(var(--cam-slot-w) * 1.11); height: calc(var(--cam-slot-w) * 1.11); }
+  #camPipWrap.shape-card.size-sm { width: calc(var(--cam-slot-w) * 0.78); height: calc(var(--cam-slot-h) * 0.78); }
+  #camPipWrap.shape-card.size-md { width: var(--cam-slot-w); height: var(--cam-slot-h); }
+  #camPipWrap.shape-card.size-lg { width: calc(var(--cam-slot-w) * 1.11); height: calc(var(--cam-slot-h) * 1.11); }
   #camPipVideo {
     width: 100%;
     height: 100%;
@@ -722,37 +727,48 @@
     };
   }
 
-  function defaultPipLeft() {
-    const w = camPipWrap.getBoundingClientRect().width || 136;
-    const hotspot = unlockHotspot.getBoundingClientRect().width || 96;
-    // Keep the drag centre outside the "hold to reopen menu" hotspot.
-    const minLeft = hotspot - w / 2 + 4;
-    let maxLeft = window.innerWidth - w - 8;
-    try {
-      const stats = stageFrame.contentDocument?.querySelector('.top-stats');
-      if (stats) {
-        const frameRect = stageFrame.getBoundingClientRect();
-        maxLeft = Math.min(maxLeft, frameRect.left + stats.getBoundingClientRect().left - w - 8);
-      }
-    } catch {}
-    return Math.round(Math.max(12, minLeft, Math.min(44, maxLeft)));
+  // Camera MC box reserved by the overlay theme in the 1080x1920 stage
+  // (x 736..1036, y 28..368, centre 886,198). The overlay is fit=contain,
+  // so map the same stage rect into the mobile viewport using the PiP.
+  const CAM_SLOT = { left: 736, top: 28, width: 300, height: 340 };
+  const STAGE_W = 1080;
+  const STAGE_H = 1920;
+
+  function stageViewportRect() {
+    const scale = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
+    const width = STAGE_W * scale;
+    const height = STAGE_H * scale;
+    return {
+      scale,
+      left: (window.innerWidth - width) / 2,
+      top: (window.innerHeight - height) / 2,
+      width,
+      height,
+    };
   }
 
   function applyPipPosition() {
     if (typeof camPrefs.x === 'number' && typeof camPrefs.y === 'number') {
+      // User-dragged position always wins; clamp only if it leaves the screen.
       const pos = clampPipPosition(camPrefs.x, camPrefs.y);
       camPrefs.x = pos.x;
       camPrefs.y = pos.y;
       camPipWrap.style.left = pos.x + 'px';
       camPipWrap.style.top = pos.y + 'px';
       camPipWrap.style.right = 'auto';
-    } else {
-      // Default spot: top-left, clear of the match status / mute button (top
-      // right), the question/answer panels and the bottom 18% comments area.
-      camPipWrap.style.left = defaultPipLeft() + 'px';
-      camPipWrap.style.right = 'auto';
-      camPipWrap.style.top = '12px';
+      return;
     }
+    // Default: centre in the theme's reserved top-right Camera MC box.
+    const stage = stageViewportRect();
+    const rect = camPipWrap.getBoundingClientRect();
+    const w = rect.width || 136;
+    const h = rect.height || 136;
+    const centerX = stage.left + (CAM_SLOT.left + CAM_SLOT.width / 2) * stage.scale;
+    const centerY = stage.top + (CAM_SLOT.top + CAM_SLOT.height / 2) * stage.scale;
+    const pos = clampPipPosition(centerX - w / 2, centerY - h / 2);
+    camPipWrap.style.left = pos.x + 'px';
+    camPipWrap.style.top = pos.y + 'px';
+    camPipWrap.style.right = 'auto';
   }
 
   function renderCameraUI() {
@@ -777,6 +793,7 @@
 
     const isBg = active && camPrefs.mode === 'bg';
     const isPip = active && camPrefs.mode === 'pip';
+    document.body.classList.toggle('cam-pip-active', isPip);
     camBgWrap.classList.toggle('show', isBg);
     camPipWrap.classList.toggle('show', isPip);
     document.body.classList.toggle('cam-bg-active', isBg);
