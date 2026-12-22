@@ -129,6 +129,11 @@
     0%   { opacity: 0; transform: translateY(28px); }
     100% { opacity: 1; transform: translateY(0); }
   }
+  @keyframes letterPop {
+    0%   { opacity: 0; transform: scale(0.62) translateY(34px); }
+    62%  { opacity: 1; transform: scale(1.06) translateY(-6px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
   @keyframes gentlePulse {
     0%, 100% { opacity: 0.88; transform: scale(1); }
     50%      { opacity: 1; transform: scale(1.02); }
@@ -948,6 +953,78 @@
   }
   .q-foot .cta { color: #fde68a; font-weight: 800; }
 
+  /* ===== CỔNG KCN — REVEAL ===== */
+  /* The correct letter takes the centre of the gate, with the answer and the
+     real vote share underneath. The gate scene stays visible behind it. */
+  .q-layout.reveal-focused {
+    justify-content: center;
+    gap: 20px;
+  }
+  .q-layout.reveal-focused > :is(.q-header, .q-card, .dual-bars, .hint-box, .options-list, .q-foot) {
+    display: none;
+  }
+  .reveal-feature:not([hidden]) {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 8px 20px 10px;
+    text-align: center;
+    background: radial-gradient(ellipse 48% 42% at 50% 40%, rgba(16, 185, 129, 0.18), transparent 72%);
+    animation: cardRevealUp 0.42s ease-out both;
+  }
+  .reveal-kicker {
+    padding: 10px 38px;
+    border: 2px solid #f6b662;
+    background: linear-gradient(180deg, #0d3a30, #061f1d);
+    color: #ffe6b8;
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
+    box-shadow: 0 0 24px rgba(246, 182, 98, 0.22);
+  }
+  .reveal-letter {
+    width: min(560px, 100%);
+    padding: 0 0 24px;
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 330px;
+    font-weight: 700;
+    line-height: 0.82;
+    color: #6bf5ae;
+    -webkit-text-stroke: 4px #d9ffe9;
+    text-shadow:
+      0 3px 0 #0f7a52,
+      0 8px 0 #0b6343,
+      0 14px 0 #084a33,
+      0 22px 0 #063323,
+      0 30px 34px rgba(0, 0, 0, 0.55),
+      0 0 60px rgba(52, 211, 153, 0.55);
+    background: radial-gradient(ellipse 46% 9% at 50% 100%, rgba(255, 214, 130, 0.95), rgba(249, 115, 22, 0.45) 55%, transparent 76%);
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+    animation: letterPop 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  }
+  .reveal-answer {
+    max-width: 100%;
+    color: #fff7e8;
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+  }
+  .reveal-answer.compact { font-size: 40px; }
+  .reveal-share {
+    padding: 10px 30px;
+    border: 2px solid #f59e0b;
+    background: linear-gradient(180deg, #2a2118, #181411);
+    color: #ffe4ad;
+    font-size: 28px;
+    font-weight: 800;
+    clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.2);
+  }
+
   /* Reveal Fun Fact + Top 3 Fastest */
   .reveal-extras {
     display: none;
@@ -1464,6 +1541,13 @@
           </div>
 
           <div class="hint-box" id="hintBox"></div>
+
+          <div class="reveal-feature" id="revealFeature" hidden>
+            <div class="reveal-kicker">ĐÁP ÁN ĐÚNG</div>
+            <div class="reveal-letter" id="revealLetter"></div>
+            <div class="reveal-answer" id="revealAnswer"></div>
+            <div class="reveal-share" id="revealShare" hidden></div>
+          </div>
 
           <div class="options-list" id="optionsList">
             <div class="opt-card" data-idx="0"><div class="opt-fill"></div><div class="opt-letter">A</div><div class="opt-body"><div class="opt-label">—</div><div class="opt-voters"></div></div><div class="opt-right"><div class="opt-pct">0%</div><div class="opt-cnt">0 phiếu</div></div></div>
