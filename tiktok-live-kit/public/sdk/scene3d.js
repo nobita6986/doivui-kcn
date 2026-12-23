@@ -30,6 +30,7 @@
   let T = null, loaderGLTF = null, cloneSkinned = null;
   let renderer = null, scene3 = null, camera = null, composer = null, raycaster = null, floorPlane = null;
   let stage = null, backdrop = null, worldObj = null, floorObj = null, fogObj = null, chromaOn = false; // prebuilt stage; background, scene, floor, fog (hidden when the green screen is on)
+  let camBgOn = false, camBgClass = false; // Camera MC background: transparent canvas so the video shows behind the 3D objects
   let ready = false, theme = { characters: [], animations: {}, npcs: [], colors: {} }, settings = {}, cfg = {};
   let canvas = null, ctx = null;
   const persons = new Map(), npcs = new Map(), fillers = new Map();
@@ -63,8 +64,9 @@
     T = await import('three');
     const [{ GLTFLoader }, SU] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/utils/SkeletonUtils.js')]);
     loaderGLTF = new GLTFLoader(); cloneSkinned = SU.clone;
-    renderer = new T.WebGLRenderer({ canvas: gl, antialias: true, powerPreference: 'high-performance' });
+    renderer = new T.WebGLRenderer({ canvas: gl, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(1);
+    renderer.setClearAlpha(0);
     renderer.setSize(W, H, false);
     renderer.outputColorSpace = T.SRGBColorSpace;
     renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -150,15 +152,24 @@
 
   function configure(s) { settings = s || {}; setAmbient(settings.ambientFx !== false); applyChroma(); }
 
+  // Camera MC background mode (?camBg=1 / class html.cam-bg-mode): the stage is transparent
+  // so the live camera video behind the overlay replaces the scene background; UI and 3D objects stay in place.
+  function isCamBgMode() {
+    return Boolean(document.documentElement?.classList.contains('cam-bg-mode') || document.body?.classList.contains('cam-bg-mode'));
+  }
+
   // Green screen (chroma key) for keying in OBS: only people, lights and effects remain on a plain green background
   function applyChroma() {
     if (!scene3) return;
     const on = chromaOn = settings.chroma === true || new URLSearchParams(location.search).has('chroma');
-    stage?.setVisible(!on); // light beams, lasers and screens add color onto the green and make OBS key it wrongly
-    scene3.background = on ? new T.Color(cfg.chroma || '#00ff00') : backdrop;
-    scene3.fog = on ? null : fogObj;
-    if (worldObj) worldObj.visible = !on;
-    if (floorObj) floorObj.visible = !on;
+    camBgOn = !on && isCamBgMode();
+    // Green screen hides the stage/world/floor; camera background replaces them too so only people and effects remain over the video.
+    const hideScene = on || camBgOn;
+    stage?.setVisible(!hideScene); // light beams, lasers and screens add color onto the green and make OBS key it wrongly
+    scene3.background = on ? new T.Color(cfg.chroma || '#00ff00') : camBgOn ? null : backdrop;
+    scene3.fog = hideScene ? null : fogObj;
+    if (worldObj) worldObj.visible = !hideScene;
+    if (floorObj) floorObj.visible = !hideScene;
   }
 
   // Continuous effects from scene.json "emitters": drawn with Kit.fx on the 2D layer, position re-projected every frame
@@ -540,7 +551,10 @@
     for (const p of all) sync(p, t, dt, animatedIds.has(p.id) || p.task || tick);
     for (const e of emitters) { const at = point(e.at) || { x: W / 2, y: H / 2 }; e.o.x = at.x; e.o.y = at.y; }
     stage?.update(t, dt);
-    if (composer && !chromaOn) composer.render(); else renderer.render(scene3, camera); // green screen: skip bloom to keep the background color exact
+    // toggle camera background state when the theme flips the class
+    const wantCamBg = isCamBgMode();
+    if (wantCamBg !== camBgClass) { camBgClass = wantCamBg; applyChroma(); }
+    if (composer && !chromaOn && !camBgOn) composer.render(); else renderer.render(scene3, camera); // green screen / camera background: skip bloom to keep transparency exact
 
     // 2D layer: effects, halos, name tags, bubbles
     ctx.setTransform(1, 0, 0, 1, 0, 0);

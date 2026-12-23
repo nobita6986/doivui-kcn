@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Optional Camera MC slot in the 1080x1920 stage: left,top,width,height.
+     Mobile PiP centres itself in this box only when this marker is present. -->
+<meta name="cam-slot" content="736,28,300,340">
 <title>Xưởng Soi Kính Online 3D — TikTok LIVE</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js", "three/addons/": "/vendor/three/addons/" } }</script>
@@ -786,6 +789,89 @@
     pointer-events: auto;
     cursor: pointer;
   }
+
+  /* ===== KHUNG CHUNG 9:16 (1080x1920) — theo bố cục Cổng KCN đã duyệt =====
+     - Tiêu đề/logo + thanh trạng thái: góc trên trái, x 34..700, y 22..~210
+     - Ô Camera MC: góc trên phải, x 736..1036, y 28..368 (khai báo bằng meta cam-slot)
+     - Vùng nội dung: x 34..1046, y 264..1448
+     - Đáy 1448..1920 (>=18% cuối 1574..1920) chừa trống cho bình luận */
+  .wk-center-logo {
+    top: 22px;
+    left: 34px;
+    transform: none;
+    width: 156px;
+    padding: 6px 8px;
+    border-radius: 18px;
+  }
+  .wk-center-logo img { max-height: 104px; }
+
+  .wk-topbar {
+    top: 22px;
+    left: 204px;
+    right: 380px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 14px;
+  }
+  .wk-shift-pill { font-size: 20px; }
+  .wk-music-pill { max-width: 190px; font-size: 14px; }
+  .wk-kit-tag { font-size: 15px; padding: 3px 10px; }
+
+  .wk-hype-wrap {
+    top: 111px;
+    left: 204px;
+    right: 380px;
+    padding: 5px 14px 7px;
+  }
+  .wk-hype-head { font-size: 15px; margin-bottom: 3px; }
+  .wk-hype-track { height: 10px; }
+
+  .wk-count-row {
+    top: 166px;
+    left: 34px;
+    right: 380px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .wk-stat-chip { font-size: 15px; padding: 3px 8px; gap: 4px; }
+  .wk-goal-ring-wrap { padding: 3px 8px; gap: 4px; }
+  .wk-goal-ring { width: 34px; height: 34px; font-size: 11px; }
+  .wk-goal-ring > span { width: 25px; height: 25px; }
+
+  .wk-guide-mini {
+    top: 264px;
+    left: 34px;
+    width: 468px;
+  }
+  .wk-boss-panel {
+    top: 384px; /* dưới ô Camera MC (kết thúc y=368) */
+    right: 34px;
+    width: 266px;
+  }
+  .wk-banner { top: 390px; }
+  .wk-heart-menu { top: 520px; }
+  .wk-break-lobby { top: 384px; }
+  .wk-toast { top: 1090px; }
+
+  .wk-unmute {
+    top: 1240px;
+    bottom: auto;
+  }
+  .wk-pedal-bar {
+    top: 1350px; /* kết thúc ~1440, trong vùng nội dung; đáy 18% trống */
+    left: 90px;
+    right: 90px;
+  }
+
+  /* Nền Cam: video thay lớp nền 3D, giao diện giữ nguyên vị trí */
+  html.cam-bg-mode,
+  body.cam-bg-mode,
+  body.cam-bg-mode #stage {
+    background: transparent !important;
+  }
 </style>
 </head>
 <body>
@@ -800,5 +886,22 @@
 <script src="/sdk/hud.js"></script>
 <script src="/sdk/kit.js"></script>
 <script src="theme.js"></script>
+<script>
+  (function () {
+    function setCamBgMode(enabled) {
+      const on = Boolean(enabled);
+      document.documentElement.classList.toggle('cam-bg-mode', on);
+      document.body.classList.toggle('cam-bg-mode', on);
+    }
+    try {
+      if (new URLSearchParams(location.search).get('camBg') === '1') setCamBgMode(true);
+    } catch {}
+    window.addEventListener('message', (e) => {
+      if (e.origin === location.origin && e.data && e.data.type === 'kcn-cam-bg') {
+        setCamBgMode(e.data.enabled);
+      }
+    });
+  })();
+</script>
 </body>
 </html>
