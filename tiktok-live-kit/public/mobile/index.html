@@ -68,14 +68,9 @@
   /* Camera MC Floating Draggable PiP Bubble/Card */
   #camPipWrap {
     position: fixed;
-    top: 0;
+    top: 112px;
     right: 12px;
     left: auto;
-    /* Camera MC slot reserved by the overlay theme in the 1080x1920
-       stage: x 736..1036, y 28..368 (300x340). Sizes follow fit=contain. */
-    --cam-stage-w: min(100vw, 56.25vh);
-    --cam-slot-w: calc(var(--cam-stage-w) * 0.27778);
-    --cam-slot-h: calc(var(--cam-slot-w) * 1.13333);
     z-index: 30;
     display: none;
     overflow: hidden;
@@ -94,12 +89,25 @@
   #camPipWrap.dragging { cursor: grabbing; opacity: 0.94; }
   #camPipWrap.shape-circle { border-radius: 50%; }
   #camPipWrap.shape-card { border-radius: 20px; }
-  #camPipWrap.shape-circle.size-sm { width: calc(var(--cam-slot-w) * 0.78); height: calc(var(--cam-slot-w) * 0.78); }
-  #camPipWrap.shape-circle.size-md { width: var(--cam-slot-w); height: var(--cam-slot-w); }
-  #camPipWrap.shape-circle.size-lg { width: calc(var(--cam-slot-w) * 1.11); height: calc(var(--cam-slot-w) * 1.11); }
-  #camPipWrap.shape-card.size-sm { width: calc(var(--cam-slot-w) * 0.78); height: calc(var(--cam-slot-h) * 0.78); }
-  #camPipWrap.shape-card.size-md { width: var(--cam-slot-w); height: var(--cam-slot-h); }
-  #camPipWrap.shape-card.size-lg { width: calc(var(--cam-slot-w) * 1.11); height: calc(var(--cam-slot-h) * 1.11); }
+  #camPipWrap.shape-circle.size-sm { width: 104px; height: 104px; }
+  #camPipWrap.shape-circle.size-md { width: 136px; height: 136px; }
+  #camPipWrap.shape-circle.size-lg { width: 172px; height: 172px; }
+  #camPipWrap.shape-card.size-sm { width: 96px; height: 128px; }
+  #camPipWrap.shape-card.size-md { width: 122px; height: 162px; }
+  #camPipWrap.shape-card.size-lg { width: 150px; height: 200px; }
+  /* Slot mode: only enabled when the overlay theme declares a Camera MC slot
+     (left,top,width,height in its 1080x1920 stage). Sizes follow fit=contain. */
+  body.cam-slot-mode #camPipWrap {
+    --cam-stage-w: min(100vw, 56.25vh);
+    --cam-slot-w: calc(var(--cam-stage-w) * 0.27778);
+    --cam-slot-h: calc(var(--cam-slot-w) * 1.13333);
+  }
+  body.cam-slot-mode #camPipWrap.shape-circle.size-sm { width: calc(var(--cam-slot-w) * 0.78); height: calc(var(--cam-slot-w) * 0.78); }
+  body.cam-slot-mode #camPipWrap.shape-circle.size-md { width: var(--cam-slot-w); height: var(--cam-slot-w); }
+  body.cam-slot-mode #camPipWrap.shape-circle.size-lg { width: calc(var(--cam-slot-w) * 1.11); height: calc(var(--cam-slot-w) * 1.11); }
+  body.cam-slot-mode #camPipWrap.shape-card.size-sm { width: calc(var(--cam-slot-w) * 0.78); height: calc(var(--cam-slot-h) * 0.78); }
+  body.cam-slot-mode #camPipWrap.shape-card.size-md { width: var(--cam-slot-w); height: var(--cam-slot-h); }
+  body.cam-slot-mode #camPipWrap.shape-card.size-lg { width: calc(var(--cam-slot-w) * 1.11); height: calc(var(--cam-slot-h) * 1.11); }
   #camPipVideo {
     width: 100%;
     height: 100%;
@@ -635,7 +643,10 @@
     const camQ = camPrefs.mode === 'bg' ? '&camBg=1' : '';
     stageFrame.src = `/overlay?obs=1&fit=contain${muteQ}${camQ}${extra}`;
   }
-  stageFrame.addEventListener('load', () => notifyCamBgToFrame());
+  stageFrame.addEventListener('load', () => {
+    syncCamSlotFromOverlay();
+    notifyCamBgToFrame();
+  });
   btnTtsToggle.addEventListener('click', () => {
     ttsMuted = !ttsMuted;
     btnTtsToggle.textContent = ttsMuted ? '🔇 Tắt' : '🔊 Tiếng';
@@ -727,12 +738,37 @@
     };
   }
 
-  // Camera MC box reserved by the overlay theme in the 1080x1920 stage
-  // (x 736..1036, y 28..368, centre 886,198). The overlay is fit=contain,
-  // so map the same stage rect into the mobile viewport using the PiP.
-  const CAM_SLOT = { left: 736, top: 28, width: 300, height: 340 };
+  // Camera MC box optionally reserved by the overlay theme in its 1080x1920
+  // stage. Themes opt in with <meta name="cam-slot" content="left,top,width,height">;
+  // themes without the marker keep the legacy default PiP position and sizes.
   const STAGE_W = 1080;
   const STAGE_H = 1920;
+  let activeCamSlot = null;
+
+  function parseCamSlot(raw) {
+    const nums = String(raw || '').split(',').map((v) => Number(v.trim()));
+    if (nums.length !== 4 || nums.some((v) => !Number.isFinite(v))) return null;
+    const [left, top, width, height] = nums;
+    if (left < 0 || top < 0 || width <= 0 || height <= 0) return null;
+    return { left, top, width, height };
+  }
+
+  function readOverlayCamSlot() {
+    try {
+      const doc = stageFrame.contentDocument;
+      if (!doc) return null;
+      const meta = doc.querySelector('meta[name="cam-slot"]');
+      return meta ? parseCamSlot(meta.getAttribute('content')) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function syncCamSlotFromOverlay() {
+    activeCamSlot = readOverlayCamSlot();
+    document.body.classList.toggle('cam-slot-mode', Boolean(activeCamSlot));
+    if (camPrefs.mode === 'pip') requestAnimationFrame(applyPipPosition);
+  }
 
   function stageViewportRect() {
     const scale = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
@@ -758,13 +794,20 @@
       camPipWrap.style.right = 'auto';
       return;
     }
-    // Default: centre in the theme's reserved top-right Camera MC box.
+    if (!activeCamSlot) {
+      // Legacy themes: restore the CSS default (top 112px, right 12px, old sizes).
+      camPipWrap.style.left = '';
+      camPipWrap.style.top = '';
+      camPipWrap.style.right = '';
+      return;
+    }
+    // Default for themes with a slot: centre in the reserved top-right box.
     const stage = stageViewportRect();
     const rect = camPipWrap.getBoundingClientRect();
     const w = rect.width || 136;
     const h = rect.height || 136;
-    const centerX = stage.left + (CAM_SLOT.left + CAM_SLOT.width / 2) * stage.scale;
-    const centerY = stage.top + (CAM_SLOT.top + CAM_SLOT.height / 2) * stage.scale;
+    const centerX = stage.left + (activeCamSlot.left + activeCamSlot.width / 2) * stage.scale;
+    const centerY = stage.top + (activeCamSlot.top + activeCamSlot.height / 2) * stage.scale;
     const pos = clampPipPosition(centerX - w / 2, centerY - h / 2);
     camPipWrap.style.left = pos.x + 'px';
     camPipWrap.style.top = pos.y + 'px';
@@ -793,7 +836,6 @@
 
     const isBg = active && camPrefs.mode === 'bg';
     const isPip = active && camPrefs.mode === 'pip';
-    document.body.classList.toggle('cam-pip-active', isPip);
     camBgWrap.classList.toggle('show', isBg);
     camPipWrap.classList.toggle('show', isPip);
     document.body.classList.toggle('cam-bg-active', isBg);
@@ -942,6 +984,8 @@
     if (camPrefs.mode === 'pip') applyPipPosition();
   });
   window.addEventListener('pagehide', () => stopCameraStream());
+
+  syncCamSlotFromOverlay();
 
   // Attempt silent restore if user previously enabled Camera MC
   if (camPrefs.mode === 'pip' || camPrefs.mode === 'bg') {
