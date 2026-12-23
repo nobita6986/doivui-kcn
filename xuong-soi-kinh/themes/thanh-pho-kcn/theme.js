@@ -66,6 +66,10 @@
   const optCards = Array.from(optionsList.querySelectorAll('.opt-card'));
   const qFoot = document.getElementById('qFoot');
   const responderText = document.getElementById('responderText');
+  const revealFeature = document.getElementById('revealFeature');
+  const revealLetter = document.getElementById('revealLetter');
+  const revealAnswer = document.getElementById('revealAnswer');
+  const revealShare = document.getElementById('revealShare');
   const revealExtras = document.getElementById('revealExtras');
   const funFactCard = document.getElementById('funFactCard');
   const correctCountText = document.getElementById('correctCountText');
@@ -730,6 +734,22 @@
       const totalVotes = counts.reduce((a, b) => a + Number(b || 0), 0);
       const elim = new Set(Array.isArray(item.eliminated) ? item.eliminated : []);
       const correctIdx = typeof item.correctIndex === 'number' ? item.correctIndex : -1;
+      const featuredAnswer = isReveal && LETTERS[correctIdx] ? String(item.options?.[correctIdx] || '') : '';
+
+      revealFeature.hidden = !featuredAnswer;
+      revealFeature.parentElement.classList.toggle('reveal-focused', Boolean(featuredAnswer));
+      if (featuredAnswer) {
+        revealLetter.textContent = LETTERS[correctIdx];
+        revealAnswer.textContent = featuredAnswer;
+        revealAnswer.classList.toggle('compact', featuredAnswer.length > 24);
+        revealShare.hidden = totalVotes === 0;
+        if (totalVotes > 0) {
+          const pct = Math.round((Number(counts[correctIdx] || 0) / totalVotes) * 100);
+          revealShare.textContent = `${pct}% chọn ${LETTERS[correctIdx]}`;
+        }
+      } else {
+        revealShare.hidden = true;
+      }
 
       optCards.forEach((card, i) => {
         const label = item.options?.[i] ?? '—';
