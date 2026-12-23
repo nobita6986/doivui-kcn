@@ -70,6 +70,7 @@
     position: fixed;
     top: 112px;
     right: 12px;
+    left: auto;
     z-index: 30;
     display: none;
     overflow: hidden;
@@ -94,6 +95,19 @@
   #camPipWrap.shape-card.size-sm { width: 96px; height: 128px; }
   #camPipWrap.shape-card.size-md { width: 122px; height: 162px; }
   #camPipWrap.shape-card.size-lg { width: 150px; height: 200px; }
+  /* Slot mode: only enabled when the overlay theme declares a Camera MC slot
+     (left,top,width,height in its 1080x1920 stage). Sizes follow fit=contain. */
+  body.cam-slot-mode #camPipWrap {
+    --cam-stage-w: min(100vw, 56.25vh);
+    --cam-slot-w: calc(var(--cam-stage-w) * 0.27778);
+    --cam-slot-h: calc(var(--cam-slot-w) * 1.13333);
+  }
+  body.cam-slot-mode #camPipWrap.shape-circle.size-sm { width: calc(var(--cam-slot-w) * 0.78); height: calc(var(--cam-slot-w) * 0.78); }
+  body.cam-slot-mode #camPipWrap.shape-circle.size-md { width: var(--cam-slot-w); height: var(--cam-slot-w); }
+  body.cam-slot-mode #camPipWrap.shape-circle.size-lg { width: calc(var(--cam-slot-w) * 1.11); height: calc(var(--cam-slot-w) * 1.11); }
+  body.cam-slot-mode #camPipWrap.shape-card.size-sm { width: calc(var(--cam-slot-w) * 0.78); height: calc(var(--cam-slot-h) * 0.78); }
+  body.cam-slot-mode #camPipWrap.shape-card.size-md { width: var(--cam-slot-w); height: var(--cam-slot-h); }
+  body.cam-slot-mode #camPipWrap.shape-card.size-lg { width: calc(var(--cam-slot-w) * 1.11); height: calc(var(--cam-slot-h) * 1.11); }
   #camPipVideo {
     width: 100%;
     height: 100%;
@@ -629,7 +643,10 @@
     const camQ = camPrefs.mode === 'bg' ? '&camBg=1' : '';
     stageFrame.src = `/overlay?obs=1&fit=contain${muteQ}${camQ}${extra}`;
   }
-  stageFrame.addEventListener('load', () => notifyCamBgToFrame());
+  stageFrame.addEventListener('load', () => {
+    syncCamSlotFromOverlay();
+    notifyCamBgToFrame();
+  });
   btnTtsToggle.addEventListener('click', () => {
     ttsMuted = !ttsMuted;
     btnTtsToggle.textContent = ttsMuted ? '🔇 Tắt' : '🔊 Tiếng';
@@ -721,19 +738,80 @@
     };
   }
 
+  // Camera MC box optionally reserved by the overlay theme in its 1080x1920
+  // stage. Themes opt in with <meta name="cam-slot" content="left,top,width,height">;
+  // themes without the marker keep the legacy default PiP position and sizes.
+  const STAGE_W = 1080;
+  const STAGE_H = 1920;
+  let activeCamSlot = null;
+
+  function parseCamSlot(raw) {
+    const nums = String(raw || '').split(',').map((v) => Number(v.trim()));
+    if (nums.length !== 4 || nums.some((v) => !Number.isFinite(v))) return null;
+    const [left, top, width, height] = nums;
+    if (left < 0 || top < 0 || width <= 0 || height <= 0) return null;
+    return { left, top, width, height };
+  }
+
+  function readOverlayCamSlot() {
+    try {
+      const doc = stageFrame.contentDocument;
+      if (!doc) return null;
+      const meta = doc.querySelector('meta[name="cam-slot"]');
+      return meta ? parseCamSlot(meta.getAttribute('content')) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function syncCamSlotFromOverlay() {
+    activeCamSlot = readOverlayCamSlot();
+    document.body.classList.toggle('cam-slot-mode', Boolean(activeCamSlot));
+    if (camPrefs.mode === 'pip') requestAnimationFrame(applyPipPosition);
+  }
+
+  function stageViewportRect() {
+    const scale = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
+    const width = STAGE_W * scale;
+    const height = STAGE_H * scale;
+    return {
+      scale,
+      left: (window.innerWidth - width) / 2,
+      top: (window.innerHeight - height) / 2,
+      width,
+      height,
+    };
+  }
+
   function applyPipPosition() {
     if (typeof camPrefs.x === 'number' && typeof camPrefs.y === 'number') {
+      // User-dragged position always wins; clamp only if it leaves the screen.
       const pos = clampPipPosition(camPrefs.x, camPrefs.y);
       camPrefs.x = pos.x;
       camPrefs.y = pos.y;
       camPipWrap.style.left = pos.x + 'px';
       camPipWrap.style.top = pos.y + 'px';
       camPipWrap.style.right = 'auto';
-    } else {
-      camPipWrap.style.left = 'auto';
-      camPipWrap.style.top = '112px';
-      camPipWrap.style.right = '12px';
+      return;
     }
+    if (!activeCamSlot) {
+      // Legacy themes: restore the CSS default (top 112px, right 12px, old sizes).
+      camPipWrap.style.left = '';
+      camPipWrap.style.top = '';
+      camPipWrap.style.right = '';
+      return;
+    }
+    // Default for themes with a slot: centre in the reserved top-right box.
+    const stage = stageViewportRect();
+    const rect = camPipWrap.getBoundingClientRect();
+    const w = rect.width || 136;
+    const h = rect.height || 136;
+    const centerX = stage.left + (activeCamSlot.left + activeCamSlot.width / 2) * stage.scale;
+    const centerY = stage.top + (activeCamSlot.top + activeCamSlot.height / 2) * stage.scale;
+    const pos = clampPipPosition(centerX - w / 2, centerY - h / 2);
+    camPipWrap.style.left = pos.x + 'px';
+    camPipWrap.style.top = pos.y + 'px';
+    camPipWrap.style.right = 'auto';
   }
 
   function renderCameraUI() {
@@ -906,6 +984,8 @@
     if (camPrefs.mode === 'pip') applyPipPosition();
   });
   window.addEventListener('pagehide', () => stopCameraStream());
+
+  syncCamSlotFromOverlay();
 
   // Attempt silent restore if user previously enabled Camera MC
   if (camPrefs.mode === 'pip' || camPrefs.mode === 'bg') {
