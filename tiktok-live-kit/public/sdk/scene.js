@@ -526,9 +526,14 @@
 
   // ---------- Background ----------
   const chromaParam = new URLSearchParams(location.search).has('chroma');
+  function isCamBgMode() {
+    return Boolean(document.documentElement?.classList.contains('cam-bg-mode') || document.body?.classList.contains('cam-bg-mode'));
+  }
   function drawBackground(t) {
     // green screen for keying in OBS ("chroma" setting or ?chroma): drop the background image, twinkling lights, sun rays
     if (settings.chroma === true || chromaParam) { ctx.fillStyle = theme.scene?.chroma || '#00ff00'; ctx.fillRect(0, 0, W, H); return; }
+    // Camera MC background: leave the canvas transparent so the camera video shows behind characters and effects
+    if (isCamBgMode()) return;
     const d = bgVideo && bgVideo.ready ? bgVideo : bgImage && bgImage.ready ? bgImage : null;
     if (d) {
       const s = Math.max(W / d.w, H / d.h);
