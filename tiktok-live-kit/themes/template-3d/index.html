@@ -3,11 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Optional Camera MC slot in the 1080x1920 stage: left,top,width,height.
+     Mobile PiP centres itself in this box only when this marker is present. -->
+<meta name="cam-slot" content="736,28,300,340">
 <title>Theme</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
 <!-- Three.js for the 3D scene: must come before every script -->
 <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.js", "three/addons/": "/vendor/three/addons/" } }</script>
-<style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }</style>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+
+  /* ===== KHUNG CHUNG 9:16 (1080x1920) — theo bố cục Cổng KCN đã duyệt =====
+     - Tiêu đề + bộ đếm: góc trên trái, x 34..700 (y 22..~170)
+     - Ô Camera MC: góc trên phải, x 736..1036, y 28..368 (khai báo bằng meta cam-slot)
+     - Vùng nội dung: x 34..1046, y 264..1448
+     - Đáy 1448..1920 (>=18% cuối 1574..1920) chừa trống cho bình luận */
+  body .kit-hud .kit-title {
+    top: 22px !important;
+    left: 34px !important;
+    right: 380px !important;
+    transform: none !important;
+    text-align: left;
+    white-space: normal;
+    padding: 10px 20px;
+  }
+  body .kit-hud .kit-title h1 { font-size: 36px; line-height: 1.08; letter-spacing: 1px; white-space: nowrap; }
+  body .kit-hud .kit-title p { font-size: 19px; line-height: 1.2; margin-top: 4px; }
+
+  body .kit-hud .kit-counters {
+    top: 132px !important;
+    left: 34px !important;
+    right: auto !important;
+    transform: none !important;
+    flex-wrap: wrap;
+    max-width: 666px;
+    gap: 8px;
+  }
+  body .kit-hud .kit-counters div { font-size: 18px; padding: 4px 12px; }
+
+  body .kit-hud .kit-card {
+    top: 190px !important;
+    left: 34px !important;
+    right: 380px !important;
+  }
+
+  body .kit-hud .kit-guide { top: 264px !important; left: 34px !important; width: 300px; }
+  body .kit-hud .kit-board { top: 384px !important; right: 34px !important; width: 300px; }
+  body .kit-hud .kit-ticker { top: 566px !important; right: 34px !important; width: 300px; }
+
+  body .kit-hud .kit-toast { top: 1090px !important; left: 34px !important; right: 34px !important; }
+  body .kit-hud .kit-periodic { top: 760px !important; left: 90px; right: 90px; }
+
+  body .kit-hud .kit-tiers {
+    top: 1320px !important;
+    bottom: auto !important;
+    left: 34px !important;
+    right: 34px !important;
+  }
+  body .kit-hud .kit-goal {
+    top: 1244px !important;
+    bottom: auto !important;
+    left: 34px !important;
+    right: 34px !important;
+  }
+  body .kit-hud .kit-unmute { top: 1160px; bottom: auto; }
+
+  /* Nền Cam: video thay lớp nền 3D (renderer alpha + bỏ backdrop/fog), giao diện giữ nguyên vị trí */
+  html.cam-bg-mode,
+  body.cam-bg-mode,
+  body.cam-bg-mode #stage {
+    background: transparent !important;
+  }
+</style>
 </head>
 <body>
 <div id="stage"></div>
@@ -23,5 +90,22 @@
 <script src="/sdk/kit.js"></script>
 <!-- Theme-specific code (optional) -->
 <script src="theme.js"></script>
+<script>
+  (function () {
+    function setCamBgMode(enabled) {
+      const on = Boolean(enabled);
+      document.documentElement.classList.toggle('cam-bg-mode', on);
+      document.body.classList.toggle('cam-bg-mode', on);
+    }
+    try {
+      if (new URLSearchParams(location.search).get('camBg') === '1') setCamBgMode(true);
+    } catch {}
+    window.addEventListener('message', (e) => {
+      if (e.origin === location.origin && e.data && e.data.type === 'kcn-cam-bg') {
+        setCamBgMode(e.data.enabled);
+      }
+    });
+  })();
+</script>
 </body>
 </html>
