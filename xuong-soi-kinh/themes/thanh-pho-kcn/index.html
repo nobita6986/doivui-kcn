@@ -32,7 +32,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #071124 url('assets/city-kcn-bg.png') center / cover no-repeat;
+    background: #071124 url('assets/cong-kcn-nen-san-khau.webp') center / cover no-repeat;
     color: var(--text);
     font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
     user-select: none;
@@ -69,11 +69,12 @@
     z-index: 2;
     background:
       linear-gradient(180deg,
-        rgba(4, 11, 26, 0.78) 0%,
-        rgba(6, 17, 38, 0.42) 18%,
-        rgba(7, 18, 40, 0.56) 54%,
-        rgba(5, 12, 28, 0.78) 80%,
-        rgba(3, 8, 20, 0.92) 100%);
+        rgba(4, 10, 20, 0.70) 0%,
+        rgba(4, 10, 20, 0.28) 12%,
+        rgba(4, 10, 20, 0.04) 30%,
+        rgba(4, 10, 20, 0.08) 62%,
+        rgba(4, 10, 20, 0.52) 84%,
+        rgba(3, 8, 18, 0.88) 100%);
     pointer-events: none;
   }
 
@@ -127,6 +128,11 @@
   @keyframes cardRevealUp {
     0%   { opacity: 0; transform: translateY(28px); }
     100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes letterPop {
+    0%   { opacity: 0; transform: scale(0.62) translateY(34px); }
+    62%  { opacity: 1; transform: scale(1.06) translateY(-6px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
   }
   @keyframes gentlePulse {
     0%, 100% { opacity: 0.88; transform: scale(1); }
@@ -209,16 +215,19 @@
 
   /* ===== TOP BAR & RECRUITMENT TICKER ===== */
   .topbar {
+    /* Dừng ở x=700 để chừa ô Camera MC góc trên phải (736..1036) */
     position: absolute;
-    top: 26px;
+    top: 22px;
     left: 34px;
-    right: 34px;
-    height: 92px;
-    padding: 12px 18px;
+    right: 380px;
+    padding: 14px 20px 16px;
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(180deg, rgba(8, 18, 34, 0.66), rgba(5, 12, 24, 0.48));
+    box-shadow: 0 12px 28px rgba(2, 6, 23, 0.36);
     border-radius: 24px;
     border-color: rgba(56, 189, 248, 0.48);
   }
@@ -246,14 +255,22 @@
     display: block;
   }
   .brand-text { min-width: 0; }
+  /* Tiêu đề 2 dòng chữ nổi vàng theo ảnh mẫu */
   .brand-title {
     font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
-    font-weight: 700;
-    font-size: 27px;
-    line-height: 1.08;
-    letter-spacing: 0.4px;
-    color: #f8fafc;
-    text-shadow: 0 2px 12px rgba(56, 189, 248, 0.4);
+    font-weight: 900;
+    font-size: 44px;
+    line-height: 0.92;
+    letter-spacing: 1.6px;
+    display: flex;
+    flex-direction: column;
+    transform: rotate(-3deg);
+    transform-origin: 0 50%;
+    background: linear-gradient(180deg, #fff6cf 0%, #ffd77a 26%, #f0a92e 52%, #c2410c 78%, #7c2d12 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 0 #7c2d12) drop-shadow(0 5px 0 #4a1c07) drop-shadow(0 9px 16px rgba(0, 0, 0, 0.55));
     white-space: nowrap;
   }
   .brand-sub {
@@ -311,9 +328,9 @@
   /* Ticker bar */
   .ticker-bar {
     position: absolute;
-    top: 128px;
+    top: 230px;
     left: 34px;
-    right: 34px;
+    right: 380px;
     height: 44px;
     border-radius: 999px;
     background: rgba(7, 17, 36, 0.78);
@@ -358,9 +375,9 @@
   /* Golden VIP Sponsor / X2 Banner */
   .vip-banner {
     position: absolute;
-    top: 182px;
+    top: 264px;
     left: 54px;
-    right: 54px;
+    right: 380px;
     padding: 11px 22px;
     border-radius: 18px;
     background: linear-gradient(90deg, rgba(180, 83, 9, 0.9), rgba(245, 158, 11, 0.92), rgba(180, 83, 9, 0.9));
@@ -384,7 +401,7 @@
   /* ===== MAIN PHASE STAGE (SAFE: Y = 200..1452, keeps bottom 18% completely clear!) ===== */
   .phase-area {
     position: absolute;
-    top: 238px;
+    top: 264px;
     left: 34px;
     right: 34px;
     bottom: 472px; /* 1920 - 472 = 1448px bottom edge -> above MC subtitle & bottom 18% TikTok chat */
@@ -406,43 +423,115 @@
     animation: cardRevealUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  /* ===== PHASE 1: INTERMISSION ===== */
-  .inter-card {
-    width: 100%;
-    padding: 40px 36px;
-    text-align: center;
+  /* ===== KCN STEEL GATE + BIG TOPIC WHEEL (intermission & spinning) ===== */
+  .kcn-gate {
+    position: absolute;
+    inset: 0;
+    display: none;
+    pointer-events: none;
+  }
+  body.gate-on .kcn-gate { display: block; }
+  .gate-badge {
+    position: absolute;
+    left: 50%;
+    top: 212px;
+    transform: translateX(-50%);
+    padding: 4px;
+    background: linear-gradient(180deg, #fde68a 0%, #f5b942 40%, #b45309 100%);
+    clip-path: polygon(4% 0, 96% 0, 100% 50%, 96% 100%, 4% 100%, 0 50%);
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.58));
+    z-index: 3;
+  }
+  .gate-badge span {
+    display: block;
+    padding: 14px 62px;
+    background: linear-gradient(180deg, #16304f 0%, #0a1729 58%, #050d18 100%);
+    clip-path: polygon(4% 0, 96% 0, 100% 50%, 96% 100%, 4% 100%, 0 50%);
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 1.4px;
+    color: #fde68a;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    white-space: nowrap;
+  }
+  .kcn-gate .wheel-shell {
+    position: absolute;
+    left: 50%;
+    top: 344px;
+    width: 700px;
+    height: 700px;
+    margin-left: -350px;
+    z-index: 2;
+  }
+  .kcn-gate .wheel-outer-ring {
+    inset: -34px;
+    border: 0;
+    background: radial-gradient(circle at 50% 34%,
+      rgba(255, 241, 204, 0.40) 0%,
+      rgba(245, 158, 11, 0.20) 46%,
+      rgba(124, 45, 18, 0.10) 64%,
+      transparent 74%);
+    box-shadow: 0 0 90px rgba(249, 115, 22, 0.26);
+  }
+  .kcn-gate #wheelSvg {
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.68);
+  }
+  .kcn-gate .wheel-pointer {
+    top: -34px;
+    width: 72px;
+    height: 84px;
+    filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.6));
+  }
+  .kcn-gate .wheel-hub {
+    width: 120px;
+    height: 120px;
+    padding: 0;
+    background: radial-gradient(circle at 38% 30%, #fff6d0 0%, #f5c76a 34%, #d97706 62%, #7c2d12 100%);
+    border: 5px solid #fde68a;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.58), inset 0 -8px 16px rgba(0, 0, 0, 0.38), 0 0 26px rgba(251, 191, 36, 0.35);
+  }
+  .kcn-gate .wheel-hub::after {
+    content: '';
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 34%, #fffbe8, #b45309 78%);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+  /* Info strip sits under the wheel, above the reserved 18% chat area */
+  #view-intermission,
+  #view-spinning {
+    justify-content: flex-end;
+    position: relative;
+    z-index: 3;
+  }
+  .inter-info {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 24px;
+    gap: 12px;
+    padding-bottom: 2px;
   }
-  .inter-emblem {
-    width: 124px;
-    height: 124px;
-    border-radius: 30px;
-    background: #ffffff;
-    padding: 12px;
-    box-shadow: 0 14px 36px rgba(56, 189, 248, 0.32), 0 0 0 4px rgba(56, 189, 248, 0.25);
-    animation: gentleFloat 3.6s ease-in-out infinite;
+  .kcn-gate ~ #view-intermission .countdown-pill { font-size: 26px; padding: 12px 30px; }
+  .kcn-gate ~ #view-intermission .inter-chip {
+    font-size: 18px;
+    padding: 9px 16px;
+    background: rgba(8, 18, 34, 0.82);
+    border-color: rgba(251, 191, 36, 0.42);
+    color: #fde68a;
   }
-  .inter-emblem img { width: 100%; height: 100%; object-fit: contain; }
-  .inter-title {
-    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
-    font-size: 52px;
-    font-weight: 700;
-    line-height: 1.1;
-    background: linear-gradient(90deg, #e0f2fe, #38bdf8, #fde68a);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .spin-info {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 6px;
   }
-  .inter-sub {
-    font-size: 26px;
-    font-weight: 700;
-    color: #e2e8f0;
-    line-height: 1.4;
-    max-width: 820px;
-  }
+  .kcn-gate ~ #view-spinning .spin-result-pill { font-size: 34px; padding: 14px 40px; }
+
+  /* ===== PHASE 1: INTERMISSION ===== */
   .inter-meta-row {
     display: flex;
     gap: 14px;
@@ -458,25 +547,6 @@
     font-weight: 800;
     color: #bae6fd;
   }
-  .topic-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: center;
-    max-width: 900px;
-  }
-  .topic-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    border-radius: 16px;
-    background: rgba(15, 23, 42, 0.76);
-    border: 2px solid rgba(255, 255, 255, 0.18);
-    font-size: 20px;
-    font-weight: 700;
-    color: #f8fafc;
-  }
   .countdown-pill {
     padding: 14px 36px;
     border-radius: 999px;
@@ -489,21 +559,6 @@
   }
 
   /* ===== PHASE 2: SPINNING WHEEL ===== */
-  .spin-wrap {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-  }
-  .spin-heading {
-    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
-    font-size: 40px;
-    font-weight: 700;
-    color: #fde68a;
-    text-shadow: 0 4px 18px rgba(251, 191, 36, 0.36);
-    letter-spacing: 0.6px;
-  }
   .wheel-shell {
     position: relative;
     width: 680px;
@@ -565,19 +620,23 @@
 
   /* ===== PHASE 3 & 4: QUESTION + REVEAL ===== */
   .q-layout {
-    width: 100%;
+    width: 720px;
+    max-width: 100%;
     height: 100%;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 16px;
+    gap: 18px;
     padding-top: 8px;
   }
   .q-header {
+    /* Dồn cụm chủ đề + đồng hồ về bên trái để chừa ô Camera MC góc trên phải */
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+    justify-content: flex-start;
+    align-self: flex-start;
+    gap: 18px;
   }
   .q-topic-group {
     display: flex;
@@ -618,8 +677,8 @@
   /* Circular countdown timer */
   .timer-ring {
     position: relative;
-    width: 102px;
-    height: 102px;
+    width: 112px;
+    height: 112px;
     flex: none;
     display: grid;
     place-items: center;
@@ -627,50 +686,58 @@
   .timer-ring svg {
     position: absolute;
     inset: 0;
-    width: 102px;
-    height: 102px;
+    width: 112px;
+    height: 112px;
     transform: rotate(-90deg);
   }
   .timer-ring circle.bg {
-    fill: rgba(7, 17, 36, 0.86);
-    stroke: rgba(148, 163, 184, 0.25);
-    stroke-width: 8;
+    fill: rgba(6, 24, 24, 0.9);
+    stroke: rgba(249, 115, 22, 0.22);
+    stroke-width: 9;
   }
   .timer-ring circle.fg {
     fill: none;
-    stroke: #38bdf8;
-    stroke-width: 8;
+    stroke: #f97316;
+    stroke-width: 9;
     stroke-linecap: round;
+    filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.55));
     transition: stroke-dashoffset 0.2s linear, stroke 0.4s ease;
   }
   .timer-num {
     position: relative;
     font-family: 'Chakra Petch', sans-serif;
-    font-size: 38px;
+    font-size: 42px;
     font-weight: 700;
-    color: #f8fafc;
-    text-shadow: 0 2px 10px rgba(56, 189, 248, 0.45);
+    color: #ffe4b8;
+    text-shadow: 0 0 16px rgba(249, 115, 22, 0.5);
   }
 
-  /* Question card */
+  /* Question card — steel-framed panel from the Cổng KCN scene */
   .q-card {
-    padding: 26px 32px;
-    border-color: rgba(56, 189, 248, 0.55);
-    min-height: 168px;
+    padding: 34px 46px;
+    border: 5px solid transparent;
+    border-radius: 0;
+    min-height: 212px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 10px;
+    clip-path: polygon(36px 0, calc(100% - 36px) 0, 100% 36px, 100% calc(100% - 36px), calc(100% - 36px) 100%, 36px 100%, 0 calc(100% - 36px), 0 36px);
+    background:
+      linear-gradient(180deg, rgba(8, 36, 34, 0.96), rgba(4, 19, 26, 0.98)) padding-box,
+      linear-gradient(135deg, #fde68a 0%, #f59e0b 18%, #c2410c 44%, #7c2d12 62%, #f97316 82%, #fde68a 100%) border-box;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55), inset 0 0 70px rgba(16, 185, 129, 0.12);
   }
   .q-text {
-    font-size: 36px;
+    font-size: 44px;
     font-weight: 800;
-    line-height: 1.32;
+    line-height: 1.3;
+    text-align: center;
     color: #ffffff;
     text-shadow: 0 2px 12px rgba(2, 6, 23, 0.5);
   }
-  .q-text.compact { font-size: 30px; line-height: 1.28; }
-  .q-text.long { font-size: 27px; line-height: 1.28; }
+  .q-text.compact { font-size: 36px; line-height: 1.3; }
+  .q-text.long { font-size: 31px; line-height: 1.28; }
 
   /* Dual Community Progress Bars */
   .dual-bars {
@@ -729,30 +796,34 @@
   }
   .hint-box.show { display: block; }
 
-  /* Options list (stacked for crystal-clear Vietnamese legibility on 9:16) */
+  /* Options list — 2×2 steel grid for short answers, one column for long answers */
   .options-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 18px;
+  }
+  .options-list.long-answers {
+    grid-template-columns: 1fr;
   }
   .opt-card {
     position: relative;
     overflow: hidden;
-    min-height: 104px;
-    padding: 14px 20px;
-    border-radius: 22px;
-    background: linear-gradient(155deg, rgba(15, 31, 64, 0.86), rgba(8, 18, 38, 0.92));
-    border: 2.5px solid rgba(148, 163, 184, 0.34);
+    min-height: 146px;
+    padding: 0;
+    border-radius: 0;
+    background: linear-gradient(155deg, rgba(9, 42, 39, 0.96), rgba(5, 23, 28, 0.98));
+    border: 3px solid #a34a0c;
+    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
     display: flex;
-    align-items: center;
-    gap: 16px;
-    box-shadow: 0 10px 26px rgba(2, 6, 23, 0.42);
-    transition: opacity 0.45s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    align-items: stretch;
+    gap: 0;
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.38);
+    transition: opacity 0.45s ease, border-color 0.35s ease, box-shadow 0.35s ease;
   }
-  .opt-card[data-idx="0"] { --opt-c: #38bdf8; }
-  .opt-card[data-idx="1"] { --opt-c: #34d399; }
-  .opt-card[data-idx="2"] { --opt-c: #fbbf24; }
-  .opt-card[data-idx="3"] { --opt-c: #a78bfa; }
+  .opt-card[data-idx="0"] { --opt-c: #f97316; }
+  .opt-card[data-idx="1"] { --opt-c: #f97316; }
+  .opt-card[data-idx="2"] { --opt-c: #f97316; }
+  .opt-card[data-idx="3"] { --opt-c: #f97316; }
 
   .opt-fill {
     position: absolute;
@@ -760,30 +831,29 @@
     top: 0;
     bottom: 0;
     width: 0%;
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.24), rgba(56, 189, 248, 0.08));
+    background: linear-gradient(90deg, rgba(249, 115, 22, 0.16), rgba(249, 115, 22, 0.02));
     transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
     z-index: 0;
   }
-  .opt-card[data-idx="1"] .opt-fill { background: linear-gradient(90deg, rgba(52, 211, 153, 0.24), rgba(52, 211, 153, 0.08)); }
-  .opt-card[data-idx="2"] .opt-fill { background: linear-gradient(90deg, rgba(251, 191, 36, 0.26), rgba(251, 191, 36, 0.08)); }
-  .opt-card[data-idx="3"] .opt-fill { background: linear-gradient(90deg, rgba(167, 139, 250, 0.26), rgba(167, 139, 250, 0.08)); }
 
   .opt-letter {
     position: relative;
     z-index: 1;
-    width: 60px;
-    height: 60px;
-    border-radius: 16px;
-    background: var(--opt-c);
-    color: #061021;
+    width: 106px;
+    height: auto;
+    border-radius: 0;
+    background: linear-gradient(180deg, rgba(249, 115, 22, 0.16), rgba(249, 115, 22, 0.03));
+    border-right: 2px solid rgba(249, 115, 22, 0.5);
+    color: #fb923c;
     font-family: 'Chakra Petch', sans-serif;
-    font-size: 32px;
+    font-size: 60px;
     font-weight: 700;
     display: grid;
     place-items: center;
     flex: none;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+    text-shadow: 0 0 22px rgba(249, 115, 22, 0.55), 0 3px 0 #7c2d12;
+    box-shadow: none;
   }
   .opt-body {
     position: relative;
@@ -792,13 +862,15 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    justify-content: center;
+    gap: 0;
+    padding: 16px 20px;
   }
   .opt-label {
-    font-size: 28px;
+    font-size: 29px;
     font-weight: 800;
-    line-height: 1.24;
-    color: #f8fafc;
+    line-height: 1.2;
+    color: #fff7e8;
   }
   .opt-voters {
     display: flex;
@@ -823,7 +895,7 @@
   .opt-right {
     position: relative;
     z-index: 1;
-    display: flex;
+    display: none;
     flex-direction: column;
     align-items: flex-end;
     gap: 2px;
@@ -841,6 +913,10 @@
     font-weight: 700;
     color: var(--dim);
   }
+
+  .options-list.long-answers .opt-card { min-height: 108px; }
+  .options-list.long-answers .opt-letter { width: 90px; font-size: 46px; }
+  .options-list.long-answers .opt-label { font-size: 26px; }
 
   /* 50/50 eliminated */
   .opt-card.eliminated {
@@ -876,6 +952,78 @@
     color: #cbd5e1;
   }
   .q-foot .cta { color: #fde68a; font-weight: 800; }
+
+  /* ===== CỔNG KCN — REVEAL ===== */
+  /* The correct letter takes the centre of the gate, with the answer and the
+     real vote share underneath. The gate scene stays visible behind it. */
+  .q-layout.reveal-focused {
+    justify-content: center;
+    gap: 20px;
+  }
+  .q-layout.reveal-focused > :is(.q-header, .q-card, .dual-bars, .hint-box, .options-list, .q-foot) {
+    display: none;
+  }
+  .reveal-feature:not([hidden]) {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 8px 20px 10px;
+    text-align: center;
+    background: radial-gradient(ellipse 48% 42% at 50% 40%, rgba(16, 185, 129, 0.18), transparent 72%);
+    animation: cardRevealUp 0.42s ease-out both;
+  }
+  .reveal-kicker {
+    padding: 10px 38px;
+    border: 2px solid #f6b662;
+    background: linear-gradient(180deg, #0d3a30, #061f1d);
+    color: #ffe6b8;
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
+    box-shadow: 0 0 24px rgba(246, 182, 98, 0.22);
+  }
+  .reveal-letter {
+    width: min(560px, 100%);
+    padding: 0 0 24px;
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 330px;
+    font-weight: 700;
+    line-height: 0.82;
+    color: #6bf5ae;
+    -webkit-text-stroke: 4px #d9ffe9;
+    text-shadow:
+      0 3px 0 #0f7a52,
+      0 8px 0 #0b6343,
+      0 14px 0 #084a33,
+      0 22px 0 #063323,
+      0 30px 34px rgba(0, 0, 0, 0.55),
+      0 0 60px rgba(52, 211, 153, 0.55);
+    background: radial-gradient(ellipse 46% 9% at 50% 100%, rgba(255, 214, 130, 0.95), rgba(249, 115, 22, 0.45) 55%, transparent 76%);
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+    animation: letterPop 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  }
+  .reveal-answer {
+    max-width: 100%;
+    color: #fff7e8;
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+  }
+  .reveal-answer.compact { font-size: 40px; }
+  .reveal-share {
+    padding: 10px 30px;
+    border: 2px solid #f59e0b;
+    background: linear-gradient(180deg, #2a2118, #181411);
+    color: #ffe4ad;
+    font-size: 28px;
+    font-weight: 800;
+    clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.2);
+  }
 
   /* Reveal Fun Fact + Top 3 Fastest */
   .reveal-extras {
@@ -1249,8 +1397,10 @@
   /* Tap-to-unlock sound pill (only appears if autoplay blocked) */
   #audioUnlockBtn {
     position: absolute;
-    top: 242px;
-    right: 38px;
+    top: 300px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
     padding: 12px 22px;
     border-radius: 999px;
     border: 2px solid #fef08a;
@@ -1267,9 +1417,9 @@
   }
 </style>
 </head>
-<body>
+<body class="gate-on">
 <div id="stage">
-  <img class="bg-photo" id="bgPhoto" src="assets/city-kcn-bg.png" alt="">
+  <img class="bg-photo" id="bgPhoto" src="assets/cong-kcn-nen-san-khau.webp" alt="">
   <div class="bg-scrim"></div>
   <div class="bg-grid"></div>
   <canvas id="fxCanvas" width="1080" height="1920"></canvas>
@@ -1280,7 +1430,7 @@
       <div class="brand-wrap">
         <div class="logo-badge"><img src="assets/hrpartner-logo.png" alt="HR Partner"></div>
         <div class="brand-text">
-          <div class="brand-title">ĐỐ VUI KCN</div>
+          <div class="brand-title"><span>ĐỐ VUI</span><span>KCN</span></div>
           <div class="brand-sub"><span class="live-dot"></span><span id="brandSubText">HR Partner · Tuyển dụng miễn phí 100%</span></div>
         </div>
       </div>
@@ -1311,40 +1461,43 @@
 
     <!-- Main 6-Phase Game Show Stage (bottom ends at y=1448, leaving bottom ~18% clear for TikTok chat) -->
     <main class="phase-area">
+      <!-- Steel gate + big wheel: shared by intermission & spinning so the phase switch never repaints the frame -->
+      <div class="kcn-gate" id="kcnGate">
+
+        <div class="gate-badge"><span>CHỌN CHỦ ĐỀ</span></div>
+
+        <div class="wheel-shell">
+          <div class="wheel-outer-ring"></div>
+          <svg class="wheel-pointer" width="66" height="78" viewBox="0 0 56 66">
+            <defs>
+              <linearGradient id="ptrGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="55%" stop-color="#f97316"/>
+                <stop offset="100%" stop-color="#b91c1c"/>
+              </linearGradient>
+            </defs>
+            <path d="M28 64 L6 12 Q28 -2 50 12 Z" fill="url(#ptrGrad)" stroke="#fde68a" stroke-width="4"/>
+          </svg>
+          <svg id="wheelSvg" viewBox="0 0 600 600"></svg>
+          <div class="wheel-hub"></div>
+        </div>
+      </div>
+
       <!-- 1. INTERMISSION / WAITING -->
       <section class="phase-view active" id="view-intermission">
-        <div class="glass-card inter-card shimmer-host">
-          <div class="inter-emblem"><img src="assets/hrpartner-logo.png" alt="HR Partner"></div>
-          <div class="inter-title" id="interTitle">ĐỐ VUI KCN</div>
-          <div class="inter-sub" id="interSub">Sẵn sàng chinh phục tri thức khu công nghiệp miền Bắc!<br>Comment <b>A · B · C · D</b> để trả lời và ghi điểm đua Top.</div>
+        <div class="inter-info">
+          <div class="countdown-pill" id="interCountdown">Đang chuẩn bị vòng quay…</div>
           <div class="inter-meta-row" id="interMetaRow">
             <span class="inter-chip">🎁 Quà ≥ 10 xu: Kích hoạt X2 Điểm</span>
             <span class="inter-chip">❤️ Đủ Tim: Mở 50/50</span>
             <span class="inter-chip">↗️ Chia sẻ: Mở Gợi Ý</span>
           </div>
-          <div class="topic-chips" id="interTopics"></div>
-          <div class="countdown-pill" id="interCountdown">Đang chuẩn bị vòng quay…</div>
         </div>
       </section>
 
       <!-- 2. SPINNING ROULETTE WHEEL -->
       <section class="phase-view" id="view-spinning">
-        <div class="spin-wrap">
-          <div class="spin-heading">🎡 VÒNG QUAY CHỦ ĐỀ KCN</div>
-          <div class="wheel-shell">
-            <div class="wheel-outer-ring"></div>
-            <svg class="wheel-pointer" width="56" height="66" viewBox="0 0 56 66">
-              <defs>
-                <linearGradient id="ptrGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#fef08a"/>
-                  <stop offset="100%" stop-color="#ea580c"/>
-                </linearGradient>
-              </defs>
-              <path d="M28 64 L6 12 Q28 -2 50 12 Z" fill="url(#ptrGrad)" stroke="#fff" stroke-width="3.5"/>
-            </svg>
-            <svg id="wheelSvg" viewBox="0 0 600 600"></svg>
-            <div class="wheel-hub"><img src="assets/hrpartner-logo.png" alt=""></div>
-          </div>
+        <div class="spin-info">
           <div class="spin-result-pill shimmer-host" id="spinResultPill">Đang quay chọn chủ đề…</div>
         </div>
       </section>
@@ -1353,16 +1506,16 @@
       <section class="phase-view" id="view-question">
         <div class="q-layout">
           <div class="q-header">
-            <div class="q-topic-group">
-              <div class="q-topic-badge" id="qTopicBadge">🏭 Chủ đề</div>
-              <div class="x2-badge shimmer-host" id="x2Badge">⚡ X2 ĐIỂM</div>
-            </div>
             <div class="timer-ring">
               <svg viewBox="0 0 100 100">
                 <circle class="bg" cx="50" cy="50" r="44"></circle>
                 <circle class="fg" id="timerArc" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="0"></circle>
               </svg>
               <div class="timer-num" id="timerNum">20</div>
+            </div>
+            <div class="q-topic-group">
+              <div class="q-topic-badge" id="qTopicBadge">🏭 Chủ đề</div>
+              <div class="x2-badge shimmer-host" id="x2Badge">⚡ X2 ĐIỂM</div>
             </div>
           </div>
 
@@ -1388,6 +1541,13 @@
           </div>
 
           <div class="hint-box" id="hintBox"></div>
+
+          <div class="reveal-feature" id="revealFeature" hidden>
+            <div class="reveal-kicker">ĐÁP ÁN ĐÚNG</div>
+            <div class="reveal-letter" id="revealLetter"></div>
+            <div class="reveal-answer" id="revealAnswer"></div>
+            <div class="reveal-share" id="revealShare" hidden></div>
+          </div>
 
           <div class="options-list" id="optionsList">
             <div class="opt-card" data-idx="0"><div class="opt-fill"></div><div class="opt-letter">A</div><div class="opt-body"><div class="opt-label">—</div><div class="opt-voters"></div></div><div class="opt-right"><div class="opt-pct">0%</div><div class="opt-cnt">0 phiếu</div></div></div>
