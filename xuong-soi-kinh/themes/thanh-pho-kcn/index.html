@@ -35,11 +35,17 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #071124 url('assets/cong-kcn-nen-san-khau.webp') center / cover no-repeat;
     color: var(--text);
     font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
     user-select: none;
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Fill the space outside the portrait stage with the same lighting palette. */
+  body {
+    background:
+      radial-gradient(ellipse at 50% 65%, rgba(176, 95, 43, 0.20), transparent 60%),
+      linear-gradient(180deg, #061722 0%, #0e282a 43%, #192529 67%, #050d17 100%);
   }
 
   #stage {
@@ -51,6 +57,12 @@
       radial-gradient(ellipse 900px 620px at 50% 24%, rgba(14, 165, 233, 0.34), transparent 68%),
       radial-gradient(ellipse 760px 540px at 18% 72%, rgba(251, 191, 36, 0.16), transparent 65%),
       linear-gradient(180deg, #060f23 0%, #0b1c3d 42%, #111834 74%, #050a18 100%);
+  }
+
+  @media (min-aspect-ratio: 4/3) {
+    body:not(.cam-bg-mode) #stage {
+      mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent);
+    }
   }
 
   /* Background image with smooth atmospheric scrim */
