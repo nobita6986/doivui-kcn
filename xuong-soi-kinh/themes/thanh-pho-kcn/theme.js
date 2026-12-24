@@ -88,6 +88,12 @@
   bgPhoto.addEventListener('error', () => { bgPhoto.style.opacity = '0'; });
 
   if (window.Live) {
+    // Links saved with fit=cover should still show the whole portrait stage in wide windows.
+    const overlayUrl = new URL(window.location.href);
+    if (overlayUrl.searchParams.get('fit') === 'cover') {
+      overlayUrl.searchParams.set('fit', 'contain');
+      history.replaceState(history.state, '', overlayUrl);
+    }
     Live.stage(stage, 1080, 1920);
   }
 
