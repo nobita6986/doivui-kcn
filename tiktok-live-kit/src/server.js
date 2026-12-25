@@ -172,6 +172,7 @@ function activate(themeId) {
       config: theme.quiz,
       bank: quizBank,
       weeklyFile: path.join(DATA, `weekly-quiz-${theme.id}.json`),
+      rewardFile: path.join(DATA, `reward-session-${theme.id}.json`),
       emit: (ev) => emitEvent(ev),
       speak: (text, meta) => speak(text, meta),
       onChange: () => pushState(),
