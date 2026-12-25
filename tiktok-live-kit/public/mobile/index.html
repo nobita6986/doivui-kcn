@@ -243,6 +243,7 @@
     max-width: 460px;
     max-height: calc(100dvh - 28px);
     overflow-y: auto;
+    overflow-anchor: none; /* toast trong luồng không đẩy scroll khi chèn/gỡ (BUG-03) */
     background: var(--panel-bg);
     border: 1px solid var(--border);
     border-radius: 24px;
@@ -252,6 +253,8 @@
     flex-direction: column;
     gap: 11px;
   }
+  /* Giữ nguyên chiều cao control khi toast trong luồng xuất hiện (BUG-03). */
+  .sheet > * { flex-shrink: 0; }
   .sheet-head {
     display: flex;
     align-items: center;
@@ -436,14 +439,20 @@
     text-overflow: ellipsis;
   }
   #toast.show { opacity: 1; transform: translate(-50%, 0); }
-  /* Khi bảng điều khiển đang mở, hạ toast xuống dưới hàng logo/tiêu đề và chừa chỗ
-     để toast không đè lên nội dung/vùng thao tác bên dưới (BUG-03). */
-  #drawerWrap:not(.hidden) ~ #toast {
-    top: calc(max(14px, env(safe-area-inset-top)) + 65px);
+  /* Khi menu mở, toast được gắn vào luồng .sheet ngay dưới .sheet-head để tự đẩy
+     nội dung theo đúng kích thước thông báo và không che header/control (BUG-03). */
+  .sheet > #toast {
+    position: static;
+    top: auto;
+    left: auto;
+    transform: translateY(-10px);
+    align-self: center;
+    flex: none;
+    max-width: 100%;
+    transition: opacity 0.2s ease, transform 0.2s ease;
   }
-  body:has(#drawerWrap:not(.hidden) ~ #toast.show) .sheet-head {
-    margin-bottom: 46px;
-  }
+  .sheet > #toast.show { transform: translateY(0); }
+  .sheet > #toast:not(.show) { display: none; }
 </style>
 </head>
 <body>
@@ -596,6 +605,8 @@
   const workshopSection = document.getElementById('workshopSection');
   const proxyBadge = document.getElementById('proxyBadge');
   const toastEl = document.getElementById('toast');
+  const sheetEl = document.querySelector('.sheet');
+  const sheetHeadEl = document.querySelector('.sheet-head');
 
   if (window.AndroidBridge && typeof window.AndroidBridge.openServerSetup === 'function') {
     btnServerSetup.style.display = 'inline-flex';
@@ -603,7 +614,16 @@
   }
 
   let toastTimer = null;
+  function syncToastHost() {
+    const menuOpen = !drawerWrap.classList.contains('hidden');
+    if (menuOpen) {
+      if (toastEl.parentElement !== sheetEl) sheetHeadEl.after(toastEl);
+    } else if (toastEl.parentElement !== document.body) {
+      document.body.appendChild(toastEl);
+    }
+  }
   function showToast(msg) {
+    syncToastHost();
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
@@ -1017,6 +1037,7 @@
   function setCleanMode(clean) {
     isClean = clean;
     drawerWrap.classList.toggle('hidden', clean);
+    syncToastHost();
     unlockHotspot.classList.toggle('active', clean);
     liveStatusBar.classList.toggle('show', clean && liveStatusBar.textContent.trim().length > 0);
     if (clean) {
