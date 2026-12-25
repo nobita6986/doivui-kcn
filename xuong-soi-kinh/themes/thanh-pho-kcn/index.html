@@ -140,6 +140,10 @@
     0%   { opacity: 0; transform: translateY(28px); }
     100% { opacity: 1; transform: translateY(0); }
   }
+  @keyframes softRise {
+    0%   { opacity: 0; transform: translateY(14px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
   @keyframes letterPop {
     0%   { opacity: 0; transform: scale(0.62) translateY(34px); }
     62%  { opacity: 1; transform: scale(1.06) translateY(-6px); }
@@ -447,6 +451,12 @@
   .phase-view.active {
     display: flex;
     animation: cardRevealUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* Ranking tables can fill the phase area; a shorter rise keeps them clear of
+     the MC strip even during the entrance frame. */
+  #view-leaderboard.active,
+  #view-final.active {
+    animation: softRise 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   /* ===== KCN STEEL GATE + BIG TOPIC WHEEL (intermission & spinning) ===== */
@@ -1207,71 +1217,87 @@
   /* ===== PHASE 5: SPLIT LEADERBOARD ===== */
   .lb-layout {
     width: 100%;
+    height: 100%;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    justify-content: center;
+    gap: 14px;
   }
+  .lb-layout > .lb-title,
+  .lb-layout > .lb-grid,
+  .lb-layout > .lb-count-row { flex: none; }
   .lb-title {
     text-align: center;
     font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
     font-size: 42px;
+    line-height: 1.15;
     font-weight: 700;
     color: #fde68a;
     text-shadow: 0 4px 18px rgba(251, 191, 36, 0.34);
   }
   .lb-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .lb-count-row {
+    display: flex;
+    justify-content: center;
   }
   .lb-panel {
-    padding: 20px 20px 16px;
+    padding: 14px 16px 12px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    min-width: 0;
   }
   .lb-panel-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 23px;
+    gap: 8px;
+    font-size: 24px;
+    line-height: 1.2;
     font-weight: 900;
     color: #7dd3fc;
-    padding-bottom: 10px;
+    padding-bottom: 7px;
     border-bottom: 1.5px solid rgba(148, 163, 184, 0.25);
+    white-space: nowrap;
   }
   .lb-panel.weekly .lb-panel-head { color: #fde68a; }
   .lb-row {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 12px;
-    border-radius: 15px;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 13px;
     background: rgba(15, 23, 42, 0.62);
     border: 1px solid rgba(148, 163, 184, 0.2);
+    min-width: 0;
   }
   .lb-row.top1 { background: rgba(180, 83, 9, 0.32); border-color: rgba(251, 191, 36, 0.58); }
   .lb-row.top2 { background: rgba(71, 85, 105, 0.4); border-color: rgba(203, 213, 225, 0.5); }
   .lb-row.top3 { background: rgba(146, 64, 14, 0.28); border-color: rgba(217, 119, 6, 0.48); }
   .lb-rank {
-    width: 34px;
+    width: 28px;
     text-align: center;
     font-family: 'Chakra Petch', sans-serif;
-    font-size: 22px;
+    font-size: 26px;
     font-weight: 700;
     color: #cbd5e1;
     flex: none;
   }
   .lb-av {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     object-fit: cover;
     background: #1e293b;
     display: grid;
     place-items: center;
     font-weight: 900;
-    font-size: 18px;
+    font-size: 20px;
     color: #fff;
     flex: none;
     border: 2px solid rgba(255,255,255,0.28);
@@ -1279,7 +1305,7 @@
   .lb-name {
     flex: 1;
     min-width: 0;
-    font-size: 21px;
+    font-size: 28px;
     font-weight: 800;
     color: #f8fafc;
     overflow: hidden;
@@ -1287,25 +1313,231 @@
     white-space: nowrap;
   }
   .lb-streak {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 800;
     color: #fdba74;
     flex: none;
   }
   .lb-score {
     font-family: 'Chakra Petch', sans-serif;
-    font-size: 23px;
+    font-size: 27px;
     font-weight: 700;
     color: #fde68a;
     flex: none;
   }
   .lb-empty {
-    padding: 36px 14px;
+    padding: 18px 10px;
     text-align: center;
-    font-size: 20px;
+    font-size: 22px;
+    line-height: 1.3;
     color: var(--dim);
     font-weight: 700;
   }
+
+  /* ===== TRẢ LỜI ĐÚNG NHIỀU NHẤT — SHARED ROW STYLES ===== */
+  .most-panel {
+    flex: 0 1 auto;
+    min-height: 0;
+    padding: 14px 18px 16px;
+    gap: 10px;
+    overflow: hidden;
+    border-color: rgba(251, 191, 36, 0.56);
+    background: linear-gradient(165deg, rgba(20, 34, 58, 0.94), rgba(8, 17, 34, 0.96));
+    box-shadow:
+      0 16px 42px rgba(2, 6, 23, 0.56),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 0 30px rgba(251, 191, 36, 0.14);
+  }
+  .most-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    min-width: 0;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid rgba(251, 191, 36, 0.32);
+  }
+  .most-head-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    line-height: 1.1;
+  }
+  .most-head-ico {
+    font-size: 36px;
+    line-height: 1;
+    flex: none;
+  }
+  .most-head-text {
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    background: linear-gradient(180deg, #fff6cf 0%, #ffd77a 42%, #f0a92e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 0 rgba(124, 45, 18, 0.55)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  }
+  .most-head-sub {
+    flex: none;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1.5px solid rgba(56, 189, 248, 0.42);
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #bae6fd;
+    white-space: nowrap;
+  }
+  .most-list,
+  .final-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    pointer-events: auto;
+    touch-action: pan-y;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(251, 191, 36, 0.55) transparent;
+  }
+  .most-list::-webkit-scrollbar,
+  .final-list::-webkit-scrollbar { width: 8px; }
+  .most-list::-webkit-scrollbar-thumb,
+  .final-list::-webkit-scrollbar-thumb {
+    background: rgba(251, 191, 36, 0.55);
+    border-radius: 999px;
+  }
+  .most-list::-webkit-scrollbar-track,
+  .final-list::-webkit-scrollbar-track { background: transparent; }
+
+  .kq-row {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 10px 16px;
+    min-height: 84px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.62);
+    border: 1.5px solid rgba(148, 163, 184, 0.24);
+  }
+  .kq-row.top1 {
+    background: linear-gradient(90deg, rgba(180, 83, 9, 0.42), rgba(120, 53, 15, 0.26));
+    border-color: rgba(251, 191, 36, 0.72);
+    box-shadow: inset 0 0 20px rgba(251, 191, 36, 0.12);
+  }
+  .kq-row.top2 {
+    background: linear-gradient(90deg, rgba(71, 85, 105, 0.5), rgba(30, 41, 59, 0.34));
+    border-color: rgba(203, 213, 225, 0.62);
+  }
+  .kq-row.top3 {
+    background: linear-gradient(90deg, rgba(146, 64, 14, 0.36), rgba(67, 20, 7, 0.24));
+    border-color: rgba(217, 119, 6, 0.58);
+  }
+  .kq-rank {
+    flex: none;
+    width: 86px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    line-height: 1;
+  }
+  .kq-rank-cap {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    white-space: nowrap;
+  }
+  .kq-rank-num {
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+    color: #fde68a;
+    text-shadow: 0 2px 0 rgba(124, 45, 18, 0.65);
+  }
+  .kq-row.top1 .kq-rank-num { color: #fef08a; }
+  .kq-row.top2 .kq-rank-num { color: #e2e8f0; }
+  .kq-row.top3 .kq-rank-num { color: #fdba74; }
+  .kq-av {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #1e293b;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 26px;
+    color: #fff;
+    flex: none;
+    border: 2.5px solid rgba(255, 255, 255, 0.3);
+  }
+  .kq-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 42px;
+    line-height: 1.15;
+    font-weight: 800;
+    color: #f8fafc;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kq-count {
+    flex: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 800;
+    color: #fde68a;
+  }
+  .kq-count strong {
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: #fef08a;
+    text-shadow: 0 2px 0 rgba(124, 45, 18, 0.6);
+  }
+  .kq-empty {
+    flex: 1 1 auto;
+    display: grid;
+    place-items: center;
+    min-height: 150px;
+    padding: 28px 18px;
+    text-align: center;
+    font-size: 32px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+  /* Dense rows are used only when ties push the table past the comfortable
+     row count; font sizes stay >= 38-40px design so 360px screens still read. */
+  .most-list.dense { gap: 8px; }
+  .most-list.dense .kq-row { padding: 7px 14px; min-height: 70px; gap: 12px; border-radius: 14px; }
+  .most-list.dense .kq-rank { width: 78px; }
+  .most-list.dense .kq-rank-cap { font-size: 13px; }
+  .most-list.dense .kq-rank-num { font-size: 40px; }
+  .most-list.dense .kq-av { width: 54px; height: 54px; font-size: 22px; }
+  .most-list.dense .kq-name { font-size: 40px; }
+  .most-list.dense .kq-count { font-size: 40px; gap: 6px; }
+  .most-list.dense .kq-count strong { font-size: 46px; }
 
   /* ===== PHASE 6: OLYMPIC 3-STEP PODIUM ===== */
   .podium-wrap {
@@ -1415,6 +1647,132 @@
     font-weight: 700;
     color: #e2e8f0;
   }
+
+  /* ===== PHASE 7: FINAL AWARD RESULTS (shown while the reward session is finalized) ===== */
+  .final-layout {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .final-head {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    text-align: center;
+  }
+  .final-kicker {
+    padding: 8px 34px;
+    border: 2px solid #f6b662;
+    background: linear-gradient(180deg, #0d3a30, #061f1d);
+    color: #ffe6b8;
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 1.4px;
+    clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0 50%);
+    box-shadow: 0 0 24px rgba(246, 182, 98, 0.22);
+    white-space: nowrap;
+  }
+  .final-title {
+    max-width: 100%;
+    padding: 0 4px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+    background: linear-gradient(180deg, #fff8d6 0%, #ffe08a 34%, #fbbf24 66%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 0 rgba(124, 45, 18, 0.85)) drop-shadow(0 7px 16px rgba(0, 0, 0, 0.5));
+  }
+  .final-subrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .final-seal {
+    padding: 7px 24px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fde68a, #fbbf24 45%, #f59e0b);
+    border: 2px solid #fffbeb;
+    color: #431407;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    box-shadow: 0 8px 22px rgba(245, 158, 11, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+  .final-meta {
+    padding: 7px 20px;
+    border-radius: 999px;
+    background: rgba(8, 19, 40, 0.82);
+    border: 1.5px solid rgba(56, 189, 248, 0.46);
+    color: #bae6fd;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .final-panel {
+    flex: 0 1 auto;
+    min-height: 0;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-color: rgba(251, 191, 36, 0.5);
+    background: linear-gradient(165deg, rgba(14, 30, 62, 0.94), rgba(7, 17, 36, 0.96));
+    box-shadow:
+      0 18px 46px rgba(2, 6, 23, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 0 34px rgba(251, 191, 36, 0.14);
+  }
+  .final-list .kq-row {
+    padding: 12px 20px;
+    min-height: 92px;
+    gap: 16px;
+  }
+  .final-list .kq-rank { width: 94px; }
+  .final-list .kq-rank-cap { font-size: 16px; }
+  .final-list .kq-rank-num { font-size: 48px; }
+  .final-list .kq-av { width: 68px; height: 68px; font-size: 30px; }
+  .final-list .kq-name { font-size: 46px; }
+  .final-list .kq-count { font-size: 40px; }
+  .final-list .kq-count strong { font-size: 52px; }
+  .final-list.dense { gap: 8px; }
+  .final-list.dense .kq-row { padding: 7px 16px; min-height: 68px; gap: 14px; border-radius: 14px; }
+  .final-list.dense .kq-rank { width: 82px; }
+  .final-list.dense .kq-rank-cap { font-size: 13px; }
+  .final-list.dense .kq-rank-num { font-size: 42px; }
+  .final-list.dense .kq-av { width: 54px; height: 54px; font-size: 22px; }
+  .final-list.dense .kq-name { font-size: 40px; }
+  .final-list.dense .kq-count { font-size: 40px; gap: 6px; }
+  .final-list.dense .kq-count strong { font-size: 46px; }
+  .final-foot {
+    flex: none;
+    text-align: center;
+    font-size: 25px;
+    line-height: 1.3;
+    font-weight: 800;
+    color: #fde68a;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  }
+  .final-foot:empty { display: none; }
 
   /* ===== FROSTED MC SUBTITLE STRIP (JUST ABOVE BOTTOM 18% TIKTOK CHAT CLEAR ZONE) ===== */
   .mc-strip {
@@ -1559,6 +1917,64 @@
     justify-content: flex-start;
     padding-top: 1268px;
   }
+  /* Leaderboard / final award tables scale up on tall clean-stage screens. */
+  body.stage-tall .lb-layout { gap: 18px; }
+  body.stage-tall .lb-title { font-size: 50px; }
+  body.stage-tall .lb-panel { padding: 16px 18px 14px; gap: 10px; }
+  body.stage-tall .lb-panel-head { font-size: 26px; padding-bottom: 8px; }
+  body.stage-tall .lb-row { padding: 9px 12px; gap: 10px; }
+  body.stage-tall .lb-rank { width: 32px; font-size: 28px; }
+  body.stage-tall .lb-av { width: 52px; height: 52px; font-size: 22px; }
+  body.stage-tall .lb-name { font-size: 30px; }
+  body.stage-tall .lb-score { font-size: 29px; }
+  body.stage-tall .most-panel { padding: 18px 22px 20px; gap: 14px; }
+  body.stage-tall .most-head { padding-bottom: 12px; }
+  body.stage-tall .most-head-text { font-size: 44px; }
+  body.stage-tall .most-head-sub { font-size: 26px; padding: 7px 18px; }
+  body.stage-tall .most-list { gap: 12px; }
+  body.stage-tall .most-list .kq-row { padding: 12px 18px; min-height: 92px; gap: 16px; }
+  body.stage-tall .most-list .kq-rank { width: 92px; }
+  body.stage-tall .most-list .kq-rank-cap { font-size: 16px; }
+  body.stage-tall .most-list .kq-rank-num { font-size: 48px; }
+  body.stage-tall .most-list .kq-av { width: 70px; height: 70px; font-size: 30px; }
+  body.stage-tall .most-list .kq-name { font-size: 46px; }
+  body.stage-tall .most-list .kq-count { font-size: 40px; }
+  body.stage-tall .most-list .kq-count strong { font-size: 52px; }
+  body.stage-tall .most-list.dense { gap: 8px; }
+  body.stage-tall .most-list.dense .kq-row { padding: 8px 16px; min-height: 76px; gap: 14px; }
+  body.stage-tall .most-list.dense .kq-rank { width: 82px; }
+  body.stage-tall .most-list.dense .kq-rank-cap { font-size: 13px; }
+  body.stage-tall .most-list.dense .kq-rank-num { font-size: 42px; }
+  body.stage-tall .most-list.dense .kq-av { width: 58px; height: 58px; font-size: 24px; }
+  body.stage-tall .most-list.dense .kq-name { font-size: 42px; }
+  body.stage-tall .most-list.dense .kq-count { font-size: 40px; }
+  body.stage-tall .most-list.dense .kq-count strong { font-size: 48px; }
+  body.stage-tall .final-layout { gap: 18px; }
+  body.stage-tall .final-head { gap: 10px; }
+  body.stage-tall .final-kicker { font-size: 34px; padding: 10px 40px; }
+  body.stage-tall .final-title { font-size: 62px; }
+  body.stage-tall .final-seal { font-size: 28px; padding: 8px 28px; }
+  body.stage-tall .final-meta { font-size: 26px; padding: 8px 24px; }
+  body.stage-tall .final-panel { padding: 16px 20px; }
+  body.stage-tall .final-list { gap: 12px; }
+  body.stage-tall .final-list .kq-row { padding: 14px 24px; min-height: 102px; gap: 18px; }
+  body.stage-tall .final-list .kq-rank { width: 104px; }
+  body.stage-tall .final-list .kq-rank-cap { font-size: 18px; }
+  body.stage-tall .final-list .kq-rank-num { font-size: 54px; }
+  body.stage-tall .final-list .kq-av { width: 78px; height: 78px; font-size: 34px; }
+  body.stage-tall .final-list .kq-name { font-size: 50px; }
+  body.stage-tall .final-list .kq-count { font-size: 42px; }
+  body.stage-tall .final-list .kq-count strong { font-size: 56px; }
+  body.stage-tall .final-list.dense { gap: 10px; }
+  body.stage-tall .final-list.dense .kq-row { padding: 9px 18px; min-height: 78px; gap: 14px; }
+  body.stage-tall .final-list.dense .kq-rank { width: 90px; }
+  body.stage-tall .final-list.dense .kq-rank-cap { font-size: 14px; }
+  body.stage-tall .final-list.dense .kq-rank-num { font-size: 44px; }
+  body.stage-tall .final-list.dense .kq-av { width: 60px; height: 60px; font-size: 26px; }
+  body.stage-tall .final-list.dense .kq-name { font-size: 42px; }
+  body.stage-tall .final-list.dense .kq-count { font-size: 40px; gap: 6px; }
+  body.stage-tall .final-list.dense .kq-count strong { font-size: 48px; }
+  body.stage-tall .final-foot { font-size: 28px; }
   body.stage-tall .mc-strip { min-height: 92px; }
 
   /* Tap-to-unlock sound pill (only appears if autoplay blocked) */
@@ -1749,9 +2165,21 @@
       <section class="phase-view" id="view-leaderboard">
         <div class="lb-layout">
           <div class="lb-title">🏆 BẢNG XẾP HẠNG TRỰC TIẾP</div>
+
+          <div class="glass-card lb-panel most-panel">
+            <div class="most-head">
+              <div class="most-head-title">
+                <span class="most-head-ico">🎯</span>
+                <span class="most-head-text">TRẢ LỜI ĐÚNG NHIỀU NHẤT</span>
+              </div>
+              <div class="most-head-sub" id="mostTotal">Top 5</div>
+            </div>
+            <div class="most-list" id="mostCorrectList"></div>
+          </div>
+
           <div class="lb-grid">
             <div class="glass-card lb-panel">
-              <div class="lb-panel-head"><span>⚡ TRẬN NÀY</span><span id="lbRoundSub">Top 8</span></div>
+              <div class="lb-panel-head"><span>⚡ TRẬN NÀY</span><span id="lbRoundSub">Top 3</span></div>
               <div id="lbRoundList"></div>
             </div>
             <div class="glass-card lb-panel weekly">
@@ -1759,7 +2187,7 @@
               <div id="lbWeeklyList"></div>
             </div>
           </div>
-          <div style="display:flex;justify-content:center;">
+          <div class="lb-count-row">
             <div class="countdown-pill" id="lbCountdown">Chặng tiếp theo sau 7s…</div>
           </div>
         </div>
@@ -1772,6 +2200,24 @@
           <div class="glass-card podium-stage" id="podiumStage"></div>
           <div class="glass-card honor-roll" id="honorRoll"></div>
           <div class="countdown-pill" id="podiumCountdown">Trận mới bắt đầu sau 12s…</div>
+        </div>
+      </section>
+
+      <!-- 7. FINAL AWARD RESULTS — shown while q.rewardSession.finalized is true -->
+      <section class="phase-view" id="view-final">
+        <div class="final-layout">
+          <div class="final-head">
+            <div class="final-kicker">BẢNG KẾT QUẢ CUỐI BUỔI</div>
+            <div class="final-title">TRẢ LỜI ĐÚNG NHIỀU NHẤT</div>
+            <div class="final-subrow">
+              <span class="final-seal">CHỐT TRAO QUÀ</span>
+              <span class="final-meta" id="finalMeta">TRẬN #1</span>
+            </div>
+          </div>
+          <div class="glass-card final-panel">
+            <div class="final-list" id="finalList"></div>
+          </div>
+          <div class="final-foot" id="finalFoot"></div>
         </div>
       </section>
     </main>
