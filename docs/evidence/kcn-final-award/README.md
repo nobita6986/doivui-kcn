@@ -1,6 +1,7 @@
 # Cổng KCN — Chốt trao quà Top 5 theo phiên LIVE & xem lại danh sách đầy đủ
 
 - **Nhánh:** `feat/kcn-final-award` (worktree `D:\HRP-app\doivui-kcn-award`).
+- **PR giao diện:** #21 (base `main`, xếp sau #19 bố cục và #20 backend T1B; thứ tự merge #19 → #20 → #21).
 - **Nền:** `main` `dee039e` + bố cục PR #19 `989f829e9f8855093d8f0f8b4b86842cbe8d575a` + backend trao quà T1B PR #20 `7af61904309287b61b56b484f625b04764eaaee0` (merge `5ab63b6`).
 - **Commit code:** `f5394793c9e0984d2fa2fa907221681ecf69ae9d`.
 - **Phạm vi code mới của T1A:**
