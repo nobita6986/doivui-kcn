@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Optional Camera MC slot in the 1080x1920 stage: left,top,width,height.
-     Mobile PiP centres itself in this box only when this marker is present. -->
-<meta name="cam-slot" content="736,28,300,340">
+     Toạ độ lấy đúng ô Camera MC trong ảnh T0 (887x1774) nhân hệ số 1080/887. -->
+<meta name="cam-slot" content="745,30,312,332">
 <title>Đố vui KCN — HR Partner LIVE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,9 +71,10 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    min-height: 100%;
     object-fit: cover;
-    object-position: center;
-    opacity: 0.92;
+    object-position: center bottom;
+    opacity: 0.96;
     transform: scale(1.03);
     z-index: 1;
   }
@@ -83,12 +84,12 @@
     z-index: 2;
     background:
       linear-gradient(180deg,
-        rgba(4, 10, 20, 0.70) 0%,
-        rgba(4, 10, 20, 0.28) 12%,
+        rgba(4, 10, 20, 0.68) 0%,
+        rgba(4, 10, 20, 0.26) 12%,
         rgba(4, 10, 20, 0.04) 30%,
-        rgba(4, 10, 20, 0.08) 62%,
-        rgba(4, 10, 20, 0.52) 84%,
-        rgba(3, 8, 18, 0.88) 100%);
+        rgba(4, 10, 20, 0.06) 60%,
+        rgba(4, 10, 20, 0.28) 82%,
+        rgba(4, 10, 20, 0.52) 100%);
     pointer-events: none;
   }
 
@@ -137,6 +138,10 @@
   }
   @keyframes cardRevealUp {
     0%   { opacity: 0; transform: translateY(28px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes softRise {
+    0%   { opacity: 0; transform: translateY(14px); }
     100% { opacity: 1; transform: translateY(0); }
   }
   @keyframes letterPop {
@@ -235,40 +240,50 @@
     pointer-events: none;
   }
 
-  /* ===== TOP BAR & RECRUITMENT TICKER ===== */
-  .topbar {
-    /* Dừng ở x=700 để chừa ô Camera MC góc trên phải (736..1036) */
+  /* ===== KHUNG THIẾT KẾ T0 887×1774 =====
+     Toàn bộ giao diện dùng đúng hệ toạ độ ảnh mẫu T0 (887×1774). JS co giãn
+     đồng đều cả khung theo một tỷ lệ duy nhất; phần màn hình dư (Galaxy A56
+     19.5:9) để nền sân khấu phủ kín. */
+  .t0-frame {
     position: absolute;
-    top: 22px;
-    left: 34px;
-    right: 380px;
-    padding: 14px 20px 16px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 10px;
-    background: linear-gradient(180deg, rgba(8, 18, 34, 0.66), rgba(5, 12, 24, 0.48));
-    box-shadow: 0 12px 28px rgba(2, 6, 23, 0.36);
-    border-radius: 24px;
-    border-color: rgba(56, 189, 248, 0.48);
+    left: 0;
+    top: 0;
+    width: 887px;
+    height: 1774px;
+    transform-origin: 0 0;
+    z-index: 5;
   }
-  .brand-wrap {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-width: 0;
+  .t0-frame .hud { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+
+  /* ===== TOP BAR — TOẠ ĐỘ THEO ẢNH T0 ===== */
+  .topbar {
+    position: absolute;
+    left: 17px;
+    top: 22px;
+    width: 579px;
+    height: 241px;
+    padding: 0;
+    display: block;
+    background: linear-gradient(180deg, rgba(6, 20, 38, 0.87), rgba(4, 13, 27, 0.84));
+    border: 2.5px solid rgba(56, 189, 248, 0.88);
+    border-radius: 34px;
+    box-shadow:
+      0 0 0 1px rgba(56, 189, 248, 0.22),
+      0 14px 34px rgba(2, 6, 23, 0.56),
+      inset 0 0 36px rgba(56, 189, 248, 0.10);
   }
   .logo-badge {
-    width: 64px;
-    height: 64px;
-    border-radius: 16px;
+    position: absolute;
+    left: 15.5px;
+    top: 30.5px;
+    width: 131px;
+    height: 113px;
+    padding: 8px;
+    border-radius: 24px;
     background: #ffffff;
-    padding: 5px;
-    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.28);
+    box-shadow: 0 8px 22px rgba(56, 189, 248, 0.28);
     display: grid;
     place-items: center;
-    flex: none;
   }
   .logo-badge img {
     width: 100%;
@@ -276,16 +291,24 @@
     object-fit: contain;
     display: block;
   }
-  .brand-text { min-width: 0; }
-  /* Tiêu đề 2 dòng chữ nổi vàng theo ảnh mẫu */
+  .brand-divider {
+    position: absolute;
+    left: 147.5px;
+    top: 30.5px;
+    width: 1.5px;
+    height: 113px;
+    background: rgba(226, 232, 240, 0.55);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
+  }
   .brand-title {
-    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    position: absolute;
+    left: 167px;
+    top: 11px;
+    font-family: 'Be Vietnam Pro', 'Chakra Petch', sans-serif;
     font-weight: 900;
-    font-size: 44px;
-    line-height: 0.92;
-    letter-spacing: 1.6px;
-    display: flex;
-    flex-direction: column;
+    font-size: 63px;
+    line-height: 1;
+    letter-spacing: 0.6px;
     transform: rotate(-3deg);
     transform-origin: 0 50%;
     background: linear-gradient(180deg, #fff6cf 0%, #ffd77a 26%, #f0a92e 52%, #c2410c 78%, #7c2d12 100%);
@@ -295,85 +318,115 @@
     filter: drop-shadow(0 3px 0 #7c2d12) drop-shadow(0 5px 0 #4a1c07) drop-shadow(0 9px 16px rgba(0, 0, 0, 0.55));
     white-space: nowrap;
   }
-  .brand-sub {
-    margin-top: 4px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 16px;
-    font-weight: 700;
-    color: #fde68a;
-  }
-  .live-dot {
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: #34d399;
-    box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
-    animation: gentlePulse 2.4s ease-in-out infinite;
-    will-change: transform, opacity;
-    flex: none;
-  }
-
-  .top-stats {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex: none;
-  }
+  .brand-sub { display: none; }
   .pill {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 9px 15px;
+    padding: 8px 12px;
     border-radius: 999px;
     background: rgba(15, 23, 42, 0.72);
     border: 1.5px solid rgba(148, 163, 184, 0.35);
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 800;
     color: #e2e8f0;
     white-space: nowrap;
   }
-  .pill.match {
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(99, 102, 241, 0.24));
-    border-color: rgba(56, 189, 248, 0.55);
-    color: #e0f2fe;
-    font-size: 18px;
+  .topbar .pill.match {
+    position: absolute;
+    left: 161.5px;
+    top: 90.5px;
+    width: 408px;
+    height: 53px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(9, 27, 50, 0.96), rgba(5, 16, 32, 0.96));
+    border: 2.5px solid rgba(56, 189, 248, 0.88);
+    color: #f8fafc;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 0;
+    box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.12), 0 0 14px rgba(56, 189, 248, 0.16);
+    overflow: hidden;
   }
-  .pill.mute-btn {
+  .topbar .pill.viewer {
+    position: absolute;
+    left: 54.5px;
+    top: 159.5px;
+    width: 211px;
+    height: 59px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    border-radius: 999px;
+    background: rgba(6, 18, 36, 0.88);
+    border: 2.5px solid rgba(56, 189, 248, 0.85);
+    color: #ffffff;
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.10);
+  }
+  .viewer-eye { width: 46px; height: 32px; flex: none; color: #ffffff; }
+  .topbar .pill.mute-btn {
+    position: absolute;
+    left: 302.5px;
+    top: 159.5px;
+    width: 226px;
+    height: 59px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    border-radius: 999px;
+    background: rgba(6, 18, 36, 0.88);
+    border: 2.5px solid rgba(56, 189, 248, 0.85);
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 800;
     pointer-events: auto;
     cursor: pointer;
-    padding: 9px 13px;
-    font-size: 20px;
-    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.10);
   }
+  .mute-btn svg { width: 38px; height: 34px; flex: none; color: #ffffff; }
+  .mute-btn .ico-on { display: none; }
+  .mute-btn.muted .ico-off { display: none; }
+  .mute-btn.muted .ico-on { display: inline; }
 
-  /* Ticker bar */
+  /* Ticker bar — ẩn trên màn Câu hỏi để giữ đúng bố cục T0 */
   .ticker-bar {
     position: absolute;
-    top: 230px;
-    left: 34px;
-    right: 380px;
-    height: 44px;
+    top: 268px;
+    left: 44px;
+    right: 44px;
+    height: 34px;
     border-radius: 999px;
     background: rgba(7, 17, 36, 0.9);
     border: 1.5px solid rgba(251, 191, 36, 0.38);
     display: flex;
     align-items: center;
     overflow: hidden;
+    z-index: 6;
   }
+  body.view-question .ticker-bar { display: none; }
   .ticker-tag {
     flex: none;
     height: 100%;
-    padding: 0 18px;
+    padding: 0 12px;
     background: linear-gradient(90deg, #f59e0b, #fbbf24);
     color: #0f172a;
     font-weight: 900;
-    font-size: 16px;
+    font-size: 14px;
     display: flex;
     align-items: center;
-    gap: 6px;
-    letter-spacing: 0.4px;
+    gap: 5px;
+    letter-spacing: 0.3px;
     white-space: nowrap;
     z-index: 2;
   }
@@ -386,9 +439,9 @@
   .ticker-track {
     display: inline-flex;
     align-items: center;
-    gap: 42px;
-    padding-left: 24px;
-    font-size: 17px;
+    gap: 26px;
+    padding-left: 16px;
+    font-size: 14px;
     font-weight: 700;
     color: #fef3c7;
     animation: tickerScroll 28s linear infinite;
@@ -398,16 +451,16 @@
   /* Golden VIP Sponsor / X2 Banner */
   .vip-banner {
     position: absolute;
-    top: 264px;
-    left: 54px;
-    right: 380px;
-    padding: 11px 22px;
-    border-radius: 18px;
+    top: 270px;
+    left: 44px;
+    right: 44px;
+    padding: 8px 14px;
+    border-radius: 16px;
     background: linear-gradient(90deg, rgba(180, 83, 9, 0.9), rgba(245, 158, 11, 0.92), rgba(180, 83, 9, 0.9));
     border: 2px solid #fef08a;
     box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35);
     color: #fffbeb;
-    font-size: 22px;
+    font-size: 17px;
     font-weight: 900;
     text-align: center;
     letter-spacing: 0.3px;
@@ -421,19 +474,15 @@
     transform: translateY(0) scale(1);
   }
 
-  /* ===== MAIN PHASE STAGE (SAFE: Y = 200..1452, keeps bottom 18% completely clear!) ===== */
+  /* ===== MAIN PHASE STAGE — TRONG KHUNG T0 887×1774 ===== */
   .phase-area {
     position: absolute;
-    top: 264px;
-    left: 34px;
-    right: 34px;
-    bottom: 472px; /* 1920 - 472 = 1448px bottom edge -> above MC subtitle & bottom 18% TikTok chat */
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: stretch;
+    inset: 0;
+    display: block;
   }
   .phase-view {
+    position: absolute;
+    inset: 0;
     display: none;
     flex-direction: column;
     width: 100%;
@@ -444,6 +493,12 @@
   .phase-view.active {
     display: flex;
     animation: cardRevealUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* Ranking tables can fill the phase area; a shorter rise keeps them clear of
+     the MC strip even during the entrance frame. */
+  #view-leaderboard.active,
+  #view-final.active {
+    animation: softRise 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   /* ===== KCN STEEL GATE + BIG TOPIC WHEEL (intermission & spinning) ===== */
@@ -457,7 +512,7 @@
   .gate-badge {
     position: absolute;
     left: 50%;
-    top: 212px;
+    top: 286px;
     transform: translateX(-50%);
     padding: 4px;
     background: linear-gradient(180deg, #fde68a 0%, #f5b942 40%, #b45309 100%);
@@ -481,7 +536,7 @@
   .kcn-gate .wheel-shell {
     position: absolute;
     left: 50%;
-    top: 344px;
+    top: 380px;
     width: 700px;
     height: 700px;
     margin-left: -350px;
@@ -529,7 +584,7 @@
   #view-intermission,
   #view-spinning {
     justify-content: flex-end;
-    position: relative;
+    padding-bottom: 280px;
     z-index: 3;
   }
   .inter-info {
@@ -685,224 +740,263 @@
     animation: popInBounce 0.4s ease both;
   }
 
-  /* ===== PHASE 3 & 4: QUESTION + REVEAL ===== */
+  /* ===== PHASE 3 & 4: QUESTION + REVEAL — ĐÚNG TOẠ ĐỘ ẢNH T0 (887×1774) ===== */
   .q-layout {
-    width: 720px;
-    max-width: 100%;
-    height: 100%;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    gap: 18px;
-    padding-top: 8px;
+    position: absolute;
+    inset: 0;
+    display: block;
   }
-  .q-header {
-    /* Dồn cụm chủ đề + đồng hồ về bên trái để chừa ô Camera MC góc trên phải */
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    align-self: flex-start;
-    gap: 18px;
-  }
-  .q-topic-group {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-    flex-wrap: wrap;
-  }
-  .q-topic-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 22px;
-    border-radius: 999px;
-    background: rgba(14, 30, 62, 0.88);
-    border: 2.5px solid var(--cyan);
-    font-size: 24px;
-    font-weight: 900;
-    color: #f8fafc;
-    box-shadow: 0 6px 20px rgba(2, 6, 23, 0.45);
-  }
-  .x2-badge {
-    display: none;
-    align-items: center;
-    gap: 7px;
-    padding: 10px 18px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #f59e0b, #ea580c);
-    border: 2px solid #fef08a;
-    font-size: 20px;
-    font-weight: 900;
-    color: #fff;
-    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.42);
-    animation: gentlePulse 2s ease-in-out infinite;
-    will-change: transform, opacity;
-  }
-  .x2-badge.show { display: inline-flex; }
+  .q-header { position: absolute; inset: 0; display: block; }
 
-  /* Circular countdown timer */
+  /* Đồng hồ tròn: tâm (142, 352), đường kính ngoài ~152 */
   .timer-ring {
-    position: relative;
-    width: 112px;
-    height: 112px;
-    flex: none;
+    position: absolute;
+    left: 66px;
+    top: 276px;
+    width: 152px;
+    height: 152px;
     display: grid;
     place-items: center;
   }
   .timer-ring svg {
     position: absolute;
     inset: 0;
-    width: 112px;
-    height: 112px;
+    width: 152px;
+    height: 152px;
     transform: rotate(-90deg);
   }
   .timer-ring circle.bg {
-    fill: rgba(6, 24, 24, 0.9);
-    stroke: rgba(249, 115, 22, 0.22);
+    fill: rgba(5, 24, 22, 0.95);
+    stroke: rgba(249, 115, 22, 0.35);
     stroke-width: 9;
   }
   .timer-ring circle.fg {
     fill: none;
-    stroke: #f97316;
-    stroke-width: 9;
+    stroke: #fbbf24;
+    stroke-width: 10;
     stroke-linecap: round;
-    filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.55));
+    filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.65));
     transition: stroke 0.4s ease;
   }
   .timer-num {
     position: relative;
-    font-family: 'Chakra Petch', sans-serif;
-    font-size: 42px;
-    font-weight: 700;
-    color: #ffe4b8;
-    text-shadow: 0 0 16px rgba(249, 115, 22, 0.5);
+    font-family: 'Be Vietnam Pro', 'Chakra Petch', sans-serif;
+    font-size: 78px;
+    font-weight: 800;
+    line-height: 1;
+    color: #fff4d6;
+    text-shadow: 0 0 18px rgba(249, 115, 22, 0.45), 0 3px 0 rgba(124, 45, 18, 0.45);
   }
 
-  /* Question card — steel-framed panel from the Cổng KCN scene */
+  /* Badge chủ đề: hộp 244..667 × 313..381 */
+  .q-topic-group {
+    position: absolute;
+    left: 244px;
+    top: 313px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    max-width: 610px;
+  }
+  .q-topic-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 50px;
+    height: 68px;
+    padding: 0 30px 0 28px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(10, 30, 54, 0.94), rgba(4, 16, 32, 0.94));
+    border: 2.5px solid rgba(56, 189, 248, 0.9);
+    font-size: 38px;
+    line-height: 1.1;
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+    box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.12), 0 0 16px rgba(56, 189, 248, 0.2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .x2-badge {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    height: 54px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border: 2px solid #fef08a;
+    font-size: 25px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.42);
+    white-space: nowrap;
+    animation: gentlePulse 2s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+  .x2-badge.show { display: inline-flex; }
+
+  /* Ô câu hỏi: 33..856 × 440..681 */
   .q-card {
-    padding: 34px 46px;
-    border: 5px solid transparent;
-    border-radius: 0;
-    min-height: 212px;
+    position: absolute;
+    left: 33px;
+    top: 440px;
+    width: 823px;
+    height: 241px;
+    min-height: 0;
+    padding: 12px 38px;
+    border: 2.5px solid transparent;
+    border-radius: 24px;
+    clip-path: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, rgba(8, 40, 37, 0.93), rgba(4, 22, 25, 0.97)) padding-box,
+      linear-gradient(135deg, #fde68a 0%, #fbbf24 30%, #f59e0b 60%, #d97706 100%) border-box;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 0 50px rgba(16, 185, 129, 0.08);
+  }
+  .q-text {
+    width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+    font-size: 43px;
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(2, 6, 23, 0.45);
+  }
+
+  /* Hai thanh mục tiêu: 44..432 & 455..844 × 697..766 */
+  .dual-bars {
+    position: absolute;
+    left: 44px;
+    top: 697px;
+    width: 800px;
+    height: 69px;
+    display: grid;
+    grid-template-columns: 388px 389px;
+    gap: 23px;
+    flex: none;
+  }
+  .goal-bar {
+    position: relative;
+    overflow: hidden;
+    padding: 0 26px;
+    border-radius: 20px;
+    background: rgba(6, 18, 36, 0.88);
+    border: 2.5px solid rgba(56, 189, 248, 0.85);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 10px;
-    clip-path: polygon(36px 0, calc(100% - 36px) 0, 100% 36px, 100% calc(100% - 36px), calc(100% - 36px) 100%, 36px 100%, 0 calc(100% - 36px), 0 36px);
-    background:
-      linear-gradient(180deg, rgba(8, 36, 34, 0.96), rgba(4, 19, 26, 0.98)) padding-box,
-      linear-gradient(135deg, #fde68a 0%, #f59e0b 18%, #c2410c 44%, #7c2d12 62%, #f97316 82%, #fde68a 100%) border-box;
-    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55), inset 0 0 70px rgba(16, 185, 129, 0.12);
-  }
-  .q-text {
-    font-size: 44px;
-    font-weight: 800;
-    line-height: 1.3;
-    text-align: center;
-    color: #ffffff;
-    text-shadow: 0 2px 12px rgba(2, 6, 23, 0.5);
-  }
-  .q-text.compact { font-size: 36px; line-height: 1.3; }
-  .q-text.long { font-size: 31px; line-height: 1.28; }
-
-  /* Dual Community Progress Bars */
-  .dual-bars {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-  .goal-bar {
-    padding: 11px 16px;
-    border-radius: 18px;
-    background: rgba(8, 19, 40, 0.8);
-    border: 1.5px solid rgba(148, 163, 184, 0.32);
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
+    gap: 0;
+    box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.08);
   }
   .goal-bar.unlocked {
-    border-color: #34d399;
-    box-shadow: 0 0 18px rgba(52, 211, 153, 0.25);
-  }
-  .goal-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 19px;
-    font-weight: 800;
-    color: #e2e8f0;
-  }
-  .goal-bar.unlocked .goal-top { color: #6ee7b7; }
-  .goal-track {
-    height: 12px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.1);
-    overflow: hidden;
+    border-color: #fbbf24;
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.3), inset 0 0 20px rgba(251, 191, 36, 0.1);
   }
   .goal-fill {
-    height: 100%;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    border-radius: 999px;
+    height: 100%;
+    border-radius: 18px;
+    opacity: 0.28;
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
+    pointer-events: none;
   }
-  .goal-fill.likes { background: linear-gradient(90deg, #fb7185, #fbbf24); }
-  .goal-fill.shares { background: linear-gradient(90deg, #38bdf8, #34d399); }
+  .goal-fill.likes { background: linear-gradient(90deg, rgba(251, 113, 133, 0.85), rgba(251, 191, 36, 0.85)); }
+  .goal-fill.shares { background: linear-gradient(90deg, rgba(56, 189, 248, 0.85), rgba(52, 211, 153, 0.85)); }
+  .goal-top {
+    position: relative;
+    top: -3px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 36px;
+    line-height: 1;
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+  .goal-emoji { font-size: 34px; line-height: 1; flex: none; }
+  .goal-progress { display: none; }
+  .goal-track { display: none; }
 
-  /* Hint card */
+  /* Gợi ý: hiện tạm thời dạng toast, không làm xô lệch bố cục cố định */
   .hint-box {
     display: none;
-    padding: 13px 22px;
-    border-radius: 18px;
-    background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(14, 165, 233, 0.22));
-    border: 2px solid rgba(52, 211, 153, 0.6);
-    font-size: 22px;
+    position: absolute;
+    left: 44px;
+    top: 770px;
+    width: 800px;
+    z-index: 22;
+    padding: 10px 20px;
+    border-radius: 16px;
+    background: linear-gradient(90deg, rgba(6, 78, 59, 0.96), rgba(12, 74, 110, 0.96));
+    border: 1.5px solid rgba(52, 211, 153, 0.7);
+    font-size: 24px;
+    line-height: 1.25;
     font-weight: 700;
     color: #d1fae5;
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.6);
     animation: popInBounce 0.38s ease both;
   }
   .hint-box.show { display: block; }
 
-  /* Options list — 2×2 steel grid for short answers, one column for long answers */
+  /* 4 đáp án 2×2: 36..438 / 451..853 × 789..887 / 901..997 */
   .options-list {
+    position: absolute;
+    left: 36px;
+    top: 789px;
+    width: 817px;
+    height: 208px;
+    flex: none;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 18px;
+    grid-template-columns: 402px 402px;
+    grid-template-rows: 98px 96px;
+    column-gap: 13px;
+    row-gap: 14px;
+    align-content: stretch;
   }
   .options-list.long-answers {
-    grid-template-columns: 1fr;
+    grid-template-columns: 402px 402px;
   }
   .opt-card {
     position: relative;
     overflow: hidden;
-    min-height: 146px;
+    min-height: 0;
     padding: 0;
-    border-radius: 0;
-    background: linear-gradient(155deg, rgba(9, 42, 39, 0.96), rgba(5, 23, 28, 0.98));
-    border: 3px solid #a34a0c;
-    clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%, 0 20px);
+    border-radius: 16px;
+    background: linear-gradient(155deg, rgba(8, 42, 36, 0.93), rgba(4, 24, 26, 0.97));
+    border: 2.5px solid #f5a623;
+    clip-path: none;
     display: flex;
     align-items: stretch;
     gap: 0;
-    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.38);
-    transition: opacity 0.45s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    box-shadow: 0 8px 20px rgba(2, 6, 23, 0.35), inset 0 0 20px rgba(16, 185, 129, 0.06);
+    transition: opacity 0.45s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
   }
-  .opt-card[data-idx="0"] { --opt-c: #f97316; }
-  .opt-card[data-idx="1"] { --opt-c: #f97316; }
-  .opt-card[data-idx="2"] { --opt-c: #f97316; }
-  .opt-card[data-idx="3"] { --opt-c: #f97316; }
-
+  .opt-card[data-idx="0"],
+  .opt-card[data-idx="1"],
+  .opt-card[data-idx="2"],
+  .opt-card[data-idx="3"] { --opt-c: #fbbf24; }
   .opt-fill {
     position: absolute;
     left: 0;
     top: 0;
     bottom: 0;
     width: 100%;
-    background: linear-gradient(90deg, rgba(249, 115, 22, 0.16), rgba(249, 115, 22, 0.02));
+    background: linear-gradient(90deg, rgba(249, 115, 22, 0.18), rgba(249, 115, 22, 0.02));
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -910,23 +1004,23 @@
     pointer-events: none;
     z-index: 0;
   }
-
   .opt-letter {
     position: relative;
     z-index: 1;
-    width: 106px;
+    width: 118px;
     height: auto;
     border-radius: 0;
-    background: linear-gradient(180deg, rgba(249, 115, 22, 0.16), rgba(249, 115, 22, 0.03));
-    border-right: 2px solid rgba(249, 115, 22, 0.5);
-    color: #fb923c;
-    font-family: 'Chakra Petch', sans-serif;
-    font-size: 60px;
+    background: transparent;
+    border-right: 1.5px solid rgba(251, 191, 36, 0.65);
+    color: #fbbf24;
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 62px;
     font-weight: 700;
+    line-height: 1;
     display: grid;
     place-items: center;
     flex: none;
-    text-shadow: 0 0 22px rgba(249, 115, 22, 0.55), 0 3px 0 #7c2d12;
+    text-shadow: 0 0 16px rgba(251, 191, 36, 0.35), 0 2px 0 rgba(124, 45, 18, 0.55);
     box-shadow: none;
   }
   .opt-body {
@@ -938,59 +1032,23 @@
     flex-direction: column;
     justify-content: center;
     gap: 0;
-    padding: 16px 20px;
+    padding: 8px 14px 8px 31px;
   }
   .opt-label {
-    font-size: 29px;
+    font-size: 37px;
     font-weight: 800;
-    line-height: 1.2;
-    color: #fff7e8;
+    line-height: 1.15;
+    color: #ffffff;
+    max-height: 100%;
+    overflow: hidden;
+    overflow-wrap: anywhere;
   }
-  .opt-voters {
-    display: flex;
-    align-items: center;
-    min-height: 28px;
-  }
-  .voter-av {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    border: 2px solid #0b1830;
-    margin-left: -7px;
-    object-fit: cover;
-    background: #1e293b;
-    display: grid;
-    place-items: center;
-    font-size: 13px;
-    font-weight: 800;
-    color: #fff;
-  }
-  .voter-av:first-child { margin-left: 0; }
-  .opt-right {
-    position: relative;
-    z-index: 1;
-    display: none;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-    flex: none;
-    min-width: 82px;
-  }
-  .opt-pct {
-    font-family: 'Chakra Petch', sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-    color: #e2e8f0;
-  }
-  .opt-cnt {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--dim);
-  }
-
-  .options-list.long-answers .opt-card { min-height: 108px; }
-  .options-list.long-answers .opt-letter { width: 90px; font-size: 46px; }
-  .options-list.long-answers .opt-label { font-size: 26px; }
+  .opt-voters { display: none; }
+  .opt-right { display: none; }
+  .options-list.long-answers .opt-card { min-height: 0; }
+  .options-list.long-answers .opt-letter { width: 118px; font-size: 62px; }
+  .options-list.long-answers .opt-label { font-size: 37px; line-height: 1.15; }
+  .options-list.long-answers .opt-body { padding: 8px 14px 8px 31px; }
 
   /* 50/50 eliminated */
   .opt-card.eliminated {
@@ -1005,7 +1063,7 @@
     border-color: #34d399;
     background: linear-gradient(155deg, rgba(6, 78, 59, 0.92), rgba(5, 46, 38, 0.95));
     box-shadow: 0 0 34px rgba(52, 211, 153, 0.45), inset 0 0 18px rgba(110, 231, 183, 0.22);
-    transform: scale(1.018);
+    transform: scale(1.015);
   }
   .opt-card.correct .opt-letter {
     background: #34d399;
@@ -1016,238 +1074,436 @@
     transform: scale(0.985);
   }
 
+  /* Dải MC dưới đáp án: 44..844 × 1017..1086 */
   .q-foot {
+    position: absolute;
+    left: 44px;
+    top: 1017px;
+    width: 800px;
+    height: 69px;
+    padding: 0 0 0 18px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0 8px;
-    font-size: 21px;
+    justify-content: flex-start;
+    gap: 0;
+    border-radius: 20px;
+    border: 2.5px solid rgba(56, 189, 248, 0.85);
+    background: linear-gradient(180deg, rgba(7, 20, 38, 0.92), rgba(4, 14, 28, 0.95));
+    box-shadow: 0 10px 24px rgba(2, 6, 23, 0.45), inset 0 0 22px rgba(56, 189, 248, 0.08);
+    font-size: 32px;
+    line-height: 1.1;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .q-foot .mc-badge {
+    flex: none;
+    width: 124px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #1e9bf0, #1877d2);
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(14, 116, 233, 0.35);
+  }
+  .q-foot .mc-badge .mc-eq { height: 16px; gap: 2px; }
+  .q-foot .mc-badge .mc-eq i { width: 3px; height: 5px; background: #ffffff; opacity: 0.9; }
+  .q-foot .cta {
+    margin-left: 28px;
+    flex: 1;
+    color: #ffffff;
+    font-size: 35px;
+    font-weight: 800;
+    white-space: nowrap;
+    text-align: left;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+  .q-foot #responderText { display: none; }
+
+  /* BXH Top 5 trong màn Câu hỏi: 29..858 × 1146..1574 */
+  .q-top5 {
+    position: absolute;
+    left: 29px;
+    top: 1146px;
+    width: 829px;
+    height: 428px;
+    padding: 0;
+    display: block;
+    overflow: hidden;
+    border-radius: 26px;
+    border: 2.5px solid #f5b942;
+    background: linear-gradient(180deg, rgba(5, 32, 30, 0.93), rgba(3, 21, 24, 0.96));
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), inset 0 0 44px rgba(16, 185, 129, 0.06), 0 0 22px rgba(251, 191, 36, 0.16);
+  }
+  .qt-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 13px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 38px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #fff8ea;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+  }
+  .qt-list {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: 71px;
+    height: 266px;
+  }
+  .qt-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 44px;
+    padding: 0 20px 0 37px;
+    box-sizing: border-box;
+  }
+  .qt-row:nth-child(1) {
+    top: 0;
+    height: 57px;
+    padding-left: 37px;
+    gap: 41px;
+    border-radius: 14px;
+    border: 1.5px solid #f5b942;
+    background: linear-gradient(90deg, rgba(150, 102, 12, 0.72), rgba(90, 63, 8, 0.58));
+    box-shadow: inset 0 0 18px rgba(251, 191, 36, 0.12);
+  }
+  .qt-row:nth-child(2) { top: 58px; height: 52px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
+  .qt-row:nth-child(3) { top: 110px; height: 52px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
+  .qt-row:nth-child(4) { top: 162px; height: 52px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
+  .qt-row:nth-child(5) { top: 214px; height: 52px; }
+  .qt-rank {
+    width: 46px;
+    height: 46px;
+    flex: none;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 2px solid rgba(203, 213, 225, 0.72);
+    background: rgba(13, 30, 44, 0.82);
+    color: #e2e8f0;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: inset 0 0 10px rgba(148, 163, 184, 0.12);
+  }
+  .qt-row.top1 .qt-rank {
+    width: 50px;
+    height: 48px;
+    border-color: #f7c948;
+    background: radial-gradient(circle at 50% 40%, rgba(146, 98, 14, 0.9), rgba(60, 42, 6, 0.9));
+    color: #ffd76a;
+    font-size: 31px;
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.45), inset 0 0 12px rgba(251, 191, 36, 0.25);
+  }
+  .qt-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 34px;
+    line-height: 1.1;
+    font-weight: 800;
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .qt-count {
+    flex: none;
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 800;
+    color: #fff4d6;
+    white-space: nowrap;
+  }
+  .qt-count strong {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: #fff4d6;
+    margin-right: 2px;
+  }
+  .qt-empty {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 78px;
+    padding: 0 30px;
+    text-align: center;
+    font-size: 26px;
+    line-height: 1.35;
     font-weight: 700;
     color: #cbd5e1;
   }
-  .q-foot .cta { color: #fde68a; font-weight: 800; }
-
-  /* ===== CỔNG KCN — REVEAL ===== */
-  /* The correct letter takes the centre of the gate, with the answer and the
-     real vote share underneath. The gate scene stays visible behind it. */
-  .q-layout.reveal-focused {
-    justify-content: center;
-    gap: 20px;
+  .qt-gift {
+    position: absolute;
+    left: 30px;
+    right: 0;
+    top: 350px;
+    padding-top: 11px;
+    border-top: 2.5px solid #f5b942;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 27px;
+    line-height: 1.15;
+    font-weight: 800;
+    color: #ffd45e;
+    white-space: nowrap;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
   }
-  .q-layout.reveal-focused > :is(.q-header, .q-card, .dual-bars, .hint-box, .options-list, .q-foot) {
+  .qt-gift-ico { font-size: 32px; line-height: 1; flex: none; }
+  .qt-gift-text { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; letter-spacing: -1px; }
+
+  /* Reveal: giữ nguyên kích thước khung T0 */
+  .q-layout.reveal-focused { display: block; }
+  .q-layout.reveal-focused > :is(.q-card, .dual-bars, .hint-box, .options-list, .q-foot, .q-top5) {
     display: none;
   }
   .reveal-feature:not([hidden]) {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: 280px;
+    bottom: 204px;
     display: grid;
     justify-items: center;
-    gap: 14px;
+    align-content: center;
+    gap: 12px;
     padding: 8px 20px 10px;
     text-align: center;
     background: radial-gradient(ellipse 48% 42% at 50% 40%, rgba(16, 185, 129, 0.18), transparent 72%);
     animation: cardRevealUp 0.42s ease-out both;
   }
   .reveal-kicker {
-    padding: 10px 38px;
+    padding: 8px 30px;
     border: 2px solid #f6b662;
     background: linear-gradient(180deg, #0d3a30, #061f1d);
     color: #ffe6b8;
     font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
-    font-size: 32px;
+    font-size: 26px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
     box-shadow: 0 0 24px rgba(246, 182, 98, 0.22);
   }
   .reveal-letter {
-    width: min(560px, 100%);
-    padding: 0 0 24px;
+    width: min(430px, 100%);
+    padding: 0 0 16px;
     font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
-    font-size: 330px;
+    font-size: 250px;
     font-weight: 700;
     line-height: 0.82;
     color: #6bf5ae;
-    -webkit-text-stroke: 4px #d9ffe9;
+    -webkit-text-stroke: 3px #d9ffe9;
     text-shadow:
       0 3px 0 #0f7a52,
-      0 8px 0 #0b6343,
-      0 14px 0 #084a33,
-      0 22px 0 #063323,
-      0 30px 34px rgba(0, 0, 0, 0.55),
-      0 0 60px rgba(52, 211, 153, 0.55);
-    background: radial-gradient(ellipse 46% 9% at 50% 100%, rgba(255, 214, 130, 0.95), rgba(249, 115, 22, 0.45) 55%, transparent 76%);
-    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+      0 7px 0 #0b6343,
+      0 11px 0 #084a33,
+      0 16px 0 #063323,
+      0 24px 28px rgba(0, 0, 0, 0.55),
+      0 0 50px rgba(52, 211, 153, 0.55);
+    filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45));
     animation: letterPop 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both;
   }
   .reveal-answer {
     max-width: 100%;
     color: #fff7e8;
-    font-size: 58px;
+    font-size: 44px;
     font-weight: 900;
     line-height: 1.15;
     overflow-wrap: anywhere;
     text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
   }
-  .reveal-answer.compact { font-size: 40px; }
+  .reveal-answer.compact { font-size: 34px; line-height: 1.18; }
+  .reveal-answer.long { font-size: 28px; line-height: 1.2; }
   .reveal-share {
-    padding: 10px 30px;
+    padding: 8px 24px;
     border: 2px solid #f59e0b;
     background: linear-gradient(180deg, #2a2118, #181411);
     color: #ffe4ad;
-    font-size: 28px;
+    font-size: 22px;
     font-weight: 800;
     clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%);
     box-shadow: 0 0 22px rgba(245, 158, 11, 0.2);
   }
-
-  /* Reveal Fun Fact + Top 3 Fastest */
   .reveal-extras {
     display: none;
+    position: absolute;
+    left: 44px;
+    right: 44px;
+    bottom: 204px;
     flex-direction: column;
-    gap: 14px;
-    margin-top: 4px;
+    gap: 10px;
+    z-index: 12;
   }
   .reveal-extras.show {
     display: flex;
     animation: cardRevealUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .funfact-card {
-    padding: 16px 24px;
-    border-radius: 20px;
+    padding: 12px 20px;
+    border-radius: 18px;
     background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(245, 158, 11, 0.18));
     border: 2px solid rgba(251, 191, 36, 0.55);
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
-    line-height: 1.38;
+    line-height: 1.35;
     color: #fef3c7;
   }
-  .fastest-card {
-    padding: 16px 22px;
-    border-radius: 22px;
-  }
+  .fastest-card { padding: 12px 18px; border-radius: 20px; }
   .fastest-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
-    font-size: 21px;
+    margin-bottom: 8px;
+    font-size: 19px;
     font-weight: 900;
     color: #7dd3fc;
   }
   .fastest-row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
   }
   .fast-item {
     background: rgba(15, 23, 42, 0.72);
     border: 1.5px solid rgba(148, 163, 184, 0.28);
-    border-radius: 16px;
-    padding: 10px 12px;
+    border-radius: 14px;
+    padding: 8px 10px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     min-width: 0;
   }
   .fast-item.r1 { border-color: #fbbf24; background: rgba(120, 53, 15, 0.34); }
   .fast-item.r2 { border-color: #cbd5e1; }
   .fast-item.r3 { border-color: #d97706; }
   .fast-av {
-    width: 44px;
-    height: 44px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     object-fit: cover;
     background: #1e293b;
     display: grid;
     place-items: center;
     font-weight: 900;
-    font-size: 18px;
+    font-size: 16px;
     color: #fff;
     flex: none;
-    border: 2px solid rgba(255,255,255,0.4);
+    border: 2px solid rgba(255, 255, 255, 0.4);
   }
   .fast-info { min-width: 0; }
   .fast-name {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 800;
     color: #f8fafc;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .fast-pts {
-    font-size: 16px;
-    font-weight: 800;
-    color: #fde68a;
-  }
+  .fast-pts { font-size: 14px; font-weight: 800; color: #fde68a; }
+
 
   /* ===== PHASE 5: SPLIT LEADERBOARD ===== */
   .lb-layout {
     width: 100%;
+    height: 100%;
+    min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    justify-content: center;
+    gap: 14px;
   }
+  .lb-layout > .lb-title,
+  .lb-layout > .lb-grid,
+  .lb-layout > .lb-count-row { flex: none; }
   .lb-title {
     text-align: center;
     font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
     font-size: 42px;
+    line-height: 1.15;
     font-weight: 700;
     color: #fde68a;
     text-shadow: 0 4px 18px rgba(251, 191, 36, 0.34);
   }
   .lb-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .lb-count-row {
+    display: flex;
+    justify-content: center;
   }
   .lb-panel {
-    padding: 20px 20px 16px;
+    padding: 14px 16px 12px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    min-width: 0;
   }
   .lb-panel-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 23px;
+    gap: 8px;
+    font-size: 24px;
+    line-height: 1.2;
     font-weight: 900;
     color: #7dd3fc;
-    padding-bottom: 10px;
+    padding-bottom: 7px;
     border-bottom: 1.5px solid rgba(148, 163, 184, 0.25);
+    white-space: nowrap;
   }
   .lb-panel.weekly .lb-panel-head { color: #fde68a; }
   .lb-row {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 10px 12px;
-    border-radius: 15px;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 13px;
     background: rgba(15, 23, 42, 0.62);
     border: 1px solid rgba(148, 163, 184, 0.2);
+    min-width: 0;
   }
   .lb-row.top1 { background: rgba(180, 83, 9, 0.32); border-color: rgba(251, 191, 36, 0.58); }
   .lb-row.top2 { background: rgba(71, 85, 105, 0.4); border-color: rgba(203, 213, 225, 0.5); }
   .lb-row.top3 { background: rgba(146, 64, 14, 0.28); border-color: rgba(217, 119, 6, 0.48); }
   .lb-rank {
-    width: 34px;
+    width: 28px;
     text-align: center;
     font-family: 'Chakra Petch', sans-serif;
-    font-size: 22px;
+    font-size: 26px;
     font-weight: 700;
     color: #cbd5e1;
     flex: none;
   }
   .lb-av {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     object-fit: cover;
     background: #1e293b;
     display: grid;
     place-items: center;
     font-weight: 900;
-    font-size: 18px;
+    font-size: 20px;
     color: #fff;
     flex: none;
     border: 2px solid rgba(255,255,255,0.28);
@@ -1255,7 +1511,7 @@
   .lb-name {
     flex: 1;
     min-width: 0;
-    font-size: 21px;
+    font-size: 28px;
     font-weight: 800;
     color: #f8fafc;
     overflow: hidden;
@@ -1263,25 +1519,231 @@
     white-space: nowrap;
   }
   .lb-streak {
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 800;
     color: #fdba74;
     flex: none;
   }
   .lb-score {
     font-family: 'Chakra Petch', sans-serif;
-    font-size: 23px;
+    font-size: 27px;
     font-weight: 700;
     color: #fde68a;
     flex: none;
   }
   .lb-empty {
-    padding: 36px 14px;
+    padding: 18px 10px;
     text-align: center;
-    font-size: 20px;
+    font-size: 22px;
+    line-height: 1.3;
     color: var(--dim);
     font-weight: 700;
   }
+
+  /* ===== TRẢ LỜI ĐÚNG NHIỀU NHẤT — SHARED ROW STYLES ===== */
+  .most-panel {
+    flex: 0 1 auto;
+    min-height: 0;
+    padding: 14px 18px 16px;
+    gap: 10px;
+    overflow: hidden;
+    border-color: rgba(251, 191, 36, 0.56);
+    background: linear-gradient(165deg, rgba(20, 34, 58, 0.94), rgba(8, 17, 34, 0.96));
+    box-shadow:
+      0 16px 42px rgba(2, 6, 23, 0.56),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 0 30px rgba(251, 191, 36, 0.14);
+  }
+  .most-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    min-width: 0;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid rgba(251, 191, 36, 0.32);
+  }
+  .most-head-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    line-height: 1.1;
+  }
+  .most-head-ico {
+    font-size: 36px;
+    line-height: 1;
+    flex: none;
+  }
+  .most-head-text {
+    font-size: 40px;
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    background: linear-gradient(180deg, #fff6cf 0%, #ffd77a 42%, #f0a92e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 0 rgba(124, 45, 18, 0.55)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  }
+  .most-head-sub {
+    flex: none;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1.5px solid rgba(56, 189, 248, 0.42);
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #bae6fd;
+    white-space: nowrap;
+  }
+  .most-list,
+  .final-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    pointer-events: auto;
+    touch-action: pan-y;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(251, 191, 36, 0.55) transparent;
+  }
+  .most-list::-webkit-scrollbar,
+  .final-list::-webkit-scrollbar { width: 8px; }
+  .most-list::-webkit-scrollbar-thumb,
+  .final-list::-webkit-scrollbar-thumb {
+    background: rgba(251, 191, 36, 0.55);
+    border-radius: 999px;
+  }
+  .most-list::-webkit-scrollbar-track,
+  .final-list::-webkit-scrollbar-track { background: transparent; }
+
+  .kq-row {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 10px 16px;
+    min-height: 84px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.62);
+    border: 1.5px solid rgba(148, 163, 184, 0.24);
+  }
+  .kq-row.top1 {
+    background: linear-gradient(90deg, rgba(180, 83, 9, 0.42), rgba(120, 53, 15, 0.26));
+    border-color: rgba(251, 191, 36, 0.72);
+    box-shadow: inset 0 0 20px rgba(251, 191, 36, 0.12);
+  }
+  .kq-row.top2 {
+    background: linear-gradient(90deg, rgba(71, 85, 105, 0.5), rgba(30, 41, 59, 0.34));
+    border-color: rgba(203, 213, 225, 0.62);
+  }
+  .kq-row.top3 {
+    background: linear-gradient(90deg, rgba(146, 64, 14, 0.36), rgba(67, 20, 7, 0.24));
+    border-color: rgba(217, 119, 6, 0.58);
+  }
+  .kq-rank {
+    flex: none;
+    width: 86px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    line-height: 1;
+  }
+  .kq-rank-cap {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #94a3b8;
+    white-space: nowrap;
+  }
+  .kq-rank-num {
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+    color: #fde68a;
+    text-shadow: 0 2px 0 rgba(124, 45, 18, 0.65);
+  }
+  .kq-row.top1 .kq-rank-num { color: #fef08a; }
+  .kq-row.top2 .kq-rank-num { color: #e2e8f0; }
+  .kq-row.top3 .kq-rank-num { color: #fdba74; }
+  .kq-av {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #1e293b;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 26px;
+    color: #fff;
+    flex: none;
+    border: 2.5px solid rgba(255, 255, 255, 0.3);
+  }
+  .kq-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 42px;
+    line-height: 1.15;
+    font-weight: 800;
+    color: #f8fafc;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .kq-count {
+    flex: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 40px;
+    line-height: 1;
+    font-weight: 800;
+    color: #fde68a;
+  }
+  .kq-count strong {
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: #fef08a;
+    text-shadow: 0 2px 0 rgba(124, 45, 18, 0.6);
+  }
+  .kq-empty {
+    flex: 1 1 auto;
+    display: grid;
+    place-items: center;
+    min-height: 150px;
+    padding: 28px 18px;
+    text-align: center;
+    font-size: 32px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+  /* Dense rows are used only when ties push the table past the comfortable
+     row count; font sizes stay >= 38-40px design so 360px screens still read. */
+  .most-list.dense { gap: 8px; }
+  .most-list.dense .kq-row { padding: 7px 14px; min-height: 70px; gap: 12px; border-radius: 14px; }
+  .most-list.dense .kq-rank { width: 78px; }
+  .most-list.dense .kq-rank-cap { font-size: 13px; }
+  .most-list.dense .kq-rank-num { font-size: 40px; }
+  .most-list.dense .kq-av { width: 54px; height: 54px; font-size: 22px; }
+  .most-list.dense .kq-name { font-size: 40px; }
+  .most-list.dense .kq-count { font-size: 40px; gap: 6px; }
+  .most-list.dense .kq-count strong { font-size: 46px; }
 
   /* ===== PHASE 6: OLYMPIC 3-STEP PODIUM ===== */
   .podium-wrap {
@@ -1392,40 +1854,168 @@
     color: #e2e8f0;
   }
 
-  /* ===== FROSTED MC SUBTITLE STRIP (ABOVE BOTTOM 18% TIKTOK CHAT CLEAR ZONE) ===== */
+  /* ===== PHASE 7: FINAL AWARD RESULTS (shown while the reward session is finalized) ===== */
+  .final-layout {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 14px;
+  }
+  .final-head {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    text-align: center;
+  }
+  .final-kicker {
+    padding: 8px 34px;
+    border: 2px solid #f6b662;
+    background: linear-gradient(180deg, #0d3a30, #061f1d);
+    color: #ffe6b8;
+    font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 1.4px;
+    clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0 50%);
+    box-shadow: 0 0 24px rgba(246, 182, 98, 0.22);
+    white-space: nowrap;
+  }
+  .final-title {
+    max-width: 100%;
+    padding: 0 4px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+    background: linear-gradient(180deg, #fff8d6 0%, #ffe08a 34%, #fbbf24 66%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 0 rgba(124, 45, 18, 0.85)) drop-shadow(0 7px 16px rgba(0, 0, 0, 0.5));
+  }
+  .final-subrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .final-seal {
+    padding: 7px 24px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fde68a, #fbbf24 45%, #f59e0b);
+    border: 2px solid #fffbeb;
+    color: #431407;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    box-shadow: 0 8px 22px rgba(245, 158, 11, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+  .final-meta {
+    padding: 7px 20px;
+    border-radius: 999px;
+    background: rgba(8, 19, 40, 0.82);
+    border: 1.5px solid rgba(56, 189, 248, 0.46);
+    color: #bae6fd;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .final-panel {
+    flex: 0 1 auto;
+    min-height: 0;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-color: rgba(251, 191, 36, 0.5);
+    background: linear-gradient(165deg, rgba(14, 30, 62, 0.94), rgba(7, 17, 36, 0.96));
+    box-shadow:
+      0 18px 46px rgba(2, 6, 23, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 0 34px rgba(251, 191, 36, 0.14);
+  }
+  .final-list .kq-row {
+    padding: 12px 20px;
+    min-height: 92px;
+    gap: 16px;
+  }
+  .final-list .kq-rank { width: 94px; }
+  .final-list .kq-rank-cap { font-size: 16px; }
+  .final-list .kq-rank-num { font-size: 48px; }
+  .final-list .kq-av { width: 68px; height: 68px; font-size: 30px; }
+  .final-list .kq-name { font-size: 46px; }
+  .final-list .kq-count { font-size: 40px; }
+  .final-list .kq-count strong { font-size: 52px; }
+  .final-list.dense { gap: 8px; }
+  .final-list.dense .kq-row { padding: 7px 16px; min-height: 68px; gap: 14px; border-radius: 14px; }
+  .final-list.dense .kq-rank { width: 82px; }
+  .final-list.dense .kq-rank-cap { font-size: 13px; }
+  .final-list.dense .kq-rank-num { font-size: 42px; }
+  .final-list.dense .kq-av { width: 54px; height: 54px; font-size: 22px; }
+  .final-list.dense .kq-name { font-size: 40px; }
+  .final-list.dense .kq-count { font-size: 40px; gap: 6px; }
+  .final-list.dense .kq-count strong { font-size: 46px; }
+  .final-foot {
+    flex: none;
+    text-align: center;
+    font-size: 25px;
+    line-height: 1.3;
+    font-weight: 800;
+    color: #fde68a;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  }
+  .final-foot:empty { display: none; }
+
+  /* ===== MC SUBTITLE STRIP ? ch? hi?n ? c?c m?n kh?ng ph?i C?u h?i ===== */
   .mc-strip {
     position: absolute;
     left: 44px;
     right: 44px;
-    top: 1468px; /* ends ~1546px, keeping 1574..1920 (bottom 18%) completely clear! */
-    min-height: 76px;
-    padding: 14px 24px;
-    border-radius: 22px;
+    top: auto;
+    bottom: 200px;
+    min-height: 60px;
+    padding: 10px 18px;
+    border-radius: 18px;
     background: rgba(6, 15, 34, 0.92);
     border: 1.8px solid rgba(56, 189, 248, 0.44);
     box-shadow: 0 10px 28px rgba(2, 6, 23, 0.56);
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     z-index: 20;
   }
+  body.view-question .mc-strip { display: none; }
   .mc-badge {
     flex: none;
-    padding: 7px 14px;
+    padding: 6px 12px;
     border-radius: 999px;
     background: linear-gradient(135deg, #0284c7, #2563eb);
     color: #fff;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 900;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
   }
   .mc-eq {
     display: inline-flex;
     align-items: flex-end;
     gap: 3px;
-    height: 20px;
+    height: 18px;
   }
   .mc-eq i {
     display: block;
@@ -1440,7 +2030,7 @@
   .mc-text {
     flex: 1;
     min-width: 0;
-    font-size: 22px;
+    font-size: 19px;
     font-weight: 700;
     line-height: 1.3;
     color: #f1f5f9;
@@ -1468,84 +2058,39 @@
     will-change: transform, opacity;
   }
 
-  /* ===== LÊN SÓNG SẠCH TRÊN MÀN HÌNH DÀI =====
-     Mobile asks for fit=fill-tall: the stage keeps 1080px width, grows its
-     height to the WebView ratio (--stage-h, e.g. ~2400px on 20:9) and the
-     background covers the whole WebView. Extra height goes to the layout;
-     bottom 18% of the *actual* stage height stays clear for TikTok comments. */
-  body.stage-tall .phase-area {
-    bottom: calc(var(--stage-h) * 0.18 + 126px);
-  }
-  body.stage-tall .mc-strip {
-    top: auto;
-    bottom: calc(var(--stage-h) * 0.18 + 28px);
-  }
-  body.stage-tall .q-layout {
-    justify-content: space-between;
-    gap: 22px;
-    padding-top: 4px;
-    padding-bottom: 2px;
-  }
-  body.stage-tall .q-layout.reveal-focused {
-    justify-content: center;
-    gap: 24px;
-  }
-  body.stage-tall .q-card {
-    min-height: 286px;
-    padding: 40px 50px;
-  }
-  body.stage-tall .q-text { font-size: 48px; }
-  body.stage-tall .q-text.compact { font-size: 40px; }
-  body.stage-tall .q-text.long { font-size: 34px; }
-  body.stage-tall .dual-bars { gap: 18px; }
-  body.stage-tall .goal-bar { padding: 13px 18px; }
-  body.stage-tall .goal-top { font-size: 21px; }
-  body.stage-tall .options-list { gap: 20px; }
-  body.stage-tall .opt-card { min-height: 190px; }
-  body.stage-tall .opt-label { font-size: 31px; }
-  body.stage-tall .options-list.long-answers .opt-card { min-height: 148px; }
-  body.stage-tall .options-list.long-answers .opt-label { font-size: 28px; }
-  body.stage-tall .q-foot { font-size: 22px; }
-  body.stage-tall .kcn-gate .gate-badge { top: 186px; }
-  body.stage-tall .kcn-gate .wheel-shell {
-    top: 342px;
-    width: 860px;
-    height: 860px;
-    margin-left: -430px;
-  }
-  body.stage-tall .kcn-gate #wheelSvg { width: 860px; height: 860px; }
-  /* Wheel labels are laid out in the 700px wheel space (PR #17); scale the
-     whole HTML label layer with the 860px tall wheel so wedges stay aligned. */
-  body.stage-tall .kcn-gate .wheel-labels { transform: scale(1.2285714); }
-  body.stage-tall .kcn-gate .wheel-pointer { top: -40px; width: 86px; height: 98px; }
-  body.stage-tall .kcn-gate .wheel-hub { width: 148px; height: 148px; }
-  body.stage-tall #view-intermission,
-  body.stage-tall #view-spinning {
-    justify-content: flex-start;
-    padding-top: 1268px;
-  }
-  body.stage-tall .mc-strip { min-height: 82px; }
 
   /* Tap-to-unlock sound pill (only appears if autoplay blocked) */
   #audioUnlockBtn {
+    /* Nằm dưới ô Camera MC (kết thúc y≈298 trong khung T0) */
     position: absolute;
-    top: 300px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    padding: 12px 22px;
+    top: 310px;
+    left: auto;
+    right: 24px;
+    transform: none;
+    padding: 7px 12px;
     border-radius: 999px;
     border: 2px solid #fef08a;
     background: linear-gradient(135deg, #f59e0b, #ea580c);
     color: #fff;
     font-family: inherit;
-    font-size: 20px;
+    font-size: 16px;
     font-weight: 900;
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
     pointer-events: auto;
     cursor: pointer;
     display: none;
     z-index: 60;
+  }
+
+  /* Các màn khác giữ nội dung trong vùng an toàn của khung T0 (trên dải bình luận 18%) */
+  #view-leaderboard .lb-layout,
+  #view-final .final-layout {
+    padding: 280px 24px 204px;
+    box-sizing: border-box;
+  }
+  #view-podium .podium-wrap {
+    padding: 280px 24px 204px;
+    box-sizing: border-box;
   }
 </style>
 </head>
@@ -1556,21 +2101,33 @@
   <div class="bg-grid"></div>
   <canvas id="fxCanvas" width="1080" height="1920"></canvas>
 
+  <div class="t0-frame" id="t0Frame">
   <div class="hud">
-    <!-- Top Brand & Stats Bar -->
+    <!-- Top Brand & Stats Bar — toạ độ đúng ảnh T0 887×1774 -->
     <header class="glass-card topbar">
-      <div class="brand-wrap">
-        <div class="logo-badge"><img src="assets/hrpartner-logo.png" alt="HR Partner"></div>
-        <div class="brand-text">
-          <div class="brand-title"><span>ĐỐ VUI</span><span>KCN</span></div>
-          <div class="brand-sub"><span class="live-dot"></span><span id="brandSubText">HR Partner · Tuyển dụng miễn phí 100%</span></div>
-        </div>
+      <div class="logo-badge"><img src="assets/hrpartner-logo.png" alt="HR Partner"></div>
+      <span class="brand-divider"></span>
+      <div class="brand-title">ĐỐ VUI KCN</div>
+      <div class="pill match" id="matchPill">TRẬN #1 · CHẶNG 1/3</div>
+      <div class="pill viewer" id="viewerPill" title="Người xem">
+        <svg class="viewer-eye" viewBox="0 0 46 32" aria-hidden="true">
+          <path d="M23 4 C13 4 5 12 2 16 C5 20 13 28 23 28 C33 28 41 20 44 16 C41 12 33 4 23 4 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="23" cy="16" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/>
+        </svg>
+        <span id="viewerCount">0</span>
       </div>
-      <div class="top-stats">
-        <div class="pill match" id="matchPill">TRẬN #1 · CHẶNG 1/3</div>
-        <div class="pill" id="viewerPill">👁️ 0</div>
-        <button class="pill mute-btn" id="muteBtn" title="Bật/Tắt âm thanh">🔊</button>
-      </div>
+      <button class="pill mute-btn" id="muteBtn" title="Bật/Tắt âm thanh" aria-label="Tắt âm">
+        <svg class="ico-off" viewBox="0 0 38 34" aria-hidden="true">
+          <path d="M4 12 H11 L20 5 V29 L11 22 H4 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M27 11 L36 23 M36 11 L27 23" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <svg class="ico-on" viewBox="0 0 38 34" aria-hidden="true">
+          <path d="M4 12 H11 L20 5 V29 L11 22 H4 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M25 11 Q30 17 25 23 M30 7 Q37 17 30 27" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span id="muteLabel">Tắt âm</span>
+      </button>
+      <div class="brand-sub" id="brandSubText" hidden></div>
     </header>
 
     <!-- Northern Vietnam KCN Recruitment Ticker -->
@@ -1591,7 +2148,7 @@
     <!-- Golden VIP / X2 Sponsor Banner -->
     <div class="vip-banner shimmer-host" id="vipBanner"></div>
 
-    <!-- Main 6-Phase Game Show Stage (bottom ends at y=1448, leaving bottom ~18% clear for TikTok chat) -->
+    <!-- Main 6-Phase Game Show Stage — khung T0 887×1774 -->
     <main class="phase-area">
       <!-- Steel gate + big wheel: shared by intermission & spinning so the phase switch never repaints the frame -->
       <div class="kcn-gate" id="kcnGate">
@@ -1637,7 +2194,7 @@
         </div>
       </section>
 
-      <!-- 3 & 4. QUESTION & REVEAL -->
+      <!-- 3 & 4. QUESTION & REVEAL — đúng toạ độ ảnh T0 -->
       <section class="phase-view" id="view-question">
         <div class="q-layout">
           <div class="q-header">
@@ -1660,18 +2217,20 @@
 
           <div class="dual-bars">
             <div class="goal-bar" id="likesGoalBar">
+              <div class="goal-fill likes" id="likesGoalFill"></div>
               <div class="goal-top">
-                <span>❤️ 50/50</span>
-                <span id="likesGoalText">0 / 50</span>
+                <span class="goal-emoji">❤️</span>
+                <span>50/50</span>
+                <span class="goal-progress" id="likesGoalText">0 / 50</span>
               </div>
-              <div class="goal-track"><div class="goal-fill likes" id="likesGoalFill"></div></div>
             </div>
             <div class="goal-bar" id="sharesGoalBar">
+              <div class="goal-fill shares" id="sharesGoalFill"></div>
               <div class="goal-top">
-                <span>↗️ Gợi ý</span>
-                <span id="sharesGoalText">0 / 3</span>
+                <span class="goal-emoji">📄</span>
+                <span>Gợi ý</span>
+                <span class="goal-progress" id="sharesGoalText">0 / 3</span>
               </div>
-              <div class="goal-track"><div class="goal-fill shares" id="sharesGoalFill"></div></div>
             </div>
           </div>
 
@@ -1692,8 +2251,21 @@
           </div>
 
           <div class="q-foot" id="qFoot">
-            <span class="cta">💬 Comment A · B · C · D để trả lời!</span>
+            <span class="mc-badge">
+              <span>MC</span>
+              <span class="mc-eq"><i></i><i></i><i></i></span>
+            </span>
+            <span class="cta">Bình luận A · B · C · D để trả lời!</span>
             <span id="responderText">👥 0 người đã chọn</span>
+          </div>
+
+          <div class="q-top5 glass-card" id="qTop5">
+            <div class="qt-title">TOP 5 TRẢ LỜI ĐÚNG</div>
+            <div class="qt-list" id="qTop5List"></div>
+            <div class="qt-gift">
+              <span class="qt-gift-ico">🎁</span>
+              <span class="qt-gift-text" id="qtGiftText">Trả lời nhanh và đúng nhiều nhất nhận quà từ HRPARTNER</span>
+            </div>
           </div>
 
           <div class="reveal-extras" id="revealExtras">
@@ -1713,9 +2285,21 @@
       <section class="phase-view" id="view-leaderboard">
         <div class="lb-layout">
           <div class="lb-title">🏆 BẢNG XẾP HẠNG TRỰC TIẾP</div>
+
+          <div class="glass-card lb-panel most-panel">
+            <div class="most-head">
+              <div class="most-head-title">
+                <span class="most-head-ico">🎯</span>
+                <span class="most-head-text">TRẢ LỜI ĐÚNG NHIỀU NHẤT</span>
+              </div>
+              <div class="most-head-sub" id="mostTotal">Top 5</div>
+            </div>
+            <div class="most-list" id="mostCorrectList"></div>
+          </div>
+
           <div class="lb-grid">
             <div class="glass-card lb-panel">
-              <div class="lb-panel-head"><span>⚡ TRẬN NÀY</span><span id="lbRoundSub">Top 8</span></div>
+              <div class="lb-panel-head"><span>⚡ TRẬN NÀY</span><span id="lbRoundSub">Top 3</span></div>
               <div id="lbRoundList"></div>
             </div>
             <div class="glass-card lb-panel weekly">
@@ -1723,7 +2307,7 @@
               <div id="lbWeeklyList"></div>
             </div>
           </div>
-          <div style="display:flex;justify-content:center;">
+          <div class="lb-count-row">
             <div class="countdown-pill" id="lbCountdown">Chặng tiếp theo sau 7s…</div>
           </div>
         </div>
@@ -1738,9 +2322,27 @@
           <div class="countdown-pill" id="podiumCountdown">Trận mới bắt đầu sau 12s…</div>
         </div>
       </section>
+
+      <!-- 7. FINAL AWARD RESULTS — shown while q.rewardSession.finalized is true -->
+      <section class="phase-view" id="view-final">
+        <div class="final-layout">
+          <div class="final-head">
+            <div class="final-kicker">BẢNG KẾT QUẢ CUỐI BUỔI</div>
+            <div class="final-title">TRẢ LỜI ĐÚNG NHIỀU NHẤT</div>
+            <div class="final-subrow">
+              <span class="final-seal">CHỐT TRAO QUÀ</span>
+              <span class="final-meta" id="finalMeta">TRẬN #1</span>
+            </div>
+          </div>
+          <div class="glass-card final-panel">
+            <div class="final-list" id="finalList"></div>
+          </div>
+          <div class="final-foot" id="finalFoot"></div>
+        </div>
+      </section>
     </main>
 
-    <!-- Frosted MC Subtitle Strip (above bottom 18% TikTok chat zone) -->
+    <!-- MC Subtitle Strip (các màn không phải Câu hỏi) -->
     <div class="mc-strip" id="mcStrip">
       <div class="mc-badge">
         <span>MC</span>
@@ -1750,6 +2352,7 @@
     </div>
 
     <button id="audioUnlockBtn">🔊 Chạm để bật âm thanh</button>
+  </div>
   </div>
 
   <div id="flyLayer"></div>

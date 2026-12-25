@@ -45,9 +45,11 @@ function readJsonSafe(file, fallback = null) {
 }
 
 function userLite(user) {
+  const username = String(user?.uniqueId ?? user?.username ?? '').replace(/^@+/, '').trim().slice(0, 64);
   return {
     id: String(user?.id || 'anon'),
     name: String(user?.name || 'Khán giả').slice(0, 60),
+    username,
     avatar: String(user?.avatar || ''),
   };
 }
@@ -56,6 +58,7 @@ export function createQuiz({
   config = {},
   bank = null,
   weeklyFile = null,
+  rewardFile = null,
   emit = () => {},
   speak = () => {},
   onChange = () => {},
@@ -124,6 +127,184 @@ export function createQuiz({
     atomicWriteJson(weeklyFile, weeklyData);
   }
 
+  // Reward leaderboard for the whole TikTok LIVE session (giveaway data).
+  // Kept separate from per-match `players` and `weeklyData`; survives new matches
+  // and temporary TikTok disconnects, and persists to disk when rewardFile is set.
+  function cleanRewardUsername(value) {
+    return String(value ?? '').replace(/^@+/, '').trim().slice(0, 64);
+  }
+
+  function normalizeRewardPlayer(raw, fallbackId = 'anon') {
+    const p = raw && typeof raw === 'object' ? raw : {};
+    return {
+      id: String(p.id || fallbackId || 'anon'),
+      name: String(p.name || 'Khán giả').slice(0, 60),
+      username: cleanRewardUsername(p.username ?? p.uniqueId),
+      avatar: String(p.avatar || ''),
+      correctCount: Math.max(0, Math.floor(Number(p.correctCount) || 0)),
+      firstCorrectAt: p.firstCorrectAt ? Number(p.firstCorrectAt) : null,
+      lastCorrectAt: p.lastCorrectAt ? Number(p.lastCorrectAt) : null,
+    };
+  }
+
+  function makeRewardSession(number = 1) {
+    const n = Math.max(1, Math.floor(Number(number) || 1));
+    const at = nowFn();
+    return {
+      id: `rw-${at.toString(36)}-${n}`,
+      number: n,
+      startedAt: at,
+      finalized: false,
+      finalizedAt: null,
+      players: {},
+    };
+  }
+
+  let rewardSession = makeRewardSession(1);
+  let rewardFinalized = [];
+  if (rewardFile) {
+    const saved = readJsonSafe(rewardFile, null);
+    if (saved && saved.active && saved.active.players && typeof saved.active.players === 'object') {
+      rewardFinalized = Array.isArray(saved.finalized) ? saved.finalized.filter((s) => s && typeof s === 'object') : [];
+      const active = saved.active;
+      const loaded = makeRewardSession(Number(active.number) || 1);
+      rewardSession = {
+        ...loaded,
+        id: String(active.id || loaded.id),
+        startedAt: Number(active.startedAt) || loaded.startedAt,
+        finalized: Boolean(active.finalized),
+        finalizedAt: active.finalizedAt ? Number(active.finalizedAt) : null,
+        players: {},
+      };
+      for (const [id, p] of Object.entries(active.players)) {
+        const normalized = normalizeRewardPlayer(p, id);
+        if (normalized.correctCount > 0) rewardSession.players[normalized.id] = normalized;
+      }
+    }
+  }
+
+  function saveRewardState() {
+    if (!rewardFile) return;
+    atomicWriteJson(rewardFile, {
+      version: 1,
+      active: {
+        id: rewardSession.id,
+        number: rewardSession.number,
+        startedAt: rewardSession.startedAt,
+        finalized: rewardSession.finalized,
+        finalizedAt: rewardSession.finalizedAt,
+        players: rewardSession.players,
+      },
+      finalized: rewardFinalized,
+    });
+  }
+
+  function syncRewardPlayerMeta(lite) {
+    if (!lite?.id) return false;
+    const existing = rewardSession.players[lite.id];
+    if (!existing) return false;
+    let changed = false;
+    const nextName = String(lite.name || '').slice(0, 60);
+    if (nextName && nextName !== 'Khán giả' && existing.name !== nextName) { existing.name = nextName; changed = true; }
+    const nextUsername = cleanRewardUsername(lite.username);
+    if (nextUsername && existing.username !== nextUsername) { existing.username = nextUsername; changed = true; }
+    if (lite.avatar && existing.avatar !== lite.avatar) { existing.avatar = lite.avatar; changed = true; }
+    return changed;
+  }
+
+  function creditRewardCorrect(lite) {
+    const id = String(lite?.id || 'anon');
+    let rp = rewardSession.players[id];
+    if (!rp) {
+      rp = {
+        id,
+        name: String(lite?.name || 'Khán giả').slice(0, 60),
+        username: cleanRewardUsername(lite?.username),
+        avatar: String(lite?.avatar || ''),
+        correctCount: 0,
+        firstCorrectAt: null,
+        lastCorrectAt: null,
+      };
+      rewardSession.players[id] = rp;
+    } else {
+      if (lite?.name) rp.name = String(lite.name).slice(0, 60);
+      const nextUsername = cleanRewardUsername(lite?.username);
+      if (nextUsername) rp.username = nextUsername;
+      if (lite?.avatar) rp.avatar = lite.avatar;
+    }
+    // One increment per graded round per viewer (caller dedupes by viewer id + round).
+    rp.correctCount = Math.max(0, Math.floor(Number(rp.correctCount) || 0)) + 1;
+    const at = nowFn();
+    if (!rp.firstCorrectAt) rp.firstCorrectAt = at;
+    rp.lastCorrectAt = at;
+    return rp;
+  }
+
+  function rankRewardPlayers(playersObj = rewardSession.players) {
+    const sorted = Object.values(playersObj || {})
+      .map((p) => normalizeRewardPlayer(p, p?.id))
+      .filter((p) => p.correctCount > 0)
+      .sort((a, b) => (b.correctCount - a.correctCount) || a.name.localeCompare(b.name, 'vi') || a.id.localeCompare(b.id));
+    let prevCount = null;
+    let prevRank = 0;
+    return sorted.map((p, idx) => {
+      const rank = p.correctCount === prevCount ? prevRank : idx + 1;
+      prevCount = p.correctCount;
+      prevRank = rank;
+      return {
+        rank,
+        id: p.id,
+        name: p.name,
+        username: p.username,
+        handle: p.username ? `@${p.username}` : '',
+        avatar: p.avatar,
+        correctCount: p.correctCount,
+      };
+    });
+  }
+
+  function cloneReward(value) {
+    return value == null ? value : JSON.parse(JSON.stringify(value));
+  }
+
+  function getRewardEntries() {
+    return rankRewardPlayers();
+  }
+
+  function getRewardSessionState() {
+    return {
+      id: rewardSession.id,
+      number: rewardSession.number,
+      startedAt: rewardSession.startedAt,
+      finalized: Boolean(rewardSession.finalized),
+      finalizedAt: rewardSession.finalizedAt || null,
+    };
+  }
+
+  function makeRewardSnapshot() {
+    const entries = getRewardEntries();
+    const finalizedAt = nowFn();
+    return {
+      id: `rf-${rewardSession.id}`,
+      sessionId: rewardSession.id,
+      sessionNumber: rewardSession.number,
+      sessionStartedAt: rewardSession.startedAt,
+      finalizedAt,
+      matchNumber,
+      blockNumber,
+      questionInBlock,
+      questionId: currentQuestion?.id || null,
+      entryCount: entries.length,
+      entries,
+      top5: entries.slice(0, 5).map((e) => ({ ...e })),
+    };
+  }
+
+  function getRewardFinal() {
+    const last = rewardFinalized[rewardFinalized.length - 1];
+    return last ? cloneReward(last) : null;
+  }
+
   // Live match state
   let phase = 'intermission';
   let paused = false;
@@ -134,6 +315,8 @@ export function createQuiz({
   let matchNumber = 1;
   let blockNumber = 1;
   let questionInBlock = 0;
+  let questionSeq = 0;
+  let lastGradedRewardRoundKey = null;
 
   let selectedTopic = null;
   let forcedTopicId = null;
@@ -263,6 +446,7 @@ export function createQuiz({
       return;
     }
     resetQuestionState();
+    questionSeq += 1;
     setPhase('question', cfg.questionMs);
     mcSubtitle = `Câu ${questionInBlock}/${cfg.questionsPerBlock} (Hiệp ${blockNumber}): Bình luận A, B, C hoặc D để trả lời!`;
     emit({
@@ -286,10 +470,19 @@ export function createQuiz({
     const solvers = [];
     const durationMs = Math.max(1000, cfg.questionMs);
     ensureCurrentWeek();
+    const rewardRoundKey = q
+      ? `${questionSeq}:${matchNumber}:${blockNumber}:${questionInBlock}:${q.id}`
+      : null;
+    const rewardRoundOpen = Boolean(rewardRoundKey) && rewardRoundKey !== lastGradedRewardRoundKey && !rewardSession.finalized;
+    const rewardCreditedThisRound = new Set();
+    let rewardSessionTouched = false;
 
     if (q) {
       for (const vote of votes.values()) {
         const p = ensurePlayer(vote.user);
+        if (!rewardSession.finalized && !vote.simulated) {
+          if (syncRewardPlayerMeta(vote.user)) rewardSessionTouched = true;
+        }
         if (vote.choice === q.correctIndex) {
           p.streak += 1;
           p.correctCount += 1;
@@ -308,6 +501,20 @@ export function createQuiz({
           wp.correctCount += 1;
           weeklyData.players[p.id] = wp;
 
+          // Giveaway board: at most one correct answer per viewer per graded round.
+          // Identity is the viewer id, so a display-name change updates the same row.
+          // Simulated/demo events stay out of the real giveaway board.
+          if (rewardRoundOpen && !vote.simulated && !rewardCreditedThisRound.has(p.id)) {
+            rewardCreditedThisRound.add(p.id);
+            creditRewardCorrect({
+              id: p.id,
+              name: p.name,
+              username: vote.user?.username || p.username || '',
+              avatar: p.avatar,
+            });
+            rewardSessionTouched = true;
+          }
+
           solvers.push({
             id: p.id,
             name: p.name,
@@ -322,6 +529,13 @@ export function createQuiz({
           else p.streak = 0;
         }
       }
+    }
+
+    if (rewardRoundKey) {
+      lastGradedRewardRoundKey = rewardRoundKey;
+    }
+    if (rewardSessionTouched && !rewardSession.finalized) {
+      saveRewardState();
     }
 
     solvers.sort((a, b) => a.elapsedMs - b.elapsedMs);
@@ -514,7 +728,7 @@ export function createQuiz({
     onChange();
   }
 
-  function handleChat(user, text) {
+  function handleChat(user, text, { simulated = false } = {}) {
     if (phase !== 'question' || !currentQuestion) return null;
     const choice = parseAnswerChoice(text);
     if (choice === null) return null;
@@ -523,8 +737,9 @@ export function createQuiz({
     if (votes.has(lite.id)) return null; // First valid vote per question locks in.
 
     ensurePlayer(lite);
+    if (!rewardSession.finalized && !simulated && syncRewardPlayerMeta(lite)) saveRewardState();
     const elapsedMs = Math.max(0, nowFn() - phaseStartedAt);
-    votes.set(lite.id, { user: lite, choice, at: nowFn(), elapsedMs });
+    votes.set(lite.id, { user: lite, choice, at: nowFn(), elapsedMs, simulated: Boolean(simulated) });
     optionCounts[choice] += 1;
     optionVoters[choice].push(lite);
     if (optionVoters[choice].length > 12) optionVoters[choice].shift();
@@ -613,6 +828,55 @@ export function createQuiz({
         saveWeekly();
         onChange();
         return { ok: true, action, state: getState() };
+      case 'finalizeReward': {
+        // Only after the current question has been graded (not while phase === 'question').
+        if (rewardSession.finalized) {
+          return { ok: true, action, alreadyFinalized: true, snapshot: getRewardFinal(), state: getState() };
+        }
+        if (phase === 'question') {
+          return { ok: false, error: 'Hãy chờ câu hiện tại chấm đáp án xong rồi mới chốt trao quà' };
+        }
+        const snapshot = makeRewardSnapshot();
+        rewardSession.finalized = true;
+        rewardSession.finalizedAt = snapshot.finalizedAt;
+        rewardFinalized.push(snapshot);
+        saveRewardState();
+        emit({
+          kind: 'quiz.rewardFinalized',
+          at: nowFn(),
+          snapshot: cloneReward(snapshot),
+          top5: snapshot.top5.map((e) => ({ ...e })),
+        });
+        onChange();
+        return { ok: true, action, snapshot: cloneReward(snapshot), state: getState() };
+      }
+      case 'newRewardSession': {
+        const previousFinal = getRewardFinal();
+        const hadUnfinalized = !rewardSession.finalized && Object.keys(rewardSession.players).length > 0;
+        const nextNumber = Math.max(
+          Number(rewardSession.number) || 0,
+          ...rewardFinalized.map((s) => Number(s.sessionNumber) || 0),
+        ) + 1;
+        rewardSession = makeRewardSession(nextNumber);
+        saveRewardState();
+        emit({
+          kind: 'quiz.rewardSession',
+          at: nowFn(),
+          sessionId: rewardSession.id,
+          sessionNumber: rewardSession.number,
+          previousFinalId: previousFinal?.id || null,
+          discardedUnfinalized: hadUnfinalized,
+        });
+        onChange();
+        return {
+          ok: true,
+          action,
+          session: getRewardSessionState(),
+          previousFinal,
+          discardedUnfinalized: hadUnfinalized,
+          state: getState(),
+        };
+      }
       case 'setTopic': {
         const target = topics.find((t) => t.id === topicId);
         if (!target) return { ok: false, error: `Không tìm thấy chủ đề "${topicId}"` };
@@ -640,6 +904,8 @@ export function createQuiz({
     const timeLeftMs = paused ? pausedRemainingMs : Math.max(0, phaseEndsAt - now);
     const activeVip = vipBanner && now < vipBannerUntil ? vipBanner : null;
     const pendingTopic = forcedTopicId ? (topics.find((t) => t.id === forcedTopicId) || null) : null;
+    const rewardEntries = getRewardEntries();
+    const rewardHistory = rewardFinalized.slice().reverse();
 
     return {
       enabled: true,
@@ -680,6 +946,11 @@ export function createQuiz({
       fastestSolvers: fastestSolvers.map((s) => ({ ...s })),
       leaderboard: getLeaderboard(8),
       weeklyTop: getWeeklyTop(8),
+      rewardSession: getRewardSessionState(),
+      rewardLeaderboard: rewardEntries,
+      rewardTop5: rewardEntries.slice(0, 5).map((e) => ({ ...e })),
+      rewardFinal: rewardHistory.length ? cloneReward(rewardHistory[0]) : null,
+      rewardHistory: cloneReward(rewardHistory),
       bankStats: { ...bankStats, byTopic: { ...(bankStats.byTopic || {}) } },
       vipBanner: activeVip,
       mcSubtitle,

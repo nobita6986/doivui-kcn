@@ -1,0 +1,2240 @@
+{
+  "t0": {
+    "mockSize": [
+      887,
+      1774
+    ],
+    "expected": {
+      "topbar": {
+        "x": 17,
+        "y": 22,
+        "w": 579,
+        "h": 241
+      },
+      "logo": {
+        "x": 35,
+        "y": 55,
+        "w": 131,
+        "h": 113
+      },
+      "match": {
+        "x": 181,
+        "y": 115,
+        "w": 408,
+        "h": 53
+      },
+      "viewer": {
+        "x": 74,
+        "y": 184,
+        "w": 211,
+        "h": 59
+      },
+      "mute": {
+        "x": 322,
+        "y": 184,
+        "w": 226,
+        "h": 59
+      },
+      "camera": {
+        "x": 612,
+        "y": 25,
+        "w": 256,
+        "h": 273
+      },
+      "timer": {
+        "x": 66,
+        "y": 276,
+        "w": 152,
+        "h": 152
+      },
+      "topic": {
+        "x": 244,
+        "y": 313,
+        "w": 423,
+        "h": 68
+      },
+      "qcard": {
+        "x": 33,
+        "y": 440,
+        "w": 823,
+        "h": 241
+      },
+      "bar1": {
+        "x": 44,
+        "y": 697,
+        "w": 388,
+        "h": 69
+      },
+      "bar2": {
+        "x": 455,
+        "y": 697,
+        "w": 389,
+        "h": 69
+      },
+      "optA": {
+        "x": 36,
+        "y": 789,
+        "w": 402,
+        "h": 98
+      },
+      "optB": {
+        "x": 451,
+        "y": 789,
+        "w": 402,
+        "h": 98
+      },
+      "optC": {
+        "x": 36,
+        "y": 901,
+        "w": 402,
+        "h": 96
+      },
+      "optD": {
+        "x": 451,
+        "y": 901,
+        "w": 402,
+        "h": 96
+      },
+      "qfoot": {
+        "x": 44,
+        "y": 1017,
+        "w": 800,
+        "h": 69
+      },
+      "top5": {
+        "x": 29,
+        "y": 1146,
+        "w": 829,
+        "h": 428
+      },
+      "row1": {
+        "x": 49,
+        "y": 1219,
+        "w": 789,
+        "h": 57
+      }
+    },
+    "measured": {
+      "topbar": {
+        "x": 17,
+        "y": 22,
+        "w": 579,
+        "h": 241,
+        "right": 596,
+        "bottom": 263
+      },
+      "logo": {
+        "x": 34.5,
+        "y": 54.5,
+        "w": 131,
+        "h": 113,
+        "right": 165.5,
+        "bottom": 167.5
+      },
+      "match": {
+        "x": 180.5,
+        "y": 114.5,
+        "w": 408,
+        "h": 53,
+        "right": 588.5,
+        "bottom": 167.5
+      },
+      "viewer": {
+        "x": 73.5,
+        "y": 183.5,
+        "w": 211,
+        "h": 59,
+        "right": 284.5,
+        "bottom": 242.5
+      },
+      "mute": {
+        "x": 321.5,
+        "y": 183.5,
+        "w": 226,
+        "h": 59,
+        "right": 547.5,
+        "bottom": 242.5
+      },
+      "camera": {
+        "x": 611,
+        "y": 24.6,
+        "w": 256.2,
+        "h": 272.6
+      },
+      "timer": {
+        "x": 66,
+        "y": 276,
+        "w": 152,
+        "h": 152,
+        "right": 218,
+        "bottom": 428
+      },
+      "topic": {
+        "x": 244,
+        "y": 313,
+        "w": 407,
+        "h": 68,
+        "right": 651,
+        "bottom": 381
+      },
+      "qcard": {
+        "x": 33,
+        "y": 440,
+        "w": 823,
+        "h": 241,
+        "right": 856,
+        "bottom": 681
+      },
+      "bar1": {
+        "x": 44,
+        "y": 697,
+        "w": 388,
+        "h": 69,
+        "right": 432,
+        "bottom": 766
+      },
+      "bar2": {
+        "x": 455,
+        "y": 697,
+        "w": 389,
+        "h": 69,
+        "right": 844,
+        "bottom": 766
+      },
+      "optA": {
+        "x": 36,
+        "y": 789,
+        "w": 402,
+        "h": 98,
+        "right": 438,
+        "bottom": 887
+      },
+      "optB": {
+        "x": 451,
+        "y": 789,
+        "w": 402,
+        "h": 98,
+        "right": 853,
+        "bottom": 887
+      },
+      "optC": {
+        "x": 36,
+        "y": 901,
+        "w": 402,
+        "h": 96,
+        "right": 438,
+        "bottom": 997
+      },
+      "optD": {
+        "x": 451,
+        "y": 901,
+        "w": 402,
+        "h": 96,
+        "right": 853,
+        "bottom": 997
+      },
+      "qfoot": {
+        "x": 44,
+        "y": 1017,
+        "w": 800,
+        "h": 69,
+        "right": 844,
+        "bottom": 1086
+      },
+      "top5": {
+        "x": 29,
+        "y": 1146,
+        "w": 829,
+        "h": 428,
+        "right": 858,
+        "bottom": 1574
+      },
+      "row1": {
+        "x": 49,
+        "y": 1219,
+        "w": 789,
+        "h": 57,
+        "right": 838,
+        "bottom": 1276
+      }
+    },
+    "deltas": {
+      "topbar": {
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      "logo": {
+        "dx": -0.5,
+        "dy": -0.5,
+        "dw": 0,
+        "dh": 0
+      },
+      "match": {
+        "dx": -0.5,
+        "dy": -0.5,
+        "dw": 0,
+        "dh": 0
+      },
+      "viewer": {
+        "dx": -0.5,
+        "dy": -0.5,
+        "dw": 0,
+        "dh": 0
+      },
+      "mute": {
+        "dx": -0.5,
+        "dy": -0.5,
+        "dw": 0,
+        "dh": 0
+      },
+      "camera": {
+        "dx": -1,
+        "dy": -0.4,
+        "dw": 0.2,
+        "dh": -0.4
+      },
+      "timer": {
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      "topic": {
+        "dx": 0,
+        "dy": 0,
+        "dw": -16,
+        "dh": 0
+      },
+      "qcard": {
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      "bar1": {
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      "bar2": {
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      "optA": {
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      "optB": {
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      "optC": {
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      "optD": {
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      "qfoot": {
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      "top5": {
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      },
+      "row1": {
+        "dx": 0,
+        "dy": 0,
+        "dw": 0,
+        "dh": 0
+      }
+    },
+    "extra": {
+      "qtTitle": {
+        "x": 31,
+        "y": 1161,
+        "w": 825,
+        "h": 44,
+        "right": 856,
+        "bottom": 1205
+      },
+      "row2": {
+        "x": 49,
+        "y": 1277,
+        "w": 789,
+        "h": 52,
+        "right": 838,
+        "bottom": 1329
+      },
+      "row3": {
+        "x": 49,
+        "y": 1329,
+        "w": 789,
+        "h": 52,
+        "right": 838,
+        "bottom": 1381
+      },
+      "row4": {
+        "x": 49,
+        "y": 1381,
+        "w": 789,
+        "h": 52,
+        "right": 838,
+        "bottom": 1433
+      },
+      "row5": {
+        "x": 49,
+        "y": 1433,
+        "w": 789,
+        "h": 52,
+        "right": 838,
+        "bottom": 1485
+      },
+      "gift": {
+        "x": 61,
+        "y": 1498,
+        "w": 795,
+        "h": 45,
+        "right": 856,
+        "bottom": 1543
+      },
+      "giftText": {
+        "x": 122.9,
+        "y": 1511.5,
+        "w": 733.1,
+        "h": 31,
+        "right": 856,
+        "bottom": 1542.5
+      },
+      "divider": {
+        "x": 166.5,
+        "y": 54.5,
+        "w": 1.5,
+        "h": 113,
+        "right": 168,
+        "bottom": 167.5
+      },
+      "rowPitch": [
+        58,
+        52,
+        52,
+        52
+      ]
+    }
+  },
+  "api": {
+    "before": {
+      "rewardFinal": null,
+      "rewardSession": {
+        "id": "rw-my32ct4p-1",
+        "number": 1,
+        "startedAt": 1798207564921,
+        "finalized": false,
+        "finalizedAt": null
+      },
+      "rewardTop5": []
+    },
+    "finalizeStatus": 200,
+    "finalizeOk": true,
+    "finalizeSnapshotId": "rf-rw-my32ct4p-1",
+    "finalizeSessionFinalized": true,
+    "finalizePaused": false,
+    "finalizeAgainOk": true,
+    "finalizeAgainAlready": true,
+    "afterFinalizeGetFinalized": true,
+    "afterFinalizeGetFinalId": "rf-rw-my32ct4p-1",
+    "newSessionOk": true,
+    "newSessionNumber": 2,
+    "newSessionFinalized": false,
+    "newSessionLeaderboard": 0,
+    "newSessionKeepsFinal": true,
+    "newSessionHistory": 1
+  },
+  "wire": {
+    "afterClick": {
+      "finalizeText": "✅ Đã chốt trao quà",
+      "finalizeDisabled": true,
+      "reviewVisible": "flex",
+      "hint": "✅ Đã chốt trao quà — LIVE đã ngắt. Bấm \"Xem lại kết quả\" để xem danh sách đầy đủ, gồm cả người đồng hạng ở vị trí thứ 5.",
+      "hintShown": true,
+      "rewardMeta": "Phiên #2 · Đã chốt · 0 người"
+    },
+    "review": {
+      "visible": true,
+      "summary": "Chưa có suất trao quà",
+      "status": "⚪ LIVE đã ngắt — xem lại danh sách đầy đủ để trao quà, gồm cả người đồng hạng ở vị trí thứ 5.",
+      "meta": "Phiên #2 · Trận #1 · 0 người"
+    },
+    "serverFinalized": true,
+    "serverFinalId": "rf-rw-my32ct8u-2",
+    "serverHistory": 2
+  },
+  "pages": {
+    "360x780": {
+      "stage": {
+        "w": 1080,
+        "h": 2340,
+        "cssW": 360,
+        "cssH": 780,
+        "commentTopStage": 1918.8,
+        "commentTopCss": 639.5999999999999
+      },
+      "frame": {
+        "transform": "translate(0px, 0px) scale(1.21759)",
+        "rectCss": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 720
+        },
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 2160,
+          "right": 1080,
+          "bottom": 2160
+        },
+        "bottomCss": 720,
+        "bottomStage": 2160
+      },
+      "frameWithinStage": true,
+      "commentZone": {
+        "topStage": 1918.8,
+        "frameBottomStage": 2160,
+        "top5BottomStage": 1916.4825439453125
+      },
+      "question": {
+        "bodyClass": "view-question",
+        "activeView": "view-question",
+        "tickerVisible": false,
+        "mcStripVisible": false,
+        "texts": {
+          "brandTitle": "ĐỐ VUI KCN",
+          "match": "TRẬN #1 · CHẶNG 3/3 · CÂU 3/5",
+          "viewer": "128",
+          "mute": "Tắt âm",
+          "topic": "⚖️ Luật Lao Động",
+          "q": "Người lao động làm đủ 12 tháng trong điều kiện bình thường được hưởng tối thiểu bao nhiêu ngày nghỉ phép năm có hưởng lương?",
+          "cta": "Bình luận A · B · C · D để trả lời!",
+          "top5Title": "TOP 5 TRẢ LỜI ĐÚNG",
+          "rows": [
+            "1 Minh Anh 12 câu",
+            "2 Lan Phương 10 câu",
+            "3 Hải Nam 9 câu",
+            "4 Thu Hà 8 câu",
+            "5 Bảo Ngọc 7 câu"
+          ],
+          "gift": "Trả lời nhanh và đúng nhiều nhất nhận quà từ HRPARTNER"
+        },
+        "fonts": {
+          "match": "23.5px",
+          "q": "34px",
+          "opt": [
+            "37px",
+            "37px",
+            "37px",
+            "37px"
+          ],
+          "cta": "35px",
+          "topic": "38px",
+          "top5Title": "38px",
+          "rowName": "34px",
+          "rowCount": "32px",
+          "gift": "27px",
+          "timer": "78px"
+        },
+        "qOverflow": {
+          "sh": 112,
+          "ch": 110,
+          "sw": 743,
+          "cw": 743,
+          "clippedH": false,
+          "clippedW": false
+        },
+        "optOverflow": [
+          {
+            "sh": 44,
+            "ch": 43,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 44,
+            "ch": 43,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 44,
+            "ch": 43,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 44,
+            "ch": 43,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          }
+        ],
+        "rects": {
+          "topbar": {
+            "x": 17,
+            "y": 22,
+            "w": 579,
+            "h": 241,
+            "right": 596,
+            "bottom": 263
+          },
+          "logo": {
+            "x": 34.5,
+            "y": 54.5,
+            "w": 131,
+            "h": 113,
+            "right": 165.5,
+            "bottom": 167.5
+          },
+          "divider": {
+            "x": 166.5,
+            "y": 54.5,
+            "w": 1.5,
+            "h": 113,
+            "right": 168,
+            "bottom": 167.5
+          },
+          "match": {
+            "x": 180.5,
+            "y": 114.5,
+            "w": 408,
+            "h": 53,
+            "right": 588.5,
+            "bottom": 167.5
+          },
+          "viewer": {
+            "x": 73.5,
+            "y": 183.5,
+            "w": 211,
+            "h": 59,
+            "right": 284.5,
+            "bottom": 242.5
+          },
+          "mute": {
+            "x": 321.5,
+            "y": 183.5,
+            "w": 226,
+            "h": 59,
+            "right": 547.5,
+            "bottom": 242.5
+          },
+          "timer": {
+            "x": 66,
+            "y": 276,
+            "w": 152,
+            "h": 152,
+            "right": 218,
+            "bottom": 428
+          },
+          "topic": {
+            "x": 244,
+            "y": 313,
+            "w": 407,
+            "h": 68,
+            "right": 651,
+            "bottom": 381
+          },
+          "qcard": {
+            "x": 33,
+            "y": 440,
+            "w": 823,
+            "h": 241,
+            "right": 856,
+            "bottom": 681
+          },
+          "bar1": {
+            "x": 44,
+            "y": 697,
+            "w": 388,
+            "h": 69,
+            "right": 432,
+            "bottom": 766
+          },
+          "bar2": {
+            "x": 455,
+            "y": 697,
+            "w": 389,
+            "h": 69,
+            "right": 844,
+            "bottom": 766
+          },
+          "optA": {
+            "x": 36,
+            "y": 789,
+            "w": 402,
+            "h": 98,
+            "right": 438,
+            "bottom": 887
+          },
+          "optB": {
+            "x": 451,
+            "y": 789,
+            "w": 402,
+            "h": 98,
+            "right": 853,
+            "bottom": 887
+          },
+          "optC": {
+            "x": 36,
+            "y": 901,
+            "w": 402,
+            "h": 96,
+            "right": 438,
+            "bottom": 997
+          },
+          "optD": {
+            "x": 451,
+            "y": 901,
+            "w": 402,
+            "h": 96,
+            "right": 853,
+            "bottom": 997
+          },
+          "qfoot": {
+            "x": 44,
+            "y": 1017,
+            "w": 800,
+            "h": 69,
+            "right": 844,
+            "bottom": 1086
+          },
+          "top5": {
+            "x": 29,
+            "y": 1146,
+            "w": 829,
+            "h": 428,
+            "right": 858,
+            "bottom": 1574
+          },
+          "qtTitle": {
+            "x": 31,
+            "y": 1161,
+            "w": 825,
+            "h": 44,
+            "right": 856,
+            "bottom": 1205
+          },
+          "row1": {
+            "x": 49,
+            "y": 1219,
+            "w": 789,
+            "h": 57,
+            "right": 838,
+            "bottom": 1276
+          },
+          "row2": {
+            "x": 49,
+            "y": 1277,
+            "w": 789,
+            "h": 52,
+            "right": 838,
+            "bottom": 1329
+          },
+          "row3": {
+            "x": 49,
+            "y": 1329,
+            "w": 789,
+            "h": 52,
+            "right": 838,
+            "bottom": 1381
+          },
+          "row4": {
+            "x": 49,
+            "y": 1381,
+            "w": 789,
+            "h": 52,
+            "right": 838,
+            "bottom": 1433
+          },
+          "row5": {
+            "x": 49,
+            "y": 1433,
+            "w": 789,
+            "h": 52,
+            "right": 838,
+            "bottom": 1485
+          },
+          "gift": {
+            "x": 61,
+            "y": 1498,
+            "w": 795,
+            "h": 45,
+            "right": 856,
+            "bottom": 1543
+          },
+          "giftText": {
+            "x": 122.9,
+            "y": 1511.5,
+            "w": 733.1,
+            "h": 31,
+            "right": 856,
+            "bottom": 1542.5
+          }
+        },
+        "pip": {
+          "x": 611,
+          "y": 24.6,
+          "w": 256.2,
+          "h": 272.6,
+          "cls": "shape-circle size-md show",
+          "border": "rgb(245, 192, 74)",
+          "radius": "22px"
+        }
+      },
+      "muteToggle": {
+        "afterClick": {
+          "label": "Bật âm",
+          "cls": "pill mute-btn muted",
+          "pressed": "true"
+        },
+        "afterSecondClick": {
+          "label": "Tắt âm",
+          "cls": "pill mute-btn",
+          "pressed": "false"
+        }
+      },
+      "longQuestion": {
+        "qOverflow": {
+          "sh": 175,
+          "ch": 173,
+          "sw": 743,
+          "cw": 743,
+          "clippedH": false,
+          "clippedW": false
+        },
+        "optOverflow": [
+          {
+            "sh": 79,
+            "ch": 78,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 77,
+            "ch": 76,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 73,
+            "ch": 72,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 71,
+            "ch": 69,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          }
+        ],
+        "fonts": {
+          "q": "32px",
+          "opt": [
+            "17px",
+            "22px",
+            "21px",
+            "30px"
+          ]
+        },
+        "qcard": {
+          "x": 33,
+          "y": 440,
+          "w": 823,
+          "h": 241,
+          "right": 856,
+          "bottom": 681
+        }
+      },
+      "reveal": {
+        "bodyClass": "view-question",
+        "tickerVisible": false,
+        "mcStripVisible": false,
+        "qfoot": null,
+        "finalActive": false
+      },
+      "spinning": {
+        "bodyClass": "gate-on",
+        "wheel": {
+          "x": 93.5,
+          "y": 380,
+          "w": 700,
+          "h": 700,
+          "right": 793.5,
+          "bottom": 1080
+        },
+        "pill": {
+          "x": 182.4,
+          "y": 1413,
+          "w": 522.2,
+          "h": 75,
+          "right": 704.6,
+          "bottom": 1488
+        },
+        "mcStripVisible": true
+      },
+      "intermission": {
+        "pill": {
+          "x": 224.5,
+          "y": 1374.4,
+          "w": 438,
+          "h": 62.2,
+          "right": 662.5,
+          "bottom": 1436.6
+        }
+      },
+      "final": {
+        "active": true,
+        "content": {
+          "x": 24,
+          "y": 507.3,
+          "w": 839,
+          "h": 835.4,
+          "right": 863,
+          "bottom": 1342.7
+        },
+        "inPhase": true,
+        "bottomStage": 1634.8773193359375,
+        "commentTopStage": 1918.8,
+        "belowComment": false,
+        "overlapsMc": 0,
+        "title": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "kicker": "BẢNG KẾT QUẢ CUỐI BUỔI",
+        "seal": "CHỐT TRAO QUÀ",
+        "meta": "PHIÊN #1 · TRẬN #1 · CHẶNG 1/2 · 8 NGƯỜI",
+        "foot": "🎁 5 suất trao quà · Đã chốt lúc 21:14",
+        "rowCount": 5,
+        "rows": [
+          "HẠNG 1 N Nguyễn Minh Anh 6 câu đúng",
+          "HẠNG 2 L Lê Quốc Bảo 5 câu đúng",
+          "HẠNG 2 T Trần Thu Hà 5 câu đúng",
+          "HẠNG 4 P Phạm Gia Hân 4 câu đúng",
+          "HẠNG 5 H Hoàng Đức Thịnh 3 câu đúng"
+        ],
+        "listScroll": {
+          "sh": 510,
+          "ch": 510
+        },
+        "lastRowInsideList": true
+      },
+      "leaderboard": {
+        "active": true,
+        "mostPanel": {
+          "x": 24,
+          "y": 495.8,
+          "w": 839,
+          "h": 559,
+          "right": 863,
+          "bottom": 1054.8
+        },
+        "grid": {
+          "x": 24,
+          "y": 1068.8,
+          "w": 839,
+          "h": 266.8,
+          "right": 863,
+          "bottom": 1335.5
+        },
+        "overlapsMc": 0,
+        "overlapsGrid": 0,
+        "belowComment": false,
+        "mostTitle": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "mostTotal": "8 người",
+        "rowCount": 5,
+        "rows": [
+          "HẠNG 1 N Nguyễn Minh Anh 6 câu đúng",
+          "HẠNG 2 L Lê Quốc Bảo 5 câu đúng",
+          "HẠNG 2 T Trần Thu Hà 5 câu đúng",
+          "HẠNG 4 P Phạm Gia Hân 4 câu đúng",
+          "HẠNG 5 H Hoàng Đức Thịnh 3 câu đúng"
+        ],
+        "listScroll": {
+          "sh": 460,
+          "ch": 460
+        },
+        "lastRowInsideList": true
+      },
+      "reset": {
+        "activeViewId": "view-leaderboard",
+        "finalActive": false,
+        "bodyClass": ""
+      },
+      "menu": {
+        "finalizeText": "✅ Đã chốt trao quà",
+        "finalizeDisabled": true,
+        "newSessionText": "🔄 Phiên trao quà mới",
+        "reviewVisible": "flex",
+        "reviewText": "📋 Xem lại kết quả",
+        "hint": "✅ Đã chốt trao quà — LIVE đã ngắt. Bấm \"Xem lại kết quả\" để xem danh sách đầy đủ, gồm cả người đồng hạng ở vị trí thứ 5.",
+        "hintShown": true,
+        "rewardMeta": "Phiên #1 · Đã chốt · 8 người",
+        "rewardRows": 8,
+        "finalRows": 8,
+        "historyVisible": "block"
+      },
+      "review": {
+        "visible": true,
+        "statusText": "⚪ LIVE đã ngắt — xem lại danh sách đầy đủ để trao quà, gồm cả người đồng hạng ở vị trí thứ 5.",
+        "statusClass": "review-status live-off",
+        "summary": "🎁 Top 5 nhận quà · Đồng hạng vị trí 5: 2 người (3 câu đúng) · Thêm 1 người đồng hạng ngoài Top 5",
+        "meta": "Phiên #1 · Trận #1 · 8 người",
+        "foot": "Đã chốt lúc 21:14:17 · 8 người trong danh sách đầy đủ",
+        "title": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "rowCount": 8,
+        "awardCount": 5,
+        "tieCount": 1,
+        "rows": [
+          {
+            "text": "#1 Nguyễn Minh Anh @minhanh_it · 🎁 Nhận quà 6 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#2 Lê Quốc Bảo @quocbao_kcn · 🎁 Nhận quà · Đồng hạng 5 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#2 Trần Thu Hà @thuha_hr · 🎁 Nhận quà · Đồng hạng 5 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#4 Phạm Gia Hân @giahan_88 · 🎁 Nhận quà 4 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#5 Hoàng Đức Thịnh @ducthinh · 🎁 Nhận quà · Đồng hạng 3 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#5 Vũ Khánh Linh @khanhlinh_vu · 🤝 Đồng hạng vị trí 5 3 câu đúng",
+            "award": false,
+            "tie": true
+          },
+          {
+            "text": "#7 Đặng Thảo Vy @thaovy_dang 2 câu đúng",
+            "award": false,
+            "tie": false
+          },
+          {
+            "text": "#8 Bùi Tuấn Kiệt @tuankiet 1 câu đúng",
+            "award": false,
+            "tie": false
+          }
+        ],
+        "cardInViewport": true,
+        "listScroll": {
+          "sh": 487,
+          "ch": 487
+        },
+        "lastRowInsideViewport": true,
+        "horizontalOverflow": false
+      },
+      "liveReview": {
+        "statusText": "🟢 LIVE vẫn đang chạy — bảng kết quả đã chốt đang hiện trên game.",
+        "statusClass": "review-status live-on",
+        "hint": "✅ Đã chốt trao quà — bảng kết quả Top 5 đang chiếu trên game. LIVE vẫn đang chạy; bấm \"Xem lại kết quả\" để xem danh sách đầy đủ, gồm cả người đồng hạng ở vị trí thứ 5."
+      },
+      "newSessionMenu": {
+        "finalizeText": "🏆 Chốt trao quà",
+        "finalizeDisabled": false,
+        "reviewVisible": "flex",
+        "hint": "💾 Có 1 bản chốt trước — bấm \"Xem lại kết quả\" để xem lại danh sách đầy đủ.",
+        "rewardMeta": "Phiên #2 · Đang mở · 0 người",
+        "activeRows": 0,
+        "finalRows": 8
+      },
+      "oldReview": {
+        "visible": true,
+        "statusText": "🟢 LIVE vẫn đang chạy — bảng kết quả đã chốt đang hiện trên game.",
+        "summary": "🎁 Top 5 nhận quà · Đồng hạng vị trí 5: 2 người (3 câu đúng) · Thêm 1 người đồng hạng ngoài Top 5",
+        "meta": "Phiên #1 · Trận #1 · 8 người",
+        "rowCount": 8,
+        "awardCount": 5,
+        "tieCount": 1,
+        "cardInViewport": true,
+        "lastRowInsideViewport": true,
+        "horizontalOverflow": false
+      }
+    },
+    "412x893": {
+      "stage": {
+        "w": 1080,
+        "h": 2341,
+        "cssW": 412,
+        "cssH": 892.9944458007812,
+        "commentTopStage": 1919.62,
+        "commentTopCss": 732.2994814814814
+      },
+      "frame": {
+        "transform": "translate(0px, 0px) scale(1.21759)",
+        "rectCss": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 824
+        },
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 1080,
+          "h": 2160,
+          "right": 1080,
+          "bottom": 2160
+        },
+        "bottomCss": 824,
+        "bottomStage": 2160
+      },
+      "frameWithinStage": true,
+      "commentZone": {
+        "topStage": 1919.62,
+        "frameBottomStage": 2160,
+        "top5BottomStage": 1916.4825439453125
+      },
+      "question": {
+        "bodyClass": "view-question",
+        "activeView": "view-question",
+        "tickerVisible": false,
+        "mcStripVisible": false,
+        "texts": {
+          "brandTitle": "ĐỐ VUI KCN",
+          "match": "TRẬN #1 · CHẶNG 3/3 · CÂU 3/5",
+          "viewer": "128",
+          "mute": "Tắt âm",
+          "topic": "⚖️ Luật Lao Động",
+          "q": "Người lao động làm đủ 12 tháng trong điều kiện bình thường được hưởng tối thiểu bao nhiêu ngày nghỉ phép năm có hưởng lương?",
+          "cta": "Bình luận A · B · C · D để trả lời!",
+          "top5Title": "TOP 5 TRẢ LỜI ĐÚNG",
+          "rows": [
+            "1 Minh Anh 12 câu",
+            "2 Lan Phương 10 câu",
+            "3 Hải Nam 9 câu",
+            "4 Thu Hà 8 câu",
+            "5 Bảo Ngọc 7 câu"
+          ],
+          "gift": "Trả lời nhanh và đúng nhiều nhất nhận quà từ HRPARTNER"
+        },
+        "fonts": {
+          "match": "23.5px",
+          "q": "34px",
+          "opt": [
+            "37px",
+            "37px",
+            "37px",
+            "37px"
+          ],
+          "cta": "35px",
+          "topic": "38px",
+          "top5Title": "38px",
+          "rowName": "34px",
+          "rowCount": "32px",
+          "gift": "27px",
+          "timer": "78px"
+        },
+        "qOverflow": {
+          "sh": 112,
+          "ch": 110,
+          "sw": 743,
+          "cw": 743,
+          "clippedH": false,
+          "clippedW": false
+        },
+        "optOverflow": [
+          {
+            "sh": 44,
+            "ch": 43,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 44,
+            "ch": 43,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 44,
+            "ch": 43,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 44,
+            "ch": 43,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          }
+        ],
+        "rects": {
+          "topbar": {
+            "x": 17,
+            "y": 22,
+            "w": 579,
+            "h": 241,
+            "right": 596,
+            "bottom": 263
+          },
+          "logo": {
+            "x": 34.5,
+            "y": 54.5,
+            "w": 131,
+            "h": 113,
+            "right": 165.5,
+            "bottom": 167.5
+          },
+          "divider": {
+            "x": 166.5,
+            "y": 54.5,
+            "w": 1.5,
+            "h": 113,
+            "right": 168,
+            "bottom": 167.5
+          },
+          "match": {
+            "x": 180.5,
+            "y": 114.5,
+            "w": 408,
+            "h": 53,
+            "right": 588.5,
+            "bottom": 167.5
+          },
+          "viewer": {
+            "x": 73.5,
+            "y": 183.5,
+            "w": 211,
+            "h": 59,
+            "right": 284.5,
+            "bottom": 242.5
+          },
+          "mute": {
+            "x": 321.5,
+            "y": 183.5,
+            "w": 226,
+            "h": 59,
+            "right": 547.5,
+            "bottom": 242.5
+          },
+          "timer": {
+            "x": 66,
+            "y": 276,
+            "w": 152,
+            "h": 152,
+            "right": 218,
+            "bottom": 428
+          },
+          "topic": {
+            "x": 244,
+            "y": 313,
+            "w": 407,
+            "h": 68,
+            "right": 651,
+            "bottom": 381
+          },
+          "qcard": {
+            "x": 33,
+            "y": 440,
+            "w": 823,
+            "h": 241,
+            "right": 856,
+            "bottom": 681
+          },
+          "bar1": {
+            "x": 44,
+            "y": 697,
+            "w": 388,
+            "h": 69,
+            "right": 432,
+            "bottom": 766
+          },
+          "bar2": {
+            "x": 455,
+            "y": 697,
+            "w": 389,
+            "h": 69,
+            "right": 844,
+            "bottom": 766
+          },
+          "optA": {
+            "x": 36,
+            "y": 789,
+            "w": 402,
+            "h": 98,
+            "right": 438,
+            "bottom": 887
+          },
+          "optB": {
+            "x": 451,
+            "y": 789,
+            "w": 402,
+            "h": 98,
+            "right": 853,
+            "bottom": 887
+          },
+          "optC": {
+            "x": 36,
+            "y": 901,
+            "w": 402,
+            "h": 96,
+            "right": 438,
+            "bottom": 997
+          },
+          "optD": {
+            "x": 451,
+            "y": 901,
+            "w": 402,
+            "h": 96,
+            "right": 853,
+            "bottom": 997
+          },
+          "qfoot": {
+            "x": 44,
+            "y": 1017,
+            "w": 800,
+            "h": 69,
+            "right": 844,
+            "bottom": 1086
+          },
+          "top5": {
+            "x": 29,
+            "y": 1146,
+            "w": 829,
+            "h": 428,
+            "right": 858,
+            "bottom": 1574
+          },
+          "qtTitle": {
+            "x": 31,
+            "y": 1161,
+            "w": 825,
+            "h": 44,
+            "right": 856,
+            "bottom": 1205
+          },
+          "row1": {
+            "x": 49,
+            "y": 1219,
+            "w": 789,
+            "h": 57,
+            "right": 838,
+            "bottom": 1276
+          },
+          "row2": {
+            "x": 49,
+            "y": 1277,
+            "w": 789,
+            "h": 52,
+            "right": 838,
+            "bottom": 1329
+          },
+          "row3": {
+            "x": 49,
+            "y": 1329,
+            "w": 789,
+            "h": 52,
+            "right": 838,
+            "bottom": 1381
+          },
+          "row4": {
+            "x": 49,
+            "y": 1381,
+            "w": 789,
+            "h": 52,
+            "right": 838,
+            "bottom": 1433
+          },
+          "row5": {
+            "x": 49,
+            "y": 1433,
+            "w": 789,
+            "h": 52,
+            "right": 838,
+            "bottom": 1485
+          },
+          "gift": {
+            "x": 61,
+            "y": 1498,
+            "w": 795,
+            "h": 45,
+            "right": 856,
+            "bottom": 1543
+          },
+          "giftText": {
+            "x": 122.9,
+            "y": 1511.5,
+            "w": 733.1,
+            "h": 31,
+            "right": 856,
+            "bottom": 1542.5
+          }
+        },
+        "pip": {
+          "x": 611.4,
+          "y": 23.7,
+          "w": 256.2,
+          "h": 272.6,
+          "cls": "shape-circle size-md show",
+          "border": "rgb(245, 192, 74)",
+          "radius": "22px"
+        }
+      },
+      "muteToggle": {
+        "afterClick": {
+          "label": "Bật âm",
+          "cls": "pill mute-btn muted",
+          "pressed": "true"
+        },
+        "afterSecondClick": {
+          "label": "Tắt âm",
+          "cls": "pill mute-btn",
+          "pressed": "false"
+        }
+      },
+      "longQuestion": {
+        "qOverflow": {
+          "sh": 175,
+          "ch": 173,
+          "sw": 743,
+          "cw": 743,
+          "clippedH": false,
+          "clippedW": false
+        },
+        "optOverflow": [
+          {
+            "sh": 79,
+            "ch": 78,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 77,
+            "ch": 76,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 73,
+            "ch": 72,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 71,
+            "ch": 69,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          }
+        ],
+        "fonts": {
+          "q": "32px",
+          "opt": [
+            "17px",
+            "22px",
+            "21px",
+            "30px"
+          ]
+        },
+        "qcard": {
+          "x": 33,
+          "y": 440,
+          "w": 823,
+          "h": 241,
+          "right": 856,
+          "bottom": 681
+        }
+      },
+      "reveal": {
+        "bodyClass": "view-question",
+        "tickerVisible": false,
+        "mcStripVisible": false,
+        "qfoot": null,
+        "finalActive": false
+      },
+      "spinning": {
+        "bodyClass": "gate-on",
+        "wheel": {
+          "x": 93.5,
+          "y": 380,
+          "w": 700,
+          "h": 700,
+          "right": 793.5,
+          "bottom": 1080
+        },
+        "pill": {
+          "x": 182.4,
+          "y": 1413,
+          "w": 522.2,
+          "h": 75,
+          "right": 704.6,
+          "bottom": 1488
+        },
+        "mcStripVisible": true
+      },
+      "intermission": {
+        "pill": {
+          "x": 224,
+          "y": 1374.4,
+          "w": 438.9,
+          "h": 62.2,
+          "right": 662.9,
+          "bottom": 1436.6
+        }
+      },
+      "final": {
+        "active": true,
+        "content": {
+          "x": 24,
+          "y": 507.3,
+          "w": 839,
+          "h": 835.4,
+          "right": 863,
+          "bottom": 1342.7
+        },
+        "inPhase": true,
+        "bottomStage": 1634.8773015587076,
+        "commentTopStage": 1919.62,
+        "belowComment": false,
+        "overlapsMc": 0,
+        "title": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "kicker": "BẢNG KẾT QUẢ CUỐI BUỔI",
+        "seal": "CHỐT TRAO QUÀ",
+        "meta": "PHIÊN #1 · TRẬN #1 · CHẶNG 1/2 · 8 NGƯỜI",
+        "foot": "🎁 5 suất trao quà · Đã chốt lúc 21:14",
+        "rowCount": 5,
+        "rows": [
+          "HẠNG 1 N Nguyễn Minh Anh 6 câu đúng",
+          "HẠNG 2 L Lê Quốc Bảo 5 câu đúng",
+          "HẠNG 2 T Trần Thu Hà 5 câu đúng",
+          "HẠNG 4 P Phạm Gia Hân 4 câu đúng",
+          "HẠNG 5 H Hoàng Đức Thịnh 3 câu đúng"
+        ],
+        "listScroll": {
+          "sh": 510,
+          "ch": 510
+        },
+        "lastRowInsideList": true
+      },
+      "leaderboard": {
+        "active": true,
+        "mostPanel": {
+          "x": 24,
+          "y": 495.7,
+          "w": 839,
+          "h": 559,
+          "right": 863,
+          "bottom": 1054.7
+        },
+        "grid": {
+          "x": 24,
+          "y": 1068.7,
+          "w": 839,
+          "h": 266.8,
+          "right": 863,
+          "bottom": 1335.5
+        },
+        "overlapsMc": 0,
+        "overlapsGrid": 0,
+        "belowComment": false,
+        "mostTitle": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "mostTotal": "8 người",
+        "rowCount": 5,
+        "rows": [
+          "HẠNG 1 N Nguyễn Minh Anh 6 câu đúng",
+          "HẠNG 2 L Lê Quốc Bảo 5 câu đúng",
+          "HẠNG 2 T Trần Thu Hà 5 câu đúng",
+          "HẠNG 4 P Phạm Gia Hân 4 câu đúng",
+          "HẠNG 5 H Hoàng Đức Thịnh 3 câu đúng"
+        ],
+        "listScroll": {
+          "sh": 460,
+          "ch": 460
+        },
+        "lastRowInsideList": true
+      },
+      "reset": {
+        "activeViewId": "view-leaderboard",
+        "finalActive": false,
+        "bodyClass": ""
+      },
+      "menu": {
+        "finalizeText": "✅ Đã chốt trao quà",
+        "finalizeDisabled": true,
+        "newSessionText": "🔄 Phiên trao quà mới",
+        "reviewVisible": "flex",
+        "reviewText": "📋 Xem lại kết quả",
+        "hint": "✅ Đã chốt trao quà — LIVE đã ngắt. Bấm \"Xem lại kết quả\" để xem danh sách đầy đủ, gồm cả người đồng hạng ở vị trí thứ 5.",
+        "hintShown": true,
+        "rewardMeta": "Phiên #1 · Đã chốt · 8 người",
+        "rewardRows": 8,
+        "finalRows": 8,
+        "historyVisible": "block"
+      },
+      "review": {
+        "visible": true,
+        "statusText": "⚪ LIVE đã ngắt — xem lại danh sách đầy đủ để trao quà, gồm cả người đồng hạng ở vị trí thứ 5.",
+        "statusClass": "review-status live-off",
+        "summary": "🎁 Top 5 nhận quà · Đồng hạng vị trí 5: 2 người (3 câu đúng) · Thêm 1 người đồng hạng ngoài Top 5",
+        "meta": "Phiên #1 · Trận #1 · 8 người",
+        "foot": "Đã chốt lúc 21:14:17 · 8 người trong danh sách đầy đủ",
+        "title": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "rowCount": 8,
+        "awardCount": 5,
+        "tieCount": 1,
+        "rows": [
+          {
+            "text": "#1 Nguyễn Minh Anh @minhanh_it · 🎁 Nhận quà 6 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#2 Lê Quốc Bảo @quocbao_kcn · 🎁 Nhận quà · Đồng hạng 5 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#2 Trần Thu Hà @thuha_hr · 🎁 Nhận quà · Đồng hạng 5 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#4 Phạm Gia Hân @giahan_88 · 🎁 Nhận quà 4 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#5 Hoàng Đức Thịnh @ducthinh · 🎁 Nhận quà · Đồng hạng 3 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#5 Vũ Khánh Linh @khanhlinh_vu · 🤝 Đồng hạng vị trí 5 3 câu đúng",
+            "award": false,
+            "tie": true
+          },
+          {
+            "text": "#7 Đặng Thảo Vy @thaovy_dang 2 câu đúng",
+            "award": false,
+            "tie": false
+          },
+          {
+            "text": "#8 Bùi Tuấn Kiệt @tuankiet 1 câu đúng",
+            "award": false,
+            "tie": false
+          }
+        ],
+        "cardInViewport": true,
+        "listScroll": {
+          "sh": 622,
+          "ch": 622
+        },
+        "lastRowInsideViewport": true,
+        "horizontalOverflow": false
+      },
+      "liveReview": {
+        "statusText": "🟢 LIVE vẫn đang chạy — bảng kết quả đã chốt đang hiện trên game.",
+        "statusClass": "review-status live-on",
+        "hint": "✅ Đã chốt trao quà — bảng kết quả Top 5 đang chiếu trên game. LIVE vẫn đang chạy; bấm \"Xem lại kết quả\" để xem danh sách đầy đủ, gồm cả người đồng hạng ở vị trí thứ 5."
+      },
+      "newSessionMenu": {
+        "finalizeText": "🏆 Chốt trao quà",
+        "finalizeDisabled": false,
+        "reviewVisible": "flex",
+        "hint": "💾 Có 1 bản chốt trước — bấm \"Xem lại kết quả\" để xem lại danh sách đầy đủ.",
+        "rewardMeta": "Phiên #2 · Đang mở · 0 người",
+        "activeRows": 0,
+        "finalRows": 8
+      },
+      "oldReview": {
+        "visible": true,
+        "statusText": "🟢 LIVE vẫn đang chạy — bảng kết quả đã chốt đang hiện trên game.",
+        "summary": "🎁 Top 5 nhận quà · Đồng hạng vị trí 5: 2 người (3 câu đúng) · Thêm 1 người đồng hạng ngoài Top 5",
+        "meta": "Phiên #1 · Trận #1 · 8 người",
+        "rowCount": 8,
+        "awardCount": 5,
+        "tieCount": 1,
+        "cardInViewport": true,
+        "lastRowInsideViewport": true,
+        "horizontalOverflow": false
+      }
+    },
+    "360x640": {
+      "stage": {
+        "w": 1080,
+        "h": 1920,
+        "cssW": 360,
+        "cssH": 640,
+        "commentTopStage": 1574.3999999999999,
+        "commentTopCss": 524.8
+      },
+      "frame": {
+        "transform": "translate(60px, 0px) scale(1.0823)",
+        "rectCss": {
+          "x": 20,
+          "y": 0,
+          "w": 320,
+          "h": 640
+        },
+        "stage": {
+          "x": 60,
+          "y": 0,
+          "w": 960,
+          "h": 1920,
+          "right": 1020,
+          "bottom": 1920
+        },
+        "bottomCss": 640,
+        "bottomStage": 1920
+      },
+      "frameWithinStage": true,
+      "commentZone": {
+        "topStage": 1574.3999999999999,
+        "frameBottomStage": 1920,
+        "top5BottomStage": 1703.5400390625
+      },
+      "question": {
+        "bodyClass": "view-question",
+        "activeView": "view-question",
+        "tickerVisible": false,
+        "mcStripVisible": false,
+        "texts": {
+          "brandTitle": "ĐỐ VUI KCN",
+          "match": "TRẬN #1 · CHẶNG 3/3 · CÂU 3/5",
+          "viewer": "128",
+          "mute": "Tắt âm",
+          "topic": "⚖️ Luật Lao Động",
+          "q": "Người lao động làm đủ 12 tháng trong điều kiện bình thường được hưởng tối thiểu bao nhiêu ngày nghỉ phép năm có hưởng lương?",
+          "cta": "Bình luận A · B · C · D để trả lời!",
+          "top5Title": "TOP 5 TRẢ LỜI ĐÚNG",
+          "rows": [
+            "1 Minh Anh 12 câu",
+            "2 Lan Phương 10 câu",
+            "3 Hải Nam 9 câu",
+            "4 Thu Hà 8 câu",
+            "5 Bảo Ngọc 7 câu"
+          ],
+          "gift": "Trả lời nhanh và đúng nhiều nhất nhận quà từ HRPARTNER"
+        },
+        "fonts": {
+          "match": "23.5px",
+          "q": "34px",
+          "opt": [
+            "37px",
+            "37px",
+            "37px",
+            "37px"
+          ],
+          "cta": "35px",
+          "topic": "38px",
+          "top5Title": "38px",
+          "rowName": "34px",
+          "rowCount": "32px",
+          "gift": "27px",
+          "timer": "78px"
+        },
+        "qOverflow": {
+          "sh": 112,
+          "ch": 110,
+          "sw": 743,
+          "cw": 743,
+          "clippedH": false,
+          "clippedW": false
+        },
+        "optOverflow": [
+          {
+            "sh": 44,
+            "ch": 43,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 44,
+            "ch": 43,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 44,
+            "ch": 43,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 44,
+            "ch": 43,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          }
+        ],
+        "rects": {
+          "topbar": {
+            "x": 17,
+            "y": 22,
+            "w": 579,
+            "h": 241,
+            "right": 596,
+            "bottom": 263
+          },
+          "logo": {
+            "x": 34.5,
+            "y": 54.5,
+            "w": 131,
+            "h": 113,
+            "right": 165.5,
+            "bottom": 167.5
+          },
+          "divider": {
+            "x": 166.5,
+            "y": 54.5,
+            "w": 1.5,
+            "h": 113,
+            "right": 168,
+            "bottom": 167.5
+          },
+          "match": {
+            "x": 180.5,
+            "y": 114.5,
+            "w": 408,
+            "h": 53,
+            "right": 588.5,
+            "bottom": 167.5
+          },
+          "viewer": {
+            "x": 73.5,
+            "y": 183.5,
+            "w": 211,
+            "h": 59,
+            "right": 284.5,
+            "bottom": 242.5
+          },
+          "mute": {
+            "x": 321.5,
+            "y": 183.5,
+            "w": 226,
+            "h": 59,
+            "right": 547.5,
+            "bottom": 242.5
+          },
+          "timer": {
+            "x": 66,
+            "y": 276,
+            "w": 152,
+            "h": 152,
+            "right": 218,
+            "bottom": 428
+          },
+          "topic": {
+            "x": 244,
+            "y": 313,
+            "w": 407,
+            "h": 68,
+            "right": 651,
+            "bottom": 381
+          },
+          "qcard": {
+            "x": 33,
+            "y": 440,
+            "w": 823,
+            "h": 241,
+            "right": 856,
+            "bottom": 681
+          },
+          "bar1": {
+            "x": 44,
+            "y": 697,
+            "w": 388,
+            "h": 69,
+            "right": 432,
+            "bottom": 766
+          },
+          "bar2": {
+            "x": 455,
+            "y": 697,
+            "w": 389,
+            "h": 69,
+            "right": 844,
+            "bottom": 766
+          },
+          "optA": {
+            "x": 36,
+            "y": 789,
+            "w": 402,
+            "h": 98,
+            "right": 438,
+            "bottom": 887
+          },
+          "optB": {
+            "x": 451,
+            "y": 789,
+            "w": 402,
+            "h": 98,
+            "right": 853,
+            "bottom": 887
+          },
+          "optC": {
+            "x": 36,
+            "y": 901,
+            "w": 402,
+            "h": 96,
+            "right": 438,
+            "bottom": 997
+          },
+          "optD": {
+            "x": 451,
+            "y": 901,
+            "w": 402,
+            "h": 96,
+            "right": 853,
+            "bottom": 997
+          },
+          "qfoot": {
+            "x": 44,
+            "y": 1017,
+            "w": 800,
+            "h": 69,
+            "right": 844,
+            "bottom": 1086
+          },
+          "top5": {
+            "x": 29,
+            "y": 1146,
+            "w": 829,
+            "h": 428,
+            "right": 858,
+            "bottom": 1574
+          },
+          "qtTitle": {
+            "x": 31,
+            "y": 1161,
+            "w": 825,
+            "h": 44,
+            "right": 856,
+            "bottom": 1205
+          },
+          "row1": {
+            "x": 49,
+            "y": 1219,
+            "w": 789,
+            "h": 57,
+            "right": 838,
+            "bottom": 1276
+          },
+          "row2": {
+            "x": 49,
+            "y": 1277,
+            "w": 789,
+            "h": 52,
+            "right": 838,
+            "bottom": 1329
+          },
+          "row3": {
+            "x": 49,
+            "y": 1329,
+            "w": 789,
+            "h": 52,
+            "right": 838,
+            "bottom": 1381
+          },
+          "row4": {
+            "x": 49,
+            "y": 1381,
+            "w": 789,
+            "h": 52,
+            "right": 838,
+            "bottom": 1433
+          },
+          "row5": {
+            "x": 49,
+            "y": 1433,
+            "w": 789,
+            "h": 52,
+            "right": 838,
+            "bottom": 1485
+          },
+          "gift": {
+            "x": 61,
+            "y": 1498,
+            "w": 795,
+            "h": 45,
+            "right": 856,
+            "bottom": 1543
+          },
+          "giftText": {
+            "x": 122.9,
+            "y": 1511.5,
+            "w": 733.1,
+            "h": 31,
+            "right": 856,
+            "bottom": 1542.5
+          }
+        },
+        "pip": {
+          "x": 632,
+          "y": 27.7,
+          "w": 288.3,
+          "h": 306.7,
+          "cls": "shape-circle size-md show",
+          "border": "rgb(245, 192, 74)",
+          "radius": "22px"
+        }
+      },
+      "muteToggle": {
+        "afterClick": {
+          "label": "Bật âm",
+          "cls": "pill mute-btn muted",
+          "pressed": "true"
+        },
+        "afterSecondClick": {
+          "label": "Tắt âm",
+          "cls": "pill mute-btn",
+          "pressed": "false"
+        }
+      },
+      "longQuestion": {
+        "qOverflow": {
+          "sh": 175,
+          "ch": 173,
+          "sw": 743,
+          "cw": 743,
+          "clippedH": false,
+          "clippedW": false
+        },
+        "optOverflow": [
+          {
+            "sh": 79,
+            "ch": 78,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 77,
+            "ch": 76,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 73,
+            "ch": 72,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          },
+          {
+            "sh": 71,
+            "ch": 69,
+            "sw": 235,
+            "cw": 235,
+            "clippedH": false,
+            "clippedW": false
+          }
+        ],
+        "fonts": {
+          "q": "32px",
+          "opt": [
+            "17px",
+            "22px",
+            "21px",
+            "30px"
+          ]
+        },
+        "qcard": {
+          "x": 33,
+          "y": 440,
+          "w": 823,
+          "h": 241,
+          "right": 856,
+          "bottom": 681
+        }
+      },
+      "reveal": {
+        "bodyClass": "view-question",
+        "tickerVisible": false,
+        "mcStripVisible": false,
+        "qfoot": null,
+        "finalActive": false
+      },
+      "spinning": {
+        "bodyClass": "gate-on",
+        "wheel": {
+          "x": 93.5,
+          "y": 380,
+          "w": 700,
+          "h": 700,
+          "right": 793.5,
+          "bottom": 1080
+        },
+        "pill": {
+          "x": 182.4,
+          "y": 1413,
+          "w": 522.2,
+          "h": 75,
+          "right": 704.6,
+          "bottom": 1488
+        },
+        "mcStripVisible": true
+      },
+      "intermission": {
+        "pill": {
+          "x": 224.4,
+          "y": 1374.4,
+          "w": 438.1,
+          "h": 62.2,
+          "right": 662.6,
+          "bottom": 1436.6
+        }
+      },
+      "final": {
+        "active": true,
+        "content": {
+          "x": 24,
+          "y": 507.3,
+          "w": 839,
+          "h": 835.4,
+          "right": 863,
+          "bottom": 1342.7
+        },
+        "inPhase": true,
+        "bottomStage": 1453.2242431640625,
+        "commentTopStage": 1574.3999999999999,
+        "belowComment": false,
+        "overlapsMc": 0,
+        "title": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "kicker": "BẢNG KẾT QUẢ CUỐI BUỔI",
+        "seal": "CHỐT TRAO QUÀ",
+        "meta": "PHIÊN #1 · TRẬN #1 · CHẶNG 1/2 · 8 NGƯỜI",
+        "foot": "🎁 5 suất trao quà · Đã chốt lúc 21:14",
+        "rowCount": 5,
+        "rows": [
+          "HẠNG 1 N Nguyễn Minh Anh 6 câu đúng",
+          "HẠNG 2 L Lê Quốc Bảo 5 câu đúng",
+          "HẠNG 2 T Trần Thu Hà 5 câu đúng",
+          "HẠNG 4 P Phạm Gia Hân 4 câu đúng",
+          "HẠNG 5 H Hoàng Đức Thịnh 3 câu đúng"
+        ],
+        "listScroll": {
+          "sh": 510,
+          "ch": 510
+        },
+        "lastRowInsideList": true
+      },
+      "leaderboard": {
+        "active": true,
+        "mostPanel": {
+          "x": 24,
+          "y": 495.7,
+          "w": 839,
+          "h": 559,
+          "right": 863,
+          "bottom": 1054.8
+        },
+        "grid": {
+          "x": 24,
+          "y": 1068.7,
+          "w": 839,
+          "h": 266.8,
+          "right": 863,
+          "bottom": 1335.5
+        },
+        "overlapsMc": 0,
+        "overlapsGrid": 0,
+        "belowComment": false,
+        "mostTitle": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "mostTotal": "8 người",
+        "rowCount": 5,
+        "rows": [
+          "HẠNG 1 N Nguyễn Minh Anh 6 câu đúng",
+          "HẠNG 2 L Lê Quốc Bảo 5 câu đúng",
+          "HẠNG 2 T Trần Thu Hà 5 câu đúng",
+          "HẠNG 4 P Phạm Gia Hân 4 câu đúng",
+          "HẠNG 5 H Hoàng Đức Thịnh 3 câu đúng"
+        ],
+        "listScroll": {
+          "sh": 460,
+          "ch": 460
+        },
+        "lastRowInsideList": true
+      },
+      "reset": {
+        "activeViewId": "view-leaderboard",
+        "finalActive": false,
+        "bodyClass": ""
+      }
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

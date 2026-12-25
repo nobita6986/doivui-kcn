@@ -30,10 +30,13 @@
   const fxCanvas = document.getElementById('fxCanvas');
   const fxCtx = fxCanvas.getContext('2d');
   const flyLayer = document.getElementById('flyLayer');
+  const t0Frame = document.getElementById('t0Frame');
   const muteBtn = document.getElementById('muteBtn');
+  const muteLabel = document.getElementById('muteLabel');
   const audioUnlockBtn = document.getElementById('audioUnlockBtn');
   const matchPill = document.getElementById('matchPill');
   const viewerPill = document.getElementById('viewerPill');
+  const viewerCount = document.getElementById('viewerCount');
   const brandSubText = document.getElementById('brandSubText');
   const tickerTrack = document.getElementById('tickerTrack');
   const vipBanner = document.getElementById('vipBanner');
@@ -44,6 +47,7 @@
     question: document.getElementById('view-question'),
     leaderboard: document.getElementById('view-leaderboard'),
     podium: document.getElementById('view-podium'),
+    final: document.getElementById('view-final'),
   };
 
   const interCountdown = document.getElementById('interCountdown');
@@ -77,10 +81,17 @@
   const funFactCard = document.getElementById('funFactCard');
   const correctCountText = document.getElementById('correctCountText');
   const fastestRow = document.getElementById('fastestRow');
+  const qTop5List = document.getElementById('qTop5List');
+  const qtGiftText = document.getElementById('qtGiftText');
 
   const lbRoundList = document.getElementById('lbRoundList');
   const lbWeeklyList = document.getElementById('lbWeeklyList');
   const lbCountdown = document.getElementById('lbCountdown');
+  const mostCorrectList = document.getElementById('mostCorrectList');
+  const mostTotal = document.getElementById('mostTotal');
+  const finalMeta = document.getElementById('finalMeta');
+  const finalList = document.getElementById('finalList');
+  const finalFoot = document.getElementById('finalFoot');
   const podiumStage = document.getElementById('podiumStage');
   const honorRoll = document.getElementById('honorRoll');
   const podiumCountdown = document.getElementById('podiumCountdown');
@@ -89,12 +100,29 @@
   const mcText = document.getElementById('mcText');
 
   bgPhoto.addEventListener('error', () => { bgPhoto.style.opacity = '0'; });
+  document.fonts?.ready?.then(() => {
+    fitMatchPill();
+    fitGiftLine();
+    if (latestQuiz && (latestQuiz.phase === 'question' || latestQuiz.phase === 'reveal')) fitQuestionCopy();
+  }).catch(() => {});
 
+  // Khung thiết kế T0 cố định 887×1774: co giãn đồng đều theo MỘT tỷ lệ duy nhất,
+  // căn giữa theo chiều ngang; phần màn hình dư (Galaxy A56 19.5:9) để nền sân khấu phủ kín.
+  const T0_W = 887;
+  const T0_H = 1774;
+  function layoutT0Frame() {
+    if (!t0Frame) return;
+    const sw = stage.offsetWidth || 1080;
+    const sh = stage.offsetHeight || 1920;
+    const s = Math.min(sw / T0_W, sh / T0_H);
+    const ox = (sw - T0_W * s) / 2;
+    // Neo mép trên: phần màn hình dư (A56 19.5:9) nằm dưới khung và để nền sân khấu phủ kín.
+    const oy = 0;
+    t0Frame.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
+  }
   let stageFit = null;
   function syncStageMode() {
-    const tall = stage.dataset.tall === '1';
-    document.documentElement.classList.toggle('stage-tall', tall);
-    document.body.classList.toggle('stage-tall', tall);
+    layoutT0Frame();
   }
   if (window.Live) {
     // Links saved with fit=cover should still show the whole portrait stage in wide windows.
@@ -106,7 +134,10 @@
     stageFit = Live.stage(stage, 1080, 1920);
     stage.addEventListener('live-stage-fit', syncStageMode);
     syncStageMode();
+  } else {
+    layoutT0Frame();
   }
+  window.addEventListener('resize', layoutT0Frame);
   // Mobile clean-stage mode asks for a full-bleed tall stage without reloading
   // the iframe (keeps audio, quiz state and camera video alive).
   window.addEventListener('message', (e) => {
@@ -129,7 +160,13 @@
     return localMuted || Boolean(window.Live?.muted);
   }
   function updateMuteIcon() {
-    muteBtn.textContent = isMuted() ? '🔇' : '🔊';
+    const muted = isMuted();
+    muteBtn.classList.toggle('muted', muted);
+    const label = muted ? 'Bật âm' : 'Tắt âm';
+    if (muteLabel) muteLabel.textContent = label;
+    else muteBtn.textContent = label;
+    muteBtn.setAttribute('aria-label', label);
+    muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
   }
   updateMuteIcon();
 
@@ -655,6 +692,8 @@
   let lastFifty = false;
   let lastHint = false;
   let lastX2 = 0;
+  let lastFinalActive = false;
+  let lastFinalKey = '';
 
   function applyThemeMeta(theme) {
     if (!theme) return;
@@ -676,15 +715,70 @@
     Object.entries(views).forEach(([k, el]) => el.classList.toggle('active', k === viewKey));
     // Gate frame + big wheel live outside the phase views so switching intermission -> spinning never repaints them
     document.body.classList.toggle('gate-on', viewKey === 'intermission' || viewKey === 'spinning');
+    document.body.classList.toggle('view-question', viewKey === 'question');
   }
 
-  function renderLeaderboardRows(target, list, emptyMsg) {
+  // BXH Top 5 trong màn Câu hỏi: lấy đúng rewardTop5 (số câu đúng cả phiên LIVE).
+  function renderQuestionTop5(q) {
+    if (!qTop5List) return;
+    const list = getRewardTop5(q);
+    if (!list.length) {
+      setHtml(qTop5List, '<div class="qt-empty">Chưa có ai trả lời đúng — cùng trả lời ở câu tiếp theo nhé!</div>');
+      return;
+    }
+    setHtml(qTop5List, list.slice(0, 5).map((u, idx) => {
+      const rawRank = Number(u?.rank);
+      const rank = Number.isFinite(rawRank) && rawRank > 0 ? rawRank : idx + 1;
+      const tier = rank === 1 ? 'top1' : '';
+      const correct = Math.max(0, Number(u?.correctCount || 0));
+      return `
+        <div class="qt-row ${tier}">
+          <div class="qt-rank">${esc(rank)}</div>
+          <div class="qt-name">${esc(u?.name || u?.username || 'Người chơi')}</div>
+          <div class="qt-count"><strong>${fmt(correct)}</strong> câu</div>
+        </div>`;
+    }).join(''));
+  }
+
+  // Co chữ vừa khít ô cố định của khung T0 (câu hỏi / đáp án dài) mà không xô lệch bố cục.
+  function fitTextInto(el, basePx, minPx, stepPx = 2) {
+    if (!el) return;
+    let size = basePx;
+    el.style.fontSize = size + 'px';
+    // Dung sai 2px: scrollHeight/clientHeight được làm tròn về số nguyên nên chữ vừa khít
+    // theo tỷ lệ khung vẫn có thể lệch 1px mà không tràn thật.
+    while (size > minPx && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2)) {
+      size -= stepPx;
+      el.style.fontSize = size + 'px';
+    }
+  }
+  function fitQuestionCopy() {
+    fitTextInto(qText, 43, 22, 1);
+    optRefs.forEach((ref) => fitTextInto(ref.label, 37, 16, 1));
+  }
+  function fitLineToBox(el, basePx, minPx, stepPx = 0.5) {
+    if (!el) return;
+    let size = basePx;
+    el.style.fontSize = size + 'px';
+    while (size > minPx && el.scrollWidth > el.clientWidth + 1) {
+      size -= stepPx;
+      el.style.fontSize = size + 'px';
+    }
+  }
+  function fitMatchPill() {
+    fitLineToBox(matchPill, 27, 18, 0.5);
+  }
+  function fitGiftLine() {
+    fitLineToBox(qtGiftText, 27, 17, 0.5);
+  }
+
+  function renderLeaderboardRows(target, list, emptyMsg, limit = 8) {
     if (!Array.isArray(list) || !list.length) {
       setHtml(target, `<div class="lb-empty">${esc(emptyMsg)}</div>`);
       return;
     }
     const medals = ['🥇', '🥈', '🥉'];
-    setHtml(target, list.slice(0, 8).map((u, idx) => {
+    setHtml(target, list.slice(0, limit).map((u, idx) => {
       const cls = idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '';
       const rank = medals[idx] || String(idx + 1);
       const streak = u.streak >= 2 ? `<span class="lb-streak">🔥${u.streak}</span>` : '';
@@ -697,6 +791,96 @@
           <div class="lb-score">${fmt(u.score ?? u.points ?? 0)}</div>
         </div>`;
     }).join(''));
+  }
+
+  // Bảng "TRẢ LỜI ĐÚNG NHIỀU NHẤT" dùng chung cho màn Xếp hạng và màn kết quả cuối buổi.
+  // Hạng là hạng thi đấu (đồng hạng cùng số), không phải thứ tự dòng.
+  function renderCorrectRows(target, list, emptyMsg) {
+    if (!Array.isArray(list) || !list.length) {
+      setHtml(target, `<div class="kq-empty">${esc(emptyMsg)}</div>`);
+      return;
+    }
+    setHtml(target, list.map((u, idx) => {
+      const rawRank = Number(u?.rank);
+      const rank = Number.isFinite(rawRank) && rawRank > 0 ? rawRank : idx + 1;
+      const tier = rank === 1 ? 'top1' : rank === 2 ? 'top2' : rank === 3 ? 'top3' : '';
+      const correct = Math.max(0, Number(u?.correctCount || 0));
+      return `
+        <div class="kq-row ${tier}">
+          <div class="kq-rank">
+            <span class="kq-rank-cap">HẠNG</span>
+            <span class="kq-rank-num">${esc(rank)}</span>
+          </div>
+          ${avatarMarkup(u, 'kq-av')}
+          <div class="kq-name">${esc(u?.name || u?.username || 'Người chơi')}</div>
+          <div class="kq-count"><strong>${fmt(correct)}</strong> câu đúng</div>
+        </div>`;
+    }).join(''));
+  }
+
+  // Backend T1B (quiz.js rewardSession): the LIVE reward board only shows Top 5.
+  function getRewardTop5(q) {
+    if (Array.isArray(q?.rewardTop5)) return q.rewardTop5.slice(0, 5);
+    if (Array.isArray(q?.rewardLeaderboard)) return q.rewardLeaderboard.slice(0, 5);
+    return [];
+  }
+
+  function renderMostCorrect(q) {
+    const list = getRewardTop5(q);
+    const total = Array.isArray(q?.rewardLeaderboard) ? q.rewardLeaderboard.length : list.length;
+    setClass(mostCorrectList, 'dense', list.length > 6);
+    renderCorrectRows(mostCorrectList, list, 'Chưa có ai trả lời đúng — cùng trả lời ở câu tiếp theo nhé!');
+    if (total > 0) setText(mostTotal, `${fmt(total)} người`);
+    else setText(mostTotal, 'Top 5');
+  }
+
+  // "Chốt trao quà" only overrides the live view while the CURRENT reward session
+  // is finalized (rewardSession.finalized). Starting a new session resets the overlay
+  // even though rewardFinal/rewardHistory keep the previous snapshot for review.
+  function getFinalRewardSnapshot(q) {
+    const sess = q?.rewardSession;
+    if (!sess || !sess.finalized) return null;
+    const rf = q.rewardFinal && typeof q.rewardFinal === 'object' ? q.rewardFinal : null;
+    const matches = rf && (!rf.sessionId || !sess.id || rf.sessionId === sess.id);
+    const snap = matches ? rf : null;
+    const top5 = Array.isArray(snap?.top5) && snap.top5.length
+      ? snap.top5.slice(0, 5)
+      : getRewardTop5(q);
+    const entries = Array.isArray(snap?.entries) && snap.entries.length
+      ? snap.entries
+      : (Array.isArray(q.rewardLeaderboard) ? q.rewardLeaderboard : top5);
+    return {
+      id: snap?.id || `reward-session-${sess.id || sess.number || 1}`,
+      sessionId: snap?.sessionId || sess.id || '',
+      sessionNumber: Number(snap?.sessionNumber ?? sess.number ?? 1) || 1,
+      finalizedAt: snap?.finalizedAt ?? sess.finalizedAt ?? '',
+      matchNumber: snap?.matchNumber ?? q.matchNumber ?? 1,
+      blockNumber: snap?.blockNumber ?? q.blockNumber ?? 1,
+      questionInBlock: snap?.questionInBlock ?? q.questionInBlock ?? 0,
+      entryCount: Math.max(0, Number(snap?.entryCount ?? entries.length)),
+      entries,
+      top5,
+    };
+  }
+
+  function renderFinalResults(snap, q) {
+    const top = Array.isArray(snap?.top5) ? snap.top5.slice(0, 5) : [];
+    const matchNo = snap?.matchNumber ?? q?.matchNumber ?? 1;
+    const blockNo = snap?.blockNumber ?? q?.blockNumber ?? 1;
+    const totalBlocks = Math.max(1, Number(q?.totalBlocks || 3));
+    const entryCount = Math.max(0, Number(snap?.entryCount ?? snap?.entries?.length ?? 0));
+    const metaParts = [`PHIÊN #${snap?.sessionNumber || 1}`, `TRẬN #${matchNo}`, `CHẶNG ${blockNo}/${totalBlocks}`];
+    if (entryCount > 0) metaParts.push(`${fmt(entryCount)} NGƯỜI`);
+    setText(finalMeta, metaParts.join(' · '));
+    setClass(finalList, 'dense', top.length > 8);
+    renderCorrectRows(finalList, top, 'Chưa có ai trả lời đúng trong phiên này — hẹn gặp lại ở phiên sau nhé!');
+    const footBits = [];
+    if (top.length > 0) footBits.push(`🎁 ${fmt(top.length)} suất trao quà`);
+    if (snap?.finalizedAt) {
+      const timeText = new Date(snap.finalizedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      footBits.push(`Đã chốt lúc ${timeText}`);
+    }
+    setText(finalFoot, footBits.join(' · '));
   }
 
   function renderPodium(list) {
@@ -733,6 +917,8 @@
 
   function renderQuiz(q) {
     if (!q || !q.enabled) {
+      lastFinalActive = false;
+      lastFinalKey = '';
       showPhase('intermission');
       interCountdown.textContent = 'Đang kết nối dữ liệu câu hỏi…';
       return;
@@ -740,13 +926,18 @@
 
     latestQuiz = q;
     const phase = q.phase || 'intermission';
+    // Operator "Chốt trao quà": a finalized reward session wins over the live phase
+    // and stays on screen until a new reward session is opened.
+    const finalSnap = getFinalRewardSnapshot(q);
     if (q.timeLeftMs > 0) localEndsAt = Date.now() + Number(q.timeLeftMs);
     else if (q.phaseEndsAt) localEndsAt = Number(q.phaseEndsAt);
 
     setText(matchPill, `TRẬN #${q.matchNumber || 1} · CHẶNG ${q.blockNumber || 1}/${q.totalBlocks || 3}${q.questionInBlock ? ` · CÂU ${q.questionInBlock}/${q.questionsPerBlock || 5}` : ''}`);
 
-    // VIP / X2 Banner
-    if (q.vipBanner) {
+    // VIP / X2 Banner (hidden on final award + leaderboard so it never covers their headers)
+    if (finalSnap || phase === 'leaderboard') {
+      setClass(vipBanner, 'show', false);
+    } else if (q.vipBanner) {
       setText(vipBanner, q.vipBanner);
       setClass(vipBanner, 'show', true);
     } else if (q.roomX2QuestionsLeft > 0) {
@@ -778,13 +969,27 @@
       setMcSubtitle(q.mcSubtitle, false);
     }
 
-    // SFX on phase/milestone transitions
+    // SFX on phase/milestone transitions (suppressed while the final screen overrides the view)
     if (phaseChanged) {
-      if (phase === 'reveal') { playSfx('correct'); spawnConfetti(42); }
-      if (phase === 'podium') { playSfx('podium'); spawnConfetti(140); }
+      if (!finalSnap) {
+        if (phase === 'reveal') { playSfx('correct'); spawnConfetti(42); }
+        if (phase === 'podium') { playSfx('podium'); spawnConfetti(140); }
+      }
       lastPhase = phase;
       lastTickSec = -1;
     }
+    // Gentle one-shot entrance when the reward session is finalized (never repeats on state ticks;
+    // one new snapshot = new session/finalizedAt means it plays again on the next finalization).
+    const finalKey = finalSnap
+      ? `${finalSnap.id}|${finalSnap.sessionId}|${finalSnap.finalizedAt}`
+      : '';
+    if (finalSnap && (!lastFinalActive || finalKey !== lastFinalKey)) {
+      playSfx('podium');
+      spawnConfetti(110);
+    }
+    lastFinalActive = Boolean(finalSnap);
+    lastFinalKey = finalKey;
+
     if (q.fiftyFiftyTriggered && !lastFifty) playSfx('fiftyFifty');
     if (q.shareHintTriggered && !lastHint) playSfx('hint');
     if ((q.roomX2QuestionsLeft || 0) > lastX2) playSfx('x2');
@@ -792,9 +997,12 @@
     lastHint = Boolean(q.shareHintTriggered);
     lastX2 = Number(q.roomX2QuestionsLeft || 0);
 
-    showPhase(phase);
+    showPhase(finalSnap ? 'final' : phase);
+    fitMatchPill();
 
-    if (phase === 'intermission') {
+    if (finalSnap) {
+      renderFinalResults(finalSnap, q);
+    } else if (phase === 'intermission') {
       // The topic chips now live on the wheel itself, so it doubles as the waiting screen
       buildWheel(Array.isArray(q.topics) ? q.topics : []);
     } else if (phase === 'spinning') {
@@ -821,7 +1029,7 @@
 
       const textStr = item.text || item.question || 'Đang tải câu hỏi…';
       setText(qText, textStr);
-      const qTextCls = 'q-text' + (textStr.length > 110 ? ' long' : textStr.length > 70 ? ' compact' : '');
+      const qTextCls = 'q-text' + (textStr.length > 140 ? ' long' : textStr.length > 75 ? ' compact' : '');
       if (qText.className !== qTextCls) qText.className = qTextCls;
 
       // Dual progress bars
@@ -861,7 +1069,8 @@
       if (featuredAnswer) {
         setText(revealLetter, LETTERS[correctIdx]);
         setText(revealAnswer, featuredAnswer);
-        setClass(revealAnswer, 'compact', featuredAnswer.length > 24);
+        const revealCls = 'reveal-answer' + (featuredAnswer.length > 48 ? ' long' : featuredAnswer.length > 24 ? ' compact' : '');
+        if (revealAnswer.className !== revealCls) revealAnswer.className = revealCls;
         if (revealShare.hidden !== (totalVotes === 0)) revealShare.hidden = totalVotes === 0;
         if (totalVotes > 0) {
           const pct = Math.round((Number(counts[correctIdx] || 0) / totalVotes) * 100);
@@ -897,6 +1106,9 @@
       setText(responderText, `👥 ${fmt(q.responderCount ?? totalVotes)} người đã chọn`);
       setStyle(qFoot, 'display', isReveal ? 'none' : 'flex');
       setClass(revealExtras, 'show', isReveal);
+      renderQuestionTop5(q);
+      fitGiftLine();
+      fitQuestionCopy();
 
       if (isReveal) {
         if (item.funFact) {
@@ -921,8 +1133,9 @@
         }
       }
     } else if (phase === 'leaderboard') {
-      renderLeaderboardRows(lbRoundList, q.leaderboard, 'Chưa có điểm trong trận này');
-      renderLeaderboardRows(lbWeeklyList, q.weeklyTop, 'Chưa có bảng xếp hạng tuần');
+      renderMostCorrect(q);
+      renderLeaderboardRows(lbRoundList, q.leaderboard, 'Chưa có điểm trong trận này', 3);
+      renderLeaderboardRows(lbWeeklyList, q.weeklyTop, 'Chưa có bảng xếp hạng tuần', 3);
     } else if (phase === 'podium') {
       renderPodium(q.leaderboard);
     }
@@ -932,6 +1145,7 @@
   setInterval(() => {
     const q = latestQuiz;
     if (!q) return;
+    if (q.rewardSession?.finalized) return;
     if (q.paused) {
       setText(interCountdown, '⏸ ĐANG TẠM DỪNG');
       setText(lbCountdown, '⏸ ĐANG TẠM DỪNG');
@@ -967,11 +1181,11 @@
   if (window.Live) {
     Live.on('ready', ({ theme, state }) => {
       applyThemeMeta(theme);
-      if (state?.viewers != null) setText(viewerPill, `👁️ ${fmt(state.viewers)}`);
+      if (state?.viewers != null) setText(viewerCount || viewerPill, fmt(state.viewers));
       if (state?.quiz) renderQuiz(state.quiz);
     });
     Live.on('state', (s) => {
-      if (s?.viewers != null) setText(viewerPill, `👁️ ${fmt(s.viewers)}`);
+      if (s?.viewers != null) setText(viewerCount || viewerPill, fmt(s.viewers));
       if (s?.quiz) renderQuiz(s.quiz);
     });
     Live.on('tts', (ev) => enqueueTts(ev));

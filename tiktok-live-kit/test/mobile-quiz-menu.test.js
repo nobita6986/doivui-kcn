@@ -44,6 +44,29 @@ test('mobile quiz menu syncs pause state and posts pause/resume/setTopic actions
   assert.match(inlineScript, /áp dụng từ câu kế tiếp/);
 });
 
+test('mobile award review screen uses T1B reward session data for the full list and 5th-place ties', () => {
+  assert.match(html, /id="btnReviewResults"[^>]*>📋 Xem lại kết quả</);
+  assert.match(html, /id="resultsReview"[^>]*role="dialog"/);
+  assert.match(html, /id="reviewStatus"/);
+  assert.match(html, /id="reviewSummary"/);
+  assert.match(html, /id="reviewList"/);
+  assert.match(inlineScript, /q\.rewardSession/);
+  assert.match(inlineScript, /q\.rewardTop5/);
+  assert.match(inlineScript, /q\.rewardLeaderboard/);
+  assert.match(inlineScript, /q\.rewardFinal/);
+  assert.match(inlineScript, /q\.rewardHistory/);
+  assert.match(inlineScript, /snapshot\.entries/);
+  assert.match(inlineScript, /snapshot\.top5/);
+  assert.match(inlineScript, /cutoffRank/);
+  assert.match(inlineScript, /tieAtCutoff/);
+  assert.match(inlineScript, /tieExtras/);
+  assert.match(inlineScript, /Đồng hạng vị trí/);
+  assert.match(inlineScript, /LIVE vẫn đang chạy/);
+  assert.match(inlineScript, /LIVE đã ngắt/);
+  assert.match(inlineScript, /btnReviewResults\.addEventListener\('click', openResultsReview\)/);
+  assert.match(inlineScript, /applyQuizState\(st\.quiz\)/);
+});
+
 test('mobile inline script parses', () => {
   assert.ok(inlineScript.length > 1000);
   assert.doesNotThrow(() => new vm.Script(inlineScript, { filename: 'mobile/index.html' }));

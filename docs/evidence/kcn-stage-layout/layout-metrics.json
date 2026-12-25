@@ -1,0 +1,6340 @@
+{
+  "base": "dee039e97d61ab2ac3ed16b12038d03af51016b0",
+  "codeCommit": "9a5e29232137380068fb3bd96faee996918904d9",
+  "branch": "ui/kcn-stage-layout",
+  "note": "Measured with local isolated server + Chrome 159 fake camera; design stage 1080x1920 (normal) and ~1080x2400 (Lên Sóng Sạch tall).",
+  "before": {
+    "360x800": {
+      "question-standard": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 80,
+          "w": 360,
+          "h": 640,
+          "offsetH": 1920,
+          "scale": 0.3333333333333333,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "36px",
+          "optLabel": "29px",
+          "optLetter": "60px",
+          "goalTop": "19px",
+          "mcText": "22px",
+          "revealAnswer": "58px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 187,
+          "clientH": 187,
+          "scrollW": 618,
+          "clientW": 618
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1468,
+          "w": 992,
+          "h": 76,
+          "right": 1036,
+          "bottom": 1544
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 59,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 324,
+            "h": 43,
+            "right": 380,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 272,
+            "w": 403,
+            "h": 112,
+            "right": 583,
+            "bottom": 384
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 272,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 384
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 299,
+            "w": 273,
+            "h": 58,
+            "right": 583,
+            "bottom": 357
+          },
+          "qCard": {
+            "x": 180,
+            "y": 402,
+            "w": 720,
+            "h": 265,
+            "right": 900,
+            "bottom": 667
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 685,
+            "w": 720,
+            "h": 69,
+            "right": 900,
+            "bottom": 754
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -240,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -240
+          },
+          "options": {
+            "x": 180,
+            "y": 772,
+            "w": 720,
+            "h": 308,
+            "right": 900,
+            "bottom": 1080
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1098,
+            "w": 720,
+            "h": 29,
+            "right": 900,
+            "bottom": 1127
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1468,
+            "w": 992,
+            "h": 76,
+            "right": 1036,
+            "bottom": 1544
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 772,
+          "w": 351,
+          "h": 146,
+          "right": 531,
+          "bottom": 918
+        },
+        "gaps": {
+          "hdrToCard": 18,
+          "cardToBars": 18,
+          "barsToOpts": 18,
+          "optsToFoot": 18,
+          "footToMc": 341,
+          "mcToComment": 30.4
+        }
+      },
+      "spinning": {
+        "phase": "spinning",
+        "stage": {
+          "x": 0,
+          "y": 80,
+          "w": 360,
+          "h": 640,
+          "offsetH": 1920,
+          "scale": 0.3333333333333333,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "36px",
+          "optLabel": "29px",
+          "optLetter": "60px",
+          "goalTop": "19px",
+          "mcText": "22px",
+          "revealAnswer": "58px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1468,
+          "w": 992,
+          "h": 76,
+          "right": 1036,
+          "bottom": 1544
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        }
+      },
+      "question-long": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 80,
+          "w": 360,
+          "h": 640,
+          "offsetH": 1920,
+          "scale": 0.3333333333333333,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "31px",
+          "optLabel": "29px",
+          "optLetter": "60px",
+          "goalTop": "19px",
+          "mcText": "22px",
+          "revealAnswer": "58px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 317,
+          "clientH": 317,
+          "scrollW": 618,
+          "clientW": 618
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1468,
+          "w": 992,
+          "h": 76,
+          "right": 1036,
+          "bottom": 1544
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 59,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 325,
+            "h": 43,
+            "right": 381,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 272,
+            "w": 406,
+            "h": 112,
+            "right": 586,
+            "bottom": 384
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 272,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 384
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 299,
+            "w": 276,
+            "h": 58,
+            "right": 586,
+            "bottom": 357
+          },
+          "qCard": {
+            "x": 180,
+            "y": 402,
+            "w": 720,
+            "h": 395,
+            "right": 900,
+            "bottom": 797
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 815,
+            "w": 720,
+            "h": 69,
+            "right": 900,
+            "bottom": 884
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -240,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -240
+          },
+          "options": {
+            "x": 180,
+            "y": 902,
+            "w": 720,
+            "h": 308,
+            "right": 900,
+            "bottom": 1211
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1229,
+            "w": 720,
+            "h": 29,
+            "right": 900,
+            "bottom": 1257
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1468,
+            "w": 992,
+            "h": 76,
+            "right": 1036,
+            "bottom": 1544
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 902,
+          "w": 351,
+          "h": 146,
+          "right": 531,
+          "bottom": 1049
+        },
+        "gaps": {
+          "hdrToCard": 18,
+          "cardToBars": 18,
+          "barsToOpts": 18,
+          "optsToFoot": 18,
+          "footToMc": 211,
+          "mcToComment": 30.4
+        }
+      },
+      "question-long-answers": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 80,
+          "w": 360,
+          "h": 640,
+          "offsetH": 1920,
+          "scale": 0.3333333333333333,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "31px",
+          "optLabel": "26px",
+          "optLetter": "46px",
+          "goalTop": "19px",
+          "mcText": "22px",
+          "revealAnswer": "58px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 159,
+          "clientH": 159,
+          "scrollW": 618,
+          "clientW": 618
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1468,
+          "w": 992,
+          "h": 76,
+          "right": 1036,
+          "bottom": 1544
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 59,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 324,
+            "h": 43,
+            "right": 380,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 272,
+            "w": 401,
+            "h": 112,
+            "right": 581,
+            "bottom": 384
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 272,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 384
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 299,
+            "w": 270,
+            "h": 58,
+            "right": 581,
+            "bottom": 357
+          },
+          "qCard": {
+            "x": 180,
+            "y": 402,
+            "w": 720,
+            "h": 237,
+            "right": 900,
+            "bottom": 639
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 657,
+            "w": 720,
+            "h": 69,
+            "right": 900,
+            "bottom": 726
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -240,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -240
+          },
+          "options": {
+            "x": 180,
+            "y": 744,
+            "w": 720,
+            "h": 541,
+            "right": 900,
+            "bottom": 1285
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1303,
+            "w": 720,
+            "h": 29,
+            "right": 900,
+            "bottom": 1332
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1468,
+            "w": 992,
+            "h": 76,
+            "right": 1036,
+            "bottom": 1544
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 744,
+          "w": 720,
+          "h": 128,
+          "right": 900,
+          "bottom": 872
+        },
+        "gaps": {
+          "hdrToCard": 18,
+          "cardToBars": 18,
+          "barsToOpts": 18,
+          "optsToFoot": 18,
+          "footToMc": 136,
+          "mcToComment": 30.4
+        }
+      },
+      "reveal-long-answer": {
+        "phase": "reveal",
+        "stage": {
+          "x": 0,
+          "y": 80,
+          "w": 360,
+          "h": 640,
+          "offsetH": 1920,
+          "scale": 0.3333333333333333,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "31px",
+          "optLabel": "26px",
+          "optLetter": "46px",
+          "goalTop": "19px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1468,
+          "w": 992,
+          "h": 76,
+          "right": 1036,
+          "bottom": 1544
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        }
+      },
+      "question-camera-pip": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 80,
+          "w": 360,
+          "h": 640,
+          "offsetH": 1920,
+          "scale": 0.3333333333333333,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "36px",
+          "optLabel": "29px",
+          "optLetter": "60px",
+          "goalTop": "19px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 187,
+          "clientH": 187,
+          "scrollW": 618,
+          "clientW": 618
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1468,
+          "w": 992,
+          "h": 76,
+          "right": 1036,
+          "bottom": 1544
+        },
+        "pipRect": {
+          "x": 245,
+          "y": 96,
+          "w": 100,
+          "h": 100
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 59,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 325,
+            "h": 43,
+            "right": 380,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 272,
+            "w": 403,
+            "h": 112,
+            "right": 583,
+            "bottom": 384
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 272,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 384
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 299,
+            "w": 273,
+            "h": 58,
+            "right": 583,
+            "bottom": 357
+          },
+          "qCard": {
+            "x": 180,
+            "y": 402,
+            "w": 720,
+            "h": 265,
+            "right": 900,
+            "bottom": 667
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 685,
+            "w": 720,
+            "h": 69,
+            "right": 900,
+            "bottom": 754
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -240,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -240
+          },
+          "options": {
+            "x": 180,
+            "y": 772,
+            "w": 720,
+            "h": 308,
+            "right": 900,
+            "bottom": 1080
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1098,
+            "w": 720,
+            "h": 29,
+            "right": 900,
+            "bottom": 1127
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1468,
+            "w": 992,
+            "h": 76,
+            "right": 1036,
+            "bottom": 1544
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 772,
+          "w": 351,
+          "h": 146,
+          "right": 531,
+          "bottom": 918
+        },
+        "gaps": {
+          "hdrToCard": 18,
+          "cardToBars": 18,
+          "barsToOpts": 18,
+          "optsToFoot": 18,
+          "footToMc": 341,
+          "mcToComment": 30.4
+        }
+      },
+      "clean-question-standard": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "offsetH": 2400,
+          "scale": 0.3333333333333333,
+          "tall": true
+        },
+        "commentTop": 1968,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "40px",
+          "optLabel": "31px",
+          "optLetter": "60px",
+          "goalTop": "21px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 208,
+          "clientH": 208,
+          "scrollW": 610,
+          "clientW": 610
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1858,
+          "w": 992,
+          "h": 82,
+          "right": 1036,
+          "bottom": 1940
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 59,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 323,
+            "h": 43,
+            "right": 379,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 268,
+            "w": 403,
+            "h": 112,
+            "right": 583,
+            "bottom": 380
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 268,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 380
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 295,
+            "w": 273,
+            "h": 58,
+            "right": 583,
+            "bottom": 353
+          },
+          "qCard": {
+            "x": 180,
+            "y": 544,
+            "w": 720,
+            "h": 298,
+            "right": 900,
+            "bottom": 842
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 1006,
+            "w": 720,
+            "h": 76,
+            "right": 900,
+            "bottom": 1082
+          },
+          "hintBox": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "options": {
+            "x": 180,
+            "y": 1246,
+            "w": 720,
+            "h": 400,
+            "right": 900,
+            "bottom": 1646
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1810,
+            "w": 720,
+            "h": 30,
+            "right": 900,
+            "bottom": 1840
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1858,
+            "w": 992,
+            "h": 82,
+            "right": 1036,
+            "bottom": 1940
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 1246,
+          "w": 350,
+          "h": 190,
+          "right": 530,
+          "bottom": 1436
+        },
+        "gaps": {
+          "hdrToCard": 164,
+          "cardToBars": 164,
+          "barsToOpts": 164,
+          "optsToFoot": 164,
+          "footToMc": 18,
+          "mcToComment": 28
+        }
+      },
+      "clean-spinning": {
+        "phase": "spinning",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "offsetH": 2400,
+          "scale": 0.3333333333333333,
+          "tall": true
+        },
+        "commentTop": 1968,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "40px",
+          "optLabel": "31px",
+          "optLetter": "60px",
+          "goalTop": "21px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1858,
+          "w": 992,
+          "h": 82,
+          "right": 1036,
+          "bottom": 1940
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        }
+      },
+      "clean-question-long": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "offsetH": 2400,
+          "scale": 0.3333333333333333,
+          "tall": true
+        },
+        "commentTop": 1968,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "34px",
+          "optLabel": "31px",
+          "optLetter": "60px",
+          "goalTop": "21px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 392,
+          "clientH": 392,
+          "scrollW": 610,
+          "clientW": 610
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1858,
+          "w": 992,
+          "h": 82,
+          "right": 1036,
+          "bottom": 1940
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 59,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 325,
+            "h": 43,
+            "right": 380,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 268,
+            "w": 406,
+            "h": 112,
+            "right": 586,
+            "bottom": 380
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 268,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 380
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 295,
+            "w": 276,
+            "h": 58,
+            "right": 586,
+            "bottom": 353
+          },
+          "qCard": {
+            "x": 180,
+            "y": 498,
+            "w": 720,
+            "h": 482,
+            "right": 900,
+            "bottom": 980
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 1098,
+            "w": 720,
+            "h": 76,
+            "right": 900,
+            "bottom": 1174
+          },
+          "hintBox": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "options": {
+            "x": 180,
+            "y": 1292,
+            "w": 720,
+            "h": 400,
+            "right": 900,
+            "bottom": 1692
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1810,
+            "w": 720,
+            "h": 30,
+            "right": 900,
+            "bottom": 1840
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1858,
+            "w": 992,
+            "h": 82,
+            "right": 1036,
+            "bottom": 1940
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 1292,
+          "w": 350,
+          "h": 190,
+          "right": 530,
+          "bottom": 1482
+        },
+        "gaps": {
+          "hdrToCard": 118,
+          "cardToBars": 118,
+          "barsToOpts": 118,
+          "optsToFoot": 118,
+          "footToMc": 18,
+          "mcToComment": 28
+        }
+      },
+      "clean-question-long-answers": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "offsetH": 2400,
+          "scale": 0.3333333333333333,
+          "tall": true
+        },
+        "commentTop": 1968,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "34px",
+          "optLabel": "28px",
+          "optLetter": "46px",
+          "goalTop": "21px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 218,
+          "clientH": 218,
+          "scrollW": 610,
+          "clientW": 610
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1858,
+          "w": 992,
+          "h": 82,
+          "right": 1036,
+          "bottom": 1940
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 59,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 332,
+            "h": 43,
+            "right": 389,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 268,
+            "w": 401,
+            "h": 112,
+            "right": 581,
+            "bottom": 380
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 268,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 380
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 295,
+            "w": 270,
+            "h": 58,
+            "right": 581,
+            "bottom": 353
+          },
+          "qCard": {
+            "x": 180,
+            "y": 479,
+            "w": 720,
+            "h": 308,
+            "right": 900,
+            "bottom": 786
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 885,
+            "w": 720,
+            "h": 76,
+            "right": 900,
+            "bottom": 961
+          },
+          "hintBox": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "options": {
+            "x": 180,
+            "y": 1059,
+            "w": 720,
+            "h": 652,
+            "right": 900,
+            "bottom": 1712
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1810,
+            "w": 720,
+            "h": 30,
+            "right": 900,
+            "bottom": 1840
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1858,
+            "w": 992,
+            "h": 82,
+            "right": 1036,
+            "bottom": 1940
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 1059,
+          "w": 720,
+          "h": 148,
+          "right": 900,
+          "bottom": 1208
+        },
+        "gaps": {
+          "hdrToCard": 99,
+          "cardToBars": 99,
+          "barsToOpts": 98,
+          "optsToFoot": 98,
+          "footToMc": 18,
+          "mcToComment": 28
+        }
+      },
+      "clean-reveal-long-answer": {
+        "phase": "reveal",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "offsetH": 2400,
+          "scale": 0.3333333333333333,
+          "tall": true
+        },
+        "commentTop": 1968,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "34px",
+          "optLabel": "28px",
+          "optLetter": "46px",
+          "goalTop": "21px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1858,
+          "w": 992,
+          "h": 82,
+          "right": 1036,
+          "bottom": 1940
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        }
+      }
+    },
+    "412x916": {
+      "question-standard": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 91.8,
+          "w": 412,
+          "h": 732.4,
+          "offsetH": 1920,
+          "scale": 0.3814814814814815,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "36px",
+          "optLabel": "29px",
+          "optLetter": "60px",
+          "goalTop": "19px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 187,
+          "clientH": 187,
+          "scrollW": 618,
+          "clientW": 618
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1468,
+          "w": 992,
+          "h": 76,
+          "right": 1036,
+          "bottom": 1544
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 58,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 328,
+            "h": 43,
+            "right": 384,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 272,
+            "w": 403,
+            "h": 112,
+            "right": 583,
+            "bottom": 384
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 272,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 384
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 299,
+            "w": 273,
+            "h": 58,
+            "right": 583,
+            "bottom": 357
+          },
+          "qCard": {
+            "x": 180,
+            "y": 402,
+            "w": 720,
+            "h": 265,
+            "right": 900,
+            "bottom": 667
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 685,
+            "w": 720,
+            "h": 69,
+            "right": 900,
+            "bottom": 754
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -241,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -241
+          },
+          "options": {
+            "x": 180,
+            "y": 772,
+            "w": 720,
+            "h": 308,
+            "right": 900,
+            "bottom": 1080
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1098,
+            "w": 720,
+            "h": 29,
+            "right": 900,
+            "bottom": 1127
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1468,
+            "w": 992,
+            "h": 76,
+            "right": 1036,
+            "bottom": 1544
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 772,
+          "w": 351,
+          "h": 146,
+          "right": 531,
+          "bottom": 918
+        },
+        "gaps": {
+          "hdrToCard": 18,
+          "cardToBars": 18,
+          "barsToOpts": 18,
+          "optsToFoot": 18,
+          "footToMc": 341,
+          "mcToComment": 30.4
+        }
+      },
+      "spinning": {
+        "phase": "spinning",
+        "stage": {
+          "x": 0,
+          "y": 91.8,
+          "w": 412,
+          "h": 732.4,
+          "offsetH": 1920,
+          "scale": 0.3814814814814815,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "36px",
+          "optLabel": "29px",
+          "optLetter": "60px",
+          "goalTop": "19px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1468,
+          "w": 992,
+          "h": 76,
+          "right": 1036,
+          "bottom": 1544
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        }
+      },
+      "question-long": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 91.8,
+          "w": 412,
+          "h": 732.4,
+          "offsetH": 1920,
+          "scale": 0.3814814814814815,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "31px",
+          "optLabel": "29px",
+          "optLetter": "60px",
+          "goalTop": "19px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 317,
+          "clientH": 317,
+          "scrollW": 618,
+          "clientW": 618
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1468,
+          "w": 992,
+          "h": 76,
+          "right": 1036,
+          "bottom": 1544
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 58,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 332,
+            "h": 43,
+            "right": 388,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 272,
+            "w": 406,
+            "h": 112,
+            "right": 586,
+            "bottom": 384
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 272,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 384
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 299,
+            "w": 276,
+            "h": 58,
+            "right": 586,
+            "bottom": 357
+          },
+          "qCard": {
+            "x": 180,
+            "y": 402,
+            "w": 720,
+            "h": 395,
+            "right": 900,
+            "bottom": 797
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 815,
+            "w": 720,
+            "h": 69,
+            "right": 900,
+            "bottom": 884
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -241,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -241
+          },
+          "options": {
+            "x": 180,
+            "y": 902,
+            "w": 720,
+            "h": 308,
+            "right": 900,
+            "bottom": 1210
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1228,
+            "w": 720,
+            "h": 29,
+            "right": 900,
+            "bottom": 1257
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1468,
+            "w": 992,
+            "h": 76,
+            "right": 1036,
+            "bottom": 1544
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 902,
+          "w": 351,
+          "h": 146,
+          "right": 531,
+          "bottom": 1048
+        },
+        "gaps": {
+          "hdrToCard": 18,
+          "cardToBars": 18,
+          "barsToOpts": 18,
+          "optsToFoot": 18,
+          "footToMc": 211,
+          "mcToComment": 30.4
+        }
+      },
+      "question-long-answers": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 91.8,
+          "w": 412,
+          "h": 732.4,
+          "offsetH": 1920,
+          "scale": 0.3814814814814815,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "31px",
+          "optLabel": "26px",
+          "optLetter": "46px",
+          "goalTop": "19px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 159,
+          "clientH": 159,
+          "scrollW": 618,
+          "clientW": 618
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1468,
+          "w": 992,
+          "h": 76,
+          "right": 1036,
+          "bottom": 1544
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 58,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 333,
+            "h": 43,
+            "right": 389,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 272,
+            "w": 400,
+            "h": 112,
+            "right": 580,
+            "bottom": 384
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 272,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 384
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 299,
+            "w": 270,
+            "h": 58,
+            "right": 580,
+            "bottom": 357
+          },
+          "qCard": {
+            "x": 180,
+            "y": 402,
+            "w": 720,
+            "h": 237,
+            "right": 900,
+            "bottom": 639
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 657,
+            "w": 720,
+            "h": 69,
+            "right": 900,
+            "bottom": 726
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -241,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -241
+          },
+          "options": {
+            "x": 180,
+            "y": 744,
+            "w": 720,
+            "h": 541,
+            "right": 900,
+            "bottom": 1285
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1303,
+            "w": 720,
+            "h": 29,
+            "right": 900,
+            "bottom": 1332
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1468,
+            "w": 992,
+            "h": 76,
+            "right": 1036,
+            "bottom": 1544
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 744,
+          "w": 720,
+          "h": 128,
+          "right": 900,
+          "bottom": 872
+        },
+        "gaps": {
+          "hdrToCard": 18,
+          "cardToBars": 18,
+          "barsToOpts": 18,
+          "optsToFoot": 18,
+          "footToMc": 136,
+          "mcToComment": 30.4
+        }
+      },
+      "reveal-long-answer": {
+        "phase": "reveal",
+        "stage": {
+          "x": 0,
+          "y": 91.8,
+          "w": 412,
+          "h": 732.4,
+          "offsetH": 1920,
+          "scale": 0.3814814814814815,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "31px",
+          "optLabel": "26px",
+          "optLetter": "46px",
+          "goalTop": "19px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1468,
+          "w": 992,
+          "h": 76,
+          "right": 1036,
+          "bottom": 1544
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        }
+      },
+      "question-camera-pip": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 91.8,
+          "w": 412,
+          "h": 732.4,
+          "offsetH": 1920,
+          "scale": 0.3814814814814815,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "36px",
+          "optLabel": "29px",
+          "optLetter": "60px",
+          "goalTop": "19px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 187,
+          "clientH": 187,
+          "scrollW": 618,
+          "clientW": 618
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1468,
+          "w": 992,
+          "h": 76,
+          "right": 1036,
+          "bottom": 1544
+        },
+        "pipRect": {
+          "x": 281,
+          "y": 110,
+          "w": 114,
+          "h": 114
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 58,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 332,
+            "h": 43,
+            "right": 388,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 272,
+            "w": 403,
+            "h": 112,
+            "right": 583,
+            "bottom": 384
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 272,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 384
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 299,
+            "w": 273,
+            "h": 58,
+            "right": 583,
+            "bottom": 357
+          },
+          "qCard": {
+            "x": 180,
+            "y": 402,
+            "w": 720,
+            "h": 265,
+            "right": 900,
+            "bottom": 667
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 685,
+            "w": 720,
+            "h": 69,
+            "right": 900,
+            "bottom": 754
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -241,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -241
+          },
+          "options": {
+            "x": 180,
+            "y": 772,
+            "w": 720,
+            "h": 308,
+            "right": 900,
+            "bottom": 1080
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1098,
+            "w": 720,
+            "h": 29,
+            "right": 900,
+            "bottom": 1127
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1468,
+            "w": 992,
+            "h": 76,
+            "right": 1036,
+            "bottom": 1544
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 772,
+          "w": 351,
+          "h": 146,
+          "right": 531,
+          "bottom": 918
+        },
+        "gaps": {
+          "hdrToCard": 18,
+          "cardToBars": 18,
+          "barsToOpts": 18,
+          "optsToFoot": 18,
+          "footToMc": 341,
+          "mcToComment": 30.4
+        }
+      },
+      "clean-question-standard": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916,
+          "offsetH": 2401,
+          "scale": 0.3814814814814815,
+          "tall": true
+        },
+        "commentTop": 1968.8,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "40px",
+          "optLabel": "31px",
+          "optLetter": "60px",
+          "goalTop": "21px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 208,
+          "clientH": 208,
+          "scrollW": 610,
+          "clientW": 610
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1859,
+          "w": 992,
+          "h": 82,
+          "right": 1036,
+          "bottom": 1941
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 58,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 332,
+            "h": 43,
+            "right": 388,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 268,
+            "w": 403,
+            "h": 112,
+            "right": 583,
+            "bottom": 380
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 268,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 380
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 295,
+            "w": 273,
+            "h": 58,
+            "right": 583,
+            "bottom": 353
+          },
+          "qCard": {
+            "x": 180,
+            "y": 544,
+            "w": 720,
+            "h": 298,
+            "right": 900,
+            "bottom": 842
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 1007,
+            "w": 720,
+            "h": 76,
+            "right": 900,
+            "bottom": 1082
+          },
+          "hintBox": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "options": {
+            "x": 180,
+            "y": 1247,
+            "w": 720,
+            "h": 400,
+            "right": 900,
+            "bottom": 1647
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1811,
+            "w": 720,
+            "h": 30,
+            "right": 900,
+            "bottom": 1841
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1859,
+            "w": 992,
+            "h": 82,
+            "right": 1036,
+            "bottom": 1941
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 1247,
+          "w": 350,
+          "h": 190,
+          "right": 530,
+          "bottom": 1437
+        },
+        "gaps": {
+          "hdrToCard": 164,
+          "cardToBars": 165,
+          "barsToOpts": 165,
+          "optsToFoot": 164,
+          "footToMc": 18,
+          "mcToComment": 27.8
+        }
+      },
+      "clean-spinning": {
+        "phase": "spinning",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916,
+          "offsetH": 2401,
+          "scale": 0.3814814814814815,
+          "tall": true
+        },
+        "commentTop": 1968.8,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "40px",
+          "optLabel": "31px",
+          "optLetter": "60px",
+          "goalTop": "21px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1859,
+          "w": 992,
+          "h": 82,
+          "right": 1036,
+          "bottom": 1941
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        }
+      },
+      "clean-question-long": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916,
+          "offsetH": 2401,
+          "scale": 0.3814814814814815,
+          "tall": true
+        },
+        "commentTop": 1968.8,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "34px",
+          "optLabel": "31px",
+          "optLetter": "60px",
+          "goalTop": "21px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 392,
+          "clientH": 392,
+          "scrollW": 610,
+          "clientW": 610
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1859,
+          "w": 992,
+          "h": 82,
+          "right": 1036,
+          "bottom": 1941
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 58,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 332,
+            "h": 43,
+            "right": 388,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 268,
+            "w": 406,
+            "h": 112,
+            "right": 586,
+            "bottom": 380
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 268,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 380
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 295,
+            "w": 276,
+            "h": 58,
+            "right": 586,
+            "bottom": 353
+          },
+          "qCard": {
+            "x": 180,
+            "y": 498,
+            "w": 720,
+            "h": 482,
+            "right": 900,
+            "bottom": 980
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 1098,
+            "w": 720,
+            "h": 76,
+            "right": 900,
+            "bottom": 1174
+          },
+          "hintBox": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "options": {
+            "x": 180,
+            "y": 1293,
+            "w": 720,
+            "h": 400,
+            "right": 900,
+            "bottom": 1693
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1811,
+            "w": 720,
+            "h": 30,
+            "right": 900,
+            "bottom": 1841
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1859,
+            "w": 992,
+            "h": 82,
+            "right": 1036,
+            "bottom": 1941
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 1293,
+          "w": 350,
+          "h": 190,
+          "right": 530,
+          "bottom": 1483
+        },
+        "gaps": {
+          "hdrToCard": 118,
+          "cardToBars": 118,
+          "barsToOpts": 119,
+          "optsToFoot": 118,
+          "footToMc": 18,
+          "mcToComment": 27.8
+        }
+      },
+      "clean-question-long-answers": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916,
+          "offsetH": 2401,
+          "scale": 0.3814814814814815,
+          "tall": true
+        },
+        "commentTop": 1968.8,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "34px",
+          "optLabel": "28px",
+          "optLetter": "46px",
+          "goalTop": "21px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 218,
+          "clientH": 218,
+          "scrollW": 610,
+          "clientW": 610
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1859,
+          "w": 992,
+          "h": 82,
+          "right": 1036,
+          "bottom": 1941
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 34,
+            "y": 22,
+            "w": 666,
+            "h": 197,
+            "right": 700,
+            "bottom": 219
+          },
+          "logo": {
+            "x": 56,
+            "y": 58,
+            "w": 64,
+            "h": 64,
+            "right": 120,
+            "bottom": 122
+          },
+          "brandTitle": {
+            "x": 132,
+            "y": 24,
+            "w": 278,
+            "h": 95,
+            "right": 410,
+            "bottom": 119
+          },
+          "brandSub": {
+            "x": 134,
+            "y": 123,
+            "w": 274,
+            "h": 20,
+            "right": 408,
+            "bottom": 143
+          },
+          "matchPill": {
+            "x": 56,
+            "y": 155,
+            "w": 332,
+            "h": 43,
+            "right": 388,
+            "bottom": 198
+          },
+          "ticker": {
+            "x": 34,
+            "y": 230,
+            "w": 666,
+            "h": 44,
+            "right": 700,
+            "bottom": 274
+          },
+          "qHeader": {
+            "x": 180,
+            "y": 268,
+            "w": 400,
+            "h": 112,
+            "right": 580,
+            "bottom": 380
+          },
+          "timerRing": {
+            "x": 180,
+            "y": 268,
+            "w": 112,
+            "h": 112,
+            "right": 292,
+            "bottom": 380
+          },
+          "topicBadge": {
+            "x": 310,
+            "y": 295,
+            "w": 270,
+            "h": 58,
+            "right": 580,
+            "bottom": 353
+          },
+          "qCard": {
+            "x": 180,
+            "y": 479,
+            "w": 720,
+            "h": 307,
+            "right": 900,
+            "bottom": 786
+          },
+          "dualBars": {
+            "x": 180,
+            "y": 885,
+            "w": 720,
+            "h": 76,
+            "right": 900,
+            "bottom": 961
+          },
+          "hintBox": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "options": {
+            "x": 180,
+            "y": 1060,
+            "w": 720,
+            "h": 652,
+            "right": 900,
+            "bottom": 1712
+          },
+          "qFoot": {
+            "x": 180,
+            "y": 1811,
+            "w": 720,
+            "h": 30,
+            "right": 900,
+            "bottom": 1841
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1859,
+            "w": 992,
+            "h": 82,
+            "right": 1036,
+            "bottom": 1941
+          }
+        },
+        "opt0": {
+          "x": 180,
+          "y": 1060,
+          "w": 720,
+          "h": 148,
+          "right": 900,
+          "bottom": 1208
+        },
+        "gaps": {
+          "hdrToCard": 99,
+          "cardToBars": 99,
+          "barsToOpts": 99,
+          "optsToFoot": 99,
+          "footToMc": 18,
+          "mcToComment": 27.8
+        }
+      },
+      "clean-reveal-long-answer": {
+        "phase": "reveal",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916,
+          "offsetH": 2401,
+          "scale": 0.3814814814814815,
+          "tall": true
+        },
+        "commentTop": 1968.8,
+        "fonts": {
+          "brandTitle": "44px",
+          "brandSub": "16px",
+          "matchPill": "18px",
+          "timerNum": "42px",
+          "topicBadge": "24px",
+          "qText": "34px",
+          "optLabel": "28px",
+          "optLetter": "46px",
+          "goalTop": "21px",
+          "mcText": "22px",
+          "revealAnswer": "40px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1859,
+          "w": 992,
+          "h": 82,
+          "right": 1036,
+          "bottom": 1941
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        }
+      }
+    }
+  },
+  "after": {
+    "360x800": {
+      "question-standard": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 80,
+          "w": 360,
+          "h": 640,
+          "offsetH": 1920,
+          "scale": 0.3333333333333333,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "56px",
+          "topicBadge": "32px",
+          "qText": "42px",
+          "optLabel": "36px",
+          "optLetter": "68px",
+          "goalTop": "22px",
+          "mcText": "23px",
+          "revealAnswer": "58px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 158,
+          "clientH": 158,
+          "scrollW": 938,
+          "clientW": 938
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1478,
+          "w": 992,
+          "h": 88,
+          "right": 1036,
+          "bottom": 1566
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 40,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 415,
+            "h": 48,
+            "right": 457,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 512,
+            "h": 146,
+            "right": 536,
+            "bottom": 418
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 146,
+            "h": 146,
+            "right": 170,
+            "bottom": 418
+          },
+          "topicBadge": {
+            "x": 188,
+            "y": 313,
+            "w": 349,
+            "h": 65,
+            "right": 536,
+            "bottom": 377
+          },
+          "qCard": {
+            "x": 24,
+            "y": 432,
+            "w": 1032,
+            "h": 236,
+            "right": 1056,
+            "bottom": 668
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 682,
+            "w": 1032,
+            "h": 71,
+            "right": 1056,
+            "bottom": 753
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -240,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -240
+          },
+          "options": {
+            "x": 24,
+            "y": 767,
+            "w": 1032,
+            "h": 642,
+            "right": 1056,
+            "bottom": 1409
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1423,
+            "w": 1032,
+            "h": 28,
+            "right": 1056,
+            "bottom": 1451
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1478,
+            "w": 992,
+            "h": 88,
+            "right": 1036,
+            "bottom": 1566
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 767,
+          "w": 507,
+          "h": 313,
+          "right": 531,
+          "bottom": 1080
+        },
+        "gaps": {
+          "hdrToCard": 14,
+          "cardToBars": 14,
+          "barsToOpts": 14,
+          "optsToFoot": 14,
+          "footToMc": 27,
+          "mcToComment": 8.4
+        }
+      },
+      "spinning": {
+        "phase": "spinning",
+        "stage": {
+          "x": 0,
+          "y": 80,
+          "w": 360,
+          "h": 640,
+          "offsetH": 1920,
+          "scale": 0.3333333333333333,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "56px",
+          "topicBadge": "32px",
+          "qText": "42px",
+          "optLabel": "36px",
+          "optLetter": "68px",
+          "goalTop": "22px",
+          "mcText": "23px",
+          "revealAnswer": "58px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1478,
+          "w": 992,
+          "h": 88,
+          "right": 1036,
+          "bottom": 1566
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        }
+      },
+      "question-long": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 80,
+          "w": 360,
+          "h": 640,
+          "offsetH": 1920,
+          "scale": 0.3333333333333333,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "56px",
+          "topicBadge": "32px",
+          "qText": "36px",
+          "optLabel": "36px",
+          "optLetter": "68px",
+          "goalTop": "22px",
+          "mcText": "23px",
+          "revealAnswer": "58px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 268,
+          "clientH": 268,
+          "scrollW": 938,
+          "clientW": 938
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1478,
+          "w": 992,
+          "h": 88,
+          "right": 1036,
+          "bottom": 1566
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 40,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 416,
+            "h": 48,
+            "right": 458,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 516,
+            "h": 146,
+            "right": 540,
+            "bottom": 418
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 146,
+            "h": 146,
+            "right": 170,
+            "bottom": 418
+          },
+          "topicBadge": {
+            "x": 188,
+            "y": 313,
+            "w": 352,
+            "h": 65,
+            "right": 540,
+            "bottom": 377
+          },
+          "qCard": {
+            "x": 24,
+            "y": 432,
+            "w": 1032,
+            "h": 330,
+            "right": 1056,
+            "bottom": 762
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 776,
+            "w": 1032,
+            "h": 71,
+            "right": 1056,
+            "bottom": 847
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -240,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -240
+          },
+          "options": {
+            "x": 24,
+            "y": 861,
+            "w": 1032,
+            "h": 548,
+            "right": 1056,
+            "bottom": 1409
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1423,
+            "w": 1032,
+            "h": 28,
+            "right": 1056,
+            "bottom": 1451
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1478,
+            "w": 992,
+            "h": 88,
+            "right": 1036,
+            "bottom": 1566
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 861,
+          "w": 507,
+          "h": 266,
+          "right": 531,
+          "bottom": 1127
+        },
+        "gaps": {
+          "hdrToCard": 14,
+          "cardToBars": 14,
+          "barsToOpts": 14,
+          "optsToFoot": 14,
+          "footToMc": 27,
+          "mcToComment": 8.4
+        }
+      },
+      "question-long-answers": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 80,
+          "w": 360,
+          "h": 640,
+          "offsetH": 1920,
+          "scale": 0.3333333333333333,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "56px",
+          "topicBadge": "32px",
+          "qText": "36px",
+          "optLabel": "30px",
+          "optLetter": "54px",
+          "goalTop": "22px",
+          "mcText": "23px",
+          "revealAnswer": "58px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 134,
+          "clientH": 134,
+          "scrollW": 938,
+          "clientW": 938
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1478,
+          "w": 992,
+          "h": 88,
+          "right": 1036,
+          "bottom": 1566
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 40,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 416,
+            "h": 48,
+            "right": 458,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 509,
+            "h": 146,
+            "right": 533,
+            "bottom": 418
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 146,
+            "h": 146,
+            "right": 170,
+            "bottom": 418
+          },
+          "topicBadge": {
+            "x": 188,
+            "y": 313,
+            "w": 344,
+            "h": 65,
+            "right": 533,
+            "bottom": 377
+          },
+          "qCard": {
+            "x": 24,
+            "y": 432,
+            "w": 1032,
+            "h": 236,
+            "right": 1056,
+            "bottom": 668
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 682,
+            "w": 1032,
+            "h": 71,
+            "right": 1056,
+            "bottom": 753
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -240,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -240
+          },
+          "options": {
+            "x": 24,
+            "y": 767,
+            "w": 1032,
+            "h": 642,
+            "right": 1056,
+            "bottom": 1409
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1423,
+            "w": 1032,
+            "h": 28,
+            "right": 1056,
+            "bottom": 1451
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1478,
+            "w": 992,
+            "h": 88,
+            "right": 1036,
+            "bottom": 1566
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 767,
+          "w": 1032,
+          "h": 149,
+          "right": 1056,
+          "bottom": 916
+        },
+        "gaps": {
+          "hdrToCard": 14,
+          "cardToBars": 14,
+          "barsToOpts": 14,
+          "optsToFoot": 14,
+          "footToMc": 27,
+          "mcToComment": 8.4
+        }
+      },
+      "question-camera-pip": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 80,
+          "w": 360,
+          "h": 640,
+          "offsetH": 1920,
+          "scale": 0.3333333333333333,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "56px",
+          "topicBadge": "32px",
+          "qText": "42px",
+          "optLabel": "36px",
+          "optLetter": "68px",
+          "goalTop": "22px",
+          "mcText": "23px",
+          "revealAnswer": "58px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 158,
+          "clientH": 158,
+          "scrollW": 938,
+          "clientW": 938
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1478,
+          "w": 992,
+          "h": 88,
+          "right": 1036,
+          "bottom": 1566
+        },
+        "pipRect": {
+          "x": 245,
+          "y": 96,
+          "w": 100,
+          "h": 100
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 40,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 416,
+            "h": 48,
+            "right": 458,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 512,
+            "h": 146,
+            "right": 536,
+            "bottom": 418
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 146,
+            "h": 146,
+            "right": 170,
+            "bottom": 418
+          },
+          "topicBadge": {
+            "x": 188,
+            "y": 313,
+            "w": 349,
+            "h": 65,
+            "right": 536,
+            "bottom": 377
+          },
+          "qCard": {
+            "x": 24,
+            "y": 432,
+            "w": 1032,
+            "h": 236,
+            "right": 1056,
+            "bottom": 668
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 682,
+            "w": 1032,
+            "h": 71,
+            "right": 1056,
+            "bottom": 753
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -240,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -240
+          },
+          "options": {
+            "x": 24,
+            "y": 767,
+            "w": 1032,
+            "h": 642,
+            "right": 1056,
+            "bottom": 1409
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1423,
+            "w": 1032,
+            "h": 28,
+            "right": 1056,
+            "bottom": 1451
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1478,
+            "w": 992,
+            "h": 88,
+            "right": 1036,
+            "bottom": 1566
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 767,
+          "w": 507,
+          "h": 313,
+          "right": 531,
+          "bottom": 1080
+        },
+        "gaps": {
+          "hdrToCard": 14,
+          "cardToBars": 14,
+          "barsToOpts": 14,
+          "optsToFoot": 14,
+          "footToMc": 27,
+          "mcToComment": 8.4
+        }
+      },
+      "reveal-long-answer": {
+        "phase": "reveal",
+        "stage": {
+          "x": 0,
+          "y": 80,
+          "w": 360,
+          "h": 640,
+          "offsetH": 1920,
+          "scale": 0.3333333333333333,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "56px",
+          "topicBadge": "32px",
+          "qText": "36px",
+          "optLabel": "30px",
+          "optLetter": "54px",
+          "goalTop": "22px",
+          "mcText": "23px",
+          "revealAnswer": "42px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1478,
+          "w": 992,
+          "h": 88,
+          "right": 1036,
+          "bottom": 1566
+        },
+        "pipRect": {
+          "x": 245,
+          "y": 96,
+          "w": 100,
+          "h": 100
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        }
+      },
+      "clean-question-standard": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "offsetH": 2400,
+          "scale": 0.3333333333333333,
+          "tall": true
+        },
+        "commentTop": 1968,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "62px",
+          "topicBadge": "36px",
+          "qText": "48px",
+          "optLabel": "40px",
+          "optLetter": "76px",
+          "goalTop": "24px",
+          "mcText": "23px",
+          "revealAnswer": "48px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 179,
+          "clientH": 179,
+          "scrollW": 926,
+          "clientW": 926
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1868,
+          "w": 992,
+          "h": 92,
+          "right": 1036,
+          "bottom": 1960
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 40,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 415,
+            "h": 48,
+            "right": 457,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 574,
+            "h": 164,
+            "right": 598,
+            "bottom": 436
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 164,
+            "h": 164,
+            "right": 188,
+            "bottom": 436
+          },
+          "topicBadge": {
+            "x": 208,
+            "y": 318,
+            "w": 390,
+            "h": 71,
+            "right": 598,
+            "bottom": 390
+          },
+          "qCard": {
+            "x": 24,
+            "y": 452,
+            "w": 1032,
+            "h": 300,
+            "right": 1056,
+            "bottom": 752
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 768,
+            "w": 1032,
+            "h": 78,
+            "right": 1056,
+            "bottom": 846
+          },
+          "hintBox": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "options": {
+            "x": 24,
+            "y": 862,
+            "w": 1032,
+            "h": 936,
+            "right": 1056,
+            "bottom": 1798
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1814,
+            "w": 1032,
+            "h": 30,
+            "right": 1056,
+            "bottom": 1844
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1868,
+            "w": 992,
+            "h": 92,
+            "right": 1036,
+            "bottom": 1960
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 862,
+          "w": 506,
+          "h": 459,
+          "right": 530,
+          "bottom": 1321
+        },
+        "gaps": {
+          "hdrToCard": 16,
+          "cardToBars": 16,
+          "barsToOpts": 16,
+          "optsToFoot": 16,
+          "footToMc": 24,
+          "mcToComment": 8
+        }
+      },
+      "clean-spinning": {
+        "phase": "spinning",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "offsetH": 2400,
+          "scale": 0.3333333333333333,
+          "tall": true
+        },
+        "commentTop": 1968,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "62px",
+          "topicBadge": "36px",
+          "qText": "48px",
+          "optLabel": "40px",
+          "optLetter": "76px",
+          "goalTop": "24px",
+          "mcText": "23px",
+          "revealAnswer": "48px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1868,
+          "w": 992,
+          "h": 92,
+          "right": 1036,
+          "bottom": 1960
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        }
+      },
+      "clean-question-long": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "offsetH": 2400,
+          "scale": 0.3333333333333333,
+          "tall": true
+        },
+        "commentTop": 1968,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "62px",
+          "topicBadge": "36px",
+          "qText": "40px",
+          "optLabel": "40px",
+          "optLetter": "76px",
+          "goalTop": "24px",
+          "mcText": "23px",
+          "revealAnswer": "48px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 342,
+          "clientH": 342,
+          "scrollW": 926,
+          "clientW": 926
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1868,
+          "w": 992,
+          "h": 92,
+          "right": 1036,
+          "bottom": 1960
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 40,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 427,
+            "h": 48,
+            "right": 469,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 578,
+            "h": 164,
+            "right": 602,
+            "bottom": 436
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 164,
+            "h": 164,
+            "right": 188,
+            "bottom": 436
+          },
+          "topicBadge": {
+            "x": 208,
+            "y": 318,
+            "w": 394,
+            "h": 71,
+            "right": 602,
+            "bottom": 390
+          },
+          "qCard": {
+            "x": 24,
+            "y": 452,
+            "w": 1032,
+            "h": 420,
+            "right": 1056,
+            "bottom": 872
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 888,
+            "w": 1032,
+            "h": 78,
+            "right": 1056,
+            "bottom": 966
+          },
+          "hintBox": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "options": {
+            "x": 24,
+            "y": 982,
+            "w": 1032,
+            "h": 816,
+            "right": 1056,
+            "bottom": 1798
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1814,
+            "w": 1032,
+            "h": 30,
+            "right": 1056,
+            "bottom": 1844
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1868,
+            "w": 992,
+            "h": 92,
+            "right": 1036,
+            "bottom": 1960
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 982,
+          "w": 506,
+          "h": 399,
+          "right": 530,
+          "bottom": 1381
+        },
+        "gaps": {
+          "hdrToCard": 16,
+          "cardToBars": 16,
+          "barsToOpts": 16,
+          "optsToFoot": 16,
+          "footToMc": 24,
+          "mcToComment": 8
+        }
+      },
+      "clean-question-long-answers": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "offsetH": 2400,
+          "scale": 0.3333333333333333,
+          "tall": true
+        },
+        "commentTop": 1968,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "62px",
+          "topicBadge": "36px",
+          "qText": "40px",
+          "optLabel": "34px",
+          "optLetter": "60px",
+          "goalTop": "24px",
+          "mcText": "23px",
+          "revealAnswer": "48px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 195,
+          "clientH": 195,
+          "scrollW": 926,
+          "clientW": 926
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1868,
+          "w": 992,
+          "h": 92,
+          "right": 1036,
+          "bottom": 1960
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 40,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 421,
+            "h": 48,
+            "right": 463,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 569,
+            "h": 164,
+            "right": 593,
+            "bottom": 436
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 164,
+            "h": 164,
+            "right": 188,
+            "bottom": 436
+          },
+          "topicBadge": {
+            "x": 208,
+            "y": 318,
+            "w": 386,
+            "h": 71,
+            "right": 593,
+            "bottom": 390
+          },
+          "qCard": {
+            "x": 24,
+            "y": 452,
+            "w": 1032,
+            "h": 300,
+            "right": 1056,
+            "bottom": 752
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 768,
+            "w": 1032,
+            "h": 78,
+            "right": 1056,
+            "bottom": 846
+          },
+          "hintBox": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "options": {
+            "x": 24,
+            "y": 862,
+            "w": 1032,
+            "h": 936,
+            "right": 1056,
+            "bottom": 1798
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1814,
+            "w": 1032,
+            "h": 30,
+            "right": 1056,
+            "bottom": 1844
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1868,
+            "w": 992,
+            "h": 92,
+            "right": 1036,
+            "bottom": 1960
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 862,
+          "w": 1032,
+          "h": 221,
+          "right": 1056,
+          "bottom": 1082
+        },
+        "gaps": {
+          "hdrToCard": 16,
+          "cardToBars": 16,
+          "barsToOpts": 16,
+          "optsToFoot": 16,
+          "footToMc": 24,
+          "mcToComment": 8
+        }
+      },
+      "clean-reveal-long-answer": {
+        "phase": "reveal",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800,
+          "offsetH": 2400,
+          "scale": 0.3333333333333333,
+          "tall": true
+        },
+        "commentTop": 1968,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "62px",
+          "topicBadge": "36px",
+          "qText": "40px",
+          "optLabel": "34px",
+          "optLetter": "60px",
+          "goalTop": "24px",
+          "mcText": "23px",
+          "revealAnswer": "48px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1868,
+          "w": 992,
+          "h": 92,
+          "right": 1036,
+          "bottom": 1960
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 800
+        }
+      }
+    },
+    "412x916": {
+      "question-standard": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 91.8,
+          "w": 412,
+          "h": 732.4,
+          "offsetH": 1920,
+          "scale": 0.3814814814814815,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "56px",
+          "topicBadge": "32px",
+          "qText": "42px",
+          "optLabel": "36px",
+          "optLetter": "68px",
+          "goalTop": "22px",
+          "mcText": "23px",
+          "revealAnswer": "42px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 158,
+          "clientH": 158,
+          "scrollW": 938,
+          "clientW": 938
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1478,
+          "w": 992,
+          "h": 88,
+          "right": 1036,
+          "bottom": 1566
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 39,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 426,
+            "h": 48,
+            "right": 468,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 512,
+            "h": 146,
+            "right": 536,
+            "bottom": 418
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 146,
+            "h": 146,
+            "right": 170,
+            "bottom": 418
+          },
+          "topicBadge": {
+            "x": 188,
+            "y": 312,
+            "w": 348,
+            "h": 65,
+            "right": 536,
+            "bottom": 377
+          },
+          "qCard": {
+            "x": 24,
+            "y": 432,
+            "w": 1032,
+            "h": 236,
+            "right": 1056,
+            "bottom": 668
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 682,
+            "w": 1032,
+            "h": 71,
+            "right": 1056,
+            "bottom": 753
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -241,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -241
+          },
+          "options": {
+            "x": 24,
+            "y": 767,
+            "w": 1032,
+            "h": 642,
+            "right": 1056,
+            "bottom": 1409
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1423,
+            "w": 1032,
+            "h": 28,
+            "right": 1056,
+            "bottom": 1450
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1478,
+            "w": 992,
+            "h": 88,
+            "right": 1036,
+            "bottom": 1566
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 767,
+          "w": 507,
+          "h": 313,
+          "right": 531,
+          "bottom": 1080
+        },
+        "gaps": {
+          "hdrToCard": 14,
+          "cardToBars": 14,
+          "barsToOpts": 14,
+          "optsToFoot": 14,
+          "footToMc": 28,
+          "mcToComment": 8.4
+        }
+      },
+      "spinning": {
+        "phase": "spinning",
+        "stage": {
+          "x": 0,
+          "y": 91.8,
+          "w": 412,
+          "h": 732.4,
+          "offsetH": 1920,
+          "scale": 0.3814814814814815,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "56px",
+          "topicBadge": "32px",
+          "qText": "42px",
+          "optLabel": "36px",
+          "optLetter": "68px",
+          "goalTop": "22px",
+          "mcText": "23px",
+          "revealAnswer": "42px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1478,
+          "w": 992,
+          "h": 88,
+          "right": 1036,
+          "bottom": 1566
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        }
+      },
+      "question-long": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 91.8,
+          "w": 412,
+          "h": 732.4,
+          "offsetH": 1920,
+          "scale": 0.3814814814814815,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "56px",
+          "topicBadge": "32px",
+          "qText": "36px",
+          "optLabel": "36px",
+          "optLetter": "68px",
+          "goalTop": "22px",
+          "mcText": "23px",
+          "revealAnswer": "42px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 268,
+          "clientH": 268,
+          "scrollW": 938,
+          "clientW": 938
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1478,
+          "w": 992,
+          "h": 88,
+          "right": 1036,
+          "bottom": 1566
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 39,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 427,
+            "h": 48,
+            "right": 469,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 516,
+            "h": 146,
+            "right": 540,
+            "bottom": 418
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 146,
+            "h": 146,
+            "right": 170,
+            "bottom": 418
+          },
+          "topicBadge": {
+            "x": 188,
+            "y": 312,
+            "w": 352,
+            "h": 65,
+            "right": 540,
+            "bottom": 377
+          },
+          "qCard": {
+            "x": 24,
+            "y": 432,
+            "w": 1032,
+            "h": 330,
+            "right": 1056,
+            "bottom": 762
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 776,
+            "w": 1032,
+            "h": 71,
+            "right": 1056,
+            "bottom": 847
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -241,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -241
+          },
+          "options": {
+            "x": 24,
+            "y": 861,
+            "w": 1032,
+            "h": 548,
+            "right": 1056,
+            "bottom": 1409
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1423,
+            "w": 1032,
+            "h": 28,
+            "right": 1056,
+            "bottom": 1450
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1478,
+            "w": 992,
+            "h": 88,
+            "right": 1036,
+            "bottom": 1566
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 861,
+          "w": 507,
+          "h": 266,
+          "right": 531,
+          "bottom": 1127
+        },
+        "gaps": {
+          "hdrToCard": 14,
+          "cardToBars": 14,
+          "barsToOpts": 14,
+          "optsToFoot": 14,
+          "footToMc": 28,
+          "mcToComment": 8.4
+        }
+      },
+      "question-long-answers": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 91.8,
+          "w": 412,
+          "h": 732.4,
+          "offsetH": 1920,
+          "scale": 0.3814814814814815,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "56px",
+          "topicBadge": "32px",
+          "qText": "36px",
+          "optLabel": "30px",
+          "optLetter": "54px",
+          "goalTop": "22px",
+          "mcText": "23px",
+          "revealAnswer": "42px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 134,
+          "clientH": 134,
+          "scrollW": 938,
+          "clientW": 938
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1478,
+          "w": 992,
+          "h": 88,
+          "right": 1036,
+          "bottom": 1566
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 39,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 426,
+            "h": 48,
+            "right": 468,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 509,
+            "h": 146,
+            "right": 532,
+            "bottom": 418
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 146,
+            "h": 146,
+            "right": 170,
+            "bottom": 418
+          },
+          "topicBadge": {
+            "x": 188,
+            "y": 312,
+            "w": 344,
+            "h": 65,
+            "right": 532,
+            "bottom": 377
+          },
+          "qCard": {
+            "x": 24,
+            "y": 432,
+            "w": 1032,
+            "h": 236,
+            "right": 1056,
+            "bottom": 668
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 682,
+            "w": 1032,
+            "h": 71,
+            "right": 1056,
+            "bottom": 753
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -241,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -241
+          },
+          "options": {
+            "x": 24,
+            "y": 767,
+            "w": 1032,
+            "h": 642,
+            "right": 1056,
+            "bottom": 1409
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1423,
+            "w": 1032,
+            "h": 28,
+            "right": 1056,
+            "bottom": 1450
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1478,
+            "w": 992,
+            "h": 88,
+            "right": 1036,
+            "bottom": 1566
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 767,
+          "w": 1032,
+          "h": 148,
+          "right": 1056,
+          "bottom": 915
+        },
+        "gaps": {
+          "hdrToCard": 14,
+          "cardToBars": 14,
+          "barsToOpts": 14,
+          "optsToFoot": 14,
+          "footToMc": 28,
+          "mcToComment": 8.4
+        }
+      },
+      "question-camera-pip": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 91.8,
+          "w": 412,
+          "h": 732.4,
+          "offsetH": 1920,
+          "scale": 0.3814814814814815,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "56px",
+          "topicBadge": "32px",
+          "qText": "42px",
+          "optLabel": "36px",
+          "optLetter": "68px",
+          "goalTop": "22px",
+          "mcText": "23px",
+          "revealAnswer": "42px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 158,
+          "clientH": 158,
+          "scrollW": 938,
+          "clientW": 938
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1478,
+          "w": 992,
+          "h": 88,
+          "right": 1036,
+          "bottom": 1566
+        },
+        "pipRect": {
+          "x": 281,
+          "y": 110,
+          "w": 114,
+          "h": 114
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 39,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 427,
+            "h": 48,
+            "right": 469,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 512,
+            "h": 146,
+            "right": 536,
+            "bottom": 418
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 146,
+            "h": 146,
+            "right": 170,
+            "bottom": 418
+          },
+          "topicBadge": {
+            "x": 188,
+            "y": 312,
+            "w": 348,
+            "h": 65,
+            "right": 536,
+            "bottom": 377
+          },
+          "qCard": {
+            "x": 24,
+            "y": 432,
+            "w": 1032,
+            "h": 236,
+            "right": 1056,
+            "bottom": 668
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 682,
+            "w": 1032,
+            "h": 71,
+            "right": 1056,
+            "bottom": 753
+          },
+          "hintBox": {
+            "x": 0,
+            "y": -241,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": -241
+          },
+          "options": {
+            "x": 24,
+            "y": 767,
+            "w": 1032,
+            "h": 642,
+            "right": 1056,
+            "bottom": 1409
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1423,
+            "w": 1032,
+            "h": 28,
+            "right": 1056,
+            "bottom": 1450
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1478,
+            "w": 992,
+            "h": 88,
+            "right": 1036,
+            "bottom": 1566
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 767,
+          "w": 507,
+          "h": 313,
+          "right": 531,
+          "bottom": 1080
+        },
+        "gaps": {
+          "hdrToCard": 14,
+          "cardToBars": 14,
+          "barsToOpts": 14,
+          "optsToFoot": 14,
+          "footToMc": 28,
+          "mcToComment": 8.4
+        }
+      },
+      "reveal-long-answer": {
+        "phase": "reveal",
+        "stage": {
+          "x": 0,
+          "y": 91.8,
+          "w": 412,
+          "h": 732.4,
+          "offsetH": 1920,
+          "scale": 0.3814814814814815,
+          "tall": false
+        },
+        "commentTop": 1574.4,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "56px",
+          "topicBadge": "32px",
+          "qText": "36px",
+          "optLabel": "30px",
+          "optLetter": "54px",
+          "goalTop": "22px",
+          "mcText": "23px",
+          "revealAnswer": "42px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1478,
+          "w": 992,
+          "h": 88,
+          "right": 1036,
+          "bottom": 1566
+        },
+        "pipRect": {
+          "x": 281,
+          "y": 110,
+          "w": 114,
+          "h": 114
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        }
+      },
+      "clean-question-standard": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916,
+          "offsetH": 2401,
+          "scale": 0.3814814814814815,
+          "tall": true
+        },
+        "commentTop": 1968.8,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "62px",
+          "topicBadge": "36px",
+          "qText": "48px",
+          "optLabel": "40px",
+          "optLetter": "76px",
+          "goalTop": "24px",
+          "mcText": "23px",
+          "revealAnswer": "48px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 179,
+          "clientH": 179,
+          "scrollW": 926,
+          "clientW": 926
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1869,
+          "w": 992,
+          "h": 92,
+          "right": 1036,
+          "bottom": 1961
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 40,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 426,
+            "h": 48,
+            "right": 468,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 574,
+            "h": 164,
+            "right": 598,
+            "bottom": 436
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 164,
+            "h": 164,
+            "right": 188,
+            "bottom": 436
+          },
+          "topicBadge": {
+            "x": 208,
+            "y": 318,
+            "w": 390,
+            "h": 71,
+            "right": 598,
+            "bottom": 390
+          },
+          "qCard": {
+            "x": 24,
+            "y": 452,
+            "w": 1032,
+            "h": 300,
+            "right": 1056,
+            "bottom": 752
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 768,
+            "w": 1032,
+            "h": 78,
+            "right": 1056,
+            "bottom": 846
+          },
+          "hintBox": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "options": {
+            "x": 24,
+            "y": 862,
+            "w": 1032,
+            "h": 937,
+            "right": 1056,
+            "bottom": 1799
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1815,
+            "w": 1032,
+            "h": 30,
+            "right": 1056,
+            "bottom": 1845
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1869,
+            "w": 992,
+            "h": 92,
+            "right": 1036,
+            "bottom": 1961
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 862,
+          "w": 506,
+          "h": 460,
+          "right": 530,
+          "bottom": 1321
+        },
+        "gaps": {
+          "hdrToCard": 16,
+          "cardToBars": 16,
+          "barsToOpts": 16,
+          "optsToFoot": 16,
+          "footToMc": 24,
+          "mcToComment": 7.8
+        }
+      },
+      "clean-spinning": {
+        "phase": "spinning",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916,
+          "offsetH": 2401,
+          "scale": 0.3814814814814815,
+          "tall": true
+        },
+        "commentTop": 1968.8,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "62px",
+          "topicBadge": "36px",
+          "qText": "48px",
+          "optLabel": "40px",
+          "optLetter": "76px",
+          "goalTop": "24px",
+          "mcText": "23px",
+          "revealAnswer": "48px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1869,
+          "w": 992,
+          "h": 92,
+          "right": 1036,
+          "bottom": 1961
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        }
+      },
+      "clean-question-long": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916,
+          "offsetH": 2401,
+          "scale": 0.3814814814814815,
+          "tall": true
+        },
+        "commentTop": 1968.8,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "62px",
+          "topicBadge": "36px",
+          "qText": "40px",
+          "optLabel": "40px",
+          "optLetter": "76px",
+          "goalTop": "24px",
+          "mcText": "23px",
+          "revealAnswer": "48px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 342,
+          "clientH": 342,
+          "scrollW": 926,
+          "clientW": 926
+        },
+        "optionsLong": false,
+        "mcStrip": {
+          "x": 44,
+          "y": 1869,
+          "w": 992,
+          "h": 92,
+          "right": 1036,
+          "bottom": 1961
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 40,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 432,
+            "h": 48,
+            "right": 474,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 578,
+            "h": 164,
+            "right": 602,
+            "bottom": 436
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 164,
+            "h": 164,
+            "right": 188,
+            "bottom": 436
+          },
+          "topicBadge": {
+            "x": 208,
+            "y": 318,
+            "w": 394,
+            "h": 71,
+            "right": 602,
+            "bottom": 390
+          },
+          "qCard": {
+            "x": 24,
+            "y": 452,
+            "w": 1032,
+            "h": 420,
+            "right": 1056,
+            "bottom": 872
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 888,
+            "w": 1032,
+            "h": 78,
+            "right": 1056,
+            "bottom": 966
+          },
+          "hintBox": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "options": {
+            "x": 24,
+            "y": 982,
+            "w": 1032,
+            "h": 817,
+            "right": 1056,
+            "bottom": 1799
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1815,
+            "w": 1032,
+            "h": 30,
+            "right": 1056,
+            "bottom": 1845
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1869,
+            "w": 992,
+            "h": 92,
+            "right": 1036,
+            "bottom": 1961
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 982,
+          "w": 506,
+          "h": 400,
+          "right": 530,
+          "bottom": 1381
+        },
+        "gaps": {
+          "hdrToCard": 16,
+          "cardToBars": 16,
+          "barsToOpts": 16,
+          "optsToFoot": 16,
+          "footToMc": 24,
+          "mcToComment": 7.8
+        }
+      },
+      "clean-question-long-answers": {
+        "phase": "question",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916,
+          "offsetH": 2401,
+          "scale": 0.3814814814814815,
+          "tall": true
+        },
+        "commentTop": 1968.8,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "62px",
+          "topicBadge": "36px",
+          "qText": "40px",
+          "optLabel": "34px",
+          "optLetter": "60px",
+          "goalTop": "24px",
+          "mcText": "23px",
+          "revealAnswer": "48px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 195,
+          "clientH": 195,
+          "scrollW": 926,
+          "clientW": 926
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1869,
+          "w": 992,
+          "h": 92,
+          "right": 1036,
+          "bottom": 1961
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        },
+        "boxes": {
+          "topbar": {
+            "x": 22,
+            "y": 14,
+            "w": 692,
+            "h": 203,
+            "right": 714,
+            "bottom": 217
+          },
+          "logo": {
+            "x": 42,
+            "y": 40,
+            "w": 96,
+            "h": 96,
+            "right": 138,
+            "bottom": 136
+          },
+          "brandTitle": {
+            "x": 152,
+            "y": 9,
+            "w": 327,
+            "h": 114,
+            "right": 478,
+            "bottom": 123
+          },
+          "brandSub": {
+            "x": 154,
+            "y": 126,
+            "w": 322,
+            "h": 23,
+            "right": 476,
+            "bottom": 149
+          },
+          "matchPill": {
+            "x": 42,
+            "y": 156,
+            "w": 426,
+            "h": 48,
+            "right": 468,
+            "bottom": 204
+          },
+          "ticker": {
+            "x": 22,
+            "y": 222,
+            "w": 692,
+            "h": 42,
+            "right": 714,
+            "bottom": 264
+          },
+          "qHeader": {
+            "x": 24,
+            "y": 272,
+            "w": 570,
+            "h": 164,
+            "right": 593,
+            "bottom": 436
+          },
+          "timerRing": {
+            "x": 24,
+            "y": 272,
+            "w": 164,
+            "h": 164,
+            "right": 188,
+            "bottom": 436
+          },
+          "topicBadge": {
+            "x": 208,
+            "y": 318,
+            "w": 386,
+            "h": 71,
+            "right": 593,
+            "bottom": 390
+          },
+          "qCard": {
+            "x": 24,
+            "y": 452,
+            "w": 1032,
+            "h": 300,
+            "right": 1056,
+            "bottom": 752
+          },
+          "dualBars": {
+            "x": 24,
+            "y": 768,
+            "w": 1032,
+            "h": 78,
+            "right": 1056,
+            "bottom": 846
+          },
+          "hintBox": {
+            "x": 0,
+            "y": 0,
+            "w": 0,
+            "h": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "options": {
+            "x": 24,
+            "y": 862,
+            "w": 1032,
+            "h": 937,
+            "right": 1056,
+            "bottom": 1799
+          },
+          "qFoot": {
+            "x": 24,
+            "y": 1815,
+            "w": 1032,
+            "h": 30,
+            "right": 1056,
+            "bottom": 1845
+          },
+          "mcStrip": {
+            "x": 44,
+            "y": 1869,
+            "w": 992,
+            "h": 92,
+            "right": 1036,
+            "bottom": 1961
+          }
+        },
+        "opt0": {
+          "x": 24,
+          "y": 862,
+          "w": 1032,
+          "h": 221,
+          "right": 1056,
+          "bottom": 1083
+        },
+        "gaps": {
+          "hdrToCard": 16,
+          "cardToBars": 16,
+          "barsToOpts": 16,
+          "optsToFoot": 16,
+          "footToMc": 24,
+          "mcToComment": 7.8
+        }
+      },
+      "clean-reveal-long-answer": {
+        "phase": "reveal",
+        "stage": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916,
+          "offsetH": 2401,
+          "scale": 0.3814814814814815,
+          "tall": true
+        },
+        "commentTop": 1968.8,
+        "fonts": {
+          "brandTitle": "54px",
+          "brandSub": "19px",
+          "matchPill": "24px",
+          "timerNum": "62px",
+          "topicBadge": "36px",
+          "qText": "40px",
+          "optLabel": "34px",
+          "optLetter": "60px",
+          "goalTop": "24px",
+          "mcText": "23px",
+          "revealAnswer": "48px"
+        },
+        "belowComment": [],
+        "bgCoversStage": true,
+        "overflow": {
+          "scrollH": 0,
+          "clientH": 0,
+          "scrollW": 0,
+          "clientW": 0
+        },
+        "optionsLong": true,
+        "mcStrip": {
+          "x": 44,
+          "y": 1869,
+          "w": 992,
+          "h": 92,
+          "right": 1036,
+          "bottom": 1961
+        },
+        "pipRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0
+        },
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916
+        }
+      }
+    }
+  },
+  "auditAfter": {
+    "scenarios": 32,
+    "allNoOverflowNoBelowComment": true,
+    "cases": [
+      "360x800 normal standard",
+      "360x800 normal standard+hint+5050",
+      "360x800 normal longQ+hint+5050",
+      "360x800 normal longAnswers+hint+5050",
+      "360x800 normal longHeaderText",
+      "360x800 normal reveal-standard",
+      "360x800 normal reveal-longAnswer",
+      "360x800 normal reveal-hugeAnswer",
+      "360x800 clean standard",
+      "360x800 clean standard+hint+5050",
+      "360x800 clean longQ+hint+5050",
+      "360x800 clean longAnswers+hint+5050",
+      "360x800 clean longHeaderText",
+      "360x800 clean reveal-standard",
+      "360x800 clean reveal-longAnswer",
+      "360x800 clean reveal-hugeAnswer",
+      "412x916 normal standard",
+      "412x916 normal standard+hint+5050",
+      "412x916 normal longQ+hint+5050",
+      "412x916 normal longAnswers+hint+5050",
+      "412x916 normal longHeaderText",
+      "412x916 normal reveal-standard",
+      "412x916 normal reveal-longAnswer",
+      "412x916 normal reveal-hugeAnswer",
+      "412x916 clean standard",
+      "412x916 clean standard+hint+5050",
+      "412x916 clean longQ+hint+5050",
+      "412x916 clean longAnswers+hint+5050",
+      "412x916 clean longHeaderText",
+      "412x916 clean reveal-standard",
+      "412x916 clean reveal-longAnswer",
+      "412x916 clean reveal-hugeAnswer"
+    ]
+  }
+}

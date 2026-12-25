@@ -3,12 +3,22 @@ package com.hrpartner.xuongsoikinh;
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
@@ -20,9 +30,14 @@ import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -40,10 +55,22 @@ public class MainActivity extends Activity {
     private static final String DEFAULT_SERVER_URL = "https://live.hrpartner.vn";
     private static final String SETUP_ASSET = "file:///android_asset/setup.html";
     private static final int REQ_CAMERA_PERMISSION = 1001;
+    private static final long RETRY_DELAY_MS = 3000;
 
     private WebView webView;
     private SharedPreferences prefs;
     private PermissionRequest pendingWebPermissionRequest = null;
+    private FrameLayout rootLayout;
+    private LinearLayout offlineView;
+    private TextView offlineTitle;
+    private TextView offlineDetail;
+    private Button offlineRetryBtn;
+    private ConnectivityManager connectivityManager;
+    private ConnectivityManager.NetworkCallback networkCallback;
+    private final Handler retryHandler = new Handler(Looper.getMainLooper());
+    private boolean mainFrameFailed = false;
+    private String failedUrl = "";
+    private String lastHttpUrl = "";
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -59,6 +86,9 @@ public class MainActivity extends Activity {
         }
 
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            WebView.setWebContentsDebuggingEnabled(true);
+        }
 
         webView = new WebView(this);
         webView.setBackgroundColor(Color.parseColor("#0f172a"));
@@ -90,27 +120,224 @@ public class MainActivity extends Activity {
         });
         webView.setWebViewClient(new WebViewClient() {
             @Override
+            public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                super.onPageStarted(view, url, favicon);
+                if (isHttpUrl(url)) {
+                    lastHttpUrl = url;
+                    mainFrameFailed = false;
+                }
+            }
+
+            @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return false;
             }
 
             @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                CookieManager.getInstance().flush();
+                if (isHttpUrl(url) && !mainFrameFailed) {
+                    hideOfflineView();
+                }
+            }
+
+            @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request != null && request.isForMainFrame()) {
-                    String current = view.getUrl();
-                    if (current == null || !current.startsWith("file:///android_asset/")) {
-                        view.loadUrl(SETUP_ASSET + "?err=1");
-                    }
+                    handleMainFrameFailure(request.getUrl() != null ? request.getUrl().toString() : lastHttpUrl);
+                }
+            }
+
+            @Override
+            public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse errorResponse) {
+                if (request != null && request.isForMainFrame() && errorResponse != null && errorResponse.getStatusCode() >= 500) {
+                    handleMainFrameFailure(request.getUrl() != null ? request.getUrl().toString() : lastHttpUrl);
                 }
             }
         });
 
-        setContentView(webView);
+        rootLayout = new FrameLayout(this);
+        rootLayout.setBackgroundColor(Color.parseColor("#0f172a"));
+        rootLayout.addView(webView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        buildOfflineView();
+        rootLayout.addView(offlineView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(rootLayout);
         applyFullscreen();
 
+        registerNetworkMonitor();
+        webView.loadUrl(getBaseUrl() + "/mobile/");
+    }
+
+    private boolean isHttpUrl(String url) {
+        return url != null && (url.startsWith("http://") || url.startsWith("https://"));
+    }
+
+    private String getBaseUrl() {
         String saved = prefs.getString(KEY_SERVER_URL, "").trim();
-        String baseUrl = saved.isEmpty() ? DEFAULT_SERVER_URL : saved.replaceAll("/+$", "");
-        webView.loadUrl(baseUrl + "/mobile/");
+        return (saved.isEmpty() ? DEFAULT_SERVER_URL : saved).replaceAll("/+$", "");
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
+    }
+
+    private void buildOfflineView() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setPadding(dp(28), dp(28), dp(28), dp(28));
+        box.setBackgroundColor(Color.parseColor("#0f172a"));
+        box.setClickable(true);
+        box.setFocusable(true);
+        box.setVisibility(View.GONE);
+
+        offlineTitle = new TextView(this);
+        offlineTitle.setTextColor(Color.parseColor("#f8fafc"));
+        offlineTitle.setTextSize(20);
+        offlineTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        offlineTitle.setGravity(Gravity.CENTER);
+        box.addView(offlineTitle, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        offlineDetail = new TextView(this);
+        offlineDetail.setTextColor(Color.parseColor("#cbd5e1"));
+        offlineDetail.setTextSize(14);
+        offlineDetail.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams detailLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        detailLp.topMargin = dp(12);
+        box.addView(offlineDetail, detailLp);
+
+        offlineRetryBtn = new Button(this);
+        offlineRetryBtn.setText("Thử lại");
+        offlineRetryBtn.setAllCaps(false);
+        offlineRetryBtn.setOnClickListener(v -> attemptRetry());
+        LinearLayout.LayoutParams btnLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        btnLp.topMargin = dp(20);
+        box.addView(offlineRetryBtn, btnLp);
+
+        offlineView = box;
+    }
+
+    private ConnectivityManager getConnectivityManager() {
+        if (connectivityManager == null) {
+            connectivityManager = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        }
+        return connectivityManager;
+    }
+
+    private boolean isNetworkAvailable() {
+        ConnectivityManager cm = getConnectivityManager();
+        if (cm == null) return true;
+        try {
+            Network active = cm.getActiveNetwork();
+            if (active == null) return false;
+            NetworkCapabilities caps = cm.getNetworkCapabilities(active);
+            return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+        } catch (Exception ignored) {
+            return true;
+        }
+    }
+
+    private void registerNetworkMonitor() {
+        ConnectivityManager cm = getConnectivityManager();
+        if (cm == null) return;
+        networkCallback = new ConnectivityManager.NetworkCallback() {
+            @Override
+            public void onAvailable(Network network) {
+                runOnUiThread(() -> {
+                    if (!isFinishing() && offlineView != null && offlineView.getVisibility() == View.VISIBLE) {
+                        scheduleRetry(400);
+                    }
+                });
+            }
+
+            @Override
+            public void onCapabilitiesChanged(Network network, NetworkCapabilities caps) {
+                if (caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) {
+                    runOnUiThread(() -> {
+                        if (!isFinishing() && offlineView != null && offlineView.getVisibility() == View.VISIBLE) {
+                            updateOfflineStatus("Đang thử kết nối lại...");
+                        }
+                    });
+                }
+            }
+        };
+        try {
+            cm.registerDefaultNetworkCallback(networkCallback);
+        } catch (Exception ignored) {
+            networkCallback = null;
+        }
+    }
+
+    private void handleMainFrameFailure(String targetUrl) {
+        if (!isHttpUrl(targetUrl)) return;
+        runOnUiThread(() -> {
+            if (isFinishing()) return;
+            mainFrameFailed = true;
+            failedUrl = targetUrl;
+            if (offlineView == null) return;
+            boolean online = isNetworkAvailable();
+            offlineTitle.setText(online ? "Mất kết nối máy chủ" : "Mất kết nối mạng");
+            updateOfflineStatus(online ? "Máy chủ chưa phản hồi. Đang thử kết nối lại..." : "Đang thử kết nối lại...");
+            offlineRetryBtn.setEnabled(online);
+            offlineView.setVisibility(View.VISIBLE);
+            offlineView.bringToFront();
+            scheduleRetry(RETRY_DELAY_MS);
+        });
+    }
+
+    private void updateOfflineStatus(String detail) {
+        if (offlineDetail == null) return;
+        boolean online = isNetworkAvailable();
+        if (!online) {
+            offlineDetail.setText("Kiểm tra Wi-Fi/4G rồi thử lại. Ứng dụng sẽ tự kết nối lại và giữ nguyên phiên đăng nhập.");
+        } else {
+            offlineDetail.setText((detail == null || detail.isEmpty() ? "Đang thử kết nối lại..." : detail)
+                    + "\nỨng dụng sẽ tự kết nối lại và giữ nguyên phiên đăng nhập.");
+        }
+        if (offlineRetryBtn != null) offlineRetryBtn.setEnabled(online);
+    }
+
+    private void scheduleRetry(long delayMs) {
+        retryHandler.removeCallbacks(retryRunnable);
+        retryHandler.postDelayed(retryRunnable, delayMs);
+    }
+
+    private void attemptRetry() {
+        if (offlineView == null || offlineView.getVisibility() != View.VISIBLE) return;
+        retryHandler.removeCallbacks(retryRunnable);
+        retryRunnable.run();
+    }
+
+    private final Runnable retryRunnable = new Runnable() {
+        @Override
+        public void run() {
+            if (offlineView == null || offlineView.getVisibility() != View.VISIBLE || isFinishing()) return;
+            if (!isNetworkAvailable()) {
+                offlineTitle.setText("Mất kết nối mạng");
+                updateOfflineStatus("");
+                scheduleRetry(RETRY_DELAY_MS);
+                return;
+            }
+            offlineTitle.setText("Đang kết nối lại");
+            updateOfflineStatus("Đang tải lại trang...");
+            String target = isHttpUrl(failedUrl) ? failedUrl : (isHttpUrl(lastHttpUrl) ? lastHttpUrl : getBaseUrl() + "/mobile/");
+            mainFrameFailed = false;
+            webView.loadUrl(target);
+            scheduleRetry(RETRY_DELAY_MS);
+        }
+    };
+
+    private void hideOfflineView() {
+        retryHandler.removeCallbacks(retryRunnable);
+        if (offlineView != null && offlineView.getVisibility() != View.GONE) {
+            offlineView.setVisibility(View.GONE);
+        }
     }
 
     private boolean isTrustedOrigin(Uri origin) {
@@ -174,11 +401,26 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        retryHandler.removeCallbacksAndMessages(null);
+        if (connectivityManager != null && networkCallback != null) {
+            try { connectivityManager.unregisterNetworkCallback(networkCallback); } catch (Exception ignored) {}
+            networkCallback = null;
+        }
         if (pendingWebPermissionRequest != null) {
             pendingWebPermissionRequest.deny();
             pendingWebPermissionRequest = null;
         }
+        CookieManager.getInstance().flush();
         super.onDestroy();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (offlineView != null && offlineView.getVisibility() == View.VISIBLE) {
+            if (isNetworkAvailable()) scheduleRetry(400);
+            else updateOfflineStatus("");
+        }
     }
 
     @Override
@@ -225,6 +467,10 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override
     public void onBackPressed() {
+        if (offlineView != null && offlineView.getVisibility() == View.VISIBLE) {
+            moveTaskToBack(true);
+            return;
+        }
         String url = webView != null ? webView.getUrl() : null;
         if (url != null && url.startsWith("file:///android_asset/")) {
             super.onBackPressed();
@@ -241,9 +487,14 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void saveServerUrl(String url) {
             final String clean = url == null ? "" : url.trim().replaceAll("/+$", "");
-            if (clean.isEmpty()) return;
+            if (clean.isEmpty() || !isHttpUrl(clean)) return;
             prefs.edit().putString(KEY_SERVER_URL, clean).apply();
-            runOnUiThread(() -> webView.loadUrl(clean + "/mobile/"));
+            runOnUiThread(() -> {
+                hideOfflineView();
+                failedUrl = "";
+                mainFrameFailed = false;
+                webView.loadUrl(clean + "/mobile/");
+            });
         }
 
         @JavascriptInterface
@@ -254,12 +505,15 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void openServerSetup() {
-            runOnUiThread(() -> webView.loadUrl(SETUP_ASSET));
+            runOnUiThread(() -> {
+                hideOfflineView();
+                webView.loadUrl(SETUP_ASSET);
+            });
         }
 
         @JavascriptInterface
         public String getAppVersion() {
-            return "1.2.1";
+            return "1.2.2";
         }
 
         @JavascriptInterface
