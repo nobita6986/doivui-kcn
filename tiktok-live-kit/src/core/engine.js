@@ -70,7 +70,7 @@ export function createEngine({ getRules, session, catalog, emit, onChange, maxJo
         session.bump('chats', 1);
         if (openJoin || isJoinKeyword(rules, ev.text)) join(p, 'chat');
         if (workshop) workshop.addRescue(p, ev.text);
-        if (quiz) quiz.handleChat(p, ev.text);
+        if (quiz) quiz.handleChat(p, ev.text, { simulated });
         if (workshop && p.joined) {
           workshop.handleSocialCommand(p, ev.text);
           workshop.recordChatActivity(p);
