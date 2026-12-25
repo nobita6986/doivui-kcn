@@ -18,6 +18,22 @@ test('mobile quiz menu exposes Pause/Resume and re-select topic controls', () =>
   assert.match(html, /chủ đề mới áp dụng từ câu kế tiếp/);
 });
 
+test('mobile game screen exposes Menu open and Back close controls', () => {
+  assert.match(html, /id="btnCloseMenu"[^>]*>← Quay lại</);
+  assert.match(html, /id="btnOpenMenu"[^>]*>☰ Menu</);
+  assert.match(html, /#drawerWrap:not\(\.hidden\)\s*~\s*#btnOpenMenu/);
+  assert.match(html, /#unlockHotspot\.active\s*~\s*#btnOpenMenu/);
+  assert.match(inlineScript, /btnOpenMenu\.addEventListener\('click',\s*\(\)\s*=>\s*\{\s*drawerWrap\.classList\.remove\('hidden'\)/);
+  assert.match(inlineScript, /btnCloseMenu\.addEventListener\('click',\s*\(\)\s*=>\s*\{\s*drawerWrap\.classList\.add\('hidden'\)/);
+});
+
+test('clean stage keeps 2 second top-left hold to reopen menu', () => {
+  assert.match(inlineScript, /const HOLD_MS = 2000;/);
+  assert.match(inlineScript, /unlockHotspot\.addEventListener\('pointerdown'/);
+  assert.match(inlineScript, /setCleanMode\(false\)/);
+  assert.match(inlineScript, /unlockHotspot\.classList\.toggle\('active', clean\)/);
+});
+
 test('mobile quiz menu syncs pause state and posts pause/resume/setTopic actions', () => {
   assert.match(inlineScript, /quizPaused \? '▶️ Tiếp tục' : '⏸ Tạm dừng'/);
   assert.match(inlineScript, /const action = quizPaused \? 'resume' : 'pause'/);
