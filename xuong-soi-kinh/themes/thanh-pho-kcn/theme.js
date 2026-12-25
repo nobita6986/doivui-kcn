@@ -821,7 +821,7 @@
 
       const textStr = item.text || item.question || 'Đang tải câu hỏi…';
       setText(qText, textStr);
-      const qTextCls = 'q-text' + (textStr.length > 110 ? ' long' : textStr.length > 70 ? ' compact' : '');
+      const qTextCls = 'q-text' + (textStr.length > 140 ? ' long' : textStr.length > 75 ? ' compact' : '');
       if (qText.className !== qTextCls) qText.className = qTextCls;
 
       // Dual progress bars
@@ -861,7 +861,8 @@
       if (featuredAnswer) {
         setText(revealLetter, LETTERS[correctIdx]);
         setText(revealAnswer, featuredAnswer);
-        setClass(revealAnswer, 'compact', featuredAnswer.length > 24);
+        const revealCls = 'reveal-answer' + (featuredAnswer.length > 48 ? ' long' : featuredAnswer.length > 24 ? ' compact' : '');
+        if (revealAnswer.className !== revealCls) revealAnswer.className = revealCls;
         if (revealShare.hidden !== (totalVotes === 0)) revealShare.hidden = totalVotes === 0;
         if (totalVotes > 0) {
           const pct = Math.round((Number(counts[correctIdx] || 0) / totalVotes) * 100);

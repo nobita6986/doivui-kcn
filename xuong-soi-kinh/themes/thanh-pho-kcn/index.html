@@ -71,9 +71,10 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    min-height: 100%;
     object-fit: cover;
-    object-position: center;
-    opacity: 0.92;
+    object-position: center bottom;
+    opacity: 0.96;
     transform: scale(1.03);
     z-index: 1;
   }
@@ -83,12 +84,12 @@
     z-index: 2;
     background:
       linear-gradient(180deg,
-        rgba(4, 10, 20, 0.70) 0%,
-        rgba(4, 10, 20, 0.28) 12%,
+        rgba(4, 10, 20, 0.68) 0%,
+        rgba(4, 10, 20, 0.26) 12%,
         rgba(4, 10, 20, 0.04) 30%,
-        rgba(4, 10, 20, 0.08) 62%,
-        rgba(4, 10, 20, 0.52) 84%,
-        rgba(3, 8, 18, 0.88) 100%);
+        rgba(4, 10, 20, 0.06) 60%,
+        rgba(4, 10, 20, 0.28) 82%,
+        rgba(4, 10, 20, 0.52) 100%);
     pointer-events: none;
   }
 
@@ -237,18 +238,18 @@
 
   /* ===== TOP BAR & RECRUITMENT TICKER ===== */
   .topbar {
-    /* Dừng ở x=700 để chừa ô Camera MC góc trên phải (736..1036) */
+    /* Dừng ở x=714 để chừa ô Camera MC góc trên phải (736..1036) */
     position: absolute;
-    top: 22px;
-    left: 34px;
-    right: 380px;
-    padding: 14px 20px 16px;
+    top: 14px;
+    left: 22px;
+    right: 366px;
+    padding: 10px 18px 11px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    gap: 10px;
-    background: linear-gradient(180deg, rgba(8, 18, 34, 0.66), rgba(5, 12, 24, 0.48));
+    gap: 7px;
+    background: linear-gradient(180deg, rgba(8, 18, 34, 0.7), rgba(5, 12, 24, 0.52));
     box-shadow: 0 12px 28px rgba(2, 6, 23, 0.36);
     border-radius: 24px;
     border-color: rgba(56, 189, 248, 0.48);
@@ -256,16 +257,16 @@
   .brand-wrap {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     min-width: 0;
   }
   .logo-badge {
-    width: 64px;
-    height: 64px;
-    border-radius: 16px;
+    width: 96px;
+    height: 96px;
+    border-radius: 20px;
     background: #ffffff;
-    padding: 5px;
-    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.28);
+    padding: 6px;
+    box-shadow: 0 8px 22px rgba(56, 189, 248, 0.32);
     display: grid;
     place-items: center;
     flex: none;
@@ -281,9 +282,9 @@
   .brand-title {
     font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
     font-weight: 900;
-    font-size: 44px;
-    line-height: 0.92;
-    letter-spacing: 1.6px;
+    font-size: 54px;
+    line-height: 0.9;
+    letter-spacing: 1.8px;
     display: flex;
     flex-direction: column;
     transform: rotate(-3deg);
@@ -296,17 +297,18 @@
     white-space: nowrap;
   }
   .brand-sub {
-    margin-top: 4px;
+    margin-top: 3px;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 16px;
+    gap: 7px;
+    font-size: 19px;
+    line-height: 1.2;
     font-weight: 700;
     color: #fde68a;
   }
   .live-dot {
-    width: 11px;
-    height: 11px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
     background: #34d399;
     box-shadow: 0 0 10px rgba(52, 211, 153, 0.8);
@@ -318,18 +320,18 @@
   .top-stats {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
     flex: none;
   }
   .pill {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 9px 15px;
+    padding: 8px 12px;
     border-radius: 999px;
     background: rgba(15, 23, 42, 0.72);
     border: 1.5px solid rgba(148, 163, 184, 0.35);
-    font-size: 19px;
+    font-size: 20px;
     font-weight: 800;
     color: #e2e8f0;
     white-space: nowrap;
@@ -338,23 +340,24 @@
     background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(99, 102, 241, 0.24));
     border-color: rgba(56, 189, 248, 0.55);
     color: #e0f2fe;
-    font-size: 18px;
+    font-size: 24px;
+    padding: 8px 12px;
   }
   .pill.mute-btn {
     pointer-events: auto;
     cursor: pointer;
-    padding: 9px 13px;
-    font-size: 20px;
+    padding: 8px 10px;
+    font-size: 21px;
     border-color: rgba(56, 189, 248, 0.45);
   }
 
   /* Ticker bar */
   .ticker-bar {
     position: absolute;
-    top: 230px;
-    left: 34px;
-    right: 380px;
-    height: 44px;
+    top: 222px;
+    left: 22px;
+    right: 366px;
+    height: 42px;
     border-radius: 999px;
     background: rgba(7, 17, 36, 0.9);
     border: 1.5px solid rgba(251, 191, 36, 0.38);
@@ -365,11 +368,11 @@
   .ticker-tag {
     flex: none;
     height: 100%;
-    padding: 0 18px;
+    padding: 0 16px;
     background: linear-gradient(90deg, #f59e0b, #fbbf24);
     color: #0f172a;
     font-weight: 900;
-    font-size: 16px;
+    font-size: 17px;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -386,9 +389,9 @@
   .ticker-track {
     display: inline-flex;
     align-items: center;
-    gap: 42px;
-    padding-left: 24px;
-    font-size: 17px;
+    gap: 36px;
+    padding-left: 22px;
+    font-size: 18px;
     font-weight: 700;
     color: #fef3c7;
     animation: tickerScroll 28s linear infinite;
@@ -421,13 +424,13 @@
     transform: translateY(0) scale(1);
   }
 
-  /* ===== MAIN PHASE STAGE (SAFE: Y = 200..1452, keeps bottom 18% completely clear!) ===== */
+  /* ===== MAIN PHASE STAGE (ends above MC strip & bottom 18% TikTok chat) ===== */
   .phase-area {
     position: absolute;
-    top: 264px;
-    left: 34px;
-    right: 34px;
-    bottom: 472px; /* 1920 - 472 = 1448px bottom edge -> above MC subtitle & bottom 18% TikTok chat */
+    top: 272px;
+    left: 24px;
+    right: 24px;
+    bottom: calc(var(--stage-h, 1920px) * 0.18 + 124px);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -687,15 +690,16 @@
 
   /* ===== PHASE 3 & 4: QUESTION + REVEAL ===== */
   .q-layout {
-    width: 720px;
+    width: 100%;
     max-width: 100%;
     height: 100%;
+    min-height: 0;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 18px;
-    padding-top: 8px;
+    gap: 14px;
+    padding-top: 0;
   }
   .q-header {
     /* Dồn cụm chủ đề + đồng hồ về bên trái để chừa ô Camera MC góc trên phải */
@@ -704,6 +708,7 @@
     justify-content: flex-start;
     align-self: flex-start;
     gap: 18px;
+    flex: none;
   }
   .q-topic-group {
     display: flex;
@@ -716,24 +721,26 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 11px 22px;
+    padding: 12px 22px;
     border-radius: 999px;
     background: rgba(14, 30, 62, 0.88);
     border: 2.5px solid var(--cyan);
-    font-size: 24px;
+    font-size: 32px;
+    line-height: 1.15;
     font-weight: 900;
     color: #f8fafc;
+    max-width: 520px;
     box-shadow: 0 6px 20px rgba(2, 6, 23, 0.45);
   }
   .x2-badge {
     display: none;
     align-items: center;
     gap: 7px;
-    padding: 10px 18px;
+    padding: 10px 16px;
     border-radius: 999px;
     background: linear-gradient(135deg, #f59e0b, #ea580c);
     border: 2px solid #fef08a;
-    font-size: 20px;
+    font-size: 22px;
     font-weight: 900;
     color: #fff;
     box-shadow: 0 6px 20px rgba(245, 158, 11, 0.42);
@@ -745,8 +752,8 @@
   /* Circular countdown timer */
   .timer-ring {
     position: relative;
-    width: 112px;
-    height: 112px;
+    width: 146px;
+    height: 146px;
     flex: none;
     display: grid;
     place-items: center;
@@ -754,8 +761,8 @@
   .timer-ring svg {
     position: absolute;
     inset: 0;
-    width: 112px;
-    height: 112px;
+    width: 146px;
+    height: 146px;
     transform: rotate(-90deg);
   }
   .timer-ring circle.bg {
@@ -774,7 +781,7 @@
   .timer-num {
     position: relative;
     font-family: 'Chakra Petch', sans-serif;
-    font-size: 42px;
+    font-size: 56px;
     font-weight: 700;
     color: #ffe4b8;
     text-shadow: 0 0 16px rgba(249, 115, 22, 0.5);
@@ -782,10 +789,11 @@
 
   /* Question card — steel-framed panel from the Cổng KCN scene */
   .q-card {
-    padding: 34px 46px;
+    padding: 26px 42px;
     border: 5px solid transparent;
     border-radius: 0;
-    min-height: 212px;
+    min-height: 236px;
+    flex: none;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -797,30 +805,31 @@
     box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55), inset 0 0 70px rgba(16, 185, 129, 0.12);
   }
   .q-text {
-    font-size: 44px;
+    font-size: 50px;
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.26;
     text-align: center;
     color: #ffffff;
     text-shadow: 0 2px 12px rgba(2, 6, 23, 0.5);
   }
-  .q-text.compact { font-size: 36px; line-height: 1.3; }
-  .q-text.long { font-size: 31px; line-height: 1.28; }
+  .q-text.compact { font-size: 42px; line-height: 1.25; }
+  .q-text.long { font-size: 36px; line-height: 1.24; }
 
   /* Dual Community Progress Bars */
   .dual-bars {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px;
+    flex: none;
   }
   .goal-bar {
-    padding: 11px 16px;
+    padding: 10px 16px;
     border-radius: 18px;
     background: rgba(8, 19, 40, 0.8);
     border: 1.5px solid rgba(148, 163, 184, 0.32);
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
   }
   .goal-bar.unlocked {
     border-color: #34d399;
@@ -830,13 +839,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 19px;
+    font-size: 22px;
     font-weight: 800;
     color: #e2e8f0;
   }
   .goal-bar.unlocked .goal-top { color: #6ee7b7; }
   .goal-track {
-    height: 12px;
+    height: 13px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.1);
     overflow: hidden;
@@ -856,22 +865,29 @@
   /* Hint card */
   .hint-box {
     display: none;
-    padding: 13px 22px;
+    flex: none;
+    padding: 11px 20px;
     border-radius: 18px;
     background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(14, 165, 233, 0.22));
     border: 2px solid rgba(52, 211, 153, 0.6);
-    font-size: 22px;
+    font-size: 23px;
+    line-height: 1.3;
     font-weight: 700;
     color: #d1fae5;
     animation: popInBounce 0.38s ease both;
   }
   .hint-box.show { display: block; }
 
-  /* Options list — 2×2 steel grid for short answers, one column for long answers */
+  /* Options list — 2×2 steel grid for short answers, one column for long answers.
+     The list stretches to use the space left above the MC strip / comment zone. */
   .options-list {
+    flex: 1 1 auto;
+    min-height: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
     gap: 16px 18px;
+    align-content: stretch;
   }
   .options-list.long-answers {
     grid-template-columns: 1fr;
@@ -879,7 +895,7 @@
   .opt-card {
     position: relative;
     overflow: hidden;
-    min-height: 146px;
+    min-height: 0;
     padding: 0;
     border-radius: 0;
     background: linear-gradient(155deg, rgba(9, 42, 39, 0.96), rgba(5, 23, 28, 0.98));
@@ -914,14 +930,14 @@
   .opt-letter {
     position: relative;
     z-index: 1;
-    width: 106px;
+    width: 118px;
     height: auto;
     border-radius: 0;
     background: linear-gradient(180deg, rgba(249, 115, 22, 0.16), rgba(249, 115, 22, 0.03));
     border-right: 2px solid rgba(249, 115, 22, 0.5);
     color: #fb923c;
     font-family: 'Chakra Petch', sans-serif;
-    font-size: 60px;
+    font-size: 68px;
     font-weight: 700;
     display: grid;
     place-items: center;
@@ -937,23 +953,24 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 0;
-    padding: 16px 20px;
+    gap: 4px;
+    padding: 14px 20px;
   }
   .opt-label {
-    font-size: 29px;
+    font-size: 36px;
     font-weight: 800;
-    line-height: 1.2;
+    line-height: 1.18;
     color: #fff7e8;
+    overflow-wrap: anywhere;
   }
   .opt-voters {
     display: flex;
     align-items: center;
-    min-height: 28px;
+    min-height: 32px;
   }
   .voter-av {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     border: 2px solid #0b1830;
     margin-left: -7px;
@@ -961,7 +978,7 @@
     background: #1e293b;
     display: grid;
     place-items: center;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
     color: #fff;
   }
@@ -988,9 +1005,10 @@
     color: var(--dim);
   }
 
-  .options-list.long-answers .opt-card { min-height: 108px; }
-  .options-list.long-answers .opt-letter { width: 90px; font-size: 46px; }
-  .options-list.long-answers .opt-label { font-size: 26px; }
+  .options-list.long-answers .opt-card { min-height: 0; }
+  .options-list.long-answers .opt-letter { width: 106px; font-size: 54px; }
+  .options-list.long-answers .opt-label { font-size: 30px; line-height: 1.22; }
+  .options-list.long-answers .opt-body { padding: 12px 20px; }
 
   /* 50/50 eliminated */
   .opt-card.eliminated {
@@ -1017,11 +1035,13 @@
   }
 
   .q-foot {
+    flex: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 8px;
-    font-size: 21px;
+    font-size: 23px;
+    line-height: 1.2;
     font-weight: 700;
     color: #cbd5e1;
   }
@@ -1031,15 +1051,18 @@
   /* The correct letter takes the centre of the gate, with the answer and the
      real vote share underneath. The gate scene stays visible behind it. */
   .q-layout.reveal-focused {
-    justify-content: center;
-    gap: 20px;
+    justify-content: flex-start;
+    gap: 18px;
   }
-  .q-layout.reveal-focused > :is(.q-header, .q-card, .dual-bars, .hint-box, .options-list, .q-foot) {
+  .q-layout.reveal-focused > :is(.q-card, .dual-bars, .hint-box, .options-list, .q-foot) {
     display: none;
   }
   .reveal-feature:not([hidden]) {
+    flex: 1 1 auto;
+    min-height: 0;
     display: grid;
     justify-items: center;
+    align-content: center;
     gap: 14px;
     padding: 8px 20px 10px;
     text-align: center;
@@ -1087,7 +1110,8 @@
     overflow-wrap: anywhere;
     text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
   }
-  .reveal-answer.compact { font-size: 40px; }
+  .reveal-answer.compact { font-size: 42px; line-height: 1.18; }
+  .reveal-answer.long { font-size: 34px; line-height: 1.2; }
   .reveal-share {
     padding: 10px 30px;
     border: 2px solid #f59e0b;
@@ -1392,14 +1416,15 @@
     color: #e2e8f0;
   }
 
-  /* ===== FROSTED MC SUBTITLE STRIP (ABOVE BOTTOM 18% TIKTOK CHAT CLEAR ZONE) ===== */
+  /* ===== FROSTED MC SUBTITLE STRIP (JUST ABOVE BOTTOM 18% TIKTOK CHAT CLEAR ZONE) ===== */
   .mc-strip {
     position: absolute;
     left: 44px;
     right: 44px;
-    top: 1468px; /* ends ~1546px, keeping 1574..1920 (bottom 18%) completely clear! */
-    min-height: 76px;
-    padding: 14px 24px;
+    top: auto;
+    bottom: calc(var(--stage-h, 1920px) * 0.18 + 8px);
+    min-height: 88px;
+    padding: 12px 22px;
     border-radius: 22px;
     background: rgba(6, 15, 34, 0.92);
     border: 1.8px solid rgba(56, 189, 248, 0.44);
@@ -1440,7 +1465,7 @@
   .mc-text {
     flex: 1;
     min-width: 0;
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 700;
     line-height: 1.3;
     color: #f1f5f9;
@@ -1473,39 +1498,49 @@
      height to the WebView ratio (--stage-h, e.g. ~2400px on 20:9) and the
      background covers the whole WebView. Extra height goes to the layout;
      bottom 18% of the *actual* stage height stays clear for TikTok comments. */
-  body.stage-tall .phase-area {
-    bottom: calc(var(--stage-h) * 0.18 + 126px);
-  }
-  body.stage-tall .mc-strip {
-    top: auto;
-    bottom: calc(var(--stage-h) * 0.18 + 28px);
-  }
   body.stage-tall .q-layout {
-    justify-content: space-between;
-    gap: 22px;
-    padding-top: 4px;
-    padding-bottom: 2px;
+    justify-content: flex-start;
+    gap: 16px;
+    padding-top: 0;
+    padding-bottom: 0;
   }
   body.stage-tall .q-layout.reveal-focused {
-    justify-content: center;
-    gap: 24px;
+    justify-content: flex-start;
+    gap: 20px;
   }
+  body.stage-tall .q-header { gap: 20px; }
+  body.stage-tall .timer-ring,
+  body.stage-tall .timer-ring svg { width: 164px; height: 164px; }
+  body.stage-tall .timer-num { font-size: 62px; }
+  body.stage-tall .q-topic-badge { font-size: 36px; padding: 13px 24px; max-width: 540px; }
+  body.stage-tall .x2-badge { font-size: 24px; }
   body.stage-tall .q-card {
-    min-height: 286px;
-    padding: 40px 50px;
+    min-height: 300px;
+    padding: 34px 48px;
   }
-  body.stage-tall .q-text { font-size: 48px; }
-  body.stage-tall .q-text.compact { font-size: 40px; }
-  body.stage-tall .q-text.long { font-size: 34px; }
+  body.stage-tall .q-text { font-size: 58px; line-height: 1.24; }
+  body.stage-tall .q-text.compact { font-size: 48px; line-height: 1.24; }
+  body.stage-tall .q-text.long { font-size: 40px; line-height: 1.22; }
   body.stage-tall .dual-bars { gap: 18px; }
-  body.stage-tall .goal-bar { padding: 13px 18px; }
-  body.stage-tall .goal-top { font-size: 21px; }
-  body.stage-tall .options-list { gap: 20px; }
-  body.stage-tall .opt-card { min-height: 190px; }
-  body.stage-tall .opt-label { font-size: 31px; }
-  body.stage-tall .options-list.long-answers .opt-card { min-height: 148px; }
-  body.stage-tall .options-list.long-answers .opt-label { font-size: 28px; }
-  body.stage-tall .q-foot { font-size: 22px; }
+  body.stage-tall .goal-bar { padding: 12px 18px; }
+  body.stage-tall .goal-top { font-size: 24px; }
+  body.stage-tall .goal-track { height: 14px; }
+  body.stage-tall .hint-box { font-size: 25px; padding: 12px 22px; }
+  body.stage-tall .options-list { gap: 18px 20px; }
+  body.stage-tall .opt-card { min-height: 0; }
+  body.stage-tall .opt-letter { width: 126px; font-size: 76px; }
+  body.stage-tall .opt-label { font-size: 40px; }
+  body.stage-tall .opt-body { padding: 16px 22px; }
+  body.stage-tall .options-list.long-answers .opt-card { min-height: 0; }
+  body.stage-tall .options-list.long-answers .opt-letter { width: 112px; font-size: 60px; }
+  body.stage-tall .options-list.long-answers .opt-label { font-size: 34px; }
+  body.stage-tall .q-foot { font-size: 25px; }
+  body.stage-tall .reveal-kicker { font-size: 36px; }
+  body.stage-tall .reveal-letter { width: min(640px, 100%); font-size: 380px; }
+  body.stage-tall .reveal-answer { font-size: 66px; }
+  body.stage-tall .reveal-answer.compact { font-size: 48px; }
+  body.stage-tall .reveal-answer.long { font-size: 38px; }
+  body.stage-tall .reveal-share { font-size: 30px; }
   body.stage-tall .kcn-gate .gate-badge { top: 186px; }
   body.stage-tall .kcn-gate .wheel-shell {
     top: 342px;
@@ -1524,15 +1559,15 @@
     justify-content: flex-start;
     padding-top: 1268px;
   }
-  body.stage-tall .mc-strip { min-height: 82px; }
+  body.stage-tall .mc-strip { min-height: 92px; }
 
   /* Tap-to-unlock sound pill (only appears if autoplay blocked) */
   #audioUnlockBtn {
     position: absolute;
-    top: 300px;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
+    top: 272px;
+    left: auto;
+    right: 24px;
+    transform: none;
     padding: 12px 22px;
     border-radius: 999px;
     border: 2px solid #fef08a;
