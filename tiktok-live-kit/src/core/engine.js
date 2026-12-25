@@ -29,7 +29,7 @@ export function createEngine({ getRules, session, catalog, emit, onChange, maxJo
   }
 
   const userView = (p) => ({
-    id: p.id, name: p.name, avatar: p.avatar, title: p.title, coins: p.coins, rank: session.rankOf(p.id), isPlayer: Boolean(p.joined),
+    id: p.id, uniqueId: p.uniqueId || '', name: p.name, avatar: p.avatar, title: p.title, coins: p.coins, rank: session.rankOf(p.id), isPlayer: Boolean(p.joined),
     productivity: p.productivity || 0, boostUntil: p.boostUntil || 0,
     rankTier: p.rankTier || 'worker', rankLabel: p.rankLabel || '', rankColor: p.rankColor || '',
     shareCount: p.shareCount || 0,

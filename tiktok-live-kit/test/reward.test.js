@@ -6,6 +6,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { createQuiz } from '../src/core/quiz.js';
 import { createEngine } from '../src/core/engine.js';
+import { createSession } from '../src/core/session.js';
 
 function tmpDir(prefix = 'quiz-reward-test-') {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -273,6 +274,27 @@ test('reward board ignores simulated events while engine still feeds the game', 
   quiz.handleAction({ action: 'skip' });
   const st = quiz.getState();
   assert.deepEqual(st.rewardLeaderboard.map((p) => p.id), ['real1']);
+});
+
+test('engine chat keeps viewer uniqueId in session for reward username/handle', () => {
+  const { quiz, dir, toQuestion } = makeQuiz();
+  const session = createSession({ file: path.join(dir, 'session.json'), titles: [], goals: [] });
+  const engine = createEngine({
+    getRules: () => ({ joinMode: 'all', chatCommands: [], gifts: [] }),
+    session,
+    catalog: { learn: () => false },
+    emit: () => {},
+    onChange: () => {},
+    quiz,
+  });
+  toQuestion();
+  engine.ingest({ kind: 'chat', eventId: 'e1', user: { id: 'real-1', uniqueId: '@real_handle', name: 'Real Name', avatar: '' }, text: 'A' });
+  quiz.handleAction({ action: 'skip' });
+  const st = quiz.getState();
+  const row = st.rewardLeaderboard.find((p) => p.id === 'real-1');
+  assert.ok(row);
+  assert.equal(row.username, 'real_handle');
+  assert.equal(row.handle, '@real_handle');
 });
 
 test('admin UI (quiz-admin + mobile menu) exposes Chốt trao quà, new session, full list and final snapshots', () => {

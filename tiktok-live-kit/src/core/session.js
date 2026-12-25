@@ -54,14 +54,16 @@ export function createSession({ file, titles = [], goals = [], playerTtlMs = 20 
     const now = Date.now();
     let p = s.players[user.id];
     const isNew = !p || now - p.lastActive > playerTtlMs;
+    const uniqueId = String(user.uniqueId ?? user.username ?? '').replace(/^@+/, '').trim().slice(0, 64);
     if (!p) {
       p = s.players[user.id] = {
-        id: user.id, name: user.name, avatar: user.avatar,
+        id: user.id, uniqueId, name: user.name, avatar: user.avatar,
         coins: 0, likes: 0, gifts: 0, chats: 0, title: titleFor(0),
         productivity: 0, boostUntil: 0, rankTier: 'worker', rankLabel: 'Công nhân', rankColor: '#38bdf8', shareCount: 0,
         joinedAt: now, lastActive: now,
       };
     }
+    if (uniqueId) p.uniqueId = uniqueId;
     p.name = user.name || p.name;
     if (user.avatar) p.avatar = user.avatar;
     p.lastActive = now;
