@@ -1,7 +1,7 @@
 # ← Quay lại nhất quán cho `/app/` và `/control/`
 
 - **Base:** `8c07975289d8d4cd867bb4bf632b85ef0d2d8d3a`.
-- **Fix:** `PENDING_FIX_SHA` (branch `fix/control-back-navigation`).
+- **Fix:** `3c24c52d92eee4b8ad462f658c004d32fa852f10` (branch `fix/control-back-navigation`).
 - **Không gồm:** fix `setTopic` quay mãi (PR #14 riêng).
 
 ## Thay đổi
