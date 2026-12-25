@@ -1,0 +1,5480 @@
+{
+  "initial360": {
+    "viewport": {
+      "w": 360,
+      "h": 800,
+      "dpr": 2
+    },
+    "phaseMini": "Trận #1 · intermission",
+    "menuOpen": true,
+    "menuOpacity": "1",
+    "openBtnDisplay": "none",
+    "openBtnRect": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "closeBtnDisplay": "flex",
+    "closeBtnRect": {
+      "x": 29,
+      "y": 82,
+      "w": 302,
+      "h": 40,
+      "right": 331,
+      "bottom": 122
+    },
+    "hotspotDisplay": "none",
+    "hotspotActive": false,
+    "sheetScrollTop": 0,
+    "scroll": {
+      "sheetW": 334,
+      "sheetScrollW": 334,
+      "sheetH": 770,
+      "sheetScrollH": 1079,
+      "bodyScrollW": 360
+    },
+    "quizVisible": true,
+    "pauseText": "⏸ Tạm dừng",
+    "pauseActive": false,
+    "topicBoxDisplay": "flex",
+    "topicNow": "Hiện tại: Chưa chọn",
+    "topicValue": "",
+    "topicOptions": [
+      {
+        "value": "",
+        "text": "— Chọn chủ đề —"
+      },
+      {
+        "value": "bac_ninh",
+        "text": "🏭 KCN Bắc Ninh"
+      },
+      {
+        "value": "bac_giang",
+        "text": "⚡ KCN Bắc Giang"
+      },
+      {
+        "value": "hai_phong",
+        "text": "🚢 KCN Hải Phòng"
+      },
+      {
+        "value": "luong_ca",
+        "text": "💰 Lương & Ca Kíp"
+      },
+      {
+        "value": "luat_ld",
+        "text": "⚖️ Luật Lao Động"
+      },
+      {
+        "value": "phong_van",
+        "text": "🎯 Mẹo Phỏng Vấn"
+      }
+    ],
+    "pendingText": "",
+    "pendingShown": false,
+    "toast": "",
+    "toastShown": false,
+    "rects": {
+      "sheet": {
+        "x": 12,
+        "y": 14,
+        "w": 336,
+        "h": 772,
+        "right": 348,
+        "bottom": 786
+      },
+      "quizSection": {
+        "x": 29,
+        "y": 398,
+        "w": 302,
+        "h": 331,
+        "right": 331,
+        "bottom": 729
+      },
+      "pause": {
+        "x": 136,
+        "y": 452,
+        "w": 88,
+        "h": 39,
+        "right": 224,
+        "bottom": 491
+      },
+      "topicBox": {
+        "x": 42,
+        "y": 500,
+        "w": 276,
+        "h": 119,
+        "right": 318,
+        "bottom": 619
+      },
+      "closeBtn": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      }
+    },
+    "frameMarker": null,
+    "framePhase": null
+  },
+  "closedInitial360": {
+    "tap": {
+      "x": 180,
+      "y": 102,
+      "w": 302,
+      "h": 40,
+      "hitId": "btnCloseMenu",
+      "hitTag": "BUTTON",
+      "hitInside": true,
+      "display": "flex",
+      "text": "← Quay lại"
+    },
+    "dom": {
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #1 · intermission",
+      "menuOpen": false,
+      "menuOpacity": "1",
+      "openBtnDisplay": "flex",
+      "openBtnRect": {
+        "x": 12,
+        "y": 12,
+        "w": 86,
+        "h": 42,
+        "right": 98,
+        "bottom": 54
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 334,
+        "sheetScrollW": 334,
+        "sheetH": 770,
+        "sheetScrollH": 1079,
+        "bodyScrollW": 360
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Chưa chọn",
+      "topicValue": "",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "",
+      "pendingShown": false,
+      "toast": "",
+      "toastShown": false,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 336,
+          "h": 772,
+          "right": 348,
+          "bottom": 786
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 302,
+          "h": 331,
+          "right": 331,
+          "bottom": 729
+        },
+        "pause": {
+          "x": 136,
+          "y": 452,
+          "w": 88,
+          "h": 39,
+          "right": 224,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 276,
+          "h": 119,
+          "right": 318,
+          "bottom": 619
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 302,
+          "h": 40,
+          "right": 331,
+          "bottom": 122
+        }
+      },
+      "frameMarker": null,
+      "framePhase": null
+    }
+  },
+  "spinningGame360": {
+    "viewport": {
+      "w": 360,
+      "h": 800,
+      "dpr": 2
+    },
+    "phaseMini": "Trận #1 · spinning",
+    "menuOpen": false,
+    "menuOpacity": "0",
+    "openBtnDisplay": "flex",
+    "openBtnRect": {
+      "x": 12,
+      "y": 12,
+      "w": 86,
+      "h": 42,
+      "right": 98,
+      "bottom": 54
+    },
+    "closeBtnDisplay": "flex",
+    "closeBtnRect": {
+      "x": 29,
+      "y": 82,
+      "w": 302,
+      "h": 40,
+      "right": 331,
+      "bottom": 122
+    },
+    "hotspotDisplay": "none",
+    "hotspotActive": false,
+    "sheetScrollTop": 0,
+    "scroll": {
+      "sheetW": 334,
+      "sheetScrollW": 334,
+      "sheetH": 770,
+      "sheetScrollH": 1079,
+      "bodyScrollW": 360
+    },
+    "quizVisible": true,
+    "pauseText": "⏸ Tạm dừng",
+    "pauseActive": false,
+    "topicBoxDisplay": "flex",
+    "topicNow": "Hiện tại: Lương & Ca Kíp",
+    "topicValue": "luong_ca",
+    "topicOptions": [
+      {
+        "value": "",
+        "text": "— Chọn chủ đề —"
+      },
+      {
+        "value": "bac_ninh",
+        "text": "🏭 KCN Bắc Ninh"
+      },
+      {
+        "value": "bac_giang",
+        "text": "⚡ KCN Bắc Giang"
+      },
+      {
+        "value": "hai_phong",
+        "text": "🚢 KCN Hải Phòng"
+      },
+      {
+        "value": "luong_ca",
+        "text": "💰 Lương & Ca Kíp"
+      },
+      {
+        "value": "luat_ld",
+        "text": "⚖️ Luật Lao Động"
+      },
+      {
+        "value": "phong_van",
+        "text": "🎯 Mẹo Phỏng Vấn"
+      }
+    ],
+    "pendingText": "",
+    "pendingShown": false,
+    "toast": "",
+    "toastShown": false,
+    "rects": {
+      "sheet": {
+        "x": 12,
+        "y": 14,
+        "w": 336,
+        "h": 772,
+        "right": 348,
+        "bottom": 786
+      },
+      "quizSection": {
+        "x": 29,
+        "y": 398,
+        "w": 302,
+        "h": 331,
+        "right": 331,
+        "bottom": 729
+      },
+      "pause": {
+        "x": 136,
+        "y": 452,
+        "w": 88,
+        "h": 39,
+        "right": 224,
+        "bottom": 491
+      },
+      "topicBox": {
+        "x": 42,
+        "y": 500,
+        "w": 276,
+        "h": 119,
+        "right": 318,
+        "bottom": 619
+      },
+      "closeBtn": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      }
+    },
+    "frameMarker": "360-session",
+    "framePhase": null
+  },
+  "spinningMenu360": {
+    "tap": {
+      "x": 54.8359375,
+      "y": 33,
+      "w": 85.671875,
+      "h": 42,
+      "hitId": "btnOpenMenu",
+      "hitTag": "BUTTON",
+      "hitInside": true,
+      "display": "flex",
+      "text": "☰ Menu"
+    },
+    "dom": {
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #1 · spinning",
+      "menuOpen": true,
+      "menuOpacity": "1",
+      "openBtnDisplay": "none",
+      "openBtnRect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 334,
+        "sheetScrollW": 334,
+        "sheetH": 770,
+        "sheetScrollH": 1079,
+        "bodyScrollW": 360
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Lương & Ca Kíp",
+      "topicValue": "luong_ca",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "",
+      "pendingShown": false,
+      "toast": "",
+      "toastShown": false,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 336,
+          "h": 772,
+          "right": 348,
+          "bottom": 786
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 302,
+          "h": 331,
+          "right": 331,
+          "bottom": 729
+        },
+        "pause": {
+          "x": 136,
+          "y": 452,
+          "w": 88,
+          "h": 39,
+          "right": 224,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 276,
+          "h": 119,
+          "right": 318,
+          "bottom": 619
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 302,
+          "h": 40,
+          "right": 331,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "360-session",
+      "framePhase": null
+    }
+  },
+  "paused360": {
+    "server": {
+      "enabled": true,
+      "phase": "spinning",
+      "paused": true,
+      "phaseEndsAt": null,
+      "timeLeftMs": 2721,
+      "matchNumber": 1,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 1,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "luong_ca",
+        "name": "Lương & Ca Kíp",
+        "icon": "💰",
+        "color": "#fbbf24"
+      },
+      "pendingTopic": null,
+      "question": {
+        "id": "lc_02",
+        "topic": "luong_ca",
+        "text": "Làm việc vào ban đêm (từ 22h00 đến 06h00 hôm sau) được trả thêm tối thiểu bao nhiêu % tiền lương ngày bình thường?",
+        "options": [
+          "15%",
+          "20%",
+          "30%",
+          "50%"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": null,
+        "funFact": null
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Vòng quay đang chọn chủ đề: 💰 Lương & Ca Kíp"
+    },
+    "dom": {
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #1 · spinning",
+      "menuOpen": true,
+      "menuOpacity": "1",
+      "openBtnDisplay": "none",
+      "openBtnRect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 130,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 170
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 334,
+        "sheetScrollW": 334,
+        "sheetH": 770,
+        "sheetScrollH": 1127,
+        "bodyScrollW": 360
+      },
+      "quizVisible": true,
+      "pauseText": "▶️ Tiếp tục",
+      "pauseActive": true,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Lương & Ca Kíp",
+      "topicValue": "luong_ca",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "",
+      "pendingShown": false,
+      "toast": "⏸ Đã tạm dừng",
+      "toastShown": true,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 336,
+          "h": 772,
+          "right": 348,
+          "bottom": 786
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 446,
+          "w": 302,
+          "h": 331,
+          "right": 331,
+          "bottom": 777
+        },
+        "pause": {
+          "x": 136,
+          "y": 500,
+          "w": 88,
+          "h": 39,
+          "right": 224,
+          "bottom": 539
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 548,
+          "w": 276,
+          "h": 119,
+          "right": 318,
+          "bottom": 667
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 130,
+          "w": 302,
+          "h": 40,
+          "right": 331,
+          "bottom": 170
+        }
+      },
+      "frameMarker": "360-session",
+      "framePhase": null
+    }
+  },
+  "resumed360": {
+    "server": {
+      "enabled": true,
+      "phase": "spinning",
+      "paused": false,
+      "phaseEndsAt": 1798187990886,
+      "timeLeftMs": 2170,
+      "matchNumber": 1,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 1,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "luong_ca",
+        "name": "Lương & Ca Kíp",
+        "icon": "💰",
+        "color": "#fbbf24"
+      },
+      "pendingTopic": null,
+      "question": {
+        "id": "lc_02",
+        "topic": "luong_ca",
+        "text": "Làm việc vào ban đêm (từ 22h00 đến 06h00 hôm sau) được trả thêm tối thiểu bao nhiêu % tiền lương ngày bình thường?",
+        "options": [
+          "15%",
+          "20%",
+          "30%",
+          "50%"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": null,
+        "funFact": null
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Vòng quay đang chọn chủ đề: 💰 Lương & Ca Kíp"
+    },
+    "dom": {
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #1 · spinning",
+      "menuOpen": true,
+      "menuOpacity": "1",
+      "openBtnDisplay": "none",
+      "openBtnRect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 130,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 170
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 334,
+        "sheetScrollW": 334,
+        "sheetH": 770,
+        "sheetScrollH": 1127,
+        "bodyScrollW": 360
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Lương & Ca Kíp",
+      "topicValue": "luong_ca",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "",
+      "pendingShown": false,
+      "toast": "▶️ Đã tiếp tục",
+      "toastShown": true,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 336,
+          "h": 772,
+          "right": 348,
+          "bottom": 786
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 446,
+          "w": 302,
+          "h": 331,
+          "right": 331,
+          "bottom": 777
+        },
+        "pause": {
+          "x": 136,
+          "y": 500,
+          "w": 88,
+          "h": 39,
+          "right": 224,
+          "bottom": 539
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 548,
+          "w": 276,
+          "h": 119,
+          "right": 318,
+          "bottom": 667
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 130,
+          "w": 302,
+          "h": 40,
+          "right": 331,
+          "bottom": 170
+        }
+      },
+      "frameMarker": "360-session",
+      "framePhase": null
+    }
+  },
+  "pendingSpin360": {
+    "server": {
+      "enabled": true,
+      "phase": "spinning",
+      "paused": false,
+      "phaseEndsAt": 1798187990886,
+      "timeLeftMs": 1555,
+      "matchNumber": 1,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 1,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "luong_ca",
+        "name": "Lương & Ca Kíp",
+        "icon": "💰",
+        "color": "#fbbf24"
+      },
+      "pendingTopic": {
+        "id": "bac_ninh",
+        "name": "KCN Bắc Ninh",
+        "icon": "🏭",
+        "color": "#38bdf8"
+      },
+      "question": {
+        "id": "lc_02",
+        "topic": "luong_ca",
+        "text": "Làm việc vào ban đêm (từ 22h00 đến 06h00 hôm sau) được trả thêm tối thiểu bao nhiêu % tiền lương ngày bình thường?",
+        "options": [
+          "15%",
+          "20%",
+          "30%",
+          "50%"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": null,
+        "funFact": null
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Vòng quay đang chọn chủ đề: 💰 Lương & Ca Kíp"
+    },
+    "dom": {
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #1 · spinning",
+      "menuOpen": true,
+      "menuOpacity": "1",
+      "openBtnDisplay": "none",
+      "openBtnRect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 130,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 170
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 334,
+        "sheetScrollW": 334,
+        "sheetH": 770,
+        "sheetScrollH": 1165,
+        "bodyScrollW": 360
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Lương & Ca Kíp",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+      "pendingShown": true,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": true,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 336,
+          "h": 772,
+          "right": 348,
+          "bottom": 786
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 446,
+          "w": 302,
+          "h": 369,
+          "right": 331,
+          "bottom": 815
+        },
+        "pause": {
+          "x": 136,
+          "y": 500,
+          "w": 88,
+          "h": 39,
+          "right": 224,
+          "bottom": 539
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 548,
+          "w": 276,
+          "h": 157,
+          "right": 318,
+          "bottom": 705
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 130,
+          "w": 302,
+          "h": 40,
+          "right": 331,
+          "bottom": 170
+        }
+      },
+      "frameMarker": "360-session",
+      "framePhase": null
+    },
+    "pick": {
+      "value": "bac_ninh",
+      "text": "🏭 KCN Bắc Ninh"
+    }
+  },
+  "closedSpin360": {
+    "tap": {
+      "x": 180,
+      "y": 150,
+      "w": 302,
+      "h": 40,
+      "hitId": "btnCloseMenu",
+      "hitTag": "BUTTON",
+      "hitInside": true,
+      "display": "flex",
+      "text": "← Quay lại"
+    },
+    "server": {
+      "enabled": true,
+      "phase": "spinning",
+      "paused": false,
+      "phaseEndsAt": 1798187990886,
+      "timeLeftMs": 1029,
+      "matchNumber": 1,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 1,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "luong_ca",
+        "name": "Lương & Ca Kíp",
+        "icon": "💰",
+        "color": "#fbbf24"
+      },
+      "pendingTopic": {
+        "id": "bac_ninh",
+        "name": "KCN Bắc Ninh",
+        "icon": "🏭",
+        "color": "#38bdf8"
+      },
+      "question": {
+        "id": "lc_02",
+        "topic": "luong_ca",
+        "text": "Làm việc vào ban đêm (từ 22h00 đến 06h00 hôm sau) được trả thêm tối thiểu bao nhiêu % tiền lương ngày bình thường?",
+        "options": [
+          "15%",
+          "20%",
+          "30%",
+          "50%"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": null,
+        "funFact": null
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Vòng quay đang chọn chủ đề: 💰 Lương & Ca Kíp"
+    },
+    "dom": {
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #1 · spinning",
+      "menuOpen": false,
+      "menuOpacity": "0",
+      "openBtnDisplay": "flex",
+      "openBtnRect": {
+        "x": 12,
+        "y": 12,
+        "w": 86,
+        "h": 42,
+        "right": 98,
+        "bottom": 54
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 334,
+        "sheetScrollW": 334,
+        "sheetH": 770,
+        "sheetScrollH": 1117,
+        "bodyScrollW": 360
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Lương & Ca Kíp",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+      "pendingShown": true,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": true,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 336,
+          "h": 772,
+          "right": 348,
+          "bottom": 786
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 302,
+          "h": 369,
+          "right": 331,
+          "bottom": 767
+        },
+        "pause": {
+          "x": 136,
+          "y": 452,
+          "w": 88,
+          "h": 39,
+          "right": 224,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 276,
+          "h": 157,
+          "right": 318,
+          "bottom": 657
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 302,
+          "h": 40,
+          "right": 331,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "360-session",
+      "framePhase": null
+    }
+  },
+  "questionGame360": {
+    "viewport": {
+      "w": 360,
+      "h": 800,
+      "dpr": 2
+    },
+    "phaseMini": "Trận #1 · question",
+    "menuOpen": false,
+    "menuOpacity": "0",
+    "openBtnDisplay": "flex",
+    "openBtnRect": {
+      "x": 12,
+      "y": 12,
+      "w": 86,
+      "h": 42,
+      "right": 98,
+      "bottom": 54
+    },
+    "closeBtnDisplay": "flex",
+    "closeBtnRect": {
+      "x": 29,
+      "y": 82,
+      "w": 302,
+      "h": 40,
+      "right": 331,
+      "bottom": 122
+    },
+    "hotspotDisplay": "none",
+    "hotspotActive": false,
+    "sheetScrollTop": 0,
+    "scroll": {
+      "sheetW": 334,
+      "sheetScrollW": 334,
+      "sheetH": 770,
+      "sheetScrollH": 1117,
+      "bodyScrollW": 360
+    },
+    "quizVisible": true,
+    "pauseText": "⏸ Tạm dừng",
+    "pauseActive": false,
+    "topicBoxDisplay": "flex",
+    "topicNow": "Hiện tại: Lương & Ca Kíp",
+    "topicValue": "bac_ninh",
+    "topicOptions": [
+      {
+        "value": "",
+        "text": "— Chọn chủ đề —"
+      },
+      {
+        "value": "bac_ninh",
+        "text": "🏭 KCN Bắc Ninh"
+      },
+      {
+        "value": "bac_giang",
+        "text": "⚡ KCN Bắc Giang"
+      },
+      {
+        "value": "hai_phong",
+        "text": "🚢 KCN Hải Phòng"
+      },
+      {
+        "value": "luong_ca",
+        "text": "💰 Lương & Ca Kíp"
+      },
+      {
+        "value": "luat_ld",
+        "text": "⚖️ Luật Lao Động"
+      },
+      {
+        "value": "phong_van",
+        "text": "🎯 Mẹo Phỏng Vấn"
+      }
+    ],
+    "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+    "pendingShown": true,
+    "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+    "toastShown": false,
+    "rects": {
+      "sheet": {
+        "x": 12,
+        "y": 14,
+        "w": 336,
+        "h": 772,
+        "right": 348,
+        "bottom": 786
+      },
+      "quizSection": {
+        "x": 29,
+        "y": 398,
+        "w": 302,
+        "h": 369,
+        "right": 331,
+        "bottom": 767
+      },
+      "pause": {
+        "x": 136,
+        "y": 452,
+        "w": 88,
+        "h": 39,
+        "right": 224,
+        "bottom": 491
+      },
+      "topicBox": {
+        "x": 42,
+        "y": 500,
+        "w": 276,
+        "h": 157,
+        "right": 318,
+        "bottom": 657
+      },
+      "closeBtn": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      }
+    },
+    "frameMarker": "360-session",
+    "framePhase": null
+  },
+  "questionMenu360": {
+    "tap": {
+      "x": 54.8359375,
+      "y": 33,
+      "w": 85.671875,
+      "h": 42,
+      "hitId": "btnOpenMenu",
+      "hitTag": "BUTTON",
+      "hitInside": true,
+      "display": "flex",
+      "text": "☰ Menu"
+    },
+    "dom": {
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #1 · question",
+      "menuOpen": true,
+      "menuOpacity": "1",
+      "openBtnDisplay": "none",
+      "openBtnRect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 334,
+        "sheetScrollW": 334,
+        "sheetH": 770,
+        "sheetScrollH": 1117,
+        "bodyScrollW": 360
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Lương & Ca Kíp",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+      "pendingShown": true,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": false,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 336,
+          "h": 772,
+          "right": 348,
+          "bottom": 786
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 302,
+          "h": 369,
+          "right": 331,
+          "bottom": 767
+        },
+        "pause": {
+          "x": 136,
+          "y": 452,
+          "w": 88,
+          "h": 39,
+          "right": 224,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 276,
+          "h": 157,
+          "right": 318,
+          "bottom": 657
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 302,
+          "h": 40,
+          "right": 331,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "360-session",
+      "framePhase": null
+    }
+  },
+  "closedQuestion360": {
+    "tap": {
+      "x": 180,
+      "y": 102,
+      "w": 302,
+      "h": 40,
+      "hitId": "btnCloseMenu",
+      "hitTag": "BUTTON",
+      "hitInside": true,
+      "display": "flex",
+      "text": "← Quay lại"
+    },
+    "server": {
+      "enabled": true,
+      "phase": "question",
+      "paused": false,
+      "phaseEndsAt": 1798188009865,
+      "timeLeftMs": 16998,
+      "matchNumber": 1,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 1,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "luong_ca",
+        "name": "Lương & Ca Kíp",
+        "icon": "💰",
+        "color": "#fbbf24"
+      },
+      "pendingTopic": {
+        "id": "bac_ninh",
+        "name": "KCN Bắc Ninh",
+        "icon": "🏭",
+        "color": "#38bdf8"
+      },
+      "question": {
+        "id": "lc_02",
+        "topic": "luong_ca",
+        "text": "Làm việc vào ban đêm (từ 22h00 đến 06h00 hôm sau) được trả thêm tối thiểu bao nhiêu % tiền lương ngày bình thường?",
+        "options": [
+          "15%",
+          "20%",
+          "30%",
+          "50%"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": null,
+        "funFact": null
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Câu 1/5 (Hiệp 1): Bình luận A, B, C hoặc D để trả lời!"
+    },
+    "dom": {
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #1 · question",
+      "menuOpen": false,
+      "menuOpacity": "0",
+      "openBtnDisplay": "flex",
+      "openBtnRect": {
+        "x": 12,
+        "y": 12,
+        "w": 86,
+        "h": 42,
+        "right": 98,
+        "bottom": 54
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 334,
+        "sheetScrollW": 334,
+        "sheetH": 770,
+        "sheetScrollH": 1117,
+        "bodyScrollW": 360
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Lương & Ca Kíp",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+      "pendingShown": true,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": false,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 336,
+          "h": 772,
+          "right": 348,
+          "bottom": 786
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 302,
+          "h": 369,
+          "right": 331,
+          "bottom": 767
+        },
+        "pause": {
+          "x": 136,
+          "y": 452,
+          "w": 88,
+          "h": 39,
+          "right": 224,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 276,
+          "h": 157,
+          "right": 318,
+          "bottom": 657
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 302,
+          "h": 40,
+          "right": 331,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "360-session",
+      "framePhase": null
+    }
+  },
+  "revealGame360": {
+    "viewport": {
+      "w": 360,
+      "h": 800,
+      "dpr": 2
+    },
+    "phaseMini": "Trận #1 · reveal",
+    "menuOpen": false,
+    "menuOpacity": "0",
+    "openBtnDisplay": "flex",
+    "openBtnRect": {
+      "x": 12,
+      "y": 12,
+      "w": 86,
+      "h": 42,
+      "right": 98,
+      "bottom": 54
+    },
+    "closeBtnDisplay": "flex",
+    "closeBtnRect": {
+      "x": 29,
+      "y": 82,
+      "w": 302,
+      "h": 40,
+      "right": 331,
+      "bottom": 122
+    },
+    "hotspotDisplay": "none",
+    "hotspotActive": false,
+    "sheetScrollTop": 0,
+    "scroll": {
+      "sheetW": 334,
+      "sheetScrollW": 334,
+      "sheetH": 770,
+      "sheetScrollH": 1117,
+      "bodyScrollW": 360
+    },
+    "quizVisible": true,
+    "pauseText": "⏸ Tạm dừng",
+    "pauseActive": false,
+    "topicBoxDisplay": "flex",
+    "topicNow": "Hiện tại: Lương & Ca Kíp",
+    "topicValue": "bac_ninh",
+    "topicOptions": [
+      {
+        "value": "",
+        "text": "— Chọn chủ đề —"
+      },
+      {
+        "value": "bac_ninh",
+        "text": "🏭 KCN Bắc Ninh"
+      },
+      {
+        "value": "bac_giang",
+        "text": "⚡ KCN Bắc Giang"
+      },
+      {
+        "value": "hai_phong",
+        "text": "🚢 KCN Hải Phòng"
+      },
+      {
+        "value": "luong_ca",
+        "text": "💰 Lương & Ca Kíp"
+      },
+      {
+        "value": "luat_ld",
+        "text": "⚖️ Luật Lao Động"
+      },
+      {
+        "value": "phong_van",
+        "text": "🎯 Mẹo Phỏng Vấn"
+      }
+    ],
+    "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+    "pendingShown": true,
+    "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+    "toastShown": false,
+    "rects": {
+      "sheet": {
+        "x": 12,
+        "y": 14,
+        "w": 336,
+        "h": 772,
+        "right": 348,
+        "bottom": 786
+      },
+      "quizSection": {
+        "x": 29,
+        "y": 398,
+        "w": 302,
+        "h": 369,
+        "right": 331,
+        "bottom": 767
+      },
+      "pause": {
+        "x": 136,
+        "y": 452,
+        "w": 88,
+        "h": 39,
+        "right": 224,
+        "bottom": 491
+      },
+      "topicBox": {
+        "x": 42,
+        "y": 500,
+        "w": 276,
+        "h": 157,
+        "right": 318,
+        "bottom": 657
+      },
+      "closeBtn": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      }
+    },
+    "frameMarker": "360-session",
+    "framePhase": null
+  },
+  "revealMenu360": {
+    "tap": {
+      "x": 54.8359375,
+      "y": 33,
+      "w": 85.671875,
+      "h": 42,
+      "hitId": "btnOpenMenu",
+      "hitTag": "BUTTON",
+      "hitInside": true,
+      "display": "flex",
+      "text": "☰ Menu"
+    },
+    "dom": {
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #1 · reveal",
+      "menuOpen": true,
+      "menuOpacity": "1",
+      "openBtnDisplay": "none",
+      "openBtnRect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 334,
+        "sheetScrollW": 334,
+        "sheetH": 770,
+        "sheetScrollH": 1117,
+        "bodyScrollW": 360
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Lương & Ca Kíp",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+      "pendingShown": true,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": false,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 336,
+          "h": 772,
+          "right": 348,
+          "bottom": 786
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 302,
+          "h": 369,
+          "right": 331,
+          "bottom": 767
+        },
+        "pause": {
+          "x": 136,
+          "y": 452,
+          "w": 88,
+          "h": 39,
+          "right": 224,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 276,
+          "h": 157,
+          "right": 318,
+          "bottom": 657
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 302,
+          "h": 40,
+          "right": 331,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "360-session",
+      "framePhase": null
+    }
+  },
+  "closedReveal360": {
+    "tap": {
+      "x": 180,
+      "y": 102,
+      "w": 302,
+      "h": 40,
+      "hitId": "btnCloseMenu",
+      "hitTag": "BUTTON",
+      "hitInside": true,
+      "display": "flex",
+      "text": "← Quay lại"
+    },
+    "server": {
+      "enabled": true,
+      "phase": "reveal",
+      "paused": false,
+      "phaseEndsAt": 1798188000891,
+      "timeLeftMs": 5836,
+      "matchNumber": 1,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 1,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "luong_ca",
+        "name": "Lương & Ca Kíp",
+        "icon": "💰",
+        "color": "#fbbf24"
+      },
+      "pendingTopic": {
+        "id": "bac_ninh",
+        "name": "KCN Bắc Ninh",
+        "icon": "🏭",
+        "color": "#38bdf8"
+      },
+      "question": {
+        "id": "lc_02",
+        "topic": "luong_ca",
+        "text": "Làm việc vào ban đêm (từ 22h00 đến 06h00 hôm sau) được trả thêm tối thiểu bao nhiêu % tiền lương ngày bình thường?",
+        "options": [
+          "15%",
+          "20%",
+          "30%",
+          "50%"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": 2,
+        "funFact": "HR Partner giúp người lao động so sánh minh bạch thu nhập ca ngày/ca đêm giữa nhiều nhà máy miễn phí 100%."
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Đáp án đúng: C. 30%"
+    },
+    "dom": {
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #1 · reveal",
+      "menuOpen": false,
+      "menuOpacity": "0",
+      "openBtnDisplay": "flex",
+      "openBtnRect": {
+        "x": 12,
+        "y": 12,
+        "w": 86,
+        "h": 42,
+        "right": 98,
+        "bottom": 54
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 334,
+        "sheetScrollW": 334,
+        "sheetH": 770,
+        "sheetScrollH": 1117,
+        "bodyScrollW": 360
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Lương & Ca Kíp",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+      "pendingShown": true,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": false,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 336,
+          "h": 772,
+          "right": 348,
+          "bottom": 786
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 302,
+          "h": 369,
+          "right": 331,
+          "bottom": 767
+        },
+        "pause": {
+          "x": 136,
+          "y": 452,
+          "w": 88,
+          "h": 39,
+          "right": 224,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 276,
+          "h": 157,
+          "right": 318,
+          "bottom": 657
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 302,
+          "h": 40,
+          "right": 331,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "360-session",
+      "framePhase": null
+    }
+  },
+  "pendingApplied360": {
+    "server": {
+      "enabled": true,
+      "phase": "spinning",
+      "paused": false,
+      "phaseEndsAt": 1798187999930,
+      "timeLeftMs": 3794,
+      "matchNumber": 1,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 2,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "bac_ninh",
+        "name": "KCN Bắc Ninh",
+        "icon": "🏭",
+        "color": "#38bdf8"
+      },
+      "pendingTopic": null,
+      "question": {
+        "id": "bn_01",
+        "topic": "bac_ninh",
+        "text": "Khu công nghiệp Yên Phong (Bắc Ninh) nổi tiếng là tổ hợp sản xuất lớn bậc nhất của tập đoàn nào?",
+        "options": [
+          "Samsung Electronics",
+          "VinFast",
+          "LG Display",
+          "Foxconn"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": null,
+        "funFact": null
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Vòng quay đang chọn chủ đề: 🏭 KCN Bắc Ninh"
+    },
+    "nextSpin": {
+      "enabled": true,
+      "phase": "spinning",
+      "paused": false,
+      "phaseEndsAt": 1798187999930,
+      "timeLeftMs": 4499,
+      "matchNumber": 1,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 2,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "bac_ninh",
+        "name": "KCN Bắc Ninh",
+        "icon": "🏭",
+        "color": "#38bdf8"
+      },
+      "pendingTopic": null,
+      "question": {
+        "id": "bn_01",
+        "topic": "bac_ninh",
+        "text": "Khu công nghiệp Yên Phong (Bắc Ninh) nổi tiếng là tổ hợp sản xuất lớn bậc nhất của tập đoàn nào?",
+        "options": [
+          "Samsung Electronics",
+          "VinFast",
+          "LG Display",
+          "Foxconn"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": null,
+        "funFact": null
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Vòng quay đang chọn chủ đề: 🏭 KCN Bắc Ninh"
+    },
+    "dom": {
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #1 · spinning",
+      "menuOpen": false,
+      "menuOpacity": "0",
+      "openBtnDisplay": "flex",
+      "openBtnRect": {
+        "x": 12,
+        "y": 12,
+        "w": 86,
+        "h": 42,
+        "right": 98,
+        "bottom": 54
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 334,
+        "sheetScrollW": 334,
+        "sheetH": 770,
+        "sheetScrollH": 1079,
+        "bodyScrollW": 360
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: KCN Bắc Ninh",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "",
+      "pendingShown": false,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": false,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 336,
+          "h": 772,
+          "right": 348,
+          "bottom": 786
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 302,
+          "h": 331,
+          "right": 331,
+          "bottom": 729
+        },
+        "pause": {
+          "x": 136,
+          "y": 452,
+          "w": 88,
+          "h": 39,
+          "right": 224,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 276,
+          "h": 119,
+          "right": 318,
+          "bottom": 619
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 302,
+          "h": 40,
+          "right": 331,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "360-session",
+      "framePhase": null
+    }
+  },
+  "clean360": {
+    "tap": {
+      "clean": true,
+      "active": true
+    },
+    "dom": {
+      "viewport": {
+        "w": 360,
+        "h": 800,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #1 · spinning",
+      "menuOpen": false,
+      "menuOpacity": "0",
+      "openBtnDisplay": "none",
+      "openBtnRect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      },
+      "hotspotDisplay": "flex",
+      "hotspotActive": true,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 334,
+        "sheetScrollW": 334,
+        "sheetH": 770,
+        "sheetScrollH": 1079,
+        "bodyScrollW": 360
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: KCN Bắc Ninh",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "",
+      "pendingShown": false,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": false,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 336,
+          "h": 772,
+          "right": 348,
+          "bottom": 786
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 302,
+          "h": 331,
+          "right": 331,
+          "bottom": 729
+        },
+        "pause": {
+          "x": 136,
+          "y": 452,
+          "w": 88,
+          "h": 39,
+          "right": 224,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 276,
+          "h": 119,
+          "right": 318,
+          "bottom": 619
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 302,
+          "h": 40,
+          "right": 331,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "360-session",
+      "framePhase": null
+    }
+  },
+  "cleanHoldMid360": {
+    "viewport": {
+      "w": 360,
+      "h": 800,
+      "dpr": 2
+    },
+    "phaseMini": "Trận #1 · spinning",
+    "menuOpen": false,
+    "menuOpacity": "0",
+    "openBtnDisplay": "none",
+    "openBtnRect": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "closeBtnDisplay": "flex",
+    "closeBtnRect": {
+      "x": 29,
+      "y": 82,
+      "w": 302,
+      "h": 40,
+      "right": 331,
+      "bottom": 122
+    },
+    "hotspotDisplay": "flex",
+    "hotspotActive": true,
+    "sheetScrollTop": 0,
+    "scroll": {
+      "sheetW": 334,
+      "sheetScrollW": 334,
+      "sheetH": 770,
+      "sheetScrollH": 1079,
+      "bodyScrollW": 360
+    },
+    "quizVisible": true,
+    "pauseText": "⏸ Tạm dừng",
+    "pauseActive": false,
+    "topicBoxDisplay": "flex",
+    "topicNow": "Hiện tại: KCN Bắc Ninh",
+    "topicValue": "bac_ninh",
+    "topicOptions": [
+      {
+        "value": "",
+        "text": "— Chọn chủ đề —"
+      },
+      {
+        "value": "bac_ninh",
+        "text": "🏭 KCN Bắc Ninh"
+      },
+      {
+        "value": "bac_giang",
+        "text": "⚡ KCN Bắc Giang"
+      },
+      {
+        "value": "hai_phong",
+        "text": "🚢 KCN Hải Phòng"
+      },
+      {
+        "value": "luong_ca",
+        "text": "💰 Lương & Ca Kíp"
+      },
+      {
+        "value": "luat_ld",
+        "text": "⚖️ Luật Lao Động"
+      },
+      {
+        "value": "phong_van",
+        "text": "🎯 Mẹo Phỏng Vấn"
+      }
+    ],
+    "pendingText": "",
+    "pendingShown": false,
+    "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+    "toastShown": false,
+    "rects": {
+      "sheet": {
+        "x": 12,
+        "y": 14,
+        "w": 336,
+        "h": 772,
+        "right": 348,
+        "bottom": 786
+      },
+      "quizSection": {
+        "x": 29,
+        "y": 398,
+        "w": 302,
+        "h": 331,
+        "right": 331,
+        "bottom": 729
+      },
+      "pause": {
+        "x": 136,
+        "y": 452,
+        "w": 88,
+        "h": 39,
+        "right": 224,
+        "bottom": 491
+      },
+      "topicBox": {
+        "x": 42,
+        "y": 500,
+        "w": 276,
+        "h": 119,
+        "right": 318,
+        "bottom": 619
+      },
+      "closeBtn": {
+        "x": 29,
+        "y": 82,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 122
+      }
+    },
+    "frameMarker": "360-session",
+    "framePhase": null
+  },
+  "cleanReopened360": {
+    "viewport": {
+      "w": 360,
+      "h": 800,
+      "dpr": 2
+    },
+    "phaseMini": "Trận #1 · question",
+    "menuOpen": true,
+    "menuOpacity": "1",
+    "openBtnDisplay": "none",
+    "openBtnRect": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "closeBtnDisplay": "flex",
+    "closeBtnRect": {
+      "x": 29,
+      "y": 130,
+      "w": 302,
+      "h": 40,
+      "right": 331,
+      "bottom": 170
+    },
+    "hotspotDisplay": "none",
+    "hotspotActive": false,
+    "sheetScrollTop": 0,
+    "scroll": {
+      "sheetW": 334,
+      "sheetScrollW": 334,
+      "sheetH": 770,
+      "sheetScrollH": 1127,
+      "bodyScrollW": 360
+    },
+    "quizVisible": true,
+    "pauseText": "⏸ Tạm dừng",
+    "pauseActive": false,
+    "topicBoxDisplay": "flex",
+    "topicNow": "Hiện tại: KCN Bắc Ninh",
+    "topicValue": "bac_ninh",
+    "topicOptions": [
+      {
+        "value": "",
+        "text": "— Chọn chủ đề —"
+      },
+      {
+        "value": "bac_ninh",
+        "text": "🏭 KCN Bắc Ninh"
+      },
+      {
+        "value": "bac_giang",
+        "text": "⚡ KCN Bắc Giang"
+      },
+      {
+        "value": "hai_phong",
+        "text": "🚢 KCN Hải Phòng"
+      },
+      {
+        "value": "luong_ca",
+        "text": "💰 Lương & Ca Kíp"
+      },
+      {
+        "value": "luat_ld",
+        "text": "⚖️ Luật Lao Động"
+      },
+      {
+        "value": "phong_van",
+        "text": "🎯 Mẹo Phỏng Vấn"
+      }
+    ],
+    "pendingText": "",
+    "pendingShown": false,
+    "toast": "⚙️ Đã mở lại bảng điều khiển",
+    "toastShown": true,
+    "rects": {
+      "sheet": {
+        "x": 12,
+        "y": 14,
+        "w": 336,
+        "h": 772,
+        "right": 348,
+        "bottom": 786
+      },
+      "quizSection": {
+        "x": 29,
+        "y": 446,
+        "w": 302,
+        "h": 331,
+        "right": 331,
+        "bottom": 777
+      },
+      "pause": {
+        "x": 136,
+        "y": 500,
+        "w": 88,
+        "h": 39,
+        "right": 224,
+        "bottom": 539
+      },
+      "topicBox": {
+        "x": 42,
+        "y": 548,
+        "w": 276,
+        "h": 119,
+        "right": 318,
+        "bottom": 667
+      },
+      "closeBtn": {
+        "x": 29,
+        "y": 130,
+        "w": 302,
+        "h": 40,
+        "right": 331,
+        "bottom": 170
+      }
+    },
+    "frameMarker": "360-session",
+    "framePhase": null
+  },
+  "spinningGame412": {
+    "viewport": {
+      "w": 412,
+      "h": 916,
+      "dpr": 2
+    },
+    "phaseMini": "Trận #2 · spinning",
+    "menuOpen": false,
+    "menuOpacity": "0",
+    "openBtnDisplay": "flex",
+    "openBtnRect": {
+      "x": 12,
+      "y": 12,
+      "w": 86,
+      "h": 42,
+      "right": 98,
+      "bottom": 54
+    },
+    "closeBtnDisplay": "flex",
+    "closeBtnRect": {
+      "x": 29,
+      "y": 82,
+      "w": 354,
+      "h": 40,
+      "right": 383,
+      "bottom": 122
+    },
+    "hotspotDisplay": "none",
+    "hotspotActive": false,
+    "sheetScrollTop": 0,
+    "scroll": {
+      "sheetW": 386,
+      "sheetScrollW": 386,
+      "sheetH": 886,
+      "sheetScrollH": 1063,
+      "bodyScrollW": 412
+    },
+    "quizVisible": true,
+    "pauseText": "⏸ Tạm dừng",
+    "pauseActive": false,
+    "topicBoxDisplay": "flex",
+    "topicNow": "Hiện tại: Luật Lao Động",
+    "topicValue": "luat_ld",
+    "topicOptions": [
+      {
+        "value": "",
+        "text": "— Chọn chủ đề —"
+      },
+      {
+        "value": "bac_ninh",
+        "text": "🏭 KCN Bắc Ninh"
+      },
+      {
+        "value": "bac_giang",
+        "text": "⚡ KCN Bắc Giang"
+      },
+      {
+        "value": "hai_phong",
+        "text": "🚢 KCN Hải Phòng"
+      },
+      {
+        "value": "luong_ca",
+        "text": "💰 Lương & Ca Kíp"
+      },
+      {
+        "value": "luat_ld",
+        "text": "⚖️ Luật Lao Động"
+      },
+      {
+        "value": "phong_van",
+        "text": "🎯 Mẹo Phỏng Vấn"
+      }
+    ],
+    "pendingText": "",
+    "pendingShown": false,
+    "toast": "",
+    "toastShown": false,
+    "rects": {
+      "sheet": {
+        "x": 12,
+        "y": 14,
+        "w": 388,
+        "h": 888,
+        "right": 400,
+        "bottom": 902
+      },
+      "quizSection": {
+        "x": 29,
+        "y": 398,
+        "w": 354,
+        "h": 331,
+        "right": 383,
+        "bottom": 729
+      },
+      "pause": {
+        "x": 153,
+        "y": 452,
+        "w": 105,
+        "h": 39,
+        "right": 259,
+        "bottom": 491
+      },
+      "topicBox": {
+        "x": 42,
+        "y": 500,
+        "w": 328,
+        "h": 119,
+        "right": 370,
+        "bottom": 619
+      },
+      "closeBtn": {
+        "x": 29,
+        "y": 82,
+        "w": 354,
+        "h": 40,
+        "right": 383,
+        "bottom": 122
+      }
+    },
+    "frameMarker": "412-session",
+    "framePhase": null
+  },
+  "spinningMenu412": {
+    "tap": {
+      "x": 54.8359375,
+      "y": 33,
+      "w": 85.671875,
+      "h": 42,
+      "hitId": "btnOpenMenu",
+      "hitTag": "BUTTON",
+      "hitInside": true,
+      "display": "flex",
+      "text": "☰ Menu"
+    },
+    "dom": {
+      "viewport": {
+        "w": 412,
+        "h": 916,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #2 · spinning",
+      "menuOpen": true,
+      "menuOpacity": "1",
+      "openBtnDisplay": "none",
+      "openBtnRect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 354,
+        "h": 40,
+        "right": 383,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 386,
+        "sheetScrollW": 386,
+        "sheetH": 886,
+        "sheetScrollH": 1063,
+        "bodyScrollW": 412
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Luật Lao Động",
+      "topicValue": "luat_ld",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "",
+      "pendingShown": false,
+      "toast": "",
+      "toastShown": false,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 388,
+          "h": 888,
+          "right": 400,
+          "bottom": 902
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 354,
+          "h": 331,
+          "right": 383,
+          "bottom": 729
+        },
+        "pause": {
+          "x": 153,
+          "y": 452,
+          "w": 105,
+          "h": 39,
+          "right": 259,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 328,
+          "h": 119,
+          "right": 370,
+          "bottom": 619
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 354,
+          "h": 40,
+          "right": 383,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "412-session",
+      "framePhase": null
+    }
+  },
+  "paused412": {
+    "server": {
+      "enabled": true,
+      "phase": "spinning",
+      "paused": true,
+      "phaseEndsAt": null,
+      "timeLeftMs": 2656,
+      "matchNumber": 2,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 1,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "luat_ld",
+        "name": "Luật Lao Động",
+        "icon": "⚖️",
+        "color": "#fb7185"
+      },
+      "pendingTopic": null,
+      "question": {
+        "id": "ld_01",
+        "topic": "luat_ld",
+        "text": "Người lao động làm đủ 12 tháng trong điều kiện bình thường được hưởng tối thiểu bao nhiêu ngày nghỉ phép năm có hưởng lương?",
+        "options": [
+          "6 ngày",
+          "10 ngày",
+          "12 ngày",
+          "18 ngày"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": null,
+        "funFact": null
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Vòng quay đang chọn chủ đề: ⚖️ Luật Lao Động"
+    },
+    "dom": {
+      "viewport": {
+        "w": 412,
+        "h": 916,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #2 · spinning",
+      "menuOpen": true,
+      "menuOpacity": "1",
+      "openBtnDisplay": "none",
+      "openBtnRect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 130,
+        "w": 354,
+        "h": 40,
+        "right": 383,
+        "bottom": 170
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 386,
+        "sheetScrollW": 386,
+        "sheetH": 886,
+        "sheetScrollH": 1111,
+        "bodyScrollW": 412
+      },
+      "quizVisible": true,
+      "pauseText": "▶️ Tiếp tục",
+      "pauseActive": true,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Luật Lao Động",
+      "topicValue": "luat_ld",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "",
+      "pendingShown": false,
+      "toast": "⏸ Đã tạm dừng",
+      "toastShown": true,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 388,
+          "h": 888,
+          "right": 400,
+          "bottom": 902
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 446,
+          "w": 354,
+          "h": 331,
+          "right": 383,
+          "bottom": 777
+        },
+        "pause": {
+          "x": 153,
+          "y": 500,
+          "w": 105,
+          "h": 39,
+          "right": 259,
+          "bottom": 539
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 548,
+          "w": 328,
+          "h": 119,
+          "right": 370,
+          "bottom": 667
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 130,
+          "w": 354,
+          "h": 40,
+          "right": 383,
+          "bottom": 170
+        }
+      },
+      "frameMarker": "412-session",
+      "framePhase": null
+    }
+  },
+  "resumed412": {
+    "server": {
+      "enabled": true,
+      "phase": "spinning",
+      "paused": false,
+      "phaseEndsAt": 1798188008609,
+      "timeLeftMs": 2121,
+      "matchNumber": 2,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 1,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "luat_ld",
+        "name": "Luật Lao Động",
+        "icon": "⚖️",
+        "color": "#fb7185"
+      },
+      "pendingTopic": null,
+      "question": {
+        "id": "ld_01",
+        "topic": "luat_ld",
+        "text": "Người lao động làm đủ 12 tháng trong điều kiện bình thường được hưởng tối thiểu bao nhiêu ngày nghỉ phép năm có hưởng lương?",
+        "options": [
+          "6 ngày",
+          "10 ngày",
+          "12 ngày",
+          "18 ngày"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": null,
+        "funFact": null
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Vòng quay đang chọn chủ đề: ⚖️ Luật Lao Động"
+    },
+    "dom": {
+      "viewport": {
+        "w": 412,
+        "h": 916,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #2 · spinning",
+      "menuOpen": true,
+      "menuOpacity": "1",
+      "openBtnDisplay": "none",
+      "openBtnRect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 130,
+        "w": 354,
+        "h": 40,
+        "right": 383,
+        "bottom": 170
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 386,
+        "sheetScrollW": 386,
+        "sheetH": 886,
+        "sheetScrollH": 1111,
+        "bodyScrollW": 412
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Luật Lao Động",
+      "topicValue": "luat_ld",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "",
+      "pendingShown": false,
+      "toast": "▶️ Đã tiếp tục",
+      "toastShown": true,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 388,
+          "h": 888,
+          "right": 400,
+          "bottom": 902
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 446,
+          "w": 354,
+          "h": 331,
+          "right": 383,
+          "bottom": 777
+        },
+        "pause": {
+          "x": 153,
+          "y": 500,
+          "w": 105,
+          "h": 39,
+          "right": 259,
+          "bottom": 539
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 548,
+          "w": 328,
+          "h": 119,
+          "right": 370,
+          "bottom": 667
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 130,
+          "w": 354,
+          "h": 40,
+          "right": 383,
+          "bottom": 170
+        }
+      },
+      "frameMarker": "412-session",
+      "framePhase": null
+    }
+  },
+  "pendingSpin412": {
+    "server": {
+      "enabled": true,
+      "phase": "spinning",
+      "paused": false,
+      "phaseEndsAt": 1798188008609,
+      "timeLeftMs": 1510,
+      "matchNumber": 2,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 1,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "luat_ld",
+        "name": "Luật Lao Động",
+        "icon": "⚖️",
+        "color": "#fb7185"
+      },
+      "pendingTopic": {
+        "id": "bac_ninh",
+        "name": "KCN Bắc Ninh",
+        "icon": "🏭",
+        "color": "#38bdf8"
+      },
+      "question": {
+        "id": "ld_01",
+        "topic": "luat_ld",
+        "text": "Người lao động làm đủ 12 tháng trong điều kiện bình thường được hưởng tối thiểu bao nhiêu ngày nghỉ phép năm có hưởng lương?",
+        "options": [
+          "6 ngày",
+          "10 ngày",
+          "12 ngày",
+          "18 ngày"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": null,
+        "funFact": null
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Vòng quay đang chọn chủ đề: ⚖️ Luật Lao Động"
+    },
+    "dom": {
+      "viewport": {
+        "w": 412,
+        "h": 916,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #2 · spinning",
+      "menuOpen": true,
+      "menuOpacity": "1",
+      "openBtnDisplay": "none",
+      "openBtnRect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 130,
+        "w": 354,
+        "h": 40,
+        "right": 383,
+        "bottom": 170
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 386,
+        "sheetScrollW": 386,
+        "sheetH": 886,
+        "sheetScrollH": 1133,
+        "bodyScrollW": 412
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Luật Lao Động",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+      "pendingShown": true,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": true,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 388,
+          "h": 888,
+          "right": 400,
+          "bottom": 902
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 446,
+          "w": 354,
+          "h": 353,
+          "right": 383,
+          "bottom": 799
+        },
+        "pause": {
+          "x": 153,
+          "y": 500,
+          "w": 105,
+          "h": 39,
+          "right": 259,
+          "bottom": 539
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 548,
+          "w": 328,
+          "h": 141,
+          "right": 370,
+          "bottom": 689
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 130,
+          "w": 354,
+          "h": 40,
+          "right": 383,
+          "bottom": 170
+        }
+      },
+      "frameMarker": "412-session",
+      "framePhase": null
+    },
+    "pick": {
+      "value": "bac_ninh",
+      "text": "🏭 KCN Bắc Ninh"
+    }
+  },
+  "closedSpin412": {
+    "tap": {
+      "x": 206,
+      "y": 150,
+      "w": 354,
+      "h": 40,
+      "hitId": "btnCloseMenu",
+      "hitTag": "BUTTON",
+      "hitInside": true,
+      "display": "flex",
+      "text": "← Quay lại"
+    },
+    "server": {
+      "enabled": true,
+      "phase": "spinning",
+      "paused": false,
+      "phaseEndsAt": 1798188008609,
+      "timeLeftMs": 966,
+      "matchNumber": 2,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 1,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "luat_ld",
+        "name": "Luật Lao Động",
+        "icon": "⚖️",
+        "color": "#fb7185"
+      },
+      "pendingTopic": {
+        "id": "bac_ninh",
+        "name": "KCN Bắc Ninh",
+        "icon": "🏭",
+        "color": "#38bdf8"
+      },
+      "question": {
+        "id": "ld_01",
+        "topic": "luat_ld",
+        "text": "Người lao động làm đủ 12 tháng trong điều kiện bình thường được hưởng tối thiểu bao nhiêu ngày nghỉ phép năm có hưởng lương?",
+        "options": [
+          "6 ngày",
+          "10 ngày",
+          "12 ngày",
+          "18 ngày"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": null,
+        "funFact": null
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Vòng quay đang chọn chủ đề: ⚖️ Luật Lao Động"
+    },
+    "dom": {
+      "viewport": {
+        "w": 412,
+        "h": 916,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #2 · spinning",
+      "menuOpen": false,
+      "menuOpacity": "0",
+      "openBtnDisplay": "flex",
+      "openBtnRect": {
+        "x": 12,
+        "y": 12,
+        "w": 86,
+        "h": 42,
+        "right": 98,
+        "bottom": 54
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 354,
+        "h": 40,
+        "right": 383,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 386,
+        "sheetScrollW": 386,
+        "sheetH": 886,
+        "sheetScrollH": 1085,
+        "bodyScrollW": 412
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Luật Lao Động",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+      "pendingShown": true,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": true,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 388,
+          "h": 888,
+          "right": 400,
+          "bottom": 902
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 354,
+          "h": 353,
+          "right": 383,
+          "bottom": 751
+        },
+        "pause": {
+          "x": 153,
+          "y": 452,
+          "w": 105,
+          "h": 39,
+          "right": 259,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 328,
+          "h": 141,
+          "right": 370,
+          "bottom": 641
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 354,
+          "h": 40,
+          "right": 383,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "412-session",
+      "framePhase": null
+    }
+  },
+  "questionGame412": {
+    "viewport": {
+      "w": 412,
+      "h": 916,
+      "dpr": 2
+    },
+    "phaseMini": "Trận #2 · question",
+    "menuOpen": false,
+    "menuOpacity": "0",
+    "openBtnDisplay": "flex",
+    "openBtnRect": {
+      "x": 12,
+      "y": 12,
+      "w": 86,
+      "h": 42,
+      "right": 98,
+      "bottom": 54
+    },
+    "closeBtnDisplay": "flex",
+    "closeBtnRect": {
+      "x": 29,
+      "y": 82,
+      "w": 354,
+      "h": 40,
+      "right": 383,
+      "bottom": 122
+    },
+    "hotspotDisplay": "none",
+    "hotspotActive": false,
+    "sheetScrollTop": 0,
+    "scroll": {
+      "sheetW": 386,
+      "sheetScrollW": 386,
+      "sheetH": 886,
+      "sheetScrollH": 1085,
+      "bodyScrollW": 412
+    },
+    "quizVisible": true,
+    "pauseText": "⏸ Tạm dừng",
+    "pauseActive": false,
+    "topicBoxDisplay": "flex",
+    "topicNow": "Hiện tại: Luật Lao Động",
+    "topicValue": "bac_ninh",
+    "topicOptions": [
+      {
+        "value": "",
+        "text": "— Chọn chủ đề —"
+      },
+      {
+        "value": "bac_ninh",
+        "text": "🏭 KCN Bắc Ninh"
+      },
+      {
+        "value": "bac_giang",
+        "text": "⚡ KCN Bắc Giang"
+      },
+      {
+        "value": "hai_phong",
+        "text": "🚢 KCN Hải Phòng"
+      },
+      {
+        "value": "luong_ca",
+        "text": "💰 Lương & Ca Kíp"
+      },
+      {
+        "value": "luat_ld",
+        "text": "⚖️ Luật Lao Động"
+      },
+      {
+        "value": "phong_van",
+        "text": "🎯 Mẹo Phỏng Vấn"
+      }
+    ],
+    "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+    "pendingShown": true,
+    "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+    "toastShown": false,
+    "rects": {
+      "sheet": {
+        "x": 12,
+        "y": 14,
+        "w": 388,
+        "h": 888,
+        "right": 400,
+        "bottom": 902
+      },
+      "quizSection": {
+        "x": 29,
+        "y": 398,
+        "w": 354,
+        "h": 353,
+        "right": 383,
+        "bottom": 751
+      },
+      "pause": {
+        "x": 153,
+        "y": 452,
+        "w": 105,
+        "h": 39,
+        "right": 259,
+        "bottom": 491
+      },
+      "topicBox": {
+        "x": 42,
+        "y": 500,
+        "w": 328,
+        "h": 141,
+        "right": 370,
+        "bottom": 641
+      },
+      "closeBtn": {
+        "x": 29,
+        "y": 82,
+        "w": 354,
+        "h": 40,
+        "right": 383,
+        "bottom": 122
+      }
+    },
+    "frameMarker": "412-session",
+    "framePhase": null
+  },
+  "questionMenu412": {
+    "tap": {
+      "x": 54.8359375,
+      "y": 33,
+      "w": 85.671875,
+      "h": 42,
+      "hitId": "btnOpenMenu",
+      "hitTag": "BUTTON",
+      "hitInside": true,
+      "display": "flex",
+      "text": "☰ Menu"
+    },
+    "dom": {
+      "viewport": {
+        "w": 412,
+        "h": 916,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #2 · question",
+      "menuOpen": true,
+      "menuOpacity": "1",
+      "openBtnDisplay": "none",
+      "openBtnRect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 354,
+        "h": 40,
+        "right": 383,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 386,
+        "sheetScrollW": 386,
+        "sheetH": 886,
+        "sheetScrollH": 1085,
+        "bodyScrollW": 412
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Luật Lao Động",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+      "pendingShown": true,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": false,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 388,
+          "h": 888,
+          "right": 400,
+          "bottom": 902
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 354,
+          "h": 353,
+          "right": 383,
+          "bottom": 751
+        },
+        "pause": {
+          "x": 153,
+          "y": 452,
+          "w": 105,
+          "h": 39,
+          "right": 259,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 328,
+          "h": 141,
+          "right": 370,
+          "bottom": 641
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 354,
+          "h": 40,
+          "right": 383,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "412-session",
+      "framePhase": null
+    }
+  },
+  "closedQuestion412": {
+    "tap": {
+      "x": 206,
+      "y": 102,
+      "w": 354,
+      "h": 40,
+      "hitId": "btnCloseMenu",
+      "hitTag": "BUTTON",
+      "hitInside": true,
+      "display": "flex",
+      "text": "← Quay lại"
+    },
+    "server": {
+      "enabled": true,
+      "phase": "question",
+      "paused": false,
+      "phaseEndsAt": 1798188027647,
+      "timeLeftMs": 17263,
+      "matchNumber": 2,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 1,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "luat_ld",
+        "name": "Luật Lao Động",
+        "icon": "⚖️",
+        "color": "#fb7185"
+      },
+      "pendingTopic": {
+        "id": "bac_ninh",
+        "name": "KCN Bắc Ninh",
+        "icon": "🏭",
+        "color": "#38bdf8"
+      },
+      "question": {
+        "id": "ld_01",
+        "topic": "luat_ld",
+        "text": "Người lao động làm đủ 12 tháng trong điều kiện bình thường được hưởng tối thiểu bao nhiêu ngày nghỉ phép năm có hưởng lương?",
+        "options": [
+          "6 ngày",
+          "10 ngày",
+          "12 ngày",
+          "18 ngày"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": null,
+        "funFact": null
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Câu 1/5 (Hiệp 1): Bình luận A, B, C hoặc D để trả lời!"
+    },
+    "dom": {
+      "viewport": {
+        "w": 412,
+        "h": 916,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #2 · question",
+      "menuOpen": false,
+      "menuOpacity": "0",
+      "openBtnDisplay": "flex",
+      "openBtnRect": {
+        "x": 12,
+        "y": 12,
+        "w": 86,
+        "h": 42,
+        "right": 98,
+        "bottom": 54
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 354,
+        "h": 40,
+        "right": 383,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 386,
+        "sheetScrollW": 386,
+        "sheetH": 886,
+        "sheetScrollH": 1085,
+        "bodyScrollW": 412
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Luật Lao Động",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+      "pendingShown": true,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": false,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 388,
+          "h": 888,
+          "right": 400,
+          "bottom": 902
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 354,
+          "h": 353,
+          "right": 383,
+          "bottom": 751
+        },
+        "pause": {
+          "x": 153,
+          "y": 452,
+          "w": 105,
+          "h": 39,
+          "right": 259,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 328,
+          "h": 141,
+          "right": 370,
+          "bottom": 641
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 354,
+          "h": 40,
+          "right": 383,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "412-session",
+      "framePhase": null
+    }
+  },
+  "revealGame412": {
+    "viewport": {
+      "w": 412,
+      "h": 916,
+      "dpr": 2
+    },
+    "phaseMini": "Trận #2 · reveal",
+    "menuOpen": false,
+    "menuOpacity": "0",
+    "openBtnDisplay": "flex",
+    "openBtnRect": {
+      "x": 12,
+      "y": 12,
+      "w": 86,
+      "h": 42,
+      "right": 98,
+      "bottom": 54
+    },
+    "closeBtnDisplay": "flex",
+    "closeBtnRect": {
+      "x": 29,
+      "y": 82,
+      "w": 354,
+      "h": 40,
+      "right": 383,
+      "bottom": 122
+    },
+    "hotspotDisplay": "none",
+    "hotspotActive": false,
+    "sheetScrollTop": 0,
+    "scroll": {
+      "sheetW": 386,
+      "sheetScrollW": 386,
+      "sheetH": 886,
+      "sheetScrollH": 1085,
+      "bodyScrollW": 412
+    },
+    "quizVisible": true,
+    "pauseText": "⏸ Tạm dừng",
+    "pauseActive": false,
+    "topicBoxDisplay": "flex",
+    "topicNow": "Hiện tại: Luật Lao Động",
+    "topicValue": "bac_ninh",
+    "topicOptions": [
+      {
+        "value": "",
+        "text": "— Chọn chủ đề —"
+      },
+      {
+        "value": "bac_ninh",
+        "text": "🏭 KCN Bắc Ninh"
+      },
+      {
+        "value": "bac_giang",
+        "text": "⚡ KCN Bắc Giang"
+      },
+      {
+        "value": "hai_phong",
+        "text": "🚢 KCN Hải Phòng"
+      },
+      {
+        "value": "luong_ca",
+        "text": "💰 Lương & Ca Kíp"
+      },
+      {
+        "value": "luat_ld",
+        "text": "⚖️ Luật Lao Động"
+      },
+      {
+        "value": "phong_van",
+        "text": "🎯 Mẹo Phỏng Vấn"
+      }
+    ],
+    "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+    "pendingShown": true,
+    "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+    "toastShown": false,
+    "rects": {
+      "sheet": {
+        "x": 12,
+        "y": 14,
+        "w": 388,
+        "h": 888,
+        "right": 400,
+        "bottom": 902
+      },
+      "quizSection": {
+        "x": 29,
+        "y": 398,
+        "w": 354,
+        "h": 353,
+        "right": 383,
+        "bottom": 751
+      },
+      "pause": {
+        "x": 153,
+        "y": 452,
+        "w": 105,
+        "h": 39,
+        "right": 259,
+        "bottom": 491
+      },
+      "topicBox": {
+        "x": 42,
+        "y": 500,
+        "w": 328,
+        "h": 141,
+        "right": 370,
+        "bottom": 641
+      },
+      "closeBtn": {
+        "x": 29,
+        "y": 82,
+        "w": 354,
+        "h": 40,
+        "right": 383,
+        "bottom": 122
+      }
+    },
+    "frameMarker": "412-session",
+    "framePhase": null
+  },
+  "revealMenu412": {
+    "tap": {
+      "x": 54.8359375,
+      "y": 33,
+      "w": 85.671875,
+      "h": 42,
+      "hitId": "btnOpenMenu",
+      "hitTag": "BUTTON",
+      "hitInside": true,
+      "display": "flex",
+      "text": "☰ Menu"
+    },
+    "dom": {
+      "viewport": {
+        "w": 412,
+        "h": 916,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #2 · reveal",
+      "menuOpen": true,
+      "menuOpacity": "1",
+      "openBtnDisplay": "none",
+      "openBtnRect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0,
+        "right": 0,
+        "bottom": 0
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 354,
+        "h": 40,
+        "right": 383,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 386,
+        "sheetScrollW": 386,
+        "sheetH": 886,
+        "sheetScrollH": 1085,
+        "bodyScrollW": 412
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Luật Lao Động",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+      "pendingShown": true,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": false,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 388,
+          "h": 888,
+          "right": 400,
+          "bottom": 902
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 354,
+          "h": 353,
+          "right": 383,
+          "bottom": 751
+        },
+        "pause": {
+          "x": 153,
+          "y": 452,
+          "w": 105,
+          "h": 39,
+          "right": 259,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 328,
+          "h": 141,
+          "right": 370,
+          "bottom": 641
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 354,
+          "h": 40,
+          "right": 383,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "412-session",
+      "framePhase": null
+    }
+  },
+  "closedReveal412": {
+    "tap": {
+      "x": 206,
+      "y": 102,
+      "w": 354,
+      "h": 40,
+      "hitId": "btnCloseMenu",
+      "hitTag": "BUTTON",
+      "hitInside": true,
+      "display": "flex",
+      "text": "← Quay lại"
+    },
+    "server": {
+      "enabled": true,
+      "phase": "reveal",
+      "paused": false,
+      "phaseEndsAt": 1798188018389,
+      "timeLeftMs": 5761,
+      "matchNumber": 2,
+      "blockNumber": 1,
+      "totalBlocks": 3,
+      "questionInBlock": 1,
+      "questionsPerBlock": 5,
+      "topics": [
+        {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh",
+          "icon": "🏭",
+          "color": "#38bdf8"
+        },
+        {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang",
+          "icon": "⚡",
+          "color": "#34d399"
+        },
+        {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng",
+          "icon": "🚢",
+          "color": "#a78bfa"
+        },
+        {
+          "id": "luong_ca",
+          "name": "Lương & Ca Kíp",
+          "icon": "💰",
+          "color": "#fbbf24"
+        },
+        {
+          "id": "luat_ld",
+          "name": "Luật Lao Động",
+          "icon": "⚖️",
+          "color": "#fb7185"
+        },
+        {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn",
+          "icon": "🎯",
+          "color": "#2dd4bf"
+        }
+      ],
+      "selectedTopic": {
+        "id": "luat_ld",
+        "name": "Luật Lao Động",
+        "icon": "⚖️",
+        "color": "#fb7185"
+      },
+      "pendingTopic": {
+        "id": "bac_ninh",
+        "name": "KCN Bắc Ninh",
+        "icon": "🏭",
+        "color": "#38bdf8"
+      },
+      "question": {
+        "id": "ld_01",
+        "topic": "luat_ld",
+        "text": "Người lao động làm đủ 12 tháng trong điều kiện bình thường được hưởng tối thiểu bao nhiêu ngày nghỉ phép năm có hưởng lương?",
+        "options": [
+          "6 ngày",
+          "10 ngày",
+          "12 ngày",
+          "18 ngày"
+        ],
+        "eliminated": [],
+        "hint": null,
+        "correctIndex": 2,
+        "funFact": "Đi làm chính thức qua HR Partner luôn được ký hợp đồng lao động trực tiếp, đóng BHXH và hưởng đủ ngày phép năm."
+      },
+      "questionLikes": 0,
+      "likesTarget": 50,
+      "fiftyFiftyTriggered": false,
+      "questionShares": 0,
+      "sharesTarget": 3,
+      "shareHintTriggered": false,
+      "roomX2QuestionsLeft": 0,
+      "roomX2Sponsor": "",
+      "responderCount": 0,
+      "optionCounts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "optionVoters": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "correctSolverCount": 0,
+      "fastestSolvers": [],
+      "leaderboard": [],
+      "weeklyTop": [],
+      "bankStats": {
+        "totalQuestions": 10,
+        "totalTopics": 6,
+        "byTopic": {
+          "bac_ninh": 2,
+          "bac_giang": 2,
+          "hai_phong": 2,
+          "luong_ca": 2,
+          "luat_ld": 1,
+          "phong_van": 1
+        }
+      },
+      "vipBanner": null,
+      "mcSubtitle": "Đáp án đúng: C. 12 ngày"
+    },
+    "dom": {
+      "viewport": {
+        "w": 412,
+        "h": 916,
+        "dpr": 2
+      },
+      "phaseMini": "Trận #2 · reveal",
+      "menuOpen": false,
+      "menuOpacity": "0",
+      "openBtnDisplay": "flex",
+      "openBtnRect": {
+        "x": 12,
+        "y": 12,
+        "w": 86,
+        "h": 42,
+        "right": 98,
+        "bottom": 54
+      },
+      "closeBtnDisplay": "flex",
+      "closeBtnRect": {
+        "x": 29,
+        "y": 82,
+        "w": 354,
+        "h": 40,
+        "right": 383,
+        "bottom": 122
+      },
+      "hotspotDisplay": "none",
+      "hotspotActive": false,
+      "sheetScrollTop": 0,
+      "scroll": {
+        "sheetW": 386,
+        "sheetScrollW": 386,
+        "sheetH": 886,
+        "sheetScrollH": 1085,
+        "bodyScrollW": 412
+      },
+      "quizVisible": true,
+      "pauseText": "⏸ Tạm dừng",
+      "pauseActive": false,
+      "topicBoxDisplay": "flex",
+      "topicNow": "Hiện tại: Luật Lao Động",
+      "topicValue": "bac_ninh",
+      "topicOptions": [
+        {
+          "value": "",
+          "text": "— Chọn chủ đề —"
+        },
+        {
+          "value": "bac_ninh",
+          "text": "🏭 KCN Bắc Ninh"
+        },
+        {
+          "value": "bac_giang",
+          "text": "⚡ KCN Bắc Giang"
+        },
+        {
+          "value": "hai_phong",
+          "text": "🚢 KCN Hải Phòng"
+        },
+        {
+          "value": "luong_ca",
+          "text": "💰 Lương & Ca Kíp"
+        },
+        {
+          "value": "luat_ld",
+          "text": "⚖️ Luật Lao Động"
+        },
+        {
+          "value": "phong_van",
+          "text": "🎯 Mẹo Phỏng Vấn"
+        }
+      ],
+      "pendingText": "⏳ Chờ áp dụng từ câu kế tiếp: 🏭 KCN Bắc Ninh",
+      "pendingShown": true,
+      "toast": "⏳ Đã hẹn 🏭 KCN Bắc Ninh — áp dụng từ câu kế tiếp",
+      "toastShown": false,
+      "rects": {
+        "sheet": {
+          "x": 12,
+          "y": 14,
+          "w": 388,
+          "h": 888,
+          "right": 400,
+          "bottom": 902
+        },
+        "quizSection": {
+          "x": 29,
+          "y": 398,
+          "w": 354,
+          "h": 353,
+          "right": 383,
+          "bottom": 751
+        },
+        "pause": {
+          "x": 153,
+          "y": 452,
+          "w": 105,
+          "h": 39,
+          "right": 259,
+          "bottom": 491
+        },
+        "topicBox": {
+          "x": 42,
+          "y": 500,
+          "w": 328,
+          "h": 141,
+          "right": 370,
+          "bottom": 641
+        },
+        "closeBtn": {
+          "x": 29,
+          "y": 82,
+          "w": 354,
+          "h": 40,
+          "right": 383,
+          "bottom": 122
+        }
+      },
+      "frameMarker": "412-session",
+      "framePhase": null
+    }
+  },
+  "topics": [
+    {
+      "value": "bac_ninh",
+      "text": "🏭 KCN Bắc Ninh"
+    },
+    {
+      "value": "bac_giang",
+      "text": "⚡ KCN Bắc Giang"
+    },
+    {
+      "value": "hai_phong",
+      "text": "🚢 KCN Hải Phòng"
+    },
+    {
+      "value": "luong_ca",
+      "text": "💰 Lương & Ca Kíp"
+    },
+    {
+      "value": "luat_ld",
+      "text": "⚖️ Luật Lao Động"
+    },
+    {
+      "value": "phong_van",
+      "text": "🎯 Mẹo Phỏng Vấn"
+    }
+  ],
+  "errors": []
+}

@@ -395,6 +395,82 @@
   .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 
+  .quiz-topic-box {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.62);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+  }
+  .quiz-topic-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #bae6fd;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+  .quiz-topic-head > span:first-child { flex: none; white-space: nowrap; }
+  .quiz-topic-now {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: right;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fde68a;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .quiz-topic-select { height: 40px; font-size: 13.5px; padding: 0 10px; }
+  .quiz-topic-note {
+    font-size: 11px;
+    line-height: 1.35;
+    color: #cbd5e1;
+  }
+  .quiz-topic-pending {
+    display: none;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #fde68a;
+  }
+  .quiz-topic-pending.show { display: block; }
+
+  .game-menu-btn {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    left: 12px;
+    z-index: 45;
+    height: 42px;
+    padding: 0 15px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(56, 189, 248, 0.75);
+    background: rgba(7, 17, 36, 0.9);
+    color: #f8fafc;
+    font-size: 13.5px;
+    font-weight: 800;
+    box-shadow: 0 8px 22px rgba(2, 6, 23, 0.55);
+  }
+  #drawerWrap:not(.hidden) ~ #btnOpenMenu,
+  #unlockHotspot.active ~ #btnOpenMenu { display: none; }
+  .btn-menu-back {
+    width: 100%;
+    height: 40px;
+    font-size: 13.5px;
+    border-radius: 12px;
+    background: rgba(56, 189, 248, 0.16);
+    border-color: rgba(56, 189, 248, 0.45);
+    color: #e0f2fe;
+  }
+
   .error-banner {
     display: none;
     padding: 8px 10px;
@@ -498,6 +574,8 @@
         </div>
       </div>
 
+      <button class="btn btn-menu-back" id="btnCloseMenu" type="button" title="Đóng menu và trở lại màn game">← Quay lại</button>
+
       <div class="error-banner" id="smartErr"></div>
 
       <div class="sec">
@@ -528,6 +606,17 @@
           <button class="btn btn-sm" data-qact="skip">⏭ Bỏ qua</button>
           <button class="btn btn-sm" id="btnQuizPause">⏸ Tạm dừng</button>
           <button class="btn btn-sm" data-qact="fiftyFifty">½ 50/50</button>
+        </div>
+        <div class="quiz-topic-box" id="quizTopicBox" style="display:none;">
+          <div class="quiz-topic-head">
+            <span>🎯 Chọn lại chủ đề</span>
+            <span class="quiz-topic-now" id="quizTopicNow"></span>
+          </div>
+          <select id="quizTopicSelect" class="quiz-topic-select" aria-label="Chọn lại chủ đề">
+            <option value="" disabled>— Chọn chủ đề —</option>
+          </select>
+          <div class="quiz-topic-note">Đang quay hoặc có câu hỏi: chủ đề mới áp dụng từ câu kế tiếp.</div>
+          <div class="quiz-topic-pending" id="quizTopicPending" role="status" aria-live="polite"></div>
         </div>
         <div class="grid-3">
           <button class="btn btn-sm" data-qact="hint">💡 Gợi ý</button>
@@ -582,6 +671,8 @@
     </div>
   </div>
 
+  <button class="btn game-menu-btn" id="btnOpenMenu" type="button" title="Mở menu điều khiển" aria-label="Mở menu điều khiển">☰ Menu</button>
+
   <div id="toast"></div>
 
 <script src="/sdk/back-nav.js"></script>
@@ -604,11 +695,17 @@
   const quizSection = document.getElementById('quizSection');
   const quizPhaseMini = document.getElementById('quizPhaseMini');
   const btnQuizPause = document.getElementById('btnQuizPause');
+  const quizTopicBox = document.getElementById('quizTopicBox');
+  const quizTopicNow = document.getElementById('quizTopicNow');
+  const quizTopicSelect = document.getElementById('quizTopicSelect');
+  const quizTopicPending = document.getElementById('quizTopicPending');
   const workshopSection = document.getElementById('workshopSection');
   const proxyBadge = document.getElementById('proxyBadge');
   const toastEl = document.getElementById('toast');
   const sheetEl = document.querySelector('.sheet');
   const sheetHeadEl = document.querySelector('.sheet-head');
+  const btnOpenMenu = document.getElementById('btnOpenMenu');
+  const btnCloseMenu = document.getElementById('btnCloseMenu');
 
   if (window.AndroidBridge && typeof window.AndroidBridge.openServerSetup === 'function') {
     btnServerSetup.style.display = 'inline-flex';
@@ -1074,6 +1171,15 @@
     }
   }
   document.getElementById('btnCleanStage').addEventListener('click', () => setCleanMode(true));
+  btnOpenMenu.addEventListener('click', () => {
+    drawerWrap.classList.remove('hidden');
+    sheetEl.scrollTop = 0;
+    syncToastHost();
+  });
+  btnCloseMenu.addEventListener('click', () => {
+    drawerWrap.classList.add('hidden');
+    syncToastHost();
+  });
 
   // Long-press 2s ở góc trên trái để mở lại Menu
   const CIRC = 125.66;
@@ -1113,7 +1219,45 @@
   let ws = null;
   let demoRunning = false;
   let quizPaused = false;
+  let quizState = null;
+  let quizTopicsKey = '';
   const fmt = (n) => Number(n || 0).toLocaleString('vi-VN');
+  const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const topicLabel = (t) => (t ? `${t.icon || '🎯'} ${t.name || t.id || ''}`.trim() : 'Chưa chọn');
+  const isDeferredTopicPhase = (phase) => ['spinning', 'question', 'reveal', 'podium'].includes(phase);
+
+  function applyQuizState(q) {
+    if (!q) return;
+    quizState = q;
+    quizPaused = Boolean(q.paused);
+    btnQuizPause.textContent = quizPaused ? '▶️ Tiếp tục' : '⏸ Tạm dừng';
+    btnQuizPause.classList.toggle('active', quizPaused);
+    quizPhaseMini.textContent = `Trận #${q.matchNumber || 1} · ${q.phase || ''}`;
+
+    const topics = Array.isArray(q.topics) ? q.topics : [];
+    const topicsKey = JSON.stringify(topics.map((t) => [t.id, t.name || '', t.icon || '']));
+    if (topicsKey !== quizTopicsKey) {
+      quizTopicsKey = topicsKey;
+      quizTopicSelect.innerHTML = '<option value="" disabled>— Chọn chủ đề —</option>'
+        + topics
+          .map((t) => `<option value="${escHtml(t.id)}">${escHtml(topicLabel(t))}</option>`)
+          .join('');
+    }
+    quizTopicBox.style.display = topics.length ? 'flex' : 'none';
+    const pending = isDeferredTopicPhase(q.phase) && q.pendingTopic?.id ? q.pendingTopic : null;
+    const targetId = pending?.id || q.selectedTopic?.id || '';
+    if (quizTopicSelect.value !== targetId) quizTopicSelect.value = targetId;
+    const currentName = q.selectedTopic ? (q.selectedTopic.name || q.selectedTopic.id || '') : '';
+    quizTopicNow.textContent = `Hiện tại: ${currentName || 'Chưa chọn'}`;
+    quizTopicNow.title = quizTopicNow.textContent;
+    if (pending) {
+      quizTopicPending.textContent = `⏳ Chờ áp dụng từ câu kế tiếp: ${topicLabel(pending)}`;
+      quizTopicPending.classList.add('show');
+    } else {
+      quizTopicPending.textContent = '';
+      quizTopicPending.classList.remove('show');
+    }
+  }
 
   function sendWs(payload) {
     if (ws && ws.readyState === 1) {
@@ -1160,9 +1304,7 @@
     if (st.quiz && st.quiz.enabled) {
       quizSection.style.display = 'flex';
       workshopSection.style.display = 'none';
-      quizPaused = Boolean(st.quiz.paused);
-      btnQuizPause.textContent = quizPaused ? '▶️ Tiếp' : '⏸ Tạm dừng';
-      quizPhaseMini.textContent = `Trận #${st.quiz.matchNumber || 1} · ${st.quiz.phase || ''}`;
+      applyQuizState(st.quiz);
     } else if (st.workshop) {
       workshopSection.style.display = 'flex';
       quizSection.style.display = 'none';
@@ -1319,13 +1461,15 @@
       });
       if (r.status === 401) {
         location.href = '/login?next=/mobile/';
-        return;
+        return null;
       }
       const d = await r.json();
       if (d.ok === false) showToast('⚠️ ' + (d.error || 'Thao tác thất bại'));
       else if (okMsg) showToast(okMsg);
+      return d;
     } catch {
       showToast('❌ Lỗi gọi máy chủ');
+      return null;
     }
   }
 
@@ -1337,8 +1481,38 @@
       postJson('/api/quiz/action', { action }, '✅ Đã gửi lệnh Game Show');
     });
   });
-  btnQuizPause.addEventListener('click', () => {
-    postJson('/api/quiz/action', { action: quizPaused ? 'resume' : 'pause' }, quizPaused ? '▶️ Đã tiếp tục' : '⏸ Đã tạm dừng');
+  btnQuizPause.addEventListener('click', async () => {
+    const action = quizPaused ? 'resume' : 'pause';
+    const d = await postJson('/api/quiz/action', { action }, null);
+    if (!d || d.ok === false) return;
+    if (d.state) applyQuizState(d.state);
+    const pausedNow = d.state ? Boolean(d.state.paused) : action === 'pause';
+    showToast(pausedNow ? '⏸ Đã tạm dừng' : '▶️ Đã tiếp tục');
+  });
+  quizTopicSelect.addEventListener('change', async () => {
+    const topicId = quizTopicSelect.value;
+    if (!topicId) return;
+    const chosen = (quizState?.topics || []).find((t) => t.id === topicId);
+    const name = chosen ? topicLabel(chosen) : topicId;
+    quizTopicSelect.disabled = true;
+    try {
+      const d = await postJson('/api/quiz/action', { action: 'setTopic', topicId }, null);
+      if (!d || d.ok === false) {
+        if (quizState) applyQuizState(quizState);
+        return;
+      }
+      const next = d.state || null;
+      if (next) applyQuizState(next);
+      if (next && isDeferredTopicPhase(next.phase) && next.pendingTopic?.id === topicId) {
+        showToast(`⏳ Đã hẹn ${name} — áp dụng từ câu kế tiếp`);
+      } else if (next?.selectedTopic?.id === topicId) {
+        showToast(`✅ Đã chọn chủ đề ${name}`);
+      } else {
+        showToast(`🎯 Đã gửi chọn chủ đề ${name}`);
+      }
+    } finally {
+      quizTopicSelect.disabled = false;
+    }
   });
 
   // Workshop buttons
