@@ -1,0 +1,172 @@
+{
+  "viewport": {
+    "innerWidth": 360,
+    "innerHeight": 800,
+    "dpr": 3,
+    "outerWidth": 522,
+    "outerHeight": 800,
+    "screen": {
+      "w": 800,
+      "h": 600,
+      "aw": 800,
+      "ah": 600
+    },
+    "vv": {
+      "w": 360,
+      "h": 800,
+      "scale": 1
+    },
+    "clientW": 360,
+    "clientH": 800,
+    "meta": "width=device-width, initial-scale=1",
+    "stageTransform": "matrix(0.333333, 0, 0, 0.333333, 0, 0)",
+    "stageLeft": "0px",
+    "stageTop": "80px"
+  },
+  "intermission": {
+    "view": "view-intermission",
+    "labels": 6,
+    "texts": [
+      "🏭 Bắc Ninh",
+      "⚡ Bắc Giang",
+      "🚢 Hải Phòng",
+      "💰 Lương & Ca Kíp",
+      "⚖️ Luật Lao Động",
+      "🎯 Mẹo Phỏng Vấn"
+    ],
+    "transforms": [
+      "rotate(-60deg) translate(207.67px, 0px) rotate(60deg)",
+      "rotate(0deg) translate(207.67px, 0px) rotate(0deg)",
+      "rotate(60deg) translate(207.67px, 0px) rotate(-60deg)",
+      "rotate(120deg) translate(207.67px, 0px) rotate(-120deg)",
+      "rotate(180deg) translate(207.67px, 0px) rotate(-180deg)",
+      "rotate(240deg) translate(207.67px, 0px) rotate(-240deg)"
+    ],
+    "shell": {
+      "x": 63,
+      "y": 283,
+      "w": 233,
+      "h": 233
+    },
+    "rects": [
+      {
+        "x": 188,
+        "y": 318,
+        "w": 53,
+        "h": 43
+      },
+      {
+        "x": 223,
+        "y": 378,
+        "w": 53,
+        "h": 43
+      },
+      {
+        "x": 188,
+        "y": 438,
+        "w": 53,
+        "h": 43
+      },
+      {
+        "x": 119,
+        "y": 438,
+        "w": 53,
+        "h": 43
+      },
+      {
+        "x": 84,
+        "y": 378,
+        "w": 53,
+        "h": 43
+      },
+      {
+        "x": 119,
+        "y": 318,
+        "w": 53,
+        "h": 43
+      }
+    ]
+  },
+  "spinSelectedTopic": {
+    "id": "bac_giang",
+    "name": "KCN Bắc Giang",
+    "icon": "⚡",
+    "color": "#34d399"
+  },
+  "spinningMid": {
+    "view": "view-spinning",
+    "resultPill": "Đang quay chọn chủ đề…",
+    "rotor": "rotate(0deg)",
+    "rotorComputed": "matrix(0.756892, 0.65354, -0.65354, 0.756892, 0, 0)",
+    "rotorAnims": [
+      {
+        "state": "running",
+        "time": 1290.5319999879694
+      }
+    ],
+    "label0": "rotate(-60deg) translate(207.67px, 0px) rotate(60deg)",
+    "labelComputed": "matrix(1, 0, 0, 1, 196.129, -68.2649)",
+    "labelAnims": [
+      {
+        "state": "running",
+        "time": 1290.5319999879694
+      }
+    ]
+  },
+  "spinningEnd": {
+    "view": "view-spinning",
+    "resultPill": "⚡ KCN Bắc Giang",
+    "rotor": "rotate(2070deg)",
+    "label0": "rotate(2010deg) translate(207.67px, 0px) rotate(-2010deg)",
+    "spinResultText": "⚡ KCN Bắc Giang",
+    "serverPhase": "spinning"
+  },
+  "question": {
+    "state": {
+      "phase": "question",
+      "questionId": "bg_02",
+      "options": [
+        "Song Khê - Nội Hoàng",
+        "Vân Trung",
+        "Hòa Phú",
+        "Tân Hưng"
+      ]
+    },
+    "dom": {
+      "view": "view-question",
+      "qText": "Ba khu công nghiệp lớn liên kề nhau tại Việt Yên (Bắc Giang) gồm Quang Châu, Đình Trám và khu nào?",
+      "options": [
+        "Song Khê - Nội Hoàng",
+        "Vân Trung",
+        "Hòa Phú",
+        "Tân Hưng"
+      ],
+      "timerNum": "20",
+      "activeClass": ""
+    }
+  },
+  "questionTimerAfter": {
+    "timerNum": "18",
+    "dash": "39.5614",
+    "paused": "⏸ ĐANG TẠM DỪNG"
+  },
+  "reveal": {
+    "state": {
+      "phase": "reveal",
+      "questionId": "bg_02",
+      "correctIndex": 1,
+      "correctAnswer": "Vân Trung"
+    },
+    "dom": {
+      "view": "view-question",
+      "revealHidden": false,
+      "revealLetter": "B",
+      "revealAnswer": "Vân Trung",
+      "correctCards": [
+        "Vân Trung"
+      ],
+      "revealExtras": true
+    }
+  },
+  "errors": []
+}
