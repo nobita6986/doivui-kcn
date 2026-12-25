@@ -90,6 +90,12 @@
 
   bgPhoto.addEventListener('error', () => { bgPhoto.style.opacity = '0'; });
 
+  let stageFit = null;
+  function syncStageMode() {
+    const tall = stage.dataset.tall === '1';
+    document.documentElement.classList.toggle('stage-tall', tall);
+    document.body.classList.toggle('stage-tall', tall);
+  }
   if (window.Live) {
     // Links saved with fit=cover should still show the whole portrait stage in wide windows.
     const overlayUrl = new URL(window.location.href);
@@ -97,8 +103,19 @@
       overlayUrl.searchParams.set('fit', 'contain');
       history.replaceState(history.state, '', overlayUrl);
     }
-    Live.stage(stage, 1080, 1920);
+    stageFit = Live.stage(stage, 1080, 1920);
+    stage.addEventListener('live-stage-fit', syncStageMode);
+    syncStageMode();
   }
+  // Mobile clean-stage mode asks for a full-bleed tall stage without reloading
+  // the iframe (keeps audio, quiz state and camera video alive).
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || !e.data || e.data.type !== 'kcn-stage-fit') return;
+    if (e.data.mode === 'tall') stage.dataset.fit = 'fill-tall';
+    else delete stage.dataset.fit;
+    if (typeof stageFit === 'function') stageFit();
+    syncStageMode();
+  });
 
   // ===== AUDIO & TTS =====
   let localMuted = Boolean(window.Live?.muted);

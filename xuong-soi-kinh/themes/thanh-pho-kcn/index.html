@@ -1468,6 +1468,64 @@
     will-change: transform, opacity;
   }
 
+  /* ===== LÊN SÓNG SẠCH TRÊN MÀN HÌNH DÀI =====
+     Mobile asks for fit=fill-tall: the stage keeps 1080px width, grows its
+     height to the WebView ratio (--stage-h, e.g. ~2400px on 20:9) and the
+     background covers the whole WebView. Extra height goes to the layout;
+     bottom 18% of the *actual* stage height stays clear for TikTok comments. */
+  body.stage-tall .phase-area {
+    bottom: calc(var(--stage-h) * 0.18 + 126px);
+  }
+  body.stage-tall .mc-strip {
+    top: auto;
+    bottom: calc(var(--stage-h) * 0.18 + 28px);
+  }
+  body.stage-tall .q-layout {
+    justify-content: space-between;
+    gap: 22px;
+    padding-top: 4px;
+    padding-bottom: 2px;
+  }
+  body.stage-tall .q-layout.reveal-focused {
+    justify-content: center;
+    gap: 24px;
+  }
+  body.stage-tall .q-card {
+    min-height: 286px;
+    padding: 40px 50px;
+  }
+  body.stage-tall .q-text { font-size: 48px; }
+  body.stage-tall .q-text.compact { font-size: 40px; }
+  body.stage-tall .q-text.long { font-size: 34px; }
+  body.stage-tall .dual-bars { gap: 18px; }
+  body.stage-tall .goal-bar { padding: 13px 18px; }
+  body.stage-tall .goal-top { font-size: 21px; }
+  body.stage-tall .options-list { gap: 20px; }
+  body.stage-tall .opt-card { min-height: 190px; }
+  body.stage-tall .opt-label { font-size: 31px; }
+  body.stage-tall .options-list.long-answers .opt-card { min-height: 148px; }
+  body.stage-tall .options-list.long-answers .opt-label { font-size: 28px; }
+  body.stage-tall .q-foot { font-size: 22px; }
+  body.stage-tall .kcn-gate .gate-badge { top: 186px; }
+  body.stage-tall .kcn-gate .wheel-shell {
+    top: 342px;
+    width: 860px;
+    height: 860px;
+    margin-left: -430px;
+  }
+  body.stage-tall .kcn-gate #wheelSvg { width: 860px; height: 860px; }
+  /* Wheel labels are laid out in the 700px wheel space (PR #17); scale the
+     whole HTML label layer with the 860px tall wheel so wedges stay aligned. */
+  body.stage-tall .kcn-gate .wheel-labels { transform: scale(1.2285714); }
+  body.stage-tall .kcn-gate .wheel-pointer { top: -40px; width: 86px; height: 98px; }
+  body.stage-tall .kcn-gate .wheel-hub { width: 148px; height: 148px; }
+  body.stage-tall #view-intermission,
+  body.stage-tall #view-spinning {
+    justify-content: flex-start;
+    padding-top: 1268px;
+  }
+  body.stage-tall .mc-strip { min-height: 82px; }
+
   /* Tap-to-unlock sound pill (only appears if autoplay blocked) */
   #audioUnlockBtn {
     position: absolute;
