@@ -3,6 +3,7 @@
   const LETTERS = ['A', 'B', 'C', 'D'];
   const TIMER_CIRC = 276.46; // 2 * PI * 44
   const SPIN_DURATION_MS = 4100;
+  const SPIN_EASING = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = (n) => Number(n || 0).toLocaleString('vi-VN');
@@ -48,6 +49,8 @@
   const interCountdown = document.getElementById('interCountdown');
 
   const wheelSvg = document.getElementById('wheelSvg');
+  const wheelRotor = document.getElementById('wheelRotor');
+  const wheelLabels = document.getElementById('wheelLabels');
   const spinResultPill = document.getElementById('spinResultPill');
 
   const qTopicBadge = document.getElementById('qTopicBadge');
@@ -279,6 +282,9 @@
 
   let lastFxT = performance.now();
   function fxLoop(now) {
+    requestAnimationFrame(fxLoop);
+    // Ambient bokeh/confetti are slow; ~30fps cuts canvas work roughly in half on 60Hz WebViews.
+    if (now - lastFxT < 30) return;
     const dt = Math.min(0.05, (now - lastFxT) / 1000);
     lastFxT = now;
     fxCtx.clearRect(0, 0, 1080, 1920);
@@ -312,19 +318,40 @@
       fxCtx.restore();
     }
     fxCtx.globalAlpha = 1;
-    requestAnimationFrame(fxLoop);
   }
   requestAnimationFrame(fxLoop);
 
   // ===== FLYING VOTER AVATAR BUBBLES =====
+  let flyLayoutCache = null;
+  addEventListener('resize', () => { flyLayoutCache = null; });
+  document.fonts?.ready?.then(() => { flyLayoutCache = null; }).catch(() => {});
+  function getFlyLayout() {
+    if (flyLayoutCache) return flyLayoutCache;
+    const stageRect = stage.getBoundingClientRect();
+    const scale = stageRect.width / 1080 || 1;
+    flyLayoutCache = {
+      scale,
+      cards: optCards.map((card) => {
+        const r = card.getBoundingClientRect();
+        return {
+          left: r.left - stageRect.left,
+          top: r.top - stageRect.top,
+          width: r.width,
+          height: r.height,
+        };
+      }),
+    };
+    return flyLayoutCache;
+  }
+
   function spawnFlyVoter(user, optIdx) {
     const card = optCards[optIdx];
     if (!card || !flyLayer) return;
-    const stageRect = stage.getBoundingClientRect();
-    const scale = stageRect.width / 1080 || 1;
-    const r = card.getBoundingClientRect();
-    const targetX = (r.left - stageRect.left + r.width * (0.28 + Math.random() * 0.42)) / scale;
-    const targetY = (r.top - stageRect.top + r.height * 0.5) / scale;
+    const layout = getFlyLayout();
+    const r = layout.cards[optIdx];
+    const scale = layout.scale;
+    const targetX = (r.left + r.width * (0.28 + Math.random() * 0.42)) / scale;
+    const targetY = (r.top + r.height * 0.5) / scale;
     const startX = 180 + Math.random() * 720;
     const startY = 1520;
 
@@ -351,6 +378,7 @@
   let wheelTopicsKey = '';
   let wheelAngle = 0;
   let spinRaf = null;
+  let spinAnims = [];
   let lastSpinKey = '';
   let wheelItems = [];
 
@@ -413,12 +441,26 @@
   }
 
   // Mỗi múi giữ icon phía trên chữ và xoay ngược cụm này để nhãn luôn nằm ngang.
+  const WHEEL_PX = 700 / 600; // #wheelSvg renders the 600-unit viewBox at 700px inside the gate
+  function wheelLabelTransform(mid, radius, angle) {
+    const r = (radius * WHEEL_PX).toFixed(2);
+    const a = (mid + angle).toFixed(2);
+    return `rotate(${a}deg) translate(${r}px,0px) rotate(${(-Number(a)).toFixed(2)}deg)`;
+  }
+
   function syncWheelContent() {
     wheelItems.forEach((el) => {
       const mid = Number(el.dataset.mid);
       const radius = Number(el.dataset.r);
-      el.setAttribute('transform', `translate(300,300) rotate(${mid.toFixed(2)}) translate(${radius},0) rotate(${(-(mid + wheelAngle)).toFixed(2)})`);
+      // HTML label layer: transform-only updates avoid SVG attribute/layout invalidation per spin frame.
+      el.style.transform = wheelLabelTransform(mid, radius, wheelAngle);
     });
+  }
+
+  function stopWheelSpin() {
+    if (spinRaf) { cancelAnimationFrame(spinRaf); spinRaf = null; }
+    spinAnims.forEach((a) => { try { a.cancel(); } catch {} });
+    spinAnims = [];
   }
 
   function buildWheel(topics) {
@@ -434,7 +476,9 @@
     const iconSize = Math.min(42, Math.floor(900 / n));
 
     let wedges = '';
-    let content = '';
+    let labels = '';
+    const iconPx = iconSize * WHEEL_PX;
+    const labelPx = 20 * WHEEL_PX;
     topics.forEach((t, i) => {
       const a0 = -Math.PI / 2 + i * step;
       const a1 = a0 + step;
@@ -446,19 +490,21 @@
       const [color, ink] = GATE_PALETTE[slots.get(t.id) ?? i % GATE_PALETTE.length];
       const midDeg = ((i + 0.5) * 360) / n - 90;
       const name = String(t.name || t.id || '');
-      const icon = esc(t.icon || '🏭');
-      const label = showLabels ? `<text font-family="Be Vietnam Pro, sans-serif" font-size="20" font-weight="800" fill="${ink}" text-anchor="middle" dominant-baseline="central">
-        ${shortWheelLabel(name).map((line, i) => `<tspan x="0" y="${18 + i * 24}">${esc(line)}</tspan>`).join('')}
-      </text>` : '';
+      const icon = t.icon || '🏭';
       wedges += n === 1 ? `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${color}"/>` : `
         <path d="M ${cx} ${cy} L ${x0.toFixed(1)} ${y0.toFixed(1)} A ${R} ${R} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z"
               fill="${esc(color)}" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>`;
-      content += `
-        <g class="wz" data-mid="${midDeg.toFixed(2)}" data-r="178">
-          <title>${esc(name)}</title>
-          <text y="${showLabels ? -24 : 0}" font-size="${iconSize}" text-anchor="middle" dominant-baseline="central">${icon}</text>
-          ${label}
-        </g>`;
+      const labelLines = showLabels
+        ? `<span class="wl-text" style="font-size:${labelPx.toFixed(2)}px;color:${ink}">${shortWheelLabel(name).map((line) => `<span>${esc(line)}</span>`).join('')}</span>`
+        : '';
+      // Labels live in an HTML layer so counter-rotating them stays compositor-only (no SVG layout).
+      labels += `
+        <div class="wheel-label" data-mid="${midDeg.toFixed(2)}" data-r="178" title="${esc(name)}">
+          <div class="wheel-label-inner${showLabels ? '' : ' icon-only'}">
+            <span class="wl-icon" style="font-size:${iconPx.toFixed(2)}px">${esc(icon)}</span>
+            ${labelLines}
+          </div>
+        </div>`;
     });
 
     let studs = '';
@@ -487,11 +533,11 @@
       <circle cx="${cx}" cy="${cy}" r="${R + 22}" fill="none" stroke="url(#wheelRim)" stroke-width="20"/>
       ${wedges}
       <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#wheelFace)" pointer-events="none"/>
-      ${content}
       ${studs}
       <circle cx="${cx}" cy="${cy}" r="${R + 30}" fill="none" stroke="#7c2d12" stroke-width="3"/>`;
-    wheelItems = Array.from(wheelSvg.querySelectorAll('.wz'));
-    wheelSvg.style.transform = `rotate(${wheelAngle.toFixed(2)}deg)`;
+    wheelLabels.innerHTML = labels;
+    wheelItems = Array.from(wheelLabels.querySelectorAll('.wheel-label'));
+    wheelRotor.style.transform = `rotate(${wheelAngle.toFixed(2)}deg)`;
     syncWheelContent();
   }
 
@@ -499,7 +545,7 @@
     if (!topics?.length || spinKey === lastSpinKey) return;
     lastSpinKey = spinKey;
     buildWheel(topics);
-    if (spinRaf) cancelAnimationFrame(spinRaf);
+    stopWheelSpin();
 
     const n = topics.length;
     const stepDeg = 360 / n;
@@ -511,17 +557,34 @@
     const deltaToTarget = (360 - targetCenterDeg - currentMod + 360) % 360;
     const startAngle = wheelAngle;
     const totalDelta = 360 * 5 + deltaToTarget;
+    const endAngle = startAngle + totalDelta;
     const t0 = performance.now();
     let lastWedge = Math.floor(((wheelAngle % 360) + 360) % 360 / stepDeg);
 
     spinResultPill.textContent = 'Đang quay chọn chủ đề…';
 
+    // Animate transform properties on the wheel and label layers; one rAF only handles tick SFX.
+    const timing = { duration: SPIN_DURATION_MS, easing: SPIN_EASING, fill: 'forwards' };
+    wheelRotor.style.transform = `rotate(${startAngle.toFixed(2)}deg)`;
+    syncWheelContent();
+    const outerAnim = wheelRotor.animate([
+      { transform: `rotate(${startAngle.toFixed(2)}deg)` },
+      { transform: `rotate(${endAngle.toFixed(2)}deg)` },
+    ], timing);
+    const labelAnims = wheelItems.map((el) => {
+      const mid = Number(el.dataset.mid);
+      const radius = Number(el.dataset.r);
+      return el.animate([
+        { transform: wheelLabelTransform(mid, radius, startAngle) },
+        { transform: wheelLabelTransform(mid, radius, endAngle) },
+      ], timing);
+    });
+    spinAnims = [outerAnim, ...labelAnims];
+
     const frame = (now) => {
       const t = Math.min(1, (now - t0) / SPIN_DURATION_MS);
       const eased = 1 - Math.pow(1 - t, 3.85);
-      wheelAngle = startAngle + totalDelta * eased;
-      wheelSvg.style.transform = `rotate(${wheelAngle.toFixed(2)}deg)`;
-      syncWheelContent();
+      wheelAngle = t < 1 ? startAngle + totalDelta * eased : endAngle;
 
       const wedge = Math.floor((((360 - (wheelAngle % 360)) % 360) + 360) % 360 / stepDeg);
       if (wedge !== lastWedge) {
@@ -533,6 +596,12 @@
         spinRaf = requestAnimationFrame(frame);
       } else {
         spinRaf = null;
+        outerAnim.cancel();
+        labelAnims.forEach((a) => { try { a.cancel(); } catch {} });
+        spinAnims = [];
+        wheelAngle = endAngle;
+        wheelRotor.style.transform = `rotate(${wheelAngle.toFixed(2)}deg)`;
+        syncWheelContent();
         const win = topics[targetIdx];
         spinResultPill.textContent = `${win.icon || '🎯'} ${win.name}`;
         playSfx('hint');
@@ -542,6 +611,26 @@
   }
 
   // ===== RENDER HELPERS =====
+  const setText = (el, text) => { if (el && el.textContent !== text) el.textContent = text; };
+  const setStyle = (el, prop, value) => { if (el && el.style[prop] !== value) el.style[prop] = value; };
+  const setClass = (el, cls, on) => {
+    const next = Boolean(on);
+    if (el && el.classList.contains(cls) !== next) el.classList.toggle(cls, next);
+  };
+  const setHtml = (el, html) => {
+    if (!el || el._lastHtml === html) return;
+    el._lastHtml = html;
+    el.innerHTML = html;
+  };
+  const optRefs = optCards.map((card) => ({
+    card,
+    label: card.querySelector('.opt-label'),
+    fill: card.querySelector('.opt-fill'),
+    pct: card.querySelector('.opt-pct'),
+    cnt: card.querySelector('.opt-cnt'),
+    voters: card.querySelector('.opt-voters'),
+  }));
+  let lastShownView = '';
   let latestQuiz = null;
   let lastPhase = '';
   let lastQuestionId = '';
@@ -565,6 +654,8 @@
 
   function showPhase(name) {
     const viewKey = name === 'reveal' ? 'question' : name;
+    if (viewKey === lastShownView) return;
+    lastShownView = viewKey;
     Object.entries(views).forEach(([k, el]) => el.classList.toggle('active', k === viewKey));
     // Gate frame + big wheel live outside the phase views so switching intermission -> spinning never repaints them
     document.body.classList.toggle('gate-on', viewKey === 'intermission' || viewKey === 'spinning');
@@ -572,11 +663,11 @@
 
   function renderLeaderboardRows(target, list, emptyMsg) {
     if (!Array.isArray(list) || !list.length) {
-      target.innerHTML = `<div class="lb-empty">${esc(emptyMsg)}</div>`;
+      setHtml(target, `<div class="lb-empty">${esc(emptyMsg)}</div>`);
       return;
     }
     const medals = ['🥇', '🥈', '🥉'];
-    target.innerHTML = list.slice(0, 8).map((u, idx) => {
+    setHtml(target, list.slice(0, 8).map((u, idx) => {
       const cls = idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '';
       const rank = medals[idx] || String(idx + 1);
       const streak = u.streak >= 2 ? `<span class="lb-streak">🔥${u.streak}</span>` : '';
@@ -588,7 +679,7 @@
           ${streak}
           <div class="lb-score">${fmt(u.score ?? u.points ?? 0)}</div>
         </div>`;
-    }).join('');
+    }).join(''));
   }
 
   function renderPodium(list) {
@@ -598,7 +689,7 @@
       { idx: 0, cls: 'p1', medal: '1', crown: '👑' },
       { idx: 2, cls: 'p3', medal: '3', crown: '🥉' },
     ];
-    podiumStage.innerHTML = order.map((slot) => {
+    setHtml(podiumStage, order.map((slot) => {
       const u = top[slot.idx];
       if (!u) {
         return `<div class="pod-col ${slot.cls}"><div class="pod-crown">${slot.crown}</div><div class="pod-av">?</div><div class="pod-name">Trống</div><div class="pod-score">0 đ</div><div class="pod-step">${slot.medal}</div></div>`;
@@ -612,14 +703,14 @@
           <div class="pod-score">${fmt(u.score ?? u.points ?? 0)} đ</div>
           <div class="pod-step">${slot.medal}</div>
         </div>`;
-    }).join('');
+    }).join(''));
 
     const rest = top.slice(3, 8);
     if (rest.length) {
-      honorRoll.style.display = 'flex';
-      honorRoll.innerHTML = rest.map((u, i) => `<span class="honor-chip">#${i + 4} ${esc(u.name)} · ${fmt(u.score ?? u.points ?? 0)} đ</span>`).join('');
+      setStyle(honorRoll, 'display', 'flex');
+      setHtml(honorRoll, rest.map((u, i) => `<span class="honor-chip">#${i + 4} ${esc(u.name)} · ${fmt(u.score ?? u.points ?? 0)} đ</span>`).join(''));
     } else {
-      honorRoll.style.display = 'none';
+      setStyle(honorRoll, 'display', 'none');
     }
   }
 
@@ -635,17 +726,17 @@
     if (q.timeLeftMs > 0) localEndsAt = Date.now() + Number(q.timeLeftMs);
     else if (q.phaseEndsAt) localEndsAt = Number(q.phaseEndsAt);
 
-    matchPill.textContent = `TRẬN #${q.matchNumber || 1} · CHẶNG ${q.blockNumber || 1}/${q.totalBlocks || 3}${q.questionInBlock ? ` · CÂU ${q.questionInBlock}/${q.questionsPerBlock || 5}` : ''}`;
+    setText(matchPill, `TRẬN #${q.matchNumber || 1} · CHẶNG ${q.blockNumber || 1}/${q.totalBlocks || 3}${q.questionInBlock ? ` · CÂU ${q.questionInBlock}/${q.questionsPerBlock || 5}` : ''}`);
 
     // VIP / X2 Banner
     if (q.vipBanner) {
-      vipBanner.textContent = q.vipBanner;
-      vipBanner.classList.add('show');
+      setText(vipBanner, q.vipBanner);
+      setClass(vipBanner, 'show', true);
     } else if (q.roomX2QuestionsLeft > 0) {
-      vipBanner.textContent = `⚡ TOÀN PHÒNG X2 ĐIỂM · Còn ${q.roomX2QuestionsLeft} câu${q.roomX2Sponsor ? ` · Tài trợ: ${q.roomX2Sponsor}` : ''}`;
-      vipBanner.classList.add('show');
+      setText(vipBanner, `⚡ TOÀN PHÒNG X2 ĐIỂM · Còn ${q.roomX2QuestionsLeft} câu${q.roomX2Sponsor ? ` · Tài trợ: ${q.roomX2Sponsor}` : ''}`);
+      setClass(vipBanner, 'show', true);
     } else {
-      vipBanner.classList.remove('show');
+      setClass(vipBanner, 'show', false);
     }
 
     const phaseChanged = phase !== lastPhase;
@@ -654,6 +745,7 @@
 
     // Clear stale TTS subtitle/audio whenever phase or question changes so MC strip never freezes on old answers
     if (phaseChanged || questionChanged) {
+      flyLayoutCache = null;
       ttsQueue.length = 0;
       if (lastTtsEl) {
         try { lastTtsEl.pause(); } catch {}
@@ -700,38 +792,43 @@
         lastTickSec = -1;
       }
       const topic = q.selectedTopic || (q.topics || []).find((t) => t.id === item.topic) || { icon: '🏭', name: 'KCN Miền Bắc', color: '#38bdf8' };
-      qTopicBadge.textContent = `${topic.icon || '🏭'} ${topic.name}`;
-      qTopicBadge.style.borderColor = topic.color || '#38bdf8';
+      setText(qTopicBadge, `${topic.icon || '🏭'} ${topic.name}`);
+      setStyle(qTopicBadge, 'borderColor', topic.color || '#38bdf8');
 
       if (q.roomX2QuestionsLeft > 0) {
-        x2Badge.textContent = `⚡ X2 ĐIỂM (${q.roomX2QuestionsLeft} câu)`;
-        x2Badge.classList.add('show');
+        setText(x2Badge, `⚡ X2 ĐIỂM (${q.roomX2QuestionsLeft} câu)`);
+        setClass(x2Badge, 'show', true);
       } else {
-        x2Badge.classList.remove('show');
+        setClass(x2Badge, 'show', false);
       }
 
       const textStr = item.text || item.question || 'Đang tải câu hỏi…';
-      qText.textContent = textStr;
-      qText.className = 'q-text' + (textStr.length > 110 ? ' long' : textStr.length > 70 ? ' compact' : '');
+      setText(qText, textStr);
+      const qTextCls = 'q-text' + (textStr.length > 110 ? ' long' : textStr.length > 70 ? ' compact' : '');
+      if (qText.className !== qTextCls) qText.className = qTextCls;
 
       // Dual progress bars
       const likesTarget = Math.max(1, Number(q.likesTarget || 50));
       const likesNow = Number(q.questionLikes || 0);
-      likesGoalBar.classList.toggle('unlocked', Boolean(q.fiftyFiftyTriggered));
-      likesGoalText.textContent = q.fiftyFiftyTriggered ? 'ĐÃ MỞ!' : `${fmt(likesNow)} / ${fmt(likesTarget)}`;
-      likesGoalFill.style.width = `${q.fiftyFiftyTriggered ? 100 : Math.min(100, (likesNow / likesTarget) * 100)}%`;
+      setClass(likesGoalBar, 'unlocked', Boolean(q.fiftyFiftyTriggered));
+      setText(likesGoalText, q.fiftyFiftyTriggered ? 'ĐÃ MỞ!' : `${fmt(likesNow)} / ${fmt(likesTarget)}`);
+      const likesPct = q.fiftyFiftyTriggered ? 1 : Math.min(1, likesNow / likesTarget);
+      setStyle(likesGoalFill, 'transform', `scaleX(${likesPct.toFixed(4)})`);
 
       const sharesTarget = Math.max(1, Number(q.sharesTarget || 3));
       const sharesNow = Number(q.questionShares || 0);
-      sharesGoalBar.classList.toggle('unlocked', Boolean(q.shareHintTriggered));
-      sharesGoalText.textContent = q.shareHintTriggered ? 'ĐÃ MỞ!' : `${fmt(sharesNow)} / ${fmt(sharesTarget)}`;
-      sharesGoalFill.style.width = `${q.shareHintTriggered ? 100 : Math.min(100, (sharesNow / sharesTarget) * 100)}%`;
+      setClass(sharesGoalBar, 'unlocked', Boolean(q.shareHintTriggered));
+      setText(sharesGoalText, q.shareHintTriggered ? 'ĐÃ MỞ!' : `${fmt(sharesNow)} / ${fmt(sharesTarget)}`);
+      const sharesPct = q.shareHintTriggered ? 1 : Math.min(1, sharesNow / sharesTarget);
+      setStyle(sharesGoalFill, 'transform', `scaleX(${sharesPct.toFixed(4)})`);
 
-      if (q.shareHintTriggered && item.hint) {
-        hintBox.textContent = `💡 Gợi ý: ${item.hint}`;
-        hintBox.classList.add('show');
+      const showHint = Boolean(q.shareHintTriggered && item.hint);
+      if (hintBox.classList.contains('show') !== showHint) flyLayoutCache = null;
+      if (showHint) {
+        setText(hintBox, `💡 Gợi ý: ${item.hint}`);
+        setClass(hintBox, 'show', true);
       } else {
-        hintBox.classList.remove('show');
+        setClass(hintBox, 'show', false);
       }
 
       // Options
@@ -742,66 +839,68 @@
       const correctIdx = typeof item.correctIndex === 'number' ? item.correctIndex : -1;
       const featuredAnswer = isReveal && LETTERS[correctIdx] ? String(item.options?.[correctIdx] || '') : '';
 
-      revealFeature.hidden = !featuredAnswer;
-      revealFeature.parentElement.classList.toggle('reveal-focused', Boolean(featuredAnswer));
+      if (revealFeature.hidden !== !featuredAnswer) revealFeature.hidden = !featuredAnswer;
+      setClass(revealFeature.parentElement, 'reveal-focused', Boolean(featuredAnswer));
       if (featuredAnswer) {
-        revealLetter.textContent = LETTERS[correctIdx];
-        revealAnswer.textContent = featuredAnswer;
-        revealAnswer.classList.toggle('compact', featuredAnswer.length > 24);
-        revealShare.hidden = totalVotes === 0;
+        setText(revealLetter, LETTERS[correctIdx]);
+        setText(revealAnswer, featuredAnswer);
+        setClass(revealAnswer, 'compact', featuredAnswer.length > 24);
+        if (revealShare.hidden !== (totalVotes === 0)) revealShare.hidden = totalVotes === 0;
         if (totalVotes > 0) {
           const pct = Math.round((Number(counts[correctIdx] || 0) / totalVotes) * 100);
-          revealShare.textContent = `${pct}% chọn ${LETTERS[correctIdx]}`;
+          setText(revealShare, `${pct}% chọn ${LETTERS[correctIdx]}`);
         }
       } else {
-        revealShare.hidden = true;
+        if (revealShare.hidden !== true) revealShare.hidden = true;
       }
 
-      optCards.forEach((card, i) => {
+      optRefs.forEach((ref, i) => {
         const label = item.options?.[i] ?? '—';
         const c = Number(counts[i] || 0);
         const pct = totalVotes > 0 ? Math.round((c / totalVotes) * 100) : 0;
-        card.querySelector('.opt-label').textContent = label;
-        card.querySelector('.opt-fill').style.width = `${pct}%`;
-        card.querySelector('.opt-pct').textContent = `${pct}%`;
-        card.querySelector('.opt-cnt').textContent = `${c} phiếu`;
+        setText(ref.label, String(label));
+        setStyle(ref.fill, 'transform', `scaleX(${(pct / 100).toFixed(4)})`);
+        setText(ref.pct, `${pct}%`);
+        setText(ref.cnt, `${c} phiếu`);
 
         const vs = Array.isArray(voters[i]) ? voters[i].slice(-6) : [];
-        card.querySelector('.opt-voters').innerHTML = vs.map((u) => avatarMarkup(u, 'voter-av')).join('');
+        setHtml(ref.voters, vs.map((u) => avatarMarkup(u, 'voter-av')).join(''));
 
-        card.classList.toggle('eliminated', !isReveal && elim.has(i));
-        card.classList.toggle('correct', isReveal && i === correctIdx);
-        card.classList.toggle('wrong-dim', isReveal && i !== correctIdx);
+        setClass(ref.card, 'eliminated', !isReveal && elim.has(i));
+        setClass(ref.card, 'correct', isReveal && i === correctIdx);
+        setClass(ref.card, 'wrong-dim', isReveal && i !== correctIdx);
       });
 
       const longestOption = (Array.isArray(item.options) ? item.options : [])
         .reduce((max, opt) => Math.max(max, String(opt ?? '').length), 0);
-      optionsList.classList.toggle('long-answers', longestOption > 22);
+      const longAnswers = longestOption > 22;
+      if (optionsList.classList.contains('long-answers') !== longAnswers) flyLayoutCache = null;
+      setClass(optionsList, 'long-answers', longAnswers);
 
-      responderText.textContent = `👥 ${fmt(q.responderCount ?? totalVotes)} người đã chọn`;
-      qFoot.style.display = isReveal ? 'none' : 'flex';
-      revealExtras.classList.toggle('show', isReveal);
+      setText(responderText, `👥 ${fmt(q.responderCount ?? totalVotes)} người đã chọn`);
+      setStyle(qFoot, 'display', isReveal ? 'none' : 'flex');
+      setClass(revealExtras, 'show', isReveal);
 
       if (isReveal) {
         if (item.funFact) {
-          funFactCard.style.display = 'block';
-          funFactCard.textContent = `✨ ${item.funFact}`;
+          setStyle(funFactCard, 'display', 'block');
+          setText(funFactCard, `✨ ${item.funFact}`);
         } else {
-          funFactCard.style.display = 'none';
+          setStyle(funFactCard, 'display', 'none');
         }
-        correctCountText.textContent = `✅ ${fmt(q.correctSolverCount || 0)} trả lời đúng`;
+        setText(correctCountText, `✅ ${fmt(q.correctSolverCount || 0)} trả lời đúng`);
         const fastest = Array.isArray(q.fastestSolvers) ? q.fastestSolvers.slice(0, 3) : [];
         if (fastest.length) {
-          fastestRow.innerHTML = fastest.map((u, idx) => `
+          setHtml(fastestRow, fastest.map((u, idx) => `
             <div class="fast-item r${idx + 1}">
               ${avatarMarkup(u, 'fast-av')}
               <div class="fast-info">
                 <div class="fast-name">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉'} ${esc(u.name || 'Người chơi')}</div>
                 <div class="fast-pts">+${fmt(u.gain ?? u.points ?? u.score ?? 0)} đ${u.timeSec != null ? ` · ${Number(u.timeSec).toFixed(1)}s` : ''}</div>
               </div>
-            </div>`).join('');
+            </div>`).join(''));
         } else {
-          fastestRow.innerHTML = `<div style="grid-column:1/-1;text-align:center;font-size:20px;color:#94a3b8;padding:10px;">Chưa có ai chọn đúng câu này — thử lại ở câu sau nhé!</div>`;
+          setHtml(fastestRow, `<div style="grid-column:1/-1;text-align:center;font-size:20px;color:#94a3b8;padding:10px;">Chưa có ai chọn đúng câu này — thử lại ở câu sau nhé!</div>`);
         }
       }
     } else if (phase === 'leaderboard') {
@@ -817,33 +916,33 @@
     const q = latestQuiz;
     if (!q) return;
     if (q.paused) {
-      interCountdown.textContent = '⏸ ĐANG TẠM DỪNG';
-      lbCountdown.textContent = '⏸ ĐANG TẠM DỪNG';
-      podiumCountdown.textContent = '⏸ ĐANG TẠM DỪNG';
+      setText(interCountdown, '⏸ ĐANG TẠM DỪNG');
+      setText(lbCountdown, '⏸ ĐANG TẠM DỪNG');
+      setText(podiumCountdown, '⏸ ĐANG TẠM DỪNG');
       return;
     }
     const leftMs = Math.max(0, localEndsAt - Date.now());
     const leftSec = Math.ceil(leftMs / 1000);
     if (q.phase === 'intermission') {
-      interCountdown.textContent = leftSec > 0 ? `Bắt đầu vòng quay sau ${leftSec}s…` : 'Đang mở vòng quay…';
+      setText(interCountdown, leftSec > 0 ? `Bắt đầu vòng quay sau ${leftSec}s…` : 'Đang mở vòng quay…');
     } else if (q.phase === 'question') {
       const total = Math.max(1000, Number(q.questionDurationMs || window.Live?.theme?.quiz?.questionMs || 20000));
       const pct = Math.max(0, Math.min(1, leftMs / total));
-      timerNum.textContent = String(leftSec);
-      timerArc.style.strokeDashoffset = String(TIMER_CIRC * (1 - pct));
-      timerArc.style.stroke = leftSec <= 5 ? '#fb7185' : leftSec <= 10 ? '#fbbf24' : '#f97316';
+      setText(timerNum, String(leftSec));
+      setStyle(timerArc, 'strokeDashoffset', String(TIMER_CIRC * (1 - pct)));
+      setStyle(timerArc, 'stroke', leftSec <= 5 ? '#fb7185' : leftSec <= 10 ? '#fbbf24' : '#f97316');
       if (leftSec > 0 && leftSec <= 5 && leftSec !== lastTickSec) {
         lastTickSec = leftSec;
         playSfx('tick');
       }
     } else if (q.phase === 'reveal') {
-      timerNum.textContent = '✓';
-      timerArc.style.strokeDashoffset = '0';
-      timerArc.style.stroke = '#34d399';
+      setText(timerNum, '✓');
+      setStyle(timerArc, 'strokeDashoffset', '0');
+      setStyle(timerArc, 'stroke', '#34d399');
     } else if (q.phase === 'leaderboard') {
-      lbCountdown.textContent = leftSec > 0 ? `Chặng tiếp theo sau ${leftSec}s…` : 'Sắp bắt đầu…';
+      setText(lbCountdown, leftSec > 0 ? `Chặng tiếp theo sau ${leftSec}s…` : 'Sắp bắt đầu…');
     } else if (q.phase === 'podium') {
-      podiumCountdown.textContent = leftSec > 0 ? `Trận mới bắt đầu sau ${leftSec}s…` : 'Đang mở trận mới…';
+      setText(podiumCountdown, leftSec > 0 ? `Trận mới bắt đầu sau ${leftSec}s…` : 'Đang mở trận mới…');
     }
   }, 150);
 
@@ -851,11 +950,11 @@
   if (window.Live) {
     Live.on('ready', ({ theme, state }) => {
       applyThemeMeta(theme);
-      if (state?.viewers != null) viewerPill.textContent = `👁️ ${fmt(state.viewers)}`;
+      if (state?.viewers != null) setText(viewerPill, `👁️ ${fmt(state.viewers)}`);
       if (state?.quiz) renderQuiz(state.quiz);
     });
     Live.on('state', (s) => {
-      if (s?.viewers != null) viewerPill.textContent = `👁️ ${fmt(s.viewers)}`;
+      if (s?.viewers != null) setText(viewerPill, `👁️ ${fmt(s.viewers)}`);
       if (s?.quiz) renderQuiz(s.quiz);
     });
     Live.on('tts', (ev) => enqueueTts(ev));
