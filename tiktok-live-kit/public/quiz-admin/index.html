@@ -53,6 +53,19 @@
     justify-content: space-between;
     gap: 12px;
   }
+  .topbar-lead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .back-btn {
+    flex: none;
+  }
+  .back-btn[hidden] {
+    display: none !important;
+  }
   .brand {
     display: flex;
     align-items: center;
@@ -480,13 +493,16 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand">
-      <img src="/app/icon.png" alt="HR Partner">
-      <div>
-        <h1>📚 Ngân Hàng Câu Hỏi — Đố vui KCN</h1>
-        <div class="brand-meta">
-          <span id="statsText">Đang tải…</span>
-          <span class="live-chip" id="liveChip"><span class="dot"></span><span id="liveChipText">Offline</span></span>
+    <div class="topbar-lead">
+      <button class="btn back-btn" id="btnBack" type="button" title="Quay lại" aria-label="Quay lại">← Quay lại</button>
+      <div class="brand">
+        <img src="/app/icon.png" alt="HR Partner">
+        <div>
+          <h1>📚 Ngân Hàng Câu Hỏi — Đố vui KCN</h1>
+          <div class="brand-meta">
+            <span id="statsText">Đang tải…</span>
+            <span class="live-chip" id="liveChip"><span class="dot"></span><span id="liveChipText">Offline</span></span>
+          </div>
         </div>
       </div>
     </div>
@@ -700,7 +716,10 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="/sdk/back-nav.js"></script>
 <script>
+  if (typeof KitNav !== 'undefined') KitNav.recordPage();
+
   const LETTERS = ['A', 'B', 'C', 'D'];
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -724,7 +743,7 @@
       headers: { ...(opts.body ? { 'Content-Type': 'application/json' } : {}), ...(opts.headers || {}) },
     });
     if (res.status === 401) {
-      location.href = '/login?next=' + encodeURIComponent(location.pathname);
+      location.href = '/login?next=' + encodeURIComponent(location.pathname + location.search);
       throw new Error('Chưa đăng nhập');
     }
     const text = await res.text();
@@ -1140,6 +1159,34 @@
         showToast('❌ ' + err.message);
       }
     }
+  });
+
+  function handleQuizBack() {
+    if (qModal.classList.contains('open')) {
+      qModal.classList.remove('open');
+      return true;
+    }
+    if (tModal.classList.contains('open')) {
+      tModal.classList.remove('open');
+      return true;
+    }
+    return false;
+  }
+  const backBtn = document.getElementById('btnBack');
+  if (typeof KitNav !== 'undefined') {
+    KitNav.bindBack(backBtn, {
+      source: 'quiz-admin',
+      defaultTarget: '/app/',
+      onBack: handleQuizBack,
+    });
+  } else if (backBtn) {
+    backBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!handleQuizBack()) location.href = '/app/';
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && handleQuizBack()) e.preventDefault();
   });
 
   loadBank();

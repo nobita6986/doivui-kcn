@@ -534,7 +534,7 @@
           <button class="btn btn-sm" data-qact="x2">⚡ X2</button>
           <button class="btn btn-sm" data-qact="newMatch">🔄 Trận mới</button>
         </div>
-        <a class="btn btn-sky" href="/quiz-admin/" style="height:40px;font-size:13px;">📚 Sửa Câu Hỏi (CSV / Google Sheets)</a>
+        <a class="btn btn-sky" id="btnQuizAdmin" href="/quiz-admin/?from=mobile" style="height:40px;font-size:13px;">📚 Sửa Câu Hỏi (CSV / Google Sheets)</a>
       </div>
 
       <!-- Workshop Controls (auto-shown when workshop theme is active) -->
@@ -584,7 +584,9 @@
 
   <div id="toast"></div>
 
+<script src="/sdk/back-nav.js"></script>
 <script>
+  if (typeof KitNav !== 'undefined') KitNav.recordPage();
   const drawerWrap = document.getElementById('drawerWrap');
   const unlockHotspot = document.getElementById('unlockHotspot');
   const holdCircle = document.getElementById('holdCircle');

@@ -45,11 +45,21 @@
     gap: 12px;
     z-index: 20;
   }
+  .app-lead {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
   .brand {
     display: flex;
     align-items: center;
     gap: 10px;
     min-width: 0;
+  }
+  .back-btn {
+    flex: none;
+    padding: 8px 10px;
   }
   .brand-logo {
     width: 38px;
@@ -293,13 +303,16 @@
 </head>
 <body>
   <header class="app-bar">
-    <div class="brand">
-      <div class="brand-logo"><img src="/app/icon.png" alt="HR Partner" style="width:100%;height:100%;object-fit:contain;display:block;"></div>
-      <div>
-        <div class="brand-title">Đố vui KCN — HR Partner LIVE</div>
-        <div class="status-pill">
-          <span class="status-dot" id="statusDot"></span>
-          <span id="statusText">Đang kiểm tra kết nối...</span>
+    <div class="app-lead">
+      <button class="btn back-btn" id="btnBack" type="button" title="Quay lại" aria-label="Quay lại">← Quay lại</button>
+      <div class="brand">
+        <div class="brand-logo"><img src="/app/icon.png" alt="HR Partner" style="width:100%;height:100%;object-fit:contain;display:block;"></div>
+        <div>
+          <div class="brand-title">Đố vui KCN — HR Partner LIVE</div>
+          <div class="status-pill">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText">Đang kiểm tra kết nối...</span>
+          </div>
         </div>
       </div>
     </div>
@@ -368,7 +381,10 @@
     </div>
   </div>
 
+<script src="/sdk/back-nav.js"></script>
 <script>
+  if (typeof KitNav !== 'undefined') KitNav.recordPage();
+
   const overlayUrl = `${location.origin}/overlay?obs=1&fit=cover`;
   document.getElementById('liveLinkText').textContent = overlayUrl;
 
@@ -381,8 +397,29 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
   }
 
-  let activeTab = 'control';
-  function switchTab(name) {
+  const APP_TABS = ['control', 'quiz', 'preview', 'admin'];
+  let activeTab = '';
+  const tabHistory = [];
+  function initialTab() {
+    const params = new URLSearchParams(location.search);
+    const hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    const candidate = params.get('tab') || hash || 'control';
+    return APP_TABS.includes(candidate) ? candidate : 'control';
+  }
+  function syncTabHash(name) {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.delete('tab');
+      url.hash = name === 'control' ? '' : name;
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch {}
+  }
+  function switchTab(name, { record = true } = {}) {
+    if (!APP_TABS.includes(name)) name = 'control';
+    if (record && activeTab && activeTab !== name) {
+      tabHistory.push(activeTab);
+      if (tabHistory.length > 30) tabHistory.shift();
+    }
     activeTab = name;
     document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
     document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('active', p.id === `pane-${name}`));
@@ -390,11 +427,13 @@
     if (frame && !frame.getAttribute('src') && frame.dataset.src) {
       frame.setAttribute('src', frame.dataset.src);
     }
+    syncTabHash(name);
   }
 
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
+  switchTab(initialTab(), { record: false });
 
   document.getElementById('btnCopyLive').addEventListener('click', async () => {
     try {
@@ -433,6 +472,50 @@
   document.getElementById('btnCloseHelp').addEventListener('click', () => helpModal.classList.remove('open'));
   helpModal.addEventListener('click', (e) => {
     if (e.target === helpModal) helpModal.classList.remove('open');
+  });
+
+  function handleAppBack() {
+    if (helpModal.classList.contains('open')) {
+      helpModal.classList.remove('open');
+      return true;
+    }
+    while (tabHistory.length) {
+      const prev = tabHistory.pop();
+      if (APP_TABS.includes(prev) && prev !== activeTab) {
+        switchTab(prev, { record: false });
+        return true;
+      }
+    }
+    if (activeTab === 'control') {
+      try {
+        const cw = document.getElementById('frame-control')?.contentWindow;
+        if (cw && typeof cw.KitControlBack === 'function' && cw.KitControlBack()) return true;
+      } catch {}
+    }
+    if (typeof KitNav !== 'undefined') {
+      const prevPage = KitNav.previousPath();
+      if (prevPage && KitNav.navigate(prevPage)) return true;
+    }
+    if (activeTab !== 'control') {
+      switchTab('control', { record: false });
+      return true;
+    }
+    return false;
+  }
+
+  document.getElementById('btnBack').addEventListener('click', (e) => {
+    e.preventDefault();
+    handleAppBack();
+  });
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin) return;
+    if (e.data && e.data.type === 'kit-nav-back') handleAppBack();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && helpModal.classList.contains('open')) {
+      helpModal.classList.remove('open');
+      e.preventDefault();
+    }
   });
 
   const statusDot = document.getElementById('statusDot');

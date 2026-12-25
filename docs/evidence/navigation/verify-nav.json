@@ -1,0 +1,1837 @@
+{
+  "testedAt": "2026-12-25T07:05:15.164Z",
+  "base": "http://127.0.0.1:4065",
+  "routes": [
+    {
+      "name": "/app/ tab control",
+      "href": "http://127.0.0.1:4065/app/",
+      "path": "/app/",
+      "search": "",
+      "hash": "",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "control",
+      "controlTab": null,
+      "visiblePane": "pane-control",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-admin",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-preview",
+          "src": null,
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "/app/ tab quiz",
+      "href": "http://127.0.0.1:4065/app/#quiz",
+      "path": "/app/",
+      "search": "",
+      "hash": "#quiz",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "quiz",
+      "controlTab": null,
+      "visiblePane": "pane-quiz",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": "/quiz-admin/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-admin",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-preview",
+          "src": null,
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "/app/ tab preview",
+      "href": "http://127.0.0.1:4065/app/#preview",
+      "path": "/app/",
+      "search": "",
+      "hash": "#preview",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "preview",
+      "controlTab": null,
+      "visiblePane": "pane-preview",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": "/quiz-admin/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-admin",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-preview",
+          "src": "/overlay?obs=1&fit=cover&mute=1",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "/app/ tab admin",
+      "href": "http://127.0.0.1:4065/app/#admin",
+      "path": "/app/",
+      "search": "",
+      "hash": "#admin",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "admin",
+      "controlTab": null,
+      "visiblePane": "pane-admin",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": "/quiz-admin/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-admin",
+          "src": "/themes/xuong-soi-kinh/admin.html",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-preview",
+          "src": "/overlay?obs=1&fit=cover&mute=1",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "app back admin->preview",
+      "href": "http://127.0.0.1:4065/app/#preview",
+      "path": "/app/",
+      "search": "",
+      "hash": "#preview",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "preview",
+      "controlTab": null,
+      "visiblePane": "pane-preview",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": "/quiz-admin/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-admin",
+          "src": "/themes/xuong-soi-kinh/admin.html",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-preview",
+          "src": "/overlay?obs=1&fit=cover&mute=1",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "app back preview->quiz",
+      "href": "http://127.0.0.1:4065/app/#quiz",
+      "path": "/app/",
+      "search": "",
+      "hash": "#quiz",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "quiz",
+      "controlTab": null,
+      "visiblePane": "pane-quiz",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": "/quiz-admin/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-admin",
+          "src": "/themes/xuong-soi-kinh/admin.html",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-preview",
+          "src": "/overlay?obs=1&fit=cover&mute=1",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "app back quiz->control",
+      "href": "http://127.0.0.1:4065/app/",
+      "path": "/app/",
+      "search": "",
+      "hash": "",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "control",
+      "controlTab": null,
+      "visiblePane": "pane-control",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": "/quiz-admin/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-admin",
+          "src": "/themes/xuong-soi-kinh/admin.html",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-preview",
+          "src": "/overlay?obs=1&fit=cover&mute=1",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "app direct #quiz before back",
+      "href": "http://127.0.0.1:4065/app/#quiz",
+      "path": "/app/",
+      "search": "",
+      "hash": "#quiz",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "quiz",
+      "controlTab": null,
+      "visiblePane": "pane-quiz",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": "/quiz-admin/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-admin",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-preview",
+          "src": null,
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "app direct #quiz -> default control",
+      "href": "http://127.0.0.1:4065/app/",
+      "path": "/app/",
+      "search": "",
+      "hash": "",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "control",
+      "controlTab": null,
+      "visiblePane": "pane-control",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": "/quiz-admin/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-admin",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-preview",
+          "src": null,
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "app direct ?tab=admin before back",
+      "href": "http://127.0.0.1:4065/app/#admin",
+      "path": "/app/",
+      "search": "",
+      "hash": "#admin",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "admin",
+      "controlTab": null,
+      "visiblePane": "pane-admin",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-admin",
+          "src": "/themes/xuong-soi-kinh/admin.html",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-preview",
+          "src": null,
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "app direct ?tab=admin -> default control",
+      "href": "http://127.0.0.1:4065/app/",
+      "path": "/app/",
+      "search": "",
+      "hash": "",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "control",
+      "controlTab": null,
+      "visiblePane": "pane-control",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-admin",
+          "src": "/themes/xuong-soi-kinh/admin.html",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-preview",
+          "src": null,
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "/control/ tab live",
+      "href": "http://127.0.0.1:4065/control/",
+      "path": "/control/",
+      "search": "",
+      "hash": "",
+      "title": "Đố vui KCN · TikTok Live Kit",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 43,
+          "y": 15,
+          "w": 89,
+          "h": 34
+        }
+      },
+      "appTab": null,
+      "controlTab": "live",
+      "visiblePane": null,
+      "visibleControlPane": "live",
+      "frames": [
+        {
+          "id": "preview",
+          "src": "/overlay?quiet&mute",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "/control/ tab rules",
+      "href": "http://127.0.0.1:4065/control/#rules",
+      "path": "/control/",
+      "search": "",
+      "hash": "#rules",
+      "title": "Đố vui KCN · TikTok Live Kit",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 43,
+          "y": 15,
+          "w": 89,
+          "h": 34
+        }
+      },
+      "appTab": null,
+      "controlTab": "rules",
+      "visiblePane": null,
+      "visibleControlPane": "rules",
+      "frames": [
+        {
+          "id": "preview",
+          "src": "/overlay?quiet&mute",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "/control/ tab lab",
+      "href": "http://127.0.0.1:4065/control/#lab",
+      "path": "/control/",
+      "search": "",
+      "hash": "#lab",
+      "title": "Đố vui KCN · TikTok Live Kit",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 43,
+          "y": 15,
+          "w": 89,
+          "h": 34
+        }
+      },
+      "appTab": null,
+      "controlTab": "lab",
+      "visiblePane": null,
+      "visibleControlPane": "lab",
+      "frames": [
+        {
+          "id": "preview",
+          "src": "/overlay?quiet&mute",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "/control/ tab stats",
+      "href": "http://127.0.0.1:4065/control/#stats",
+      "path": "/control/",
+      "search": "",
+      "hash": "#stats",
+      "title": "Đố vui KCN · TikTok Live Kit",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 43,
+          "y": 15,
+          "w": 89,
+          "h": 34
+        }
+      },
+      "appTab": null,
+      "controlTab": "stats",
+      "visiblePane": null,
+      "visibleControlPane": "stats",
+      "frames": [
+        {
+          "id": "preview",
+          "src": "/overlay?quiet&mute",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "/control/ tab guide",
+      "href": "http://127.0.0.1:4065/control/#guide",
+      "path": "/control/",
+      "search": "",
+      "hash": "#guide",
+      "title": "Đố vui KCN · TikTok Live Kit",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 43,
+          "y": 15,
+          "w": 89,
+          "h": 34
+        }
+      },
+      "appTab": null,
+      "controlTab": "guide",
+      "visiblePane": null,
+      "visibleControlPane": "guide",
+      "frames": [
+        {
+          "id": "preview",
+          "src": "/overlay?quiet&mute",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "control back -> stats",
+      "href": "http://127.0.0.1:4065/control/#stats",
+      "path": "/control/",
+      "search": "",
+      "hash": "#stats",
+      "title": "Đố vui KCN · TikTok Live Kit",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 43,
+          "y": 15,
+          "w": 89,
+          "h": 34
+        }
+      },
+      "appTab": null,
+      "controlTab": "stats",
+      "visiblePane": null,
+      "visibleControlPane": "stats",
+      "frames": [
+        {
+          "id": "preview",
+          "src": "/overlay?quiet&mute",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "control back -> lab",
+      "href": "http://127.0.0.1:4065/control/#lab",
+      "path": "/control/",
+      "search": "",
+      "hash": "#lab",
+      "title": "Đố vui KCN · TikTok Live Kit",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 43,
+          "y": 15,
+          "w": 89,
+          "h": 34
+        }
+      },
+      "appTab": null,
+      "controlTab": "lab",
+      "visiblePane": null,
+      "visibleControlPane": "lab",
+      "frames": [
+        {
+          "id": "preview",
+          "src": "/overlay?quiet&mute",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "control back -> rules",
+      "href": "http://127.0.0.1:4065/control/#rules",
+      "path": "/control/",
+      "search": "",
+      "hash": "#rules",
+      "title": "Đố vui KCN · TikTok Live Kit",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 43,
+          "y": 15,
+          "w": 89,
+          "h": 34
+        }
+      },
+      "appTab": null,
+      "controlTab": "rules",
+      "visiblePane": null,
+      "visibleControlPane": "rules",
+      "frames": [
+        {
+          "id": "preview",
+          "src": "/overlay?quiet&mute",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "control back -> live",
+      "href": "http://127.0.0.1:4065/control/",
+      "path": "/control/",
+      "search": "",
+      "hash": "",
+      "title": "Đố vui KCN · TikTok Live Kit",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 43,
+          "y": 15,
+          "w": 89,
+          "h": 34
+        }
+      },
+      "appTab": null,
+      "controlTab": "live",
+      "visiblePane": null,
+      "visibleControlPane": "live",
+      "frames": [
+        {
+          "id": "preview",
+          "src": "/overlay?quiet&mute",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "control back live -> app default",
+      "href": "http://127.0.0.1:4065/app/",
+      "path": "/app/",
+      "search": "",
+      "hash": "",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "control",
+      "controlTab": null,
+      "visiblePane": "pane-control",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-admin",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-preview",
+          "src": null,
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null,
+      "wentDefault": true
+    },
+    {
+      "name": "control direct ?tab=guide before back",
+      "href": "http://127.0.0.1:4065/control/#guide",
+      "path": "/control/",
+      "search": "",
+      "hash": "#guide",
+      "title": "Đố vui KCN · TikTok Live Kit",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 43,
+          "y": 15,
+          "w": 89,
+          "h": 34
+        }
+      },
+      "appTab": null,
+      "controlTab": "guide",
+      "visiblePane": null,
+      "visibleControlPane": "guide",
+      "frames": [
+        {
+          "id": "preview",
+          "src": "/overlay?quiet&mute",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "control direct guide -> live",
+      "href": "http://127.0.0.1:4065/control/",
+      "path": "/control/",
+      "search": "",
+      "hash": "",
+      "title": "Đố vui KCN · TikTok Live Kit",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 43,
+          "y": 15,
+          "w": 89,
+          "h": 34
+        }
+      },
+      "appTab": null,
+      "controlTab": "live",
+      "visiblePane": null,
+      "visibleControlPane": "live",
+      "frames": [
+        {
+          "id": "preview",
+          "src": "/overlay?quiet&mute",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "control direct live -> app control default",
+      "href": "http://127.0.0.1:4065/app/",
+      "path": "/app/",
+      "search": "",
+      "hash": "",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "control",
+      "controlTab": null,
+      "visiblePane": "pane-control",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-admin",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-preview",
+          "src": null,
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null,
+      "wentDefault": true
+    },
+    {
+      "name": "quiz-admin direct",
+      "href": "http://127.0.0.1:4065/quiz-admin/",
+      "path": "/quiz-admin/",
+      "search": "",
+      "hash": "",
+      "title": "Ngân Hàng Câu Hỏi — Đố vui KCN",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 18,
+          "y": 17,
+          "w": 88,
+          "h": 32
+        }
+      },
+      "appTab": null,
+      "controlTab": null,
+      "visiblePane": null,
+      "visibleControlPane": null,
+      "frames": [],
+      "drawerHidden": null
+    },
+    {
+      "name": "quiz-admin direct -> app control default",
+      "href": "http://127.0.0.1:4065/app/",
+      "path": "/app/",
+      "search": "",
+      "hash": "",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "control",
+      "controlTab": null,
+      "visiblePane": "pane-control",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-admin",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-preview",
+          "src": null,
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    },
+    {
+      "name": "quiz-admin direct ?from=mobile",
+      "href": "http://127.0.0.1:4065/quiz-admin/?from=mobile",
+      "path": "/quiz-admin/",
+      "search": "?from=mobile",
+      "hash": "",
+      "title": "Ngân Hàng Câu Hỏi — Đố vui KCN",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 18,
+          "y": 17,
+          "w": 88,
+          "h": 32
+        }
+      },
+      "appTab": null,
+      "controlTab": null,
+      "visiblePane": null,
+      "visibleControlPane": null,
+      "frames": [],
+      "drawerHidden": null
+    },
+    {
+      "name": "quiz-admin ?from=mobile -> mobile",
+      "href": "http://127.0.0.1:4065/mobile/",
+      "path": "/mobile/",
+      "search": "",
+      "hash": "",
+      "title": "Đố vui KCN — Mobile LIVE",
+      "back": null,
+      "appTab": null,
+      "controlTab": null,
+      "visiblePane": null,
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "stageFrame",
+          "src": "/overlay?obs=1&fit=contain",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": false
+    },
+    {
+      "name": "mobile -> quiz-admin",
+      "href": "http://127.0.0.1:4065/quiz-admin/?from=mobile",
+      "path": "/quiz-admin/",
+      "search": "?from=mobile",
+      "hash": "",
+      "title": "Ngân Hàng Câu Hỏi — Đố vui KCN",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 18,
+          "y": 17,
+          "w": 88,
+          "h": 32
+        }
+      },
+      "appTab": null,
+      "controlTab": null,
+      "visiblePane": null,
+      "visibleControlPane": null,
+      "frames": [],
+      "drawerHidden": null
+    },
+    {
+      "name": "quiz-admin back -> mobile after modal child",
+      "href": "http://127.0.0.1:4065/mobile/",
+      "path": "/mobile/",
+      "search": "",
+      "hash": "",
+      "title": "Đố vui KCN — Mobile LIVE",
+      "back": null,
+      "appTab": null,
+      "controlTab": null,
+      "visiblePane": null,
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "stageFrame",
+          "src": "/overlay?obs=1&fit=contain",
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": false
+    },
+    {
+      "name": "xuong-soi-kinh admin direct",
+      "href": "http://127.0.0.1:4065/themes/xuong-soi-kinh/admin.html",
+      "path": "/themes/xuong-soi-kinh/admin.html",
+      "search": "",
+      "hash": "",
+      "title": "Điều Khiển Xưởng Soi Kính (LAN)",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 354,
+          "y": 14,
+          "w": 103,
+          "h": 38
+        }
+      },
+      "appTab": null,
+      "controlTab": null,
+      "visiblePane": null,
+      "visibleControlPane": null,
+      "frames": [],
+      "drawerHidden": null
+    },
+    {
+      "name": "xuong-soi-kinh admin direct -> app control default",
+      "href": "http://127.0.0.1:4065/app/",
+      "path": "/app/",
+      "search": "",
+      "hash": "",
+      "title": "Đố vui KCN — HR Partner LIVE",
+      "back": {
+        "text": "← Quay lại",
+        "hidden": false,
+        "visible": true,
+        "rect": {
+          "x": 16,
+          "y": 12,
+          "w": 91,
+          "h": 35
+        }
+      },
+      "appTab": "control",
+      "controlTab": null,
+      "visiblePane": "pane-control",
+      "visibleControlPane": null,
+      "frames": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-admin",
+          "src": null,
+          "innerBack": null
+        },
+        {
+          "id": "frame-preview",
+          "src": null,
+          "innerBack": null
+        }
+      ],
+      "drawerHidden": null
+    }
+  ],
+  "checks": {
+    "login": {
+      "loggedIn": true,
+      "path": "/app/",
+      "auth": {
+        "status": 200,
+        "url": "http://127.0.0.1:4065/api/quiz/bank",
+        "redirected": false
+      },
+      "cookies": [
+        {
+          "name": "hrp_admin",
+          "domain": "127.0.0.1",
+          "path": "/",
+          "httpOnly": true,
+          "session": false,
+          "expires": 1800774136.738542,
+          "valueLen": 78
+        }
+      ],
+      "health": {
+        "status": "ok",
+        "app": "tiktok-live-kit",
+        "theme": "thanh-pho-kcn",
+        "live": "idle",
+        "authRequired": true,
+        "proxyEnabled": false,
+        "eulerKeyEnabled": false
+      }
+    },
+    "appLiveWsKept": {
+      "before": {
+        "marker": "kept",
+        "readyState": 1,
+        "ok": true
+      },
+      "after": {
+        "marker": "kept",
+        "readyState": 1,
+        "ok": true
+      }
+    },
+    "controlLiveWs": {
+      "readyState": 1,
+      "url": "ws://127.0.0.1:4065/ws",
+      "ok": true
+    },
+    "mobileQuizRoundtrip": {
+      "mobileLink": {
+        "href": "/quiz-admin/?from=mobile",
+        "visible": true,
+        "x": 623.5,
+        "y": 501
+      },
+      "mobileToQuiz": {
+        "path": "/quiz-admin/",
+        "search": "?from=mobile",
+        "back": {
+          "text": "← Quay lại",
+          "hidden": false,
+          "visible": true,
+          "rect": {
+            "x": 18,
+            "y": 17,
+            "w": 88,
+            "h": 32
+          }
+        }
+      },
+      "qModalOpen": true,
+      "qModalAfterBack": false,
+      "locAfterModalBack": "/quiz-admin/?from=mobile",
+      "backToMobilePath": "/mobile/",
+      "mobileAfter": {
+        "path": "/mobile/",
+        "drawerHidden": false,
+        "quizLinkVisible": true,
+        "wsReadyState": 1,
+        "wsOk": true
+      }
+    },
+    "final": {
+      "health": {
+        "status": "ok",
+        "app": "tiktok-live-kit",
+        "theme": "thanh-pho-kcn",
+        "live": "idle",
+        "authRequired": true,
+        "proxyEnabled": false,
+        "eulerKeyEnabled": false
+      },
+      "cookies": [
+        {
+          "name": "hrp_admin",
+          "domain": "127.0.0.1",
+          "path": "/",
+          "httpOnly": true,
+          "session": false,
+          "expires": 1800774136.738542,
+          "valueLen": 78
+        }
+      ],
+      "authFetch": 401,
+      "consoleErrors": [],
+      "quizSnapshot": {
+        "status": "question",
+        "matchNumber": 6,
+        "questionId": "hp_02",
+        "topicId": "hai_phong",
+        "enabled": true
+      },
+      "quizAuthAfterNav": {
+        "status": 200,
+        "url": "http://127.0.0.1:4065/api/quiz/bank",
+        "redirected": false
+      },
+      "cookieAfterNav": [
+        {
+          "name": "hrp_admin",
+          "domain": "127.0.0.1",
+          "path": "/",
+          "httpOnly": true,
+          "session": false,
+          "expires": 1800774136.738542,
+          "valueLen": 78
+        }
+      ],
+      "healthAfter": {
+        "status": "ok",
+        "app": "tiktok-live-kit",
+        "theme": "thanh-pho-kcn",
+        "live": "idle",
+        "authRequired": true,
+        "proxyEnabled": false,
+        "eulerKeyEnabled": false
+      }
+    }
+  },
+  "assertions": [
+    {
+      "name": "login cookie preserved",
+      "ok": true,
+      "details": {
+        "loggedIn": true,
+        "path": "/app/",
+        "auth": {
+          "status": 200,
+          "url": "http://127.0.0.1:4065/api/quiz/bank",
+          "redirected": false
+        },
+        "cookies": [
+          {
+            "name": "hrp_admin",
+            "domain": "127.0.0.1",
+            "path": "/",
+            "httpOnly": true,
+            "session": false,
+            "expires": 1800774136.738542,
+            "valueLen": 78
+          }
+        ],
+        "health": {
+          "status": "ok",
+          "app": "tiktok-live-kit",
+          "theme": "thanh-pho-kcn",
+          "live": "idle",
+          "authRequired": true,
+          "proxyEnabled": false,
+          "eulerKeyEnabled": false
+        }
+      }
+    },
+    {
+      "name": "/app/ back visible and same top-left on all 4 tabs",
+      "ok": true,
+      "details": {
+        "control": {
+          "text": "← Quay lại",
+          "hidden": false,
+          "visible": true,
+          "rect": {
+            "x": 16,
+            "y": 12,
+            "w": 91,
+            "h": 35
+          }
+        },
+        "quiz": {
+          "text": "← Quay lại",
+          "hidden": false,
+          "visible": true,
+          "rect": {
+            "x": 16,
+            "y": 12,
+            "w": 91,
+            "h": 35
+          }
+        },
+        "preview": {
+          "text": "← Quay lại",
+          "hidden": false,
+          "visible": true,
+          "rect": {
+            "x": 16,
+            "y": 12,
+            "w": 91,
+            "h": 35
+          }
+        },
+        "admin": {
+          "text": "← Quay lại",
+          "hidden": false,
+          "visible": true,
+          "rect": {
+            "x": 16,
+            "y": 12,
+            "w": 91,
+            "h": 35
+          }
+        }
+      }
+    },
+    {
+      "name": "/app/ embedded frame back buttons hidden (no duplicate)",
+      "ok": true,
+      "details": [
+        {
+          "id": "frame-control",
+          "src": "/control/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-quiz",
+          "src": "/quiz-admin/",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-admin",
+          "src": "/themes/xuong-soi-kinh/admin.html",
+          "innerBack": {
+            "hidden": true,
+            "display": "none",
+            "visible": false
+          }
+        },
+        {
+          "id": "frame-preview",
+          "src": "/overlay?obs=1&fit=cover&mute=1",
+          "innerBack": null
+        }
+      ]
+    },
+    {
+      "name": "/app/ tab back follows previous in-game tabs",
+      "ok": true,
+      "details": {
+        "ab1": "preview",
+        "ab2": "quiz",
+        "ab3": "control"
+      }
+    },
+    {
+      "name": "/app/ direct #quiz -> control",
+      "ok": true,
+      "details": {
+        "before": "quiz",
+        "after": "control"
+      }
+    },
+    {
+      "name": "/app/ direct ?tab=admin -> control",
+      "ok": true,
+      "details": {
+        "before": "admin",
+        "after": "control"
+      }
+    },
+    {
+      "name": "/app/ back closes help modal first",
+      "ok": true,
+      "details": {
+        "modalOpen": true,
+        "modalAfter": false
+      }
+    },
+    {
+      "name": "/app/ control subtab back rules->live before leaving app",
+      "ok": true,
+      "details": {
+        "nestedBefore": {
+          "app": "control",
+          "ctrl": "rules"
+        },
+        "nestedAfter": {
+          "app": "control",
+          "ctrl": "live",
+          "path": "/app/"
+        }
+      }
+    },
+    {
+      "name": "/app/ control iframe and LIVE WS not reloaded on tab switch",
+      "ok": true,
+      "details": {
+        "wsBefore": {
+          "marker": "kept",
+          "readyState": 1,
+          "ok": true
+        },
+        "wsAfter": {
+          "marker": "kept",
+          "readyState": 1,
+          "ok": true
+        }
+      }
+    },
+    {
+      "name": "/control/ back visible and same top-left on all 5 tabs",
+      "ok": true,
+      "details": {
+        "live": {
+          "text": "← Quay lại",
+          "hidden": false,
+          "visible": true,
+          "rect": {
+            "x": 43,
+            "y": 15,
+            "w": 89,
+            "h": 34
+          }
+        },
+        "rules": {
+          "text": "← Quay lại",
+          "hidden": false,
+          "visible": true,
+          "rect": {
+            "x": 43,
+            "y": 15,
+            "w": 89,
+            "h": 34
+          }
+        },
+        "lab": {
+          "text": "← Quay lại",
+          "hidden": false,
+          "visible": true,
+          "rect": {
+            "x": 43,
+            "y": 15,
+            "w": 89,
+            "h": 34
+          }
+        },
+        "stats": {
+          "text": "← Quay lại",
+          "hidden": false,
+          "visible": true,
+          "rect": {
+            "x": 43,
+            "y": 15,
+            "w": 89,
+            "h": 34
+          }
+        },
+        "guide": {
+          "text": "← Quay lại",
+          "hidden": false,
+          "visible": true,
+          "rect": {
+            "x": 43,
+            "y": 15,
+            "w": 89,
+            "h": 34
+          }
+        }
+      }
+    },
+    {
+      "name": "/control/ tab back follows previous tabs then default app control",
+      "ok": true,
+      "details": {
+        "ctrlSeq": [
+          "stats",
+          "lab",
+          "rules",
+          "live"
+        ],
+        "wentDefault": true,
+        "afterPath": "/app/",
+        "afterTab": "control"
+      }
+    },
+    {
+      "name": "/control/ direct ?tab=guide: back -> live -> default app control",
+      "ok": true,
+      "details": {
+        "before": "guide",
+        "afterFirst": "live",
+        "afterPath": "/app/",
+        "afterTab": "control"
+      }
+    },
+    {
+      "name": "/control/ direct LIVE WS connected and remains",
+      "ok": true,
+      "details": {
+        "readyState": 1,
+        "url": "ws://127.0.0.1:4065/ws",
+        "ok": true
+      }
+    },
+    {
+      "name": "/quiz-admin/ direct -> app control",
+      "ok": true,
+      "details": {
+        "before": "/quiz-admin/",
+        "after": "/app/",
+        "appTab": "control"
+      }
+    },
+    {
+      "name": "/quiz-admin/?from=mobile back -> /mobile/",
+      "ok": true,
+      "details": {
+        "after": "/mobile/",
+        "mobileDrawer": true
+      }
+    },
+    {
+      "name": "mobile -> quiz bank -> modal closes -> back returns /mobile/ (WS reconnected)",
+      "ok": true,
+      "details": {
+        "mobileLink": {
+          "href": "/quiz-admin/?from=mobile",
+          "visible": true,
+          "x": 623.5,
+          "y": 501
+        },
+        "mobileToQuiz": {
+          "path": "/quiz-admin/",
+          "search": "?from=mobile",
+          "back": {
+            "text": "← Quay lại",
+            "hidden": false,
+            "visible": true,
+            "rect": {
+              "x": 18,
+              "y": 17,
+              "w": 88,
+              "h": 32
+            }
+          }
+        },
+        "qModalOpen": true,
+        "qModalAfterBack": false,
+        "locAfterModalBack": "/quiz-admin/?from=mobile",
+        "backToMobilePath": "/mobile/",
+        "mobileAfter": {
+          "path": "/mobile/",
+          "drawerHidden": false,
+          "quizLinkVisible": true,
+          "wsReadyState": 1,
+          "wsOk": true
+        }
+      }
+    },
+    {
+      "name": "workshop admin direct -> app control default",
+      "ok": true,
+      "details": {
+        "before": "/themes/xuong-soi-kinh/admin.html",
+        "after": "/app/",
+        "appTab": "control"
+      }
+    },
+    {
+      "name": "login cookie + auth preserved through navigation",
+      "ok": true,
+      "details": {
+        "auth": {
+          "status": 200,
+          "url": "http://127.0.0.1:4065/api/quiz/bank",
+          "redirected": false
+        },
+        "cookies": [
+          {
+            "name": "hrp_admin",
+            "domain": "127.0.0.1",
+            "path": "/",
+            "httpOnly": true,
+            "session": false,
+            "expires": 1800774136.738542,
+            "valueLen": 78
+          }
+        ],
+        "consoleErrors": []
+      }
+    },
+    {
+      "name": "LIVE stays idle / quiz state unchanged",
+      "ok": true,
+      "details": {
+        "health": {
+          "status": "ok",
+          "app": "tiktok-live-kit",
+          "theme": "thanh-pho-kcn",
+          "live": "idle",
+          "authRequired": true,
+          "proxyEnabled": false,
+          "eulerKeyEnabled": false
+        },
+        "healthAfter": {
+          "status": "ok",
+          "app": "tiktok-live-kit",
+          "theme": "thanh-pho-kcn",
+          "live": "idle",
+          "authRequired": true,
+          "proxyEnabled": false,
+          "eulerKeyEnabled": false
+        },
+        "snapshot": {
+          "status": "question",
+          "matchNumber": 6,
+          "questionId": "hp_02",
+          "topicId": "hai_phong",
+          "enabled": true
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "allAssertionsPassed": true
+}
