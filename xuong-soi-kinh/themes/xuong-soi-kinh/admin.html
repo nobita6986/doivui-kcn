@@ -15,6 +15,9 @@
     font-family: 'Be Vietnam Pro', system-ui, sans-serif;
   }
   .wrap { max-width: 540px; margin: 0 auto; display: grid; gap: 14px; }
+  .top-nav { display: flex; justify-content: flex-start; }
+  .back-btn { flex: 0 0 auto; min-height: 38px; padding: 8px 14px; font-size: 14px; }
+  .back-btn[hidden] { display: none !important; }
   h1 { margin: 0; font-size: 21px; color: #5eead4; text-align: center; }
   .card {
     background: linear-gradient(180deg, rgba(20, 34, 58, 0.94), rgba(13, 22, 40, 0.98));
@@ -79,6 +82,9 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="top-nav">
+    <button class="back-btn" id="btnBack" type="button" title="Quay lại" aria-label="Quay lại">← Quay lại</button>
+  </div>
   <h1>🔬 ĐIỀU KHIỂN XƯỞNG SOI KÍNH</h1>
   <div class="status" id="statusBar">Đang kết nối...</div>
 
@@ -216,7 +222,20 @@
   </div>
 </div>
 
+<script src="/sdk/back-nav.js"></script>
 <script>
+if (typeof KitNav !== 'undefined') {
+  KitNav.recordPage();
+  KitNav.bindBack(document.getElementById('btnBack'), {
+    source: 'workshop-admin',
+    defaultTarget: '/app/',
+  });
+} else {
+  document.getElementById('btnBack').addEventListener('click', (e) => {
+    e.preventDefault();
+    location.href = '/app/';
+  });
+}
 async function api(url, method = 'GET', body = null) {
   const res = await fetch(url, {
     method,

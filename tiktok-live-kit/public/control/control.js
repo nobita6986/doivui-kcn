@@ -24,16 +24,68 @@ document.querySelectorAll('[data-copy-prompt]').forEach((b) => (b.onclick = () =
 }));
 
 // ---------- Tabs ----------
-function showTab(id) {
-  if (!document.querySelector(`[data-pane="${id}"]`)) id = 'live';
+const CONTROL_TABS = ['live', 'rules', 'lab', 'stats', 'guide'];
+let activeControlTab = '';
+const controlTabHistory = [];
+function syncControlHash(id) {
+  try {
+    const url = new URL(location.href);
+    url.searchParams.delete('tab');
+    url.hash = id === 'live' ? '' : id;
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  } catch {}
+}
+function initialControlTab() {
+  const params = new URLSearchParams(location.search);
+  const hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+  const fromUrl = params.get('tab') || hash;
+  if (CONTROL_TABS.includes(fromUrl)) return fromUrl;
+  let saved = 'live';
+  try { saved = localStorage.getItem('kit.tab') || 'live'; } catch {}
+  return CONTROL_TABS.includes(saved) ? saved : 'live';
+}
+function showTab(id, { record = true } = {}) {
+  if (!CONTROL_TABS.includes(id) || !document.querySelector(`[data-pane="${id}"]`)) id = 'live';
+  if (record && activeControlTab && activeControlTab !== id) {
+    controlTabHistory.push(activeControlTab);
+    if (controlTabHistory.length > 30) controlTabHistory.shift();
+  }
+  activeControlTab = id;
   document.querySelectorAll('[data-pane]').forEach((p) => (p.hidden = p.dataset.pane !== id));
   document.querySelectorAll('[data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === id));
   try { localStorage.setItem('kit.tab', id); } catch {}
+  syncControlHash(id);
 }
-$('tabs').onclick = (e) => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); };
-let savedTab = 'live';
-try { savedTab = localStorage.getItem('kit.tab') || 'live'; } catch {}
-showTab(savedTab);
+$('tabs').onclick = (e) => {
+  const b = e.target.closest('[data-tab]');
+  if (b) showTab(b.dataset.tab);
+};
+showTab(initialControlTab(), { record: false });
+function controlBack() {
+  while (controlTabHistory.length) {
+    const prev = controlTabHistory.pop();
+    if (CONTROL_TABS.includes(prev) && prev !== activeControlTab) {
+      showTab(prev, { record: false });
+      return true;
+    }
+  }
+  if (activeControlTab !== 'live') {
+    showTab('live', { record: false });
+    return true;
+  }
+  return false;
+}
+window.KitControlBack = controlBack;
+if (typeof KitNav !== 'undefined') {
+  KitNav.recordPage();
+  KitNav.bindBack($('btnBack'), {
+    source: 'control',
+    defaultTarget: '/app/',
+    onBack: () => controlBack(),
+  });
+} else {
+  $('btnBack').addEventListener('click', (e) => { e.preventDefault(); controlBack(); });
+}
 
 // ---------- Live connection ----------
 $('btnConnect').onclick = () => send({ type: 'connect', username: $('user').value, provider: $('provider').value });
