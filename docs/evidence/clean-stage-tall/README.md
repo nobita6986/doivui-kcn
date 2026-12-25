@@ -1,7 +1,7 @@
 # Lên Sóng Sạch Cổng KCN — lấp đầy WebView trên màn hình dài
 
 - **Base:** `8c07975289d8d4cd867bb4bf632b85ef0d2d8d3a` (`fix: khử dải lệch màu Nền Cam KCN trên màn 20:9 (#13)`).
-- **Fix:** `PENDING_FIX_SHA` (branch `fix/kcn-clean-stage-tall`).
+- **Fix:** `0eddc0bf92d611dcb4dfdf9830b7b4e1627fab46` (branch `fix/kcn-clean-stage-tall`).
 - **Phạm vi:** chỉ frontend WebView (`/mobile/`, `live-sdk.js`, theme Cổng KCN). **Không sửa native `MainActivity.java`** — emulator xác nhận WebView đã fullscreen `0,0..360x800` / `0,0..412x916`, không có status/nav bar.
 
 ## Cách làm
