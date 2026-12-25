@@ -671,9 +671,22 @@
     const camQ = camPrefs.mode === 'bg' ? '&camBg=1' : '';
     stageFrame.src = `/overlay?obs=1&fit=contain${muteQ}${camQ}${extra}`;
   }
+  function notifyStageFitToFrame() {
+    try {
+      stageFrame.contentWindow?.postMessage(
+        { type: 'kcn-stage-fit', mode: document.body.classList.contains('clean-stage') ? 'tall' : 'contain' },
+        location.origin
+      );
+    } catch {}
+  }
   stageFrame.addEventListener('load', () => {
     syncCamSlotFromOverlay();
     notifyCamBgToFrame();
+    notifyStageFitToFrame();
+    if (camPrefs.mode === 'pip') {
+      requestAnimationFrame(applyPipPosition);
+      setTimeout(applyPipPosition, 80);
+    }
   });
   btnTtsToggle.addEventListener('click', () => {
     ttsMuted = !ttsMuted;
@@ -799,6 +812,12 @@
   }
 
   function stageViewportRect() {
+    const tallClean = document.body.classList.contains('clean-stage')
+      && (window.innerWidth / Math.max(1, window.innerHeight)) < (STAGE_W / STAGE_H);
+    if (tallClean) {
+      const scale = window.innerWidth / STAGE_W;
+      return { scale, left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+    }
     const scale = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
     const width = STAGE_W * scale;
     const height = STAGE_H * scale;
@@ -1036,10 +1055,16 @@
   let isClean = false;
   function setCleanMode(clean) {
     isClean = clean;
+    document.body.classList.toggle('clean-stage', clean);
     drawerWrap.classList.toggle('hidden', clean);
     syncToastHost();
     unlockHotspot.classList.toggle('active', clean);
     liveStatusBar.classList.toggle('show', clean && liveStatusBar.textContent.trim().length > 0);
+    notifyStageFitToFrame();
+    if (camPrefs.mode === 'pip') {
+      requestAnimationFrame(applyPipPosition);
+      setTimeout(applyPipPosition, 80);
+    }
     if (clean) {
       keepAwake();
       holdHint.classList.add('show');

@@ -94,6 +94,16 @@
     Object.assign(el.style, { position: 'absolute', left: '0', top: '0', width: W + 'px', height: H + 'px', transformOrigin: '0 0' });
     const fit = () => {
       let usedScale = 1;
+      const activeFit = el.dataset.fit || fitParam;
+      const aspect = innerWidth / Math.max(1, innerHeight);
+      // Mobile clean-stage mode on tall screens: scale by width and grow the
+      // stage height so the theme background fills the whole WebView while
+      // the theme keeps its own comment-safe layout.
+      const tallFill = rot === 0 && activeFit === 'fill-tall' && aspect < W / H;
+      if (!tallFill) {
+        el.style.height = H + 'px';
+        delete el.dataset.tall;
+      }
       if (rot === 90) {
         const s = Math.min(innerWidth / H, innerHeight / W) * scaleMul;
         const tx = (innerWidth + H * s) / 2;
@@ -111,8 +121,7 @@
         el.style.transform = `translate(${tx}px, ${ty}px) rotate(-90deg) scale(${s})`;
         usedScale = s;
       } else {
-        const aspect = innerWidth / Math.max(1, innerHeight);
-        if (cb && !showSafe && fitParam !== 'full' && aspect > 0.85) {
+        if (cb && !showSafe && activeFit !== 'fill-tall' && activeFit !== 'full' && aspect > 0.85) {
           const y0 = Number(cb[0]) || 0;
           const y1 = Number(cb[1]) || H;
           const Hc = Math.max(100, y1 - y0);
@@ -122,7 +131,16 @@
           el.style.top = (innerHeight / 2 - cy * s) + 'px';
           el.style.transform = `scale(${s})`;
           usedScale = s;
-        } else if (fitParam === 'cover') {
+        } else if (tallFill) {
+          const s = (innerWidth / W) * scaleMul;
+          const designH = Math.max(H, innerHeight / s);
+          el.style.height = designH + 'px';
+          el.style.left = '0px';
+          el.style.top = '0px';
+          el.style.transform = `scale(${s})`;
+          el.dataset.tall = '1';
+          usedScale = s;
+        } else if (activeFit === 'cover') {
           const s = Math.max(innerWidth / W, innerHeight / H) * scaleMul;
           el.style.left = (innerWidth - W * s) / 2 + 'px';
           el.style.top = (innerHeight - H * s) / 2 + 'px';
@@ -136,6 +154,8 @@
           usedScale = s;
         }
       }
+      el.style.setProperty('--stage-h', el.style.height || H + 'px');
+      el.dispatchEvent(new CustomEvent('live-stage-fit', { detail: { tall: tallFill, scale: usedScale, width: W, height: parseFloat(el.style.height) || H } }));
       if (showInfo) {
         if (!infoEl) {
           infoEl = document.createElement('div');
