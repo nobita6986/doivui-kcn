@@ -182,18 +182,31 @@
   body.cam-bg-mode #stage {
     background: transparent !important;
   }
-  body.cam-bg-mode .bg-photo {
-    opacity: 0 !important;
-    visibility: hidden;
-  }
-  body.cam-bg-mode .bg-scrim {
+  /* Fill the whole letterbox with the same scrim as the stage, so the camera
+     background has no colour seam at the stage edges on non-9:16 screens. */
+  body.cam-bg-mode::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
     background:
       linear-gradient(180deg,
         rgba(4, 11, 26, 0.52) 0%,
         rgba(6, 17, 38, 0.20) 22%,
         rgba(7, 18, 40, 0.28) 56%,
         rgba(4, 11, 26, 0.56) 85%,
-        rgba(3, 8, 20, 0.78) 100%) !important;
+        rgba(3, 8, 20, 0.78) 100%);
+  }
+  body.cam-bg-mode #stage {
+    z-index: 1;
+  }
+  body.cam-bg-mode .bg-photo {
+    opacity: 0 !important;
+    visibility: hidden;
+  }
+  body.cam-bg-mode .bg-scrim {
+    display: none !important;
   }
   body.cam-bg-mode .bg-grid {
     opacity: 0.35;
