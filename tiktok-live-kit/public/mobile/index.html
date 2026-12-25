@@ -95,6 +95,28 @@
   #camPipWrap.shape-card.size-sm { width: 96px; height: 128px; }
   #camPipWrap.shape-card.size-md { width: 122px; height: 162px; }
   #camPipWrap.shape-card.size-lg { width: 150px; height: 200px; }
+  /* Khung Camera MC theo mẫu T0: viền vàng, thẻ bo góc, badge MC góc trên phải */
+  body.cam-slot-mode #camPipWrap.shape-card,
+  body.cam-slot-mode #camPipWrap.shape-circle {
+    border: 3px solid #f5c04a;
+    border-radius: 22px;
+    box-shadow: 0 14px 34px rgba(2, 6, 23, 0.55), 0 0 0 1.5px rgba(255, 255, 255, 0.25), 0 0 22px rgba(251, 191, 36, 0.32);
+  }
+  body.cam-slot-mode .cam-pip-badge {
+    top: 7px;
+    right: 7px;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    padding: 2px 9px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #1e9bf0, #1877d2);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+    letter-spacing: 0.2px;
+    box-shadow: 0 2px 8px rgba(2, 6, 23, 0.45);
+  }
+  body.cam-slot-mode .cam-pip-badge .cam-pip-dot { display: none; }
   /* Slot mode: only enabled when the overlay theme declares a Camera MC slot
      (left,top,width,height in its 1080x1920 stage). Sizes follow fit=contain. */
   body.cam-slot-mode #camPipWrap {
@@ -102,11 +124,11 @@
     --cam-slot-w: calc(var(--cam-stage-w) * 0.27778);
     --cam-slot-h: calc(var(--cam-slot-w) * 1.13333);
   }
-  body.cam-slot-mode #camPipWrap.shape-circle.size-sm { width: calc(var(--cam-slot-w) * 0.78); height: calc(var(--cam-slot-w) * 0.78); }
-  body.cam-slot-mode #camPipWrap.shape-circle.size-md { width: var(--cam-slot-w); height: var(--cam-slot-w); }
-  body.cam-slot-mode #camPipWrap.shape-circle.size-lg { width: calc(var(--cam-slot-w) * 1.11); height: calc(var(--cam-slot-w) * 1.11); }
+  body.cam-slot-mode #camPipWrap.shape-circle.size-sm,
   body.cam-slot-mode #camPipWrap.shape-card.size-sm { width: calc(var(--cam-slot-w) * 0.78); height: calc(var(--cam-slot-h) * 0.78); }
+  body.cam-slot-mode #camPipWrap.shape-circle.size-md,
   body.cam-slot-mode #camPipWrap.shape-card.size-md { width: var(--cam-slot-w); height: var(--cam-slot-h); }
+  body.cam-slot-mode #camPipWrap.shape-circle.size-lg,
   body.cam-slot-mode #camPipWrap.shape-card.size-lg { width: calc(var(--cam-slot-w) * 1.11); height: calc(var(--cam-slot-h) * 1.11); }
   #camPipVideo {
     width: 100%;
@@ -682,7 +704,7 @@
     grid-template-columns: 44px minmax(0, 1fr) 92px;
     align-items: center;
     gap: 8px;
-    padding: 8px 10px;
+    padding: 7px 10px;
     border-bottom: 1px solid rgba(148, 163, 184, 0.14);
   }
   .review-row:last-child { border-bottom: 0; }
@@ -1166,6 +1188,16 @@
   }
 
   function applyPipPosition() {
+    if (activeCamSlot) {
+      // Kích thước PiP lấy đúng width/height khai báo trong meta cam-slot của theme
+      // (nhân cùng tỷ lệ với stage) để khớp đúng ô Camera MC trong ảnh mẫu.
+      const stage = stageViewportRect();
+      camPipWrap.style.setProperty('--cam-slot-w', (activeCamSlot.width * stage.scale) + 'px');
+      camPipWrap.style.setProperty('--cam-slot-h', (activeCamSlot.height * stage.scale) + 'px');
+    } else {
+      camPipWrap.style.removeProperty('--cam-slot-w');
+      camPipWrap.style.removeProperty('--cam-slot-h');
+    }
     if (typeof camPrefs.x === 'number' && typeof camPrefs.y === 'number') {
       // User-dragged position always wins; clamp only if it leaves the screen.
       const pos = clampPipPosition(camPrefs.x, camPrefs.y);
