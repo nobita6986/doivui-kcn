@@ -11,7 +11,7 @@
 1. **Header rõ hơn**
    - Logo `64 → 96px`, tên game `44 → 54px`, dòng phụ `16 → 19px`, dòng `TRẬN · CHẶNG · CÂU` `18 → 24px`, nút xem/tắt tiếng lớn hơn; toàn bộ cụm vẫn dừng ở design `x=714`, chừa ô Camera MC `736..1036` (PiP bắt đầu `x≈735–736`, không đè).
    - Đồng hồ `112 → 146px` (tall `164px`), số `42 → 56px` (tall `62px`); badge chủ đề `24 → 32px` (tall `36px`).
-   - `#audioUnlockBtn` dời sang góc phải trên (`top:272px; right:24px`) để không che chủ đề/đồng hồ khi autoplay bị chặn.
+   - `#audioUnlockBtn` dời sang dải trống bên phải dưới ô Camera MC (`top:392px; right:24px`) để không che chủ đề/đồng hồ và không bị PiP che khi autoplay bị chặn.
    - Ticker/phase-area hạ nhẹ (`ticker top 222px`, `phase-area top 272px`) để hết chồng 6 design px giữa ticker và hàng đồng hồ như baseline.
 2. **Bố cục câu hỏi gọn, dùng hết chiều cao**
    - Bỏ `space-between` kiểu tall (4 khoảng hở 164 design px = ~27% chiều cao) → dùng luồng top-down với gap `14px` (tall `16px`).
