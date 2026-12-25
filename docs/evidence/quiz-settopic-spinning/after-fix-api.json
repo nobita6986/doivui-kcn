@@ -1,0 +1,245 @@
+{
+  "sha": "fix/quiz-settopic-spinning",
+  "endpoint": "POST /api/quiz/action",
+  "steps": [
+    {
+      "name": "intermission.setTopic(bac_ninh)",
+      "http": 200,
+      "ok": true,
+      "state": {
+        "phase": "intermission",
+        "paused": false,
+        "selectedTopic": {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh"
+        },
+        "pendingTopic": {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh"
+        },
+        "question": null,
+        "topicMatch": null,
+        "questionInBlock": 0,
+        "blockNumber": 1
+      }
+    },
+    {
+      "name": "skip->spinning",
+      "http": 200,
+      "ok": true,
+      "state": {
+        "phase": "spinning",
+        "paused": false,
+        "selectedTopic": {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh"
+        },
+        "pendingTopic": null,
+        "question": {
+          "id": "bn_02",
+          "topic": "bac_ninh"
+        },
+        "topicMatch": true,
+        "questionInBlock": 1,
+        "blockNumber": 1
+      }
+    },
+    {
+      "name": "spinning.setTopic(hai_phong)",
+      "http": 200,
+      "ok": true,
+      "topicId": "hai_phong",
+      "state": {
+        "phase": "spinning",
+        "paused": false,
+        "selectedTopic": {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh"
+        },
+        "pendingTopic": {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng"
+        },
+        "question": {
+          "id": "bn_02",
+          "topic": "bac_ninh"
+        },
+        "topicMatch": true,
+        "questionInBlock": 1,
+        "blockNumber": 1
+      }
+    },
+    {
+      "name": "skip->question",
+      "http": 200,
+      "ok": true,
+      "state": {
+        "phase": "question",
+        "paused": false,
+        "selectedTopic": {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh"
+        },
+        "pendingTopic": {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng"
+        },
+        "question": {
+          "id": "bn_02",
+          "topic": "bac_ninh"
+        },
+        "topicMatch": true,
+        "questionInBlock": 1,
+        "blockNumber": 1
+      }
+    },
+    {
+      "name": "skip->reveal",
+      "http": 200,
+      "ok": true,
+      "state": {
+        "phase": "reveal",
+        "paused": false,
+        "selectedTopic": {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh"
+        },
+        "pendingTopic": {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng"
+        },
+        "question": {
+          "id": "bn_02",
+          "topic": "bac_ninh"
+        },
+        "topicMatch": true,
+        "questionInBlock": 1,
+        "blockNumber": 1
+      }
+    },
+    {
+      "name": "skip->nextSpinning",
+      "http": 200,
+      "ok": true,
+      "state": {
+        "phase": "spinning",
+        "paused": false,
+        "selectedTopic": {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng"
+        },
+        "pendingTopic": null,
+        "question": {
+          "id": "hp_01",
+          "topic": "hai_phong"
+        },
+        "topicMatch": true,
+        "questionInBlock": 2,
+        "blockNumber": 1
+      }
+    },
+    {
+      "name": "skip->nextQuestion",
+      "http": 200,
+      "ok": true,
+      "state": {
+        "phase": "question",
+        "paused": false,
+        "selectedTopic": {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng"
+        },
+        "pendingTopic": null,
+        "question": {
+          "id": "hp_01",
+          "topic": "hai_phong"
+        },
+        "topicMatch": true,
+        "questionInBlock": 2,
+        "blockNumber": 1
+      }
+    },
+    {
+      "name": "newMatch->intermission",
+      "http": 200,
+      "ok": true,
+      "state": {
+        "phase": "intermission",
+        "paused": false,
+        "selectedTopic": null,
+        "pendingTopic": null,
+        "question": null,
+        "topicMatch": null,
+        "questionInBlock": 0,
+        "blockNumber": 1
+      }
+    },
+    {
+      "name": "question.entered",
+      "http": 200,
+      "ok": true,
+      "state": {
+        "phase": "question",
+        "paused": false,
+        "selectedTopic": {
+          "id": "luat_ld",
+          "name": "Luật Lao Động"
+        },
+        "pendingTopic": null,
+        "question": {
+          "id": "ld_01",
+          "topic": "luat_ld"
+        },
+        "topicMatch": true,
+        "questionInBlock": 1,
+        "blockNumber": 1
+      }
+    },
+    {
+      "name": "question.setTopic(phong_van)",
+      "http": 200,
+      "ok": true,
+      "topicId": "phong_van",
+      "state": {
+        "phase": "question",
+        "paused": false,
+        "selectedTopic": {
+          "id": "luat_ld",
+          "name": "Luật Lao Động"
+        },
+        "pendingTopic": {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn"
+        },
+        "question": {
+          "id": "ld_01",
+          "topic": "luat_ld"
+        },
+        "topicMatch": true,
+        "questionInBlock": 1,
+        "blockNumber": 1
+      }
+    },
+    {
+      "name": "skip->nextSpinning",
+      "http": 200,
+      "ok": true,
+      "state": {
+        "phase": "spinning",
+        "paused": false,
+        "selectedTopic": {
+          "id": "phong_van",
+          "name": "Mẹo Phỏng Vấn"
+        },
+        "pendingTopic": null,
+        "question": {
+          "id": "pv_01",
+          "topic": "phong_van"
+        },
+        "topicMatch": true,
+        "questionInBlock": 2,
+        "blockNumber": 1
+      }
+    }
+  ]
+}

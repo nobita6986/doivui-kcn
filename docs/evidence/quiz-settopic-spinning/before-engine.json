@@ -1,0 +1,473 @@
+{
+  "sha": "8c07975289d8d4cd867bb4bf632b85ef0d2d8d3a",
+  "topics": [
+    {
+      "id": "bac_ninh",
+      "name": "KCN Bắc Ninh"
+    },
+    {
+      "id": "bac_giang",
+      "name": "KCN Bắc Giang"
+    },
+    {
+      "id": "hai_phong",
+      "name": "KCN Hải Phòng"
+    },
+    {
+      "id": "luong_ca",
+      "name": "Lương & Ca Kíp"
+    },
+    {
+      "id": "luat_ld",
+      "name": "Luật Lao Động"
+    },
+    {
+      "id": "phong_van",
+      "name": "Mẹo Phỏng Vấn"
+    }
+  ],
+  "caseA_intermission_setTopic": [
+    {
+      "step": "intermission.setTopic",
+      "resp": {
+        "ok": true,
+        "action": "setTopic",
+        "topicId": "bac_giang",
+        "state": {
+          "enabled": true,
+          "phase": "intermission",
+          "paused": false,
+          "phaseEndsAt": 1700000005000,
+          "timeLeftMs": 5000,
+          "matchNumber": 1,
+          "blockNumber": 1,
+          "totalBlocks": 3,
+          "questionInBlock": 0,
+          "questionsPerBlock": 5,
+          "topics": [
+            {
+              "id": "bac_ninh",
+              "name": "KCN Bắc Ninh",
+              "icon": "🏭",
+              "color": "#38bdf8"
+            },
+            {
+              "id": "bac_giang",
+              "name": "KCN Bắc Giang",
+              "icon": "⚡",
+              "color": "#34d399"
+            },
+            {
+              "id": "hai_phong",
+              "name": "KCN Hải Phòng",
+              "icon": "🚢",
+              "color": "#a78bfa"
+            },
+            {
+              "id": "luong_ca",
+              "name": "Lương & Ca Kíp",
+              "icon": "💰",
+              "color": "#fbbf24"
+            },
+            {
+              "id": "luat_ld",
+              "name": "Luật Lao Động",
+              "icon": "⚖️",
+              "color": "#fb7185"
+            },
+            {
+              "id": "phong_van",
+              "name": "Mẹo Phỏng Vấn",
+              "icon": "🎯",
+              "color": "#2dd4bf"
+            }
+          ],
+          "selectedTopic": {
+            "id": "bac_giang",
+            "name": "KCN Bắc Giang",
+            "icon": "⚡",
+            "color": "#34d399"
+          },
+          "question": null,
+          "questionLikes": 0,
+          "likesTarget": 50,
+          "fiftyFiftyTriggered": false,
+          "questionShares": 0,
+          "sharesTarget": 3,
+          "shareHintTriggered": false,
+          "roomX2QuestionsLeft": 0,
+          "roomX2Sponsor": "",
+          "responderCount": 0,
+          "optionCounts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "optionVoters": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "correctSolverCount": 0,
+          "fastestSolvers": [],
+          "leaderboard": [],
+          "weeklyTop": [],
+          "bankStats": {
+            "totalQuestions": 10,
+            "totalTopics": 6,
+            "byTopic": {
+              "bac_ninh": 2,
+              "bac_giang": 2,
+              "hai_phong": 2,
+              "luong_ca": 2,
+              "luat_ld": 1,
+              "phong_van": 1
+            }
+          },
+          "vipBanner": null,
+          "mcSubtitle": "Chuẩn bị bước vào trận đấu mới! Thả tim & bình luận A/B/C/D để ghi điểm!"
+        }
+      },
+      "state": {
+        "phase": "intermission",
+        "selectedTopic": {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang"
+        },
+        "question": null,
+        "topicMatch": null
+      }
+    },
+    {
+      "step": "spinning.afterTick",
+      "state": {
+        "phase": "spinning",
+        "selectedTopic": {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang"
+        },
+        "question": {
+          "id": "bg_02",
+          "topic": "bac_giang"
+        },
+        "topicMatch": true
+      }
+    },
+    {
+      "step": "question.afterTick",
+      "state": {
+        "phase": "question",
+        "selectedTopic": {
+          "id": "bac_giang",
+          "name": "KCN Bắc Giang"
+        },
+        "question": {
+          "id": "bg_02",
+          "topic": "bac_giang"
+        },
+        "topicMatch": true
+      }
+    }
+  ],
+  "caseB_spinning_setTopic": [
+    {
+      "step": "intermission.setTopic(bac_ninh)",
+      "resp": {
+        "ok": true,
+        "action": "setTopic",
+        "topicId": "bac_ninh",
+        "state": {
+          "enabled": true,
+          "phase": "intermission",
+          "paused": false,
+          "phaseEndsAt": 1700000014500,
+          "timeLeftMs": 5000,
+          "matchNumber": 1,
+          "blockNumber": 1,
+          "totalBlocks": 3,
+          "questionInBlock": 0,
+          "questionsPerBlock": 5,
+          "topics": [
+            {
+              "id": "bac_ninh",
+              "name": "KCN Bắc Ninh",
+              "icon": "🏭",
+              "color": "#38bdf8"
+            },
+            {
+              "id": "bac_giang",
+              "name": "KCN Bắc Giang",
+              "icon": "⚡",
+              "color": "#34d399"
+            },
+            {
+              "id": "hai_phong",
+              "name": "KCN Hải Phòng",
+              "icon": "🚢",
+              "color": "#a78bfa"
+            },
+            {
+              "id": "luong_ca",
+              "name": "Lương & Ca Kíp",
+              "icon": "💰",
+              "color": "#fbbf24"
+            },
+            {
+              "id": "luat_ld",
+              "name": "Luật Lao Động",
+              "icon": "⚖️",
+              "color": "#fb7185"
+            },
+            {
+              "id": "phong_van",
+              "name": "Mẹo Phỏng Vấn",
+              "icon": "🎯",
+              "color": "#2dd4bf"
+            }
+          ],
+          "selectedTopic": {
+            "id": "bac_ninh",
+            "name": "KCN Bắc Ninh",
+            "icon": "🏭",
+            "color": "#38bdf8"
+          },
+          "question": null,
+          "questionLikes": 0,
+          "likesTarget": 50,
+          "fiftyFiftyTriggered": false,
+          "questionShares": 0,
+          "sharesTarget": 3,
+          "shareHintTriggered": false,
+          "roomX2QuestionsLeft": 0,
+          "roomX2Sponsor": "",
+          "responderCount": 0,
+          "optionCounts": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "optionVoters": [
+            [],
+            [],
+            [],
+            []
+          ],
+          "correctSolverCount": 0,
+          "fastestSolvers": [],
+          "leaderboard": [],
+          "weeklyTop": [],
+          "bankStats": {
+            "totalQuestions": 10,
+            "totalTopics": 6,
+            "byTopic": {
+              "bac_ninh": 2,
+              "bac_giang": 2,
+              "hai_phong": 2,
+              "luong_ca": 2,
+              "luat_ld": 1,
+              "phong_van": 1
+            }
+          },
+          "vipBanner": null,
+          "mcSubtitle": "Chuẩn bị bước vào trận đấu mới! Thả tim & bình luận A/B/C/D để ghi điểm!"
+        }
+      },
+      "state": {
+        "phase": "intermission",
+        "selectedTopic": {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh"
+        },
+        "question": null,
+        "topicMatch": null,
+        "questionInBlock": 0
+      }
+    },
+    {
+      "step": "spinning.entered.currentQuestionPicked",
+      "state": {
+        "phase": "spinning",
+        "selectedTopic": {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh"
+        },
+        "question": {
+          "id": "bn_02",
+          "topic": "bac_ninh"
+        },
+        "topicMatch": true,
+        "questionInBlock": 1
+      }
+    },
+    {
+      "step": "spinning.setTopic",
+      "targetTopicId": "hai_phong",
+      "resp": {
+        "ok": true,
+        "topicId": "hai_phong"
+      },
+      "state": {
+        "phase": "spinning",
+        "selectedTopic": {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng"
+        },
+        "question": {
+          "id": "bn_02",
+          "topic": "bac_ninh"
+        },
+        "topicMatch": false,
+        "questionInBlock": 1
+      }
+    },
+    {
+      "step": "question.afterSpinningEnds",
+      "state": {
+        "phase": "question",
+        "selectedTopic": {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng"
+        },
+        "question": {
+          "id": "bn_02",
+          "topic": "bac_ninh"
+        },
+        "topicMatch": false,
+        "questionInBlock": 1
+      }
+    },
+    {
+      "step": "reveal.afterQuestionEnds",
+      "state": {
+        "phase": "reveal",
+        "selectedTopic": {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng"
+        },
+        "question": {
+          "id": "bn_02",
+          "topic": "bac_ninh"
+        },
+        "topicMatch": false,
+        "questionInBlock": 1
+      }
+    },
+    {
+      "step": "nextSpinning.afterReveal",
+      "state": {
+        "phase": "spinning",
+        "selectedTopic": {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng"
+        },
+        "question": {
+          "id": "hp_02",
+          "topic": "hai_phong"
+        },
+        "topicMatch": true,
+        "questionInBlock": 2
+      }
+    },
+    {
+      "step": "nextQuestion.afterNextSpin",
+      "state": {
+        "phase": "question",
+        "selectedTopic": {
+          "id": "hai_phong",
+          "name": "KCN Hải Phòng"
+        },
+        "question": {
+          "id": "hp_02",
+          "topic": "hai_phong"
+        },
+        "topicMatch": true,
+        "questionInBlock": 2
+      }
+    }
+  ],
+  "caseC_question_setTopic": [
+    {
+      "step": "question.entered",
+      "state": {
+        "phase": "question",
+        "selectedTopic": {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh"
+        },
+        "question": {
+          "id": "bn_01",
+          "topic": "bac_ninh"
+        },
+        "topicMatch": true
+      }
+    },
+    {
+      "step": "question.setTopic",
+      "targetTopicId": "luat_ld",
+      "resp": {
+        "ok": true,
+        "topicId": "luat_ld"
+      },
+      "state": {
+        "phase": "question",
+        "selectedTopic": {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh"
+        },
+        "question": {
+          "id": "bn_01",
+          "topic": "bac_ninh"
+        },
+        "topicMatch": true
+      }
+    },
+    {
+      "step": "reveal.afterQuestionEnds",
+      "state": {
+        "phase": "reveal",
+        "selectedTopic": {
+          "id": "bac_ninh",
+          "name": "KCN Bắc Ninh"
+        },
+        "question": {
+          "id": "bn_01",
+          "topic": "bac_ninh"
+        },
+        "topicMatch": true
+      }
+    },
+    {
+      "step": "nextSpinning.afterReveal",
+      "state": {
+        "phase": "spinning",
+        "selectedTopic": {
+          "id": "luat_ld",
+          "name": "Luật Lao Động"
+        },
+        "question": {
+          "id": "ld_01",
+          "topic": "luat_ld"
+        },
+        "topicMatch": true
+      }
+    },
+    {
+      "step": "nextQuestion.afterNextSpin",
+      "state": {
+        "phase": "question",
+        "selectedTopic": {
+          "id": "luat_ld",
+          "name": "Luật Lao Động"
+        },
+        "question": {
+          "id": "ld_01",
+          "topic": "luat_ld"
+        },
+        "topicMatch": true
+      }
+    }
+  ]
+}
