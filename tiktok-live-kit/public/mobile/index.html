@@ -580,6 +580,136 @@
   }
   .sheet > #toast.show { transform: translateY(0); }
   .sheet > #toast:not(.show) { display: none; }
+
+  /* Full results review after "Chốt trao quà" (available even after LIVE disconnects) */
+  #btnFinalizeReward:not(:disabled) {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    border-color: rgba(254, 240, 138, 0.72);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+  }
+  #btnFinalizeReward:disabled { opacity: 0.62; filter: saturate(0.7); cursor: default; }
+  .award-actions { display: flex; flex-direction: column; gap: 6px; }
+  .btn-review {
+    width: 100%;
+    height: 42px;
+    font-size: 13px;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    border-color: transparent;
+    color: #fff;
+  }
+  .award-hint {
+    display: none;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: #fde68a;
+    background: rgba(120, 53, 15, 0.34);
+    border: 1px solid rgba(251, 191, 36, 0.34);
+    border-radius: 10px;
+    padding: 7px 9px;
+  }
+  .award-hint.show { display: block; }
+
+  #resultsReview {
+    position: fixed;
+    inset: 0;
+    z-index: 92;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    background: radial-gradient(circle at 50% 0%, rgba(30, 64, 175, 0.38), rgba(2, 6, 23, 0.97) 58%);
+    backdrop-filter: blur(3px);
+  }
+  #resultsReview.hidden { display: none; }
+  .review-card {
+    width: 100%;
+    max-width: 560px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 12px 12px;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1.5px solid rgba(251, 191, 36, 0.55);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(7, 17, 36, 0.99));
+    box-shadow: 0 18px 50px rgba(2, 6, 23, 0.7);
+  }
+  .review-head { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .review-kicker { font-size: 11px; font-weight: 900; letter-spacing: 0.8px; color: #fde68a; }
+  .review-head h2 { margin: 3px 0 2px; font-size: 19px; line-height: 1.15; letter-spacing: 0.2px; color: #fff7e8; }
+  .review-meta { font-size: 11.5px; font-weight: 700; color: #cbd5e1; }
+  .review-close {
+    flex: none;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(51, 65, 85, 0.72);
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .review-status {
+    flex: none;
+    padding: 8px 10px;
+    border-radius: 11px;
+    border: 1px solid rgba(56, 189, 248, 0.32);
+    background: rgba(15, 23, 42, 0.78);
+    color: #e0f2fe;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .review-status.live-on { border-color: rgba(52, 211, 153, 0.45); background: rgba(6, 78, 59, 0.38); color: #d1fae5; }
+  .review-status.live-off { border-color: rgba(251, 191, 36, 0.45); background: rgba(120, 53, 15, 0.34); color: #fef3c7; }
+  .review-summary { flex: none; font-size: 11.5px; font-weight: 800; line-height: 1.35; color: #fde68a; }
+  .review-table {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    background: rgba(2, 6, 23, 0.35);
+  }
+  .review-row {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 92px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .review-row:last-child { border-bottom: 0; }
+  .review-row-head {
+    flex: none;
+    background: rgba(30, 41, 59, 0.92);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+    color: #93c5fd;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .review-row-head span:last-child { text-align: right; }
+  .review-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .review-row.is-award { background: linear-gradient(90deg, rgba(180, 83, 9, 0.3), rgba(15, 23, 42, 0.08)); }
+  .review-row.is-tie { background: linear-gradient(90deg, rgba(2, 132, 199, 0.24), rgba(15, 23, 42, 0.08)); box-shadow: inset 3px 0 0 #38bdf8; }
+  .review-rank { font-size: 15px; font-weight: 900; color: #fde68a; white-space: nowrap; }
+  .review-name { min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 14px; font-weight: 800; line-height: 1.25; color: #f8fafc; }
+  .review-name-main { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .review-name-sub { font-size: 10.8px; font-weight: 600; line-height: 1.45; color: #94a3b8; }
+  .review-tag { white-space: nowrap; }
+  .review-sep { color: #64748b; }
+  .review-count { text-align: right; font-size: 12.5px; font-weight: 800; color: #bbf7d0; white-space: nowrap; }
+  .review-count b { font-size: 15.5px; color: #6ee7b7; }
+  .review-empty { padding: 28px 14px; text-align: center; font-size: 13px; font-weight: 700; color: #94a3b8; }
+  .review-foot { flex: none; padding-top: 2px; font-size: 10.5px; line-height: 1.4; color: #94a3b8; }
 </style>
 </head>
 <body>
@@ -678,6 +808,10 @@
           <button class="btn btn-sm" data-qact="finalizeReward" id="btnFinalizeReward">🏆 Chốt trao quà</button>
           <button class="btn btn-sm" data-qact="newRewardSession" id="btnNewRewardSession">🔄 Phiên trao quà mới</button>
         </div>
+        <div class="award-actions">
+          <button class="btn btn-review" id="btnReviewResults" type="button" style="display:none;" title="Xem lại danh sách đầy đủ, gồm người đồng hạng vị trí thứ 5">📋 Xem lại kết quả</button>
+          <div class="award-hint" id="awardHint" role="status" aria-live="polite"></div>
+        </div>
         <div class="reward-box" id="rewardBox">
           <div class="quiz-topic-head">
             <span>🏆 BXH trao quà cả phiên</span>
@@ -735,6 +869,30 @@
     </div>
   </div>
 
+  <div id="resultsReview" class="hidden" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="review-card">
+      <div class="review-head">
+        <div>
+          <div class="review-kicker">🏆 KẾT QUẢ CUỐI BUỔI</div>
+          <h2 id="reviewTitle">TRẢ LỜI ĐÚNG NHIỀU NHẤT</h2>
+          <div class="review-meta" id="reviewMeta"></div>
+        </div>
+        <button class="review-close" id="btnReviewClose" type="button" aria-label="Đóng xem lại kết quả">✕ Đóng</button>
+      </div>
+      <div class="review-status" id="reviewStatus"></div>
+      <div class="review-summary" id="reviewSummary"></div>
+      <div class="review-table">
+        <div class="review-row review-row-head">
+          <span>Hạng</span>
+          <span>Người xem</span>
+          <span>Số câu đúng</span>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+      <div class="review-foot" id="reviewFoot"></div>
+    </div>
+  </div>
+
   <button class="btn game-menu-btn" id="btnOpenMenu" type="button" title="Mở menu điều khiển" aria-label="Mở menu điều khiển">☰ Menu</button>
 
   <div id="toast"></div>
@@ -768,6 +926,15 @@
   const rewardHistorySelect = document.getElementById('rewardHistorySelect');
   const rewardFinalList = document.getElementById('rewardFinalList');
   const btnFinalizeReward = document.getElementById('btnFinalizeReward');
+  const btnReviewResults = document.getElementById('btnReviewResults');
+  const awardHint = document.getElementById('awardHint');
+  const resultsReview = document.getElementById('resultsReview');
+  const btnReviewClose = document.getElementById('btnReviewClose');
+  const reviewMeta = document.getElementById('reviewMeta');
+  const reviewStatus = document.getElementById('reviewStatus');
+  const reviewSummary = document.getElementById('reviewSummary');
+  const reviewList = document.getElementById('reviewList');
+  const reviewFoot = document.getElementById('reviewFoot');
   const workshopSection = document.getElementById('workshopSection');
   const proxyBadge = document.getElementById('proxyBadge');
   const toastEl = document.getElementById('toast');
@@ -1292,6 +1459,9 @@
   let quizTopicsKey = '';
   let rewardUiKey = '';
   let rewardSelectedSnapshotId = '';
+  let liveState = 'idle';
+  let reviewOpen = false;
+  let reviewRenderKey = '';
   const fmt = (n) => Number(n || 0).toLocaleString('vi-VN');
   const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const topicLabel = (t) => (t ? `${t.icon || '🎯'} ${t.name || t.id || ''}`.trim() : 'Chưa chọn');
@@ -1303,7 +1473,6 @@
     quizPaused = Boolean(q.paused);
     btnQuizPause.textContent = quizPaused ? '▶️ Tiếp tục' : '⏸ Tạm dừng';
     btnQuizPause.classList.toggle('active', quizPaused);
-    quizPhaseMini.textContent = `Trận #${q.matchNumber || 1} · ${q.phase || ''}`;
 
     const topics = Array.isArray(q.topics) ? q.topics : [];
     const topicsKey = JSON.stringify(topics.map((t) => [t.id, t.name || '', t.icon || '']));
@@ -1328,7 +1497,12 @@
       quizTopicPending.textContent = '';
       quizTopicPending.classList.remove('show');
     }
+    const rewardFinalized = Boolean(q.rewardSession?.finalized);
+    quizPhaseMini.textContent = rewardFinalized
+      ? `Trận #${q.matchNumber || 1} · Đã chốt trao quà`
+      : `Trận #${q.matchNumber || 1} · ${q.phase || ''}`;
     renderQuizReward(q);
+    updateReviewUi(q);
   }
 
   function rewardRowsHtml(entries, emptyText) {
@@ -1350,7 +1524,7 @@
     const history = Array.isArray(q.rewardHistory) ? q.rewardHistory : [];
     const sess = q.rewardSession || {};
     const key = JSON.stringify([
-      sess.number, sess.finalized, sess.finalizedAt,
+      q.phase, sess.number, sess.finalized, sess.finalizedAt,
       active.map((p) => [p.id, p.rank, p.name, p.username, p.correctCount]),
       history.map((s) => [s.id, s.sessionNumber, s.finalizedAt, (s.entries || []).map((p) => [p.id, p.rank, p.name, p.username, p.correctCount])]),
     ]);
@@ -1364,6 +1538,9 @@
     if (btnFinalizeReward) {
       btnFinalizeReward.disabled = Boolean(sess.finalized) || q.phase === 'question';
       btnFinalizeReward.textContent = sess.finalized ? '✅ Đã chốt trao quà' : '🏆 Chốt trao quà';
+      btnFinalizeReward.title = !sess.finalized && q.phase === 'question'
+        ? 'Hãy chờ câu hiện tại chấm đáp án xong rồi mới chốt trao quà'
+        : '';
     }
 
     if (history.length) {
@@ -1388,6 +1565,189 @@
     }
   }
 
+  function updateReviewStatus() {
+    if (!reviewStatus) return;
+    reviewStatus.classList.remove('live-on', 'live-off');
+    if (liveState === 'connected') {
+      reviewStatus.textContent = '🟢 LIVE vẫn đang chạy — bảng kết quả đã chốt đang hiện trên game.';
+      reviewStatus.classList.add('live-on');
+    } else if (liveState === 'connecting' || liveState === 'reconnecting') {
+      reviewStatus.textContent = '🟡 LIVE đang kết nối lại — danh sách đã chốt vẫn xem lại được.';
+    } else {
+      reviewStatus.textContent = '⚪ LIVE đã ngắt — xem lại danh sách đầy đủ để trao quà, gồm cả người đồng hạng ở vị trí thứ 5.';
+      reviewStatus.classList.add('live-off');
+    }
+  }
+
+  // Snapshot for the review screen, using T1B's data contract:
+  // rewardFinal/rewardHistory entries = full ranked list (includes ties at 5th),
+  // entry.top5 = first 5 rows shown on the game overlay.
+  function getReviewSnapshot(q) {
+    if (!q) return null;
+    const sess = q.rewardSession || {};
+    const history = Array.isArray(q.rewardHistory) ? q.rewardHistory : [];
+    const rf = q.rewardFinal && typeof q.rewardFinal === 'object' ? q.rewardFinal : null;
+    if (sess.finalized) {
+      const matches = rf && (!rf.sessionId || !sess.id || rf.sessionId === sess.id);
+      if (matches) return rf;
+      const top5 = Array.isArray(q.rewardTop5) ? q.rewardTop5.slice(0, 5) : [];
+      const entries = Array.isArray(q.rewardLeaderboard) ? q.rewardLeaderboard : top5;
+      return {
+        id: rf?.id || `rf-${sess.id || sess.number || 1}`,
+        sessionId: sess.id || rf?.sessionId || '',
+        sessionNumber: Number(sess.number ?? rf?.sessionNumber ?? 1) || 1,
+        finalizedAt: sess.finalizedAt || rf?.finalizedAt || null,
+        matchNumber: q.matchNumber ?? 1,
+        blockNumber: q.blockNumber ?? 1,
+        entryCount: entries.length,
+        entries,
+        top5,
+      };
+    }
+    if (history.length) {
+      const selectedId = rewardHistorySelect?.value || rewardSelectedSnapshotId || '';
+      return history.find((s) => s.id === selectedId) || history[0];
+    }
+    return rf;
+  }
+
+  function renderReviewPanel(snapshot) {
+    if (!snapshot) return;
+    const entries = Array.isArray(snapshot.entries) && snapshot.entries.length
+      ? snapshot.entries
+      : (Array.isArray(snapshot.top5) ? snapshot.top5 : []);
+    const top5 = Array.isArray(snapshot.top5) && snapshot.top5.length
+      ? snapshot.top5.slice(0, 5)
+      : entries.slice(0, 5);
+    const topIds = new Set(top5.map((e) => String(e.id ?? '')).filter(Boolean));
+    const cutoffBase = top5.length >= 5 ? top5[top5.length - 1] : null;
+    const cutoffRank = cutoffBase ? Number(cutoffBase.rank) : null;
+    const cutoffCorrect = cutoffBase ? Number(cutoffBase.correctCount ?? 0) : null;
+    const rankCounts = new Map();
+    entries.forEach((e) => {
+      const k = Number(e.rank);
+      rankCounts.set(k, (rankCounts.get(k) || 0) + 1);
+    });
+    const tieAtCutoff = cutoffRank != null
+      ? entries.filter((e) => Number(e.rank) === cutoffRank)
+      : [];
+    const tieExtras = cutoffRank != null
+      ? entries.filter((e, idx) => {
+        const id = String(e.id ?? '');
+        const inTop5 = id ? topIds.has(id) : idx < top5.length;
+        return !inTop5 && Number(e.rank) === cutoffRank;
+      })
+      : [];
+    const sessionNo = Number(snapshot.sessionNumber || 1);
+    const entryCount = Number(snapshot.entryCount ?? entries.length);
+
+    reviewMeta.textContent = `Phiên #${sessionNo} · Trận #${snapshot.matchNumber || 1} · ${fmt(entryCount)} người`;
+    const summaryBits = [];
+    if (top5.length) summaryBits.push(`🎁 Top ${top5.length} nhận quà`);
+    if (tieAtCutoff.length > 1) {
+      summaryBits.push(`Đồng hạng vị trí ${cutoffRank}: ${tieAtCutoff.length} người (${fmt(cutoffCorrect)} câu đúng)`);
+      if (tieExtras.length) summaryBits.push(`Thêm ${tieExtras.length} người đồng hạng ngoài Top 5`);
+    }
+    reviewSummary.textContent = summaryBits.length ? summaryBits.join(' · ') : 'Chưa có suất trao quà';
+
+    if (!entries.length) {
+      reviewList.innerHTML = '<div class="review-empty">Chưa có người trả lời đúng trong phiên này — hẹn gặp lại ở phiên sau nhé!</div>';
+    } else {
+      reviewList.innerHTML = entries.map((r, idx) => {
+        const rank = r.rank != null ? r.rank : idx + 1;
+        const id = String(r.id ?? '');
+        const inTop5 = id ? topIds.has(id) : idx < top5.length;
+        const tiedAtCutoff = !inTop5 && cutoffRank != null && Number(rank) === cutoffRank;
+        const tied = (rankCounts.get(Number(rank)) || 0) > 1;
+        const handle = r.username ? `@${r.username}` : (r.handle ? String(r.handle) : '');
+        const subParts = [];
+        if (handle) subParts.push(handle);
+        if (inTop5) subParts.push('🎁 Nhận quà');
+        else if (tiedAtCutoff) subParts.push(`🤝 Đồng hạng vị trí ${cutoffRank}`);
+        if (tied && !tiedAtCutoff) subParts.push('Đồng hạng');
+        const subHtml = subParts.length
+          ? subParts.map((part) => `<span class="review-tag">${escHtml(part)}</span>`).join('<span class="review-sep"> · </span>')
+          : '—';
+        const rowCls = inTop5 ? ' is-award' : tiedAtCutoff ? ' is-tie' : '';
+        return `
+          <div class="review-row${rowCls}">
+            <span class="review-rank">#${escHtml(rank)}</span>
+            <span class="review-name">
+              <span class="review-name-main">${escHtml(r.name || r.username || 'Người chơi')}</span>
+              <span class="review-name-sub">${subHtml}</span>
+            </span>
+            <span class="review-count"><b>${fmt(r.correctCount ?? 0)}</b> câu đúng</span>
+          </div>`;
+      }).join('');
+    }
+    updateReviewStatus();
+    const timeText = snapshot.finalizedAt
+      ? new Date(snapshot.finalizedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      : '—';
+    reviewFoot.textContent = `Đã chốt lúc ${timeText} · ${fmt(entries.length)} người trong danh sách đầy đủ`
+      + (entries.length > 10 ? ' · Cuộn danh sách để xem thêm.' : '');
+  }
+
+  function closeResultsReview() {
+    reviewOpen = false;
+    reviewRenderKey = '';
+    resultsReview.classList.add('hidden');
+  }
+
+  function openResultsReview() {
+    const snapshot = getReviewSnapshot(quizState);
+    if (!snapshot) {
+      showToast('⚠️ Chưa có bản chốt trao quà — hãy bấm "Chốt trao quà" trước');
+      return;
+    }
+    renderReviewPanel(snapshot);
+    reviewRenderKey = `${snapshot.id || ''}|${snapshot.finalizedAt || ''}|${(snapshot.entries || []).length}`;
+    reviewOpen = true;
+    resultsReview.classList.remove('hidden');
+  }
+
+  function updateReviewUi(q) {
+    if (!q) return;
+    const sess = q.rewardSession || {};
+    const history = Array.isArray(q.rewardHistory) ? q.rewardHistory : [];
+    const sessionFinalized = Boolean(sess.finalized);
+    const hasAnyFinal = Boolean(q.rewardFinal) || history.length > 0;
+    const canReview = sessionFinalized || hasAnyFinal;
+    if (btnReviewResults) btnReviewResults.style.display = canReview ? 'inline-flex' : 'none';
+
+    let hint = '';
+    if (sessionFinalized) {
+      if (liveState === 'connected') {
+        hint = '✅ Đã chốt trao quà — bảng kết quả Top 5 đang chiếu trên game. LIVE vẫn đang chạy; bấm "Xem lại kết quả" để xem danh sách đầy đủ, gồm cả người đồng hạng ở vị trí thứ 5.';
+      } else if (liveState === 'connecting' || liveState === 'reconnecting') {
+        hint = '⏳ Đã chốt trao quà — LIVE đang kết nối lại. Vẫn có thể bấm "Xem lại kết quả" để xem danh sách đầy đủ.';
+      } else {
+        hint = '✅ Đã chốt trao quà — LIVE đã ngắt. Bấm "Xem lại kết quả" để xem danh sách đầy đủ, gồm cả người đồng hạng ở vị trí thứ 5.';
+      }
+    } else if (hasAnyFinal) {
+      hint = `💾 Có ${fmt(history.length || 1)} bản chốt trước — bấm "Xem lại kết quả" để xem lại danh sách đầy đủ.`;
+    }
+    if (awardHint) {
+      awardHint.textContent = hint;
+      awardHint.classList.toggle('show', Boolean(hint));
+    }
+
+    if (reviewOpen) {
+      const snapshot = getReviewSnapshot(q);
+      if (!snapshot) {
+        closeResultsReview();
+      } else {
+        const key = `${snapshot.id || ''}|${snapshot.finalizedAt || ''}|${(snapshot.entries || []).length}`;
+        if (key !== reviewRenderKey) {
+          renderReviewPanel(snapshot);
+          reviewRenderKey = key;
+        } else {
+          updateReviewStatus();
+        }
+      }
+    }
+  }
+
   function sendWs(payload) {
     if (ws && ws.readyState === 1) {
       ws.send(JSON.stringify(payload));
@@ -1401,6 +1761,7 @@
     if (!st) return;
     const live = st.live || {};
     const s = live.state || 'idle';
+    liveState = s;
     const viewers = st.viewers ?? live.viewerCount ?? 0;
     const likes = st.totals?.likes ?? live.likeCount ?? 0;
 
@@ -1442,6 +1803,8 @@
         b.classList.toggle('active', b.dataset.layout === mode);
       });
     }
+    if (reviewOpen) updateReviewStatus();
+    if (quizState) updateReviewUi(quizState);
   }
 
   function connectWs() {
@@ -1571,7 +1934,12 @@
 
   document.getElementById('btnDisconnect').addEventListener('click', () => {
     showSmartError('');
-    if (sendWs({ type: 'disconnect' })) showToast('⏹ Đã ngắt kết nối LIVE');
+    if (sendWs({ type: 'disconnect' })) {
+      const hasFinal = Boolean(quizState?.rewardSession?.finalized || quizState?.rewardFinal);
+      showToast(hasFinal
+        ? '⚪ Đã ngắt LIVE — bấm "Xem lại kết quả" để xem danh sách đầy đủ'
+        : '⏹ Đã ngắt kết nối LIVE');
+    }
   });
 
   btnDemo.addEventListener('click', () => {
@@ -1619,7 +1987,18 @@
   });
   rewardHistorySelect.addEventListener('change', () => {
     rewardSelectedSnapshotId = rewardHistorySelect.value || '';
-    if (quizState) renderQuizReward(quizState);
+    if (quizState) {
+      renderQuizReward(quizState);
+      updateReviewUi(quizState);
+    }
+  });
+  btnReviewResults.addEventListener('click', openResultsReview);
+  btnReviewClose.addEventListener('click', closeResultsReview);
+  resultsReview.addEventListener('click', (e) => {
+    if (e.target === resultsReview) closeResultsReview();
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && reviewOpen) closeResultsReview();
   });
   btnQuizPause.addEventListener('click', async () => {
     const action = quizPaused ? 'resume' : 'pause';

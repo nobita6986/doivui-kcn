@@ -1,0 +1,732 @@
+{
+  "api": {
+    "before": {
+      "rewardFinal": null,
+      "rewardSession": {
+        "id": "rw-my308sfi-1",
+        "number": 1,
+        "startedAt": 1798204018158,
+        "finalized": false,
+        "finalizedAt": null
+      },
+      "rewardTop5": []
+    },
+    "finalizeStatus": 200,
+    "finalizeOk": true,
+    "finalizeSnapshotId": "rf-rw-my308sfi-1",
+    "finalizeSessionFinalized": true,
+    "finalizePaused": false,
+    "finalizeAgainOk": true,
+    "finalizeAgainAlready": true,
+    "afterFinalizeGetFinalized": true,
+    "afterFinalizeGetFinalId": "rf-rw-my308sfi-1",
+    "newSessionOk": true,
+    "newSessionNumber": 2,
+    "newSessionFinalized": false,
+    "newSessionLeaderboard": 0,
+    "newSessionKeepsFinal": true,
+    "newSessionHistory": 1
+  },
+  "wire": {
+    "afterClick": {
+      "finalizeText": "✅ Đã chốt trao quà",
+      "finalizeDisabled": true,
+      "reviewVisible": "flex",
+      "hint": "✅ Đã chốt trao quà — LIVE đã ngắt. Bấm \"Xem lại kết quả\" để xem danh sách đầy đủ, gồm cả người đồng hạng ở vị trí thứ 5.",
+      "hintShown": true,
+      "rewardMeta": "Phiên #2 · Đã chốt · 0 người"
+    },
+    "review": {
+      "visible": true,
+      "empty": "Chưa có người trả lời đúng trong phiên này — hẹn gặp lại ở phiên sau nhé!",
+      "summary": "Chưa có suất trao quà",
+      "status": "⚪ LIVE đã ngắt — xem lại danh sách đầy đủ để trao quà, gồm cả người đồng hạng ở vị trí thứ 5.",
+      "meta": "Phiên #2 · Trận #1 · 0 người"
+    },
+    "serverFinalized": true,
+    "serverFinalId": "rf-rw-my308sjd-2",
+    "serverHistory": 2
+  },
+  "pages": {
+    "360x800": {
+      "final": {
+        "finalActive": true,
+        "finalRowCount": 5,
+        "finalTitle": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "finalKicker": "BẢNG KẾT QUẢ CUỐI BUỔI",
+        "finalSeal": "CHỐT TRAO QUÀ",
+        "finalMeta": "PHIÊN #1 · TRẬN #1 · CHẶNG 1/2 · 8 NGƯỜI",
+        "finalFoot": "🎁 5 suất trao quà · Đã chốt lúc 21:14",
+        "finalInPhase": true,
+        "finalBelowComment": false,
+        "finalOverlapsMc": {
+          "w": 992,
+          "h": 0
+        },
+        "finalListScroll": {
+          "sh": 588,
+          "ch": 588
+        },
+        "finalLastRowInsideList": true,
+        "bgCoversStage": true,
+        "finalRows": [
+          {
+            "text": "HẠNG 1 N Nguyễn Minh Anh 6 câu đúng",
+            "rect": {
+              "x": 46,
+              "y": 848,
+              "w": 984,
+              "h": 108,
+              "right": 1030,
+              "bottom": 956
+            },
+            "rank": "1",
+            "name": "Nguyễn Minh Anh",
+            "count": "6 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 2 L Lê Quốc Bảo 5 câu đúng",
+            "rect": {
+              "x": 46,
+              "y": 968,
+              "w": 984,
+              "h": 108,
+              "right": 1030,
+              "bottom": 1076
+            },
+            "rank": "2",
+            "name": "Lê Quốc Bảo",
+            "count": "5 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 2 T Trần Thu Hà 5 câu đúng",
+            "rect": {
+              "x": 46,
+              "y": 1088,
+              "w": 984,
+              "h": 108,
+              "right": 1030,
+              "bottom": 1196
+            },
+            "rank": "2",
+            "name": "Trần Thu Hà",
+            "count": "5 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 4 P Phạm Gia Hân 4 câu đúng",
+            "rect": {
+              "x": 46,
+              "y": 1208,
+              "w": 984,
+              "h": 108,
+              "right": 1030,
+              "bottom": 1316
+            },
+            "rank": "4",
+            "name": "Phạm Gia Hân",
+            "count": "4 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 5 H Hoàng Đức Thịnh 3 câu đúng",
+            "rect": {
+              "x": 46,
+              "y": 1328,
+              "w": 984,
+              "h": 108,
+              "right": 1030,
+              "bottom": 1436
+            },
+            "rank": "5",
+            "name": "Hoàng Đức Thịnh",
+            "count": "3 câu đúng",
+            "clipped": false
+          }
+        ]
+      },
+      "leaderboard": {
+        "leaderboardActive": true,
+        "mostTitle": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "mostTotal": "8 người",
+        "mostRowCount": 5,
+        "mostOverlapsMc": {
+          "w": 992,
+          "h": 0
+        },
+        "mostOverlapsGrid": {
+          "w": 1032,
+          "h": 0
+        },
+        "mostBelowComment": false,
+        "lbLayoutScroll": {
+          "sh": 1572,
+          "ch": 1572
+        },
+        "mostListScroll": {
+          "sh": 528,
+          "ch": 528
+        },
+        "mostLastRowInsideList": true,
+        "mostRows": [
+          {
+            "text": "HẠNG 1 N Nguyễn Minh Anh 6 câu đúng",
+            "rect": {
+              "x": 48,
+              "y": 667,
+              "w": 980,
+              "h": 96,
+              "right": 1028,
+              "bottom": 763
+            },
+            "rank": "1",
+            "name": "Nguyễn Minh Anh",
+            "count": "6 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 2 L Lê Quốc Bảo 5 câu đúng",
+            "rect": {
+              "x": 48,
+              "y": 775,
+              "w": 980,
+              "h": 96,
+              "right": 1028,
+              "bottom": 871
+            },
+            "rank": "2",
+            "name": "Lê Quốc Bảo",
+            "count": "5 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 2 T Trần Thu Hà 5 câu đúng",
+            "rect": {
+              "x": 48,
+              "y": 883,
+              "w": 980,
+              "h": 96,
+              "right": 1028,
+              "bottom": 979
+            },
+            "rank": "2",
+            "name": "Trần Thu Hà",
+            "count": "5 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 4 P Phạm Gia Hân 4 câu đúng",
+            "rect": {
+              "x": 48,
+              "y": 991,
+              "w": 980,
+              "h": 96,
+              "right": 1028,
+              "bottom": 1087
+            },
+            "rank": "4",
+            "name": "Phạm Gia Hân",
+            "count": "4 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 5 H Hoàng Đức Thịnh 3 câu đúng",
+            "rect": {
+              "x": 48,
+              "y": 1099,
+              "w": 980,
+              "h": 96,
+              "right": 1028,
+              "bottom": 1195
+            },
+            "rank": "5",
+            "name": "Hoàng Đức Thịnh",
+            "count": "3 câu đúng",
+            "clipped": false
+          }
+        ]
+      },
+      "reset": {
+        "activeViewId": "view-leaderboard",
+        "finalActive": false
+      },
+      "menu": {
+        "finalizeText": "✅ Đã chốt trao quà",
+        "finalizeDisabled": true,
+        "newSessionText": "🔄 Phiên trao quà mới",
+        "reviewVisible": "flex",
+        "reviewText": "📋 Xem lại kết quả",
+        "hint": "✅ Đã chốt trao quà — LIVE đã ngắt. Bấm \"Xem lại kết quả\" để xem danh sách đầy đủ, gồm cả người đồng hạng ở vị trí thứ 5.",
+        "hintShown": true,
+        "rewardMeta": "Phiên #1 · Đã chốt · 8 người",
+        "rewardRows": 8,
+        "finalRows": 8,
+        "historyVisible": "block"
+      },
+      "review": {
+        "visible": true,
+        "statusText": "⚪ LIVE đã ngắt — xem lại danh sách đầy đủ để trao quà, gồm cả người đồng hạng ở vị trí thứ 5.",
+        "statusClass": "review-status live-off",
+        "summary": "🎁 Top 5 nhận quà · Đồng hạng vị trí 5: 2 người (3 câu đúng) · Thêm 1 người đồng hạng ngoài Top 5",
+        "meta": "Phiên #1 · Trận #1 · 8 người",
+        "foot": "Đã chốt lúc 21:14:17 · 8 người trong danh sách đầy đủ",
+        "title": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "rowCount": 8,
+        "awardCount": 5,
+        "tieCount": 1,
+        "rows": [
+          {
+            "text": "#1 Nguyễn Minh Anh @minhanh_it · 🎁 Nhận quà 6 câu đúng",
+            "rank": "#1",
+            "name": "Nguyễn Minh Anh",
+            "sub": "@minhanh_it · 🎁 Nhận quà",
+            "count": "6 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#2 Lê Quốc Bảo @quocbao_kcn · 🎁 Nhận quà · Đồng hạng 5 câu đúng",
+            "rank": "#2",
+            "name": "Lê Quốc Bảo",
+            "sub": "@quocbao_kcn · 🎁 Nhận quà · Đồng hạng",
+            "count": "5 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#2 Trần Thu Hà @thuha_hr · 🎁 Nhận quà · Đồng hạng 5 câu đúng",
+            "rank": "#2",
+            "name": "Trần Thu Hà",
+            "sub": "@thuha_hr · 🎁 Nhận quà · Đồng hạng",
+            "count": "5 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#4 Phạm Gia Hân @giahan_88 · 🎁 Nhận quà 4 câu đúng",
+            "rank": "#4",
+            "name": "Phạm Gia Hân",
+            "sub": "@giahan_88 · 🎁 Nhận quà",
+            "count": "4 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#5 Hoàng Đức Thịnh @ducthinh · 🎁 Nhận quà · Đồng hạng 3 câu đúng",
+            "rank": "#5",
+            "name": "Hoàng Đức Thịnh",
+            "sub": "@ducthinh · 🎁 Nhận quà · Đồng hạng",
+            "count": "3 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#5 Vũ Khánh Linh @khanhlinh_vu · 🤝 Đồng hạng vị trí 5 3 câu đúng",
+            "rank": "#5",
+            "name": "Vũ Khánh Linh",
+            "sub": "@khanhlinh_vu · 🤝 Đồng hạng vị trí 5",
+            "count": "3 câu đúng",
+            "award": false,
+            "tie": true
+          },
+          {
+            "text": "#7 Đặng Thảo Vy @thaovy_dang 2 câu đúng",
+            "rank": "#7",
+            "name": "Đặng Thảo Vy",
+            "sub": "@thaovy_dang",
+            "count": "2 câu đúng",
+            "award": false,
+            "tie": false
+          },
+          {
+            "text": "#8 Bùi Tuấn Kiệt @tuankiet 1 câu đúng",
+            "rank": "#8",
+            "name": "Bùi Tuấn Kiệt",
+            "sub": "@tuankiet",
+            "count": "1 câu đúng",
+            "award": false,
+            "tie": false
+          }
+        ],
+        "cardInViewport": true,
+        "listScroll": {
+          "sh": 505,
+          "ch": 505
+        },
+        "lastRowInsideViewport": true,
+        "horizontalOverflow": false,
+        "fonts": {
+          "title": "19px",
+          "name": "14px",
+          "count": "12.5px",
+          "rank": "15px"
+        }
+      },
+      "liveReview": {
+        "statusText": "🟢 LIVE vẫn đang chạy — bảng kết quả đã chốt đang hiện trên game.",
+        "statusClass": "review-status live-on",
+        "hint": "✅ Đã chốt trao quà — bảng kết quả Top 5 đang chiếu trên game. LIVE vẫn đang chạy; bấm \"Xem lại kết quả\" để xem danh sách đầy đủ, gồm cả người đồng hạng ở vị trí thứ 5."
+      },
+      "newSessionMenu": {
+        "finalizeText": "🏆 Chốt trao quà",
+        "finalizeDisabled": false,
+        "reviewVisible": "flex",
+        "hint": "💾 Có 1 bản chốt trước — bấm \"Xem lại kết quả\" để xem lại danh sách đầy đủ.",
+        "rewardMeta": "Phiên #2 · Đang mở · 0 người",
+        "activeRows": 0,
+        "finalRows": 8
+      },
+      "oldReview": {
+        "rowCount": 8,
+        "awardCount": 5,
+        "tieCount": 1,
+        "meta": "Phiên #1 · Trận #1 · 8 người",
+        "summary": "🎁 Top 5 nhận quà · Đồng hạng vị trí 5: 2 người (3 câu đúng) · Thêm 1 người đồng hạng ngoài Top 5",
+        "statusText": "🟢 LIVE vẫn đang chạy — bảng kết quả đã chốt đang hiện trên game."
+      }
+    },
+    "412x916": {
+      "final": {
+        "finalActive": true,
+        "finalRowCount": 5,
+        "finalTitle": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "finalKicker": "BẢNG KẾT QUẢ CUỐI BUỔI",
+        "finalSeal": "CHỐT TRAO QUÀ",
+        "finalMeta": "PHIÊN #1 · TRẬN #1 · CHẶNG 1/2 · 8 NGƯỜI",
+        "finalFoot": "🎁 5 suất trao quà · Đã chốt lúc 21:14",
+        "finalInPhase": true,
+        "finalBelowComment": false,
+        "finalOverlapsMc": {
+          "w": 992,
+          "h": 0
+        },
+        "finalListScroll": {
+          "sh": 588,
+          "ch": 588
+        },
+        "finalLastRowInsideList": true,
+        "bgCoversStage": true,
+        "finalRows": [
+          {
+            "text": "HẠNG 1 N Nguyễn Minh Anh 6 câu đúng",
+            "rect": {
+              "x": 46,
+              "y": 848,
+              "w": 984,
+              "h": 108,
+              "right": 1030,
+              "bottom": 956
+            },
+            "rank": "1",
+            "name": "Nguyễn Minh Anh",
+            "count": "6 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 2 L Lê Quốc Bảo 5 câu đúng",
+            "rect": {
+              "x": 46,
+              "y": 968,
+              "w": 984,
+              "h": 108,
+              "right": 1030,
+              "bottom": 1076
+            },
+            "rank": "2",
+            "name": "Lê Quốc Bảo",
+            "count": "5 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 2 T Trần Thu Hà 5 câu đúng",
+            "rect": {
+              "x": 46,
+              "y": 1088,
+              "w": 984,
+              "h": 108,
+              "right": 1030,
+              "bottom": 1196
+            },
+            "rank": "2",
+            "name": "Trần Thu Hà",
+            "count": "5 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 4 P Phạm Gia Hân 4 câu đúng",
+            "rect": {
+              "x": 46,
+              "y": 1208,
+              "w": 984,
+              "h": 108,
+              "right": 1030,
+              "bottom": 1316
+            },
+            "rank": "4",
+            "name": "Phạm Gia Hân",
+            "count": "4 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 5 H Hoàng Đức Thịnh 3 câu đúng",
+            "rect": {
+              "x": 46,
+              "y": 1328,
+              "w": 984,
+              "h": 108,
+              "right": 1030,
+              "bottom": 1436
+            },
+            "rank": "5",
+            "name": "Hoàng Đức Thịnh",
+            "count": "3 câu đúng",
+            "clipped": false
+          }
+        ]
+      },
+      "leaderboard": {
+        "leaderboardActive": true,
+        "mostTitle": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "mostTotal": "8 người",
+        "mostRowCount": 5,
+        "mostOverlapsMc": {
+          "w": 992,
+          "h": 0
+        },
+        "mostOverlapsGrid": {
+          "w": 1032,
+          "h": 0
+        },
+        "mostBelowComment": false,
+        "lbLayoutScroll": {
+          "sh": 1573,
+          "ch": 1573
+        },
+        "mostListScroll": {
+          "sh": 528,
+          "ch": 528
+        },
+        "mostLastRowInsideList": true,
+        "mostRows": [
+          {
+            "text": "HẠNG 1 N Nguyễn Minh Anh 6 câu đúng",
+            "rect": {
+              "x": 48,
+              "y": 667,
+              "w": 980,
+              "h": 96,
+              "right": 1028,
+              "bottom": 763
+            },
+            "rank": "1",
+            "name": "Nguyễn Minh Anh",
+            "count": "6 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 2 L Lê Quốc Bảo 5 câu đúng",
+            "rect": {
+              "x": 48,
+              "y": 775,
+              "w": 980,
+              "h": 96,
+              "right": 1028,
+              "bottom": 871
+            },
+            "rank": "2",
+            "name": "Lê Quốc Bảo",
+            "count": "5 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 2 T Trần Thu Hà 5 câu đúng",
+            "rect": {
+              "x": 48,
+              "y": 883,
+              "w": 980,
+              "h": 96,
+              "right": 1028,
+              "bottom": 979
+            },
+            "rank": "2",
+            "name": "Trần Thu Hà",
+            "count": "5 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 4 P Phạm Gia Hân 4 câu đúng",
+            "rect": {
+              "x": 48,
+              "y": 991,
+              "w": 980,
+              "h": 96,
+              "right": 1028,
+              "bottom": 1087
+            },
+            "rank": "4",
+            "name": "Phạm Gia Hân",
+            "count": "4 câu đúng",
+            "clipped": false
+          },
+          {
+            "text": "HẠNG 5 H Hoàng Đức Thịnh 3 câu đúng",
+            "rect": {
+              "x": 48,
+              "y": 1099,
+              "w": 980,
+              "h": 96,
+              "right": 1028,
+              "bottom": 1195
+            },
+            "rank": "5",
+            "name": "Hoàng Đức Thịnh",
+            "count": "3 câu đúng",
+            "clipped": false
+          }
+        ]
+      },
+      "reset": {
+        "activeViewId": "view-leaderboard",
+        "finalActive": false
+      },
+      "menu": {
+        "finalizeText": "✅ Đã chốt trao quà",
+        "finalizeDisabled": true,
+        "newSessionText": "🔄 Phiên trao quà mới",
+        "reviewVisible": "flex",
+        "reviewText": "📋 Xem lại kết quả",
+        "hint": "✅ Đã chốt trao quà — LIVE đã ngắt. Bấm \"Xem lại kết quả\" để xem danh sách đầy đủ, gồm cả người đồng hạng ở vị trí thứ 5.",
+        "hintShown": true,
+        "rewardMeta": "Phiên #1 · Đã chốt · 8 người",
+        "rewardRows": 8,
+        "finalRows": 8,
+        "historyVisible": "block"
+      },
+      "review": {
+        "visible": true,
+        "statusText": "⚪ LIVE đã ngắt — xem lại danh sách đầy đủ để trao quà, gồm cả người đồng hạng ở vị trí thứ 5.",
+        "statusClass": "review-status live-off",
+        "summary": "🎁 Top 5 nhận quà · Đồng hạng vị trí 5: 2 người (3 câu đúng) · Thêm 1 người đồng hạng ngoài Top 5",
+        "meta": "Phiên #1 · Trận #1 · 8 người",
+        "foot": "Đã chốt lúc 21:14:17 · 8 người trong danh sách đầy đủ",
+        "title": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+        "rowCount": 8,
+        "awardCount": 5,
+        "tieCount": 1,
+        "rows": [
+          {
+            "text": "#1 Nguyễn Minh Anh @minhanh_it · 🎁 Nhận quà 6 câu đúng",
+            "rank": "#1",
+            "name": "Nguyễn Minh Anh",
+            "sub": "@minhanh_it · 🎁 Nhận quà",
+            "count": "6 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#2 Lê Quốc Bảo @quocbao_kcn · 🎁 Nhận quà · Đồng hạng 5 câu đúng",
+            "rank": "#2",
+            "name": "Lê Quốc Bảo",
+            "sub": "@quocbao_kcn · 🎁 Nhận quà · Đồng hạng",
+            "count": "5 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#2 Trần Thu Hà @thuha_hr · 🎁 Nhận quà · Đồng hạng 5 câu đúng",
+            "rank": "#2",
+            "name": "Trần Thu Hà",
+            "sub": "@thuha_hr · 🎁 Nhận quà · Đồng hạng",
+            "count": "5 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#4 Phạm Gia Hân @giahan_88 · 🎁 Nhận quà 4 câu đúng",
+            "rank": "#4",
+            "name": "Phạm Gia Hân",
+            "sub": "@giahan_88 · 🎁 Nhận quà",
+            "count": "4 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#5 Hoàng Đức Thịnh @ducthinh · 🎁 Nhận quà · Đồng hạng 3 câu đúng",
+            "rank": "#5",
+            "name": "Hoàng Đức Thịnh",
+            "sub": "@ducthinh · 🎁 Nhận quà · Đồng hạng",
+            "count": "3 câu đúng",
+            "award": true,
+            "tie": false
+          },
+          {
+            "text": "#5 Vũ Khánh Linh @khanhlinh_vu · 🤝 Đồng hạng vị trí 5 3 câu đúng",
+            "rank": "#5",
+            "name": "Vũ Khánh Linh",
+            "sub": "@khanhlinh_vu · 🤝 Đồng hạng vị trí 5",
+            "count": "3 câu đúng",
+            "award": false,
+            "tie": true
+          },
+          {
+            "text": "#7 Đặng Thảo Vy @thaovy_dang 2 câu đúng",
+            "rank": "#7",
+            "name": "Đặng Thảo Vy",
+            "sub": "@thaovy_dang",
+            "count": "2 câu đúng",
+            "award": false,
+            "tie": false
+          },
+          {
+            "text": "#8 Bùi Tuấn Kiệt @tuankiet 1 câu đúng",
+            "rank": "#8",
+            "name": "Bùi Tuấn Kiệt",
+            "sub": "@tuankiet",
+            "count": "1 câu đúng",
+            "award": false,
+            "tie": false
+          }
+        ],
+        "cardInViewport": true,
+        "listScroll": {
+          "sh": 643,
+          "ch": 643
+        },
+        "lastRowInsideViewport": true,
+        "horizontalOverflow": false,
+        "fonts": {
+          "title": "19px",
+          "name": "14px",
+          "count": "12.5px",
+          "rank": "15px"
+        }
+      },
+      "liveReview": {
+        "statusText": "🟢 LIVE vẫn đang chạy — bảng kết quả đã chốt đang hiện trên game.",
+        "statusClass": "review-status live-on",
+        "hint": "✅ Đã chốt trao quà — bảng kết quả Top 5 đang chiếu trên game. LIVE vẫn đang chạy; bấm \"Xem lại kết quả\" để xem danh sách đầy đủ, gồm cả người đồng hạng ở vị trí thứ 5."
+      },
+      "newSessionMenu": {
+        "finalizeText": "🏆 Chốt trao quà",
+        "finalizeDisabled": false,
+        "reviewVisible": "flex",
+        "hint": "💾 Có 1 bản chốt trước — bấm \"Xem lại kết quả\" để xem lại danh sách đầy đủ.",
+        "rewardMeta": "Phiên #2 · Đang mở · 0 người",
+        "activeRows": 0,
+        "finalRows": 8
+      },
+      "oldReview": {
+        "rowCount": 8,
+        "awardCount": 5,
+        "tieCount": 1,
+        "meta": "Phiên #1 · Trận #1 · 8 người",
+        "summary": "🎁 Top 5 nhận quà · Đồng hạng vị trí 5: 2 người (3 câu đúng) · Thêm 1 người đồng hạng ngoài Top 5",
+        "statusText": "🟢 LIVE vẫn đang chạy — bảng kết quả đã chốt đang hiện trên game."
+      }
+    }
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}
