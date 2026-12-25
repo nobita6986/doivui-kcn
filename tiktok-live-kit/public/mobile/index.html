@@ -436,9 +436,13 @@
     text-overflow: ellipsis;
   }
   #toast.show { opacity: 1; transform: translate(-50%, 0); }
-  /* Khi bảng điều khiển đang mở, hạ toast xuống dưới hàng logo/tiêu đề để không che header (BUG-03). */
+  /* Khi bảng điều khiển đang mở, hạ toast xuống dưới hàng logo/tiêu đề và chừa chỗ
+     để toast không đè lên nội dung/vùng thao tác bên dưới (BUG-03). */
   #drawerWrap:not(.hidden) ~ #toast {
     top: calc(max(14px, env(safe-area-inset-top)) + 65px);
+  }
+  body:has(#drawerWrap:not(.hidden) ~ #toast.show) .sheet-head {
+    margin-bottom: 46px;
   }
 </style>
 </head>
