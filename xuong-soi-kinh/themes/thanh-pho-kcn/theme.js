@@ -30,10 +30,13 @@
   const fxCanvas = document.getElementById('fxCanvas');
   const fxCtx = fxCanvas.getContext('2d');
   const flyLayer = document.getElementById('flyLayer');
+  const t0Frame = document.getElementById('t0Frame');
   const muteBtn = document.getElementById('muteBtn');
+  const muteLabel = document.getElementById('muteLabel');
   const audioUnlockBtn = document.getElementById('audioUnlockBtn');
   const matchPill = document.getElementById('matchPill');
   const viewerPill = document.getElementById('viewerPill');
+  const viewerCount = document.getElementById('viewerCount');
   const brandSubText = document.getElementById('brandSubText');
   const tickerTrack = document.getElementById('tickerTrack');
   const vipBanner = document.getElementById('vipBanner');
@@ -78,6 +81,8 @@
   const funFactCard = document.getElementById('funFactCard');
   const correctCountText = document.getElementById('correctCountText');
   const fastestRow = document.getElementById('fastestRow');
+  const qTop5List = document.getElementById('qTop5List');
+  const qtGiftText = document.getElementById('qtGiftText');
 
   const lbRoundList = document.getElementById('lbRoundList');
   const lbWeeklyList = document.getElementById('lbWeeklyList');
@@ -95,12 +100,29 @@
   const mcText = document.getElementById('mcText');
 
   bgPhoto.addEventListener('error', () => { bgPhoto.style.opacity = '0'; });
+  document.fonts?.ready?.then(() => {
+    fitMatchPill();
+    fitGiftLine();
+    if (latestQuiz && (latestQuiz.phase === 'question' || latestQuiz.phase === 'reveal')) fitQuestionCopy();
+  }).catch(() => {});
 
+  // Khung thiết kế T0 cố định 887×1774: co giãn đồng đều theo MỘT tỷ lệ duy nhất,
+  // căn giữa theo chiều ngang; phần màn hình dư (Galaxy A56 19.5:9) để nền sân khấu phủ kín.
+  const T0_W = 887;
+  const T0_H = 1774;
+  function layoutT0Frame() {
+    if (!t0Frame) return;
+    const sw = stage.offsetWidth || 1080;
+    const sh = stage.offsetHeight || 1920;
+    const s = Math.min(sw / T0_W, sh / T0_H);
+    const ox = (sw - T0_W * s) / 2;
+    // Neo mép trên: phần màn hình dư (A56 19.5:9) nằm dưới khung và để nền sân khấu phủ kín.
+    const oy = 0;
+    t0Frame.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
+  }
   let stageFit = null;
   function syncStageMode() {
-    const tall = stage.dataset.tall === '1';
-    document.documentElement.classList.toggle('stage-tall', tall);
-    document.body.classList.toggle('stage-tall', tall);
+    layoutT0Frame();
   }
   if (window.Live) {
     // Links saved with fit=cover should still show the whole portrait stage in wide windows.
@@ -112,7 +134,10 @@
     stageFit = Live.stage(stage, 1080, 1920);
     stage.addEventListener('live-stage-fit', syncStageMode);
     syncStageMode();
+  } else {
+    layoutT0Frame();
   }
+  window.addEventListener('resize', layoutT0Frame);
   // Mobile clean-stage mode asks for a full-bleed tall stage without reloading
   // the iframe (keeps audio, quiz state and camera video alive).
   window.addEventListener('message', (e) => {
@@ -135,7 +160,13 @@
     return localMuted || Boolean(window.Live?.muted);
   }
   function updateMuteIcon() {
-    muteBtn.textContent = isMuted() ? '🔇' : '🔊';
+    const muted = isMuted();
+    muteBtn.classList.toggle('muted', muted);
+    const label = muted ? 'Bật âm' : 'Tắt âm';
+    if (muteLabel) muteLabel.textContent = label;
+    else muteBtn.textContent = label;
+    muteBtn.setAttribute('aria-label', label);
+    muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
   }
   updateMuteIcon();
 
@@ -684,6 +715,61 @@
     Object.entries(views).forEach(([k, el]) => el.classList.toggle('active', k === viewKey));
     // Gate frame + big wheel live outside the phase views so switching intermission -> spinning never repaints them
     document.body.classList.toggle('gate-on', viewKey === 'intermission' || viewKey === 'spinning');
+    document.body.classList.toggle('view-question', viewKey === 'question');
+  }
+
+  // BXH Top 5 trong màn Câu hỏi: lấy đúng rewardTop5 (số câu đúng cả phiên LIVE).
+  function renderQuestionTop5(q) {
+    if (!qTop5List) return;
+    const list = getRewardTop5(q);
+    if (!list.length) {
+      setHtml(qTop5List, '<div class="qt-empty">Chưa có ai trả lời đúng — cùng trả lời ở câu tiếp theo nhé!</div>');
+      return;
+    }
+    setHtml(qTop5List, list.slice(0, 5).map((u, idx) => {
+      const rawRank = Number(u?.rank);
+      const rank = Number.isFinite(rawRank) && rawRank > 0 ? rawRank : idx + 1;
+      const tier = rank === 1 ? 'top1' : '';
+      const correct = Math.max(0, Number(u?.correctCount || 0));
+      return `
+        <div class="qt-row ${tier}">
+          <div class="qt-rank">${esc(rank)}</div>
+          <div class="qt-name">${esc(u?.name || u?.username || 'Người chơi')}</div>
+          <div class="qt-count"><strong>${fmt(correct)}</strong> câu</div>
+        </div>`;
+    }).join(''));
+  }
+
+  // Co chữ vừa khít ô cố định của khung T0 (câu hỏi / đáp án dài) mà không xô lệch bố cục.
+  function fitTextInto(el, basePx, minPx, stepPx = 2) {
+    if (!el) return;
+    let size = basePx;
+    el.style.fontSize = size + 'px';
+    // Dung sai 2px: scrollHeight/clientHeight được làm tròn về số nguyên nên chữ vừa khít
+    // theo tỷ lệ khung vẫn có thể lệch 1px mà không tràn thật.
+    while (size > minPx && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2)) {
+      size -= stepPx;
+      el.style.fontSize = size + 'px';
+    }
+  }
+  function fitQuestionCopy() {
+    fitTextInto(qText, 43, 22, 1);
+    optRefs.forEach((ref) => fitTextInto(ref.label, 37, 16, 1));
+  }
+  function fitLineToBox(el, basePx, minPx, stepPx = 0.5) {
+    if (!el) return;
+    let size = basePx;
+    el.style.fontSize = size + 'px';
+    while (size > minPx && el.scrollWidth > el.clientWidth + 1) {
+      size -= stepPx;
+      el.style.fontSize = size + 'px';
+    }
+  }
+  function fitMatchPill() {
+    fitLineToBox(matchPill, 27, 18, 0.5);
+  }
+  function fitGiftLine() {
+    fitLineToBox(qtGiftText, 27, 17, 0.5);
   }
 
   function renderLeaderboardRows(target, list, emptyMsg, limit = 8) {
@@ -912,6 +998,7 @@
     lastX2 = Number(q.roomX2QuestionsLeft || 0);
 
     showPhase(finalSnap ? 'final' : phase);
+    fitMatchPill();
 
     if (finalSnap) {
       renderFinalResults(finalSnap, q);
@@ -1019,6 +1106,9 @@
       setText(responderText, `👥 ${fmt(q.responderCount ?? totalVotes)} người đã chọn`);
       setStyle(qFoot, 'display', isReveal ? 'none' : 'flex');
       setClass(revealExtras, 'show', isReveal);
+      renderQuestionTop5(q);
+      fitGiftLine();
+      fitQuestionCopy();
 
       if (isReveal) {
         if (item.funFact) {
@@ -1091,11 +1181,11 @@
   if (window.Live) {
     Live.on('ready', ({ theme, state }) => {
       applyThemeMeta(theme);
-      if (state?.viewers != null) setText(viewerPill, `👁️ ${fmt(state.viewers)}`);
+      if (state?.viewers != null) setText(viewerCount || viewerPill, fmt(state.viewers));
       if (state?.quiz) renderQuiz(state.quiz);
     });
     Live.on('state', (s) => {
-      if (s?.viewers != null) setText(viewerPill, `👁️ ${fmt(s.viewers)}`);
+      if (s?.viewers != null) setText(viewerCount || viewerPill, fmt(s.viewers));
       if (s?.quiz) renderQuiz(s.quiz);
     });
     Live.on('tts', (ev) => enqueueTts(ev));
