@@ -387,6 +387,98 @@ test('createQuiz: full lifecycle, hidden correctIndex, 50/50, hint, X2/VIP shiel
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test('setTopic during spinning keeps the current turn and applies the chosen topic from the next question', () => {
+  const dir = tmpDir();
+  const bank = createQuizBank({ file: path.join(dir, 'bank.json'), seedFile: SEED_PATH });
+  let now = 1_700_000_000_000;
+  const quiz = createQuiz({
+    config: { intermissionMs: 5000, spinningMs: 4500, questionMs: 20000, revealMs: 8000, questionsPerBlock: 5, totalBlocks: 3 },
+    bank,
+    nowFn: () => now,
+  });
+  quiz.handleAction({ action: 'setTopic', topicId: 'bac_ninh' });
+  now += 5000;
+  quiz.tick();
+  let st = quiz.getState();
+  assert.equal(st.phase, 'spinning');
+  assert.equal(st.selectedTopic.id, 'bac_ninh');
+  assert.equal(st.question.topic, 'bac_ninh');
+  assert.equal(st.pendingTopic, null);
+
+  const out = quiz.handleAction({ action: 'setTopic', topicId: 'hai_phong' });
+  assert.equal(out.ok, true);
+  st = quiz.getState();
+  assert.equal(st.selectedTopic.id, 'bac_ninh', 'current spinning topic stays unchanged');
+  assert.equal(st.question.topic, 'bac_ninh', 'current question stays unchanged');
+  assert.equal(st.pendingTopic.id, 'hai_phong', 'pending topic exposed for next question');
+
+  now += 4500;
+  quiz.tick();
+  st = quiz.getState();
+  assert.equal(st.phase, 'question');
+  assert.equal(st.selectedTopic.id, 'bac_ninh');
+  assert.equal(st.question.topic, 'bac_ninh');
+  assert.equal(st.pendingTopic.id, 'hai_phong');
+
+  quiz.handleAction({ action: 'skip' }); // reveal current question
+  st = quiz.getState();
+  assert.equal(st.phase, 'reveal');
+  assert.equal(st.selectedTopic.id, 'bac_ninh');
+  assert.equal(st.question.topic, 'bac_ninh');
+  assert.equal(st.pendingTopic.id, 'hai_phong');
+
+  quiz.handleAction({ action: 'skip' }); // next spinning picks pending topic
+  st = quiz.getState();
+  assert.equal(st.phase, 'spinning');
+  assert.equal(st.selectedTopic.id, 'hai_phong');
+  assert.equal(st.question.topic, 'hai_phong');
+  assert.equal(st.pendingTopic, null);
+
+  quiz.handleAction({ action: 'skip' }); // next question
+  st = quiz.getState();
+  assert.equal(st.phase, 'question');
+  assert.equal(st.selectedTopic.id, 'hai_phong');
+  assert.equal(st.question.topic, 'hai_phong');
+
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('setTopic during an active question keeps the current turn and applies the chosen topic next', () => {
+  const dir = tmpDir();
+  const bank = createQuizBank({ file: path.join(dir, 'bank.json'), seedFile: SEED_PATH });
+  let now = 1_700_000_000_000;
+  const quiz = createQuiz({
+    config: { intermissionMs: 5000, spinningMs: 4500, questionMs: 20000, revealMs: 8000, questionsPerBlock: 5, totalBlocks: 3 },
+    bank,
+    nowFn: () => now,
+  });
+  quiz.handleAction({ action: 'setTopic', topicId: 'luat_ld' });
+  now += 5000;
+  quiz.tick();
+  now += 4500;
+  quiz.tick();
+  let st = quiz.getState();
+  assert.equal(st.phase, 'question');
+  assert.equal(st.selectedTopic.id, 'luat_ld');
+  assert.equal(st.question.topic, 'luat_ld');
+
+  quiz.handleAction({ action: 'setTopic', topicId: 'phong_van' });
+  st = quiz.getState();
+  assert.equal(st.selectedTopic.id, 'luat_ld');
+  assert.equal(st.question.topic, 'luat_ld');
+  assert.equal(st.pendingTopic.id, 'phong_van');
+
+  quiz.handleAction({ action: 'skip' }); // reveal
+  quiz.handleAction({ action: 'skip' }); // next spinning
+  st = quiz.getState();
+  assert.equal(st.phase, 'spinning');
+  assert.equal(st.selectedTopic.id, 'phong_van');
+  assert.equal(st.question.topic, 'phong_van');
+  assert.equal(st.pendingTopic, null);
+
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test('normalizeConnectorError turns verbose TikTok/Euler errors into concise Vietnamese messages', async () => {
   const { normalizeConnectorError } = await import('../src/providers/connector.js');
   assert.equal(normalizeConnectorError(new Error('UserOfflineError: not live'), 'hrponline'), '@hrponline chưa bật LIVE');

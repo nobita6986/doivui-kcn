@@ -617,7 +617,7 @@ export function createQuiz({
         const target = topics.find((t) => t.id === topicId);
         if (!target) return { ok: false, error: `Không tìm thấy chủ đề "${topicId}"` };
         forcedTopicId = target.id;
-        if (phase === 'intermission' || phase === 'spinning' || phase === 'leaderboard') {
+        if (phase === 'intermission' || phase === 'leaderboard') {
           selectedTopic = target;
         }
         onChange();
@@ -639,6 +639,7 @@ export function createQuiz({
     const isReveal = phase === 'reveal';
     const timeLeftMs = paused ? pausedRemainingMs : Math.max(0, phaseEndsAt - now);
     const activeVip = vipBanner && now < vipBannerUntil ? vipBanner : null;
+    const pendingTopic = forcedTopicId ? (topics.find((t) => t.id === forcedTopicId) || null) : null;
 
     return {
       enabled: true,
@@ -653,6 +654,7 @@ export function createQuiz({
       questionsPerBlock: cfg.questionsPerBlock,
       topics: topics.map((t) => ({ ...t })),
       selectedTopic: selectedTopic ? { ...selectedTopic } : null,
+      pendingTopic: pendingTopic ? { ...pendingTopic } : null,
       question: currentQuestion ? {
         id: currentQuestion.id,
         topic: currentQuestion.topic,
