@@ -95,10 +95,78 @@ test('manager does not hammer the provider when connect is tapped repeatedly dur
     assert.equal(manager.status.state, 'reconnecting');
     assert.match(manager.status.message, /thử lại sau/);
 
+    // Changing channel during the same 429 cooldown must keep the single wait, not retry immediately.
+    await manager.connect('another_channel', 'connector');
+    assert.equal(starts, 1);
+    assert.equal(manager.status.username, 'another_channel');
+    assert.equal(manager.status.state, 'reconnecting');
+
     // Adding an Euler key changes the credential identity, so an immediate retry is allowed.
     config.signApiKey = 'free-key';
     await manager.connect('hrponline', 'connector');
     assert.equal(starts, 2);
+  } finally {
+    await manager.stop();
+  }
+});
+
+test('manager coalesces repeated clicks and channel changes into one retry when 429 cooldown ends', async () => {
+  const config = {
+    provider: 'connector',
+    retryBaseMs: 100,
+    retryMaxMs: 1000,
+    rateLimitRetryMs: 100,
+    stableConnectionMs: 300000,
+  };
+  const starts = [];
+  let shouldRateLimit = true;
+  let lastStartedUsername = '';
+  const manager = createManager({
+    config,
+    onEvent() {},
+    onStatus() {},
+    lastEventAt: () => Date.now(),
+    createConnector: ({ username }) => {
+      lastStartedUsername = username;
+      return {
+        name: 'connector',
+        async start() {
+          starts.push(username);
+          if (shouldRateLimit) {
+            shouldRateLimit = false;
+            const err = new Error('Euler/TikTok giới hạn kết nối (429) — thử lại sau 1s');
+            err.rateLimited = true;
+            throw err;
+          }
+          return 'room 123';
+        },
+        async stop() {},
+      };
+    },
+  });
+  try {
+    await manager.connect('channel_one', 'connector');
+    assert.deepEqual(starts, ['channel_one']);
+
+    // Multiple taps and channel changes while rate-limited must not start extra attempts.
+    await manager.connect('channel_one', 'connector');
+    await manager.connect('channel_two', 'connector');
+    await manager.connect('channel_three', 'connector');
+    await manager.connect('channel_three', 'connector');
+    assert.deepEqual(starts, ['channel_one']);
+    assert.equal(manager.status.state, 'reconnecting');
+    assert.equal(manager.status.username, 'channel_three');
+
+    // At cooldown expiry there is exactly one attempt, using the latest requested channel.
+    await new Promise((resolve) => setTimeout(resolve, 1250));
+    assert.deepEqual(starts, ['channel_one', 'channel_three']);
+    assert.equal(lastStartedUsername, 'channel_three');
+    assert.equal(manager.status.state, 'connected');
+    assert.equal(manager.status.username, 'channel_three');
+
+    // No stray duplicate retry fires afterwards.
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    assert.equal(starts.length, 2);
   } finally {
     await manager.stop();
   }

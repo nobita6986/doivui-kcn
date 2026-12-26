@@ -60,9 +60,11 @@ export function createManager({ config, onEvent, onStatus, lastEventAt, createCo
   const order = (p) => (p === 'tikfinity' ? ['tikfinity'] : p === 'connector' ? ['connector'] : ['tikfinity', 'connector']);
 
   function credentialKey(w) {
+    // Euler/TikTok 429 limits are account/IP based, not channel based. Do not include
+    // username here so changing channel during cooldown cannot bypass the active wait.
     const signApiKey = String(config.signApiKey || process.env.EULER_API_KEY || '');
     const proxyUrl = String(config.tiktokProxyUrl || process.env.TIKTOK_PROXY_URL || '');
-    return [w?.username || '', w?.provider || '', signApiKey, proxyUrl].join('\u0000');
+    return [w?.provider || '', signApiKey, proxyUrl].join('\u0000');
   }
 
   function remainingRateLimitMs() {
@@ -104,8 +106,8 @@ export function createManager({ config, onEvent, onStatus, lastEventAt, createCo
       provider,
       roomId: String(opts?.roomId || '').replace(/\D/g, ''),
     };
-    // Repeated taps on "Kết nối LIVE" must not bypass an active 429 cooldown and burn
-    // more Euler quota. Only a different channel/provider/key/proxy may retry immediately.
+    // Repeated taps on "Kết nối LIVE" or changing channel must not bypass an active
+    // 429 cooldown and burn more Euler quota. Only a different provider/key/proxy may retry.
     const waitMs = remainingRateLimitMs();
     if (waitMs > 0) {
       failures = Math.max(failures, 1);
