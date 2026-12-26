@@ -7,6 +7,7 @@ import net from 'node:net';
 import { spawn } from 'node:child_process';
 import WebSocket, { WebSocketServer } from 'ws';
 import { createChatFeed } from '../src/core/chat-feed.js';
+import { createJoinFeed } from '../src/core/join-feed.js';
 import { createEngine } from '../src/core/engine.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -86,6 +87,18 @@ function chatItem(id, name, text, overrides = {}) {
   };
 }
 
+function memberItem(id, name) {
+  return {
+    event: 'member',
+    data: {
+      msgId: id,
+      userId: `user-${id}`,
+      uniqueId: `uid-${id}`,
+      nickname: name,
+    },
+  };
+}
+
 test('chat feed: bounded RAM list, exact handoff fields, per-source dedupe and burst cap', () => {
   const feed = createChatFeed({ limit: 4 });
   const first = feed.add('live', { id: 'm1', name: '  An  ', text: '  A  ', at: 1000 });
@@ -109,6 +122,32 @@ test('chat feed: bounded RAM list, exact handoff fields, per-source dedupe and b
   assert.equal(feed.add('live', { id: 'empty', name: 'X', text: '   ' }), null);
   assert.equal(feed.add('live', { id: 'm1', name: 'dup after burst', text: 'dup', at: 9 }), null);
   assert.equal(feed.items('live').length, 4);
+
+  feed.clear('live');
+  assert.deepEqual(feed.items('live'), []);
+  assert.equal(feed.items('demo').length, 1, 'clearing live keeps demo isolated');
+  feed.clear();
+  assert.deepEqual(feed.snapshot(), { live: [], demo: [] });
+});
+
+test('join feed: bounded RAM list, exact handoff fields, dedupe and source isolation', () => {
+  const feed = createJoinFeed({ limit: 2 });
+  const first = feed.add('live', { id: 'j1', name: '  An  ', at: 1000 });
+  assert.deepEqual(first, { id: 'j1', name: 'An', at: 1000 });
+  assert.deepEqual(Object.keys(first).sort(), ['at', 'id', 'name']);
+  assert.equal(feed.add('live', { id: 'j1', name: 'An', at: 1001 }), null, 'duplicate id ignored');
+  assert.equal(feed.add('live', { id: '', name: 'No id' }), null);
+  assert.equal(feed.add('live', { id: 'j-empty', name: '   ' }), null);
+
+  feed.add('live', { id: 'j2', name: 'Binh', at: 1002 });
+  feed.add('live', { id: 'j3', name: 'Chi', at: 1003 });
+  assert.deepEqual(feed.items('live').map((x) => x.id), ['j2', 'j3'], 'keeps newest items in order');
+  assert.equal(feed.size('live'), 2);
+
+  const demo = feed.add('demo', { id: 'j1', name: 'Demo', at: 1004 });
+  assert.equal(demo.name, 'Demo');
+  assert.deepEqual(feed.items('live').map((x) => x.id), ['j2', 'j3']);
+  assert.deepEqual(feed.items('demo').map((x) => x.id), ['j1']);
 
   feed.clear('live');
   assert.deepEqual(feed.items('live'), []);
@@ -256,6 +295,7 @@ test('control WS chat handoff: auth, A/B/C/D votes, duplicate/burst, reconnect s
     control = connectClient(`ws://127.0.0.1:${port}/ws`, { role: 'control', adminKey });
     const init = await control.hello;
     assert.deepEqual(init.chatFeed, { mode: 'idle', limit: 30, items: [] });
+    assert.deepEqual(init.joinFeed, { mode: 'idle', limit: 30, items: [] });
 
     // Overlay WS is used as an independent observer for chat event delivery and absence of chat TTS.
     overlay = connectClient(`ws://127.0.0.1:${port}/ws`, { role: 'overlay' });
@@ -266,6 +306,7 @@ test('control WS chat handoff: auth, A/B/C/D votes, duplicate/burst, reconnect s
     await tikConnected;
     await control.waitFor((m) => m.type === 'state' && m.live?.state === 'connected', 8000);
     await control.waitFor((m) => m.type === 'chat-feed' && m.mode === 'live', 3000);
+    await control.waitFor((m) => m.type === 'join-feed' && m.mode === 'live', 3000);
 
     // Advance quiz to an active question using the existing action API.
     let phase = '';
@@ -308,6 +349,18 @@ test('control WS chat handoff: auth, A/B/C/D votes, duplicate/burst, reconnect s
     assert.equal(qst.responderCount, 4);
     assert.deepEqual(qst.optionCounts, [1, 1, 1, 1]);
 
+    // Raw member events become bounded join notices for the MC mobile frame, separate from chat.
+    sendTik(memberItem('join-1', 'Nguoi Moi'));
+    const joinMsg = await control.waitFor((m) => m.type === 'join-notice' && m.item?.id === 'join-1', 4000);
+    assert.equal(joinMsg.source, 'live');
+    assert.deepEqual(Object.keys(joinMsg.item).sort(), ['at', 'id', 'name']);
+    assert.equal(joinMsg.item.name, 'Nguoi Moi');
+    assert.equal(typeof joinMsg.item.at, 'number');
+    assert.equal(overlay.messages.filter((m) => m.type === 'join-notice').length, 0, 'join notices are control-only');
+    sendTik(memberItem('join-1', 'Nguoi Moi'));
+    await sleep(300);
+    assert.equal(control.messages.filter((m) => m.type === 'join-notice' && m.item?.id === 'join-1').length, 1);
+
     // Burst 50 comments: all are processed, RAM feed keeps only the newest 30.
     for (let i = 1; i <= 50; i++) {
       sendTik(chatItem(`burst-${i}`, `Burst ${i}`, `burst comment ${i}`));
@@ -329,6 +382,9 @@ test('control WS chat handoff: auth, A/B/C/D votes, duplicate/burst, reconnect s
     assert.equal(reinit.chatFeed.items[0].id, 'burst-22');
     assert.equal(new Set(reinit.chatFeed.items.map((x) => x.id)).size, 30);
     assert.ok(reinit.chatFeed.items.every((x) => x.id.startsWith('burst-') || x.id === 'live-offline'));
+    assert.equal(reinit.joinFeed.mode, 'live');
+    assert.equal(reinit.joinFeed.limit, 30);
+    assert.deepEqual(reinit.joinFeed.items.map((x) => x.id), ['join-1']);
 
     // Demo comment stays in the demo stream and never enters the live feed snapshot.
     control.send({ type: 'sim', kind: 'chat', arg: 'DEMO ONLY' });
@@ -351,6 +407,8 @@ test('control WS chat handoff: auth, A/B/C/D votes, duplicate/burst, reconnect s
     assert.ok(demoInit.chatFeed.items.length >= 1);
     assert.ok(demoInit.chatFeed.items.every((x) => !x.id.startsWith('burst-') && !x.id.startsWith('live-')));
     assert.equal(demoInit.chatFeed.items.at(-1).text, 'DEMO ONLY 2');
+    assert.equal(demoInit.joinFeed.mode, 'demo');
+    assert.ok(demoInit.joinFeed.items.every((x) => x.id !== 'join-1'), 'demo join feed never leaks live joins');
 
     // New session resets both RAM buffers.
     control.send({ type: 'reset' });
@@ -359,6 +417,7 @@ test('control WS chat handoff: auth, A/B/C/D votes, duplicate/burst, reconnect s
     control = connectClient(`ws://127.0.0.1:${port}/ws`, { role: 'control', adminKey });
     const resetInit = await control.hello;
     assert.deepEqual(resetInit.chatFeed, { mode: 'idle', limit: 30, items: [] });
+    assert.deepEqual(resetInit.joinFeed, { mode: 'idle', limit: 30, items: [] });
 
     // New comments never created extra game speech.
     const ttsAfter = overlay.messages.filter((m) => m.type === 'event' && m.ev?.kind === 'tts').length;

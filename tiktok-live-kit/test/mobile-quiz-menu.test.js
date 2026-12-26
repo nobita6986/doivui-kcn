@@ -163,15 +163,27 @@ test('mobile comments feed shows viewer name/text newest last and keeps a short 
   assert.doesNotMatch(inlineScript, /applyStageSrc\([^)]*comments/i);
 });
 
-test('mobile game comments toggle is opt-in, persists and only shows when enabled including Clean Stage', () => {
+test('mobile game comments and LIVE join notices default on, persist and only show when enabled including Clean Stage', () => {
   assert.match(html, /id="chkShowGameComments"[^>]*type="checkbox"|type="checkbox"[^>]*id="chkShowGameComments"/);
-  assert.match(html, /Hiện bình luận trên màn game/);
-  assert.match(html, /2–3 bình luận mới nhất ở vùng đáy đang chừa/);
+  assert.match(html, /Hiện bình luận &amp; người mới tham gia LIVE trên màn game/);
+  assert.match(html, /bình luận mới nhất và thông báo người mới tham gia LIVE ở khung dưới trò chơi/);
   assert.match(html, /id="gameComments"[^>]*aria-label="Bình luận mới nhất trên màn game"/);
   assert.match(inlineScript, /const COMMENTS_PREFS_KEY = 'kcn_comments_prefs'/);
-  assert.match(inlineScript, /const commentPrefs = \{ showOnGame: false \}/);
+  assert.match(inlineScript, /const commentPrefs = \{ showOnGame: true \}/);
   assert.match(inlineScript, /localStorage\.setItem\(COMMENTS_PREFS_KEY, JSON\.stringify\(commentPrefs\)\)/);
   assert.match(inlineScript, /document\.body\.classList\.toggle\('show-game-comments', Boolean\(commentPrefs\.showOnGame\)\)/);
+  assert.match(inlineScript, /const JOIN_ALERT_TTL_MS = 12000/);
+  assert.match(inlineScript, /msg\.type === 'join-notice'/);
+  assert.match(inlineScript, /\} else if \(msg\.type === 'join-feed'\) \{\s*applyJoinFeedInit\(msg\);/);
+  assert.match(inlineScript, /msg\.joinFeed/);
+  assert.match(inlineScript, /function applyJoinFeedInit\(feed\)/);
+  assert.match(inlineScript, /function handleJoinNotice\(msg\)/);
+  assert.match(inlineScript, /function normalizeJoinItem\(raw, fallbackSource\)/);
+  assert.match(inlineScript, /function activeJoinItems\(now = Date\.now\(\)\)/);
+  assert.match(inlineScript, /function scheduleJoinExpiry\(\)/);
+  assert.match(html, /\.game-join-row \{/);
+  assert.match(inlineScript, /game-join-row/);
+  assert.match(inlineScript, /vừa tham gia LIVE/);
   assert.match(inlineScript, /function layoutGameComments\(\)/);
   assert.match(inlineScript, /const COMMENT_TOP5_BOTTOM = 1574/);
   assert.match(inlineScript, /const geom = layoutGameComments\(\)/);

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import { createEngine } from './core/engine.js';
 import { createChatFeed } from './core/chat-feed.js';
+import { createJoinFeed } from './core/join-feed.js';
 import { createSession } from './core/session.js';
 import { createGiftCatalog } from './core/gift-catalog.js';
 import { sanitizeRules } from './core/rules.js';
@@ -65,7 +66,9 @@ const catalog = createGiftCatalog(path.join(DATA, 'gifts.json'));
 const voice = createVoice();
 const draws = createDraws();
 const chatFeed = createChatFeed({ limit: Number(config.chatFeedLimit) || 30 });
+const joinFeed = createJoinFeed({ limit: Number(config.joinFeedLimit) || 30 });
 let chatMode = 'idle';
+let joinAutoSeq = 0;
 // Operator start boundary: every TTS request gets a monotonic seq. Pressing "Bắt đầu trò chơi"
 // (overlay sends audio.start) records the last request seq as the boundary; lines requested at or
 // before it are dropped even if their synthesis finishes after the button press.
@@ -761,15 +764,38 @@ function chatFeedView() {
 function broadcastChatFeed() {
   broadcast({ type: 'chat-feed', ...chatFeedView() }, 'control');
 }
+function joinFeedView() {
+  return {
+    mode: chatMode,
+    limit: joinFeed.limit,
+    items: chatMode === 'idle' ? [] : joinFeed.items(chatMode),
+  };
+}
+function broadcastJoinFeed() {
+  broadcast({ type: 'join-feed', ...joinFeedView() }, 'control');
+}
 function setChatMode(mode) {
   const next = mode === 'live' || mode === 'demo' ? mode : 'idle';
   if (next === chatMode) return;
   chatMode = next;
   broadcastChatFeed();
+  broadcastJoinFeed();
 }
 function clearChatFeed(source) {
   chatFeed.clear(source);
   broadcastChatFeed();
+}
+function clearJoinFeed(source) {
+  joinFeed.clear(source);
+  broadcastJoinFeed();
+}
+function captureJoinNotice(ev, source) {
+  if (!ev || ev.kind !== 'member') return;
+  const src = source === 'demo' ? 'demo' : 'live';
+  const rawId = ev.eventId == null ? '' : String(ev.eventId).trim();
+  const id = rawId || `${src}-join-auto-${++joinAutoSeq}`;
+  const item = joinFeed.add(src, { id, name: ev.user?.name, at: Date.now() });
+  if (item) broadcast({ type: 'join-notice', source: src, item }, 'control');
 }
 
 let stateTimer = null;
@@ -804,16 +830,22 @@ const guideData = () => ({ rules, gifts: catalog.list().map((g) => ({ id: g.id, 
 
 function init(ws) {
   const base = { type: 'init', theme: publicTheme(), state: stateMsg(), settings: themeSettings, audioGate: { ...audioGate } };
-  if (ws.role === 'control') send(ws, { ...base, rules, chatFeed: chatFeedView(), gifts: catalog.list(), presetGifts: demo.gifts.map((g) => ({ id: g.id, name: g.name, coins: g.unitCoins, image: '' })), themes: listThemes(THEME_DIRS).map(({ dir, ...t }) => t), config: { provider: config.provider || 'auto', tiktokUsername: config.tiktokUsername || '', tikfinityUrl: config.tikfinityUrl } });
+  if (ws.role === 'control') send(ws, { ...base, rules, chatFeed: chatFeedView(), joinFeed: joinFeedView(), gifts: catalog.list(), presetGifts: demo.gifts.map((g) => ({ id: g.id, name: g.name, coins: g.unitCoins, image: '' })), themes: listThemes(THEME_DIRS).map(({ dir, ...t }) => t), config: { provider: config.provider || 'auto', tiktokUsername: config.tiktokUsername || '', tikfinityUrl: config.tikfinityUrl } });
   else send(ws, { ...base, players: session.active(config.snapshotPlayers || 300), guide: guideData() });
 }
 
-const demo = createDemo({ onEvent: (ev) => engine.ingest(ev, { simulated: true }) });
+const demo = createDemo({
+  onEvent: (ev) => {
+    captureJoinNotice(ev, 'demo');
+    engine.ingest(ev, { simulated: true });
+  },
+});
 
 const CONTROL = {
   async connect(m) {
     demo.stop();
     clearChatFeed('live');
+    clearJoinFeed('live');
     setChatMode('live');
     saveConfig({ tiktokUsername: String(m.username || '').replace(/^@/, '').trim(), provider: ['auto', 'tikfinity', 'connector'].includes(m.provider) ? m.provider : 'auto' });
     manager.connect(config.tiktokUsername, config.provider, { roomId: m.roomId || '' });
@@ -825,6 +857,7 @@ const CONTROL = {
     const rate = Number(m.rate) || 0;
     if (rate > 0 && !demo.running) {
       clearChatFeed('demo');
+      clearJoinFeed('demo');
       if (manager.status.state === 'idle') setChatMode('demo');
     }
     demo.auto(rate, { gifts: manager.status.state === 'idle' });
@@ -843,7 +876,7 @@ const CONTROL = {
     broadcast({ type: 'event', ev });
     speak(voice.line(theme.voice, { ...ev, test: false }), { for: p.id });
   },
-  reset() { session.reset(); engine.reset(); clearChatFeed(); setChatMode('idle'); broadcast({ type: 'reset' }); pushState(); },
+  reset() { session.reset(); engine.reset(); clearChatFeed(); clearJoinFeed(); setChatMode('idle'); broadcast({ type: 'reset' }); pushState(); },
   saveRules(m) {
     rules = sanitizeRules(m.rules, theme.actions.map((a) => a.id));
     fs.mkdirSync(DATA, { recursive: true });
@@ -865,6 +898,7 @@ const CONTROL = {
     saveConfig({ theme: m.id });
     activate(m.id);
     clearChatFeed();
+    clearJoinFeed();
     setChatMode('idle');
     broadcast({ type: 'reload' }, 'overlay');
     for (const c of wss.clients) if (c.role === 'control') init(c);
@@ -913,7 +947,10 @@ const heartbeat = setInterval(() => {
 // ---------- Live connection ----------
 const manager = createManager({
   config,
-  onEvent: (ev) => engine.ingest(ev),
+  onEvent: (ev) => {
+    captureJoinNotice(ev, 'live');
+    engine.ingest(ev);
+  },
   onStatus: (st) => {
     // once a real live is connected, turn off the simulator: only real viewers from here on
     if (st?.state === 'connected' && demo.running) { demo.stop(); console.log('[live] đã nối, tắt giả lập'); }
