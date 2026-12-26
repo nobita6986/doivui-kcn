@@ -410,6 +410,127 @@
     border-color: transparent;
     box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
   }
+
+  /* Màn vào game: nút "Bắt đầu trò chơi" nổi bật ngay khi mở /mobile/.
+     Audio của overlay bị khóa cho tới khi bấm nút này. */
+  #startGate {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(22px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+    background:
+      radial-gradient(circle at 50% 18%, rgba(14, 165, 233, 0.32), transparent 56%),
+      radial-gradient(circle at 50% 86%, rgba(245, 158, 11, 0.16), transparent 52%),
+      linear-gradient(180deg, rgba(4, 13, 28, 0.97), rgba(5, 20, 32, 0.99));
+    backdrop-filter: blur(5px);
+  }
+  #startGate.hidden { display: none; }
+  .start-card {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    padding: 22px 18px 18px;
+    border-radius: 26px;
+    border: 1.5px solid rgba(251, 191, 36, 0.46);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.97), rgba(7, 17, 36, 0.99));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(56, 189, 248, 0.12);
+  }
+  .start-logo {
+    width: 74px;
+    height: 74px;
+    border-radius: 18px;
+    background: #fff;
+    padding: 6px;
+    object-fit: contain;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .start-kicker {
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #7dd3fc;
+  }
+  .start-title {
+    margin: -2px 0 0;
+    padding: 2px 2px 4px;
+    font-size: 33px;
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -0.4px;
+    background: linear-gradient(180deg, #fff7d6, #fbbf24 55%, #f59e0b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .start-sub {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+  .start-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    background: rgba(15, 23, 42, 0.78);
+    color: #e0f2fe;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .start-status .dot { width: 7px; height: 7px; }
+  .start-status span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .btn-start-game {
+    width: 100%;
+    height: 62px;
+    margin-top: 4px;
+    border-radius: 18px;
+    border: 1.5px solid rgba(255, 255, 255, 0.48);
+    background: linear-gradient(135deg, #fde047, #fbbf24 42%, #f59e0b 72%, #ea580c);
+    color: #1c0a00;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.1px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 12px 30px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  }
+  .btn-start-game:active { transform: scale(0.98); }
+  .btn-start-config {
+    border: 0;
+    background: transparent;
+    color: #93c5fd;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 4px 10px 2px;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  body.start-gate-open #btnOpenMenu { display: none; }
   .btn-sm { height: 39px; font-size: 12.5px; padding: 0 9px; flex: 1; }
   .btn-sm.active { background: #0284c7; border-color: #38bdf8; }
   .btn-danger { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
@@ -734,7 +855,7 @@
   .review-foot { flex: none; padding-top: 2px; font-size: 10.5px; line-height: 1.4; color: #94a3b8; }
 </style>
 </head>
-<body>
+<body class="start-gate-open">
   <div id="camBgWrap">
     <video id="camBgVideo" autoplay playsinline muted></video>
   </div>
@@ -758,7 +879,7 @@
   </div>
   <div class="hold-hint" id="holdHint">💡 Nhấn giữ 2 giây góc trên bên trái để mở lại Menu</div>
 
-  <div id="drawerWrap">
+  <div id="drawerWrap" class="hidden">
     <div class="sheet">
       <div class="sheet-head">
         <div class="brand">
@@ -891,6 +1012,18 @@
     </div>
   </div>
 
+  <div id="startGate" role="dialog" aria-modal="true" aria-labelledby="startGateTitle">
+    <div class="start-card">
+      <img class="start-logo" src="/app/icon.png" alt="HR Partner">
+      <div class="start-kicker">HR PARTNER · TRÌNH CHIẾU LIVE</div>
+      <h2 class="start-title" id="startGateTitle">ĐỐ VUI KCN</h2>
+      <p class="start-sub">Màn game hiện tại được giữ nguyên câu hỏi, điểm số và kết nối LIVE. Bấm bắt đầu để vào game và mở tiếng.</p>
+      <div class="start-status" role="status" aria-live="polite"><span class="dot wait" id="startStatusDot"></span><span id="startStatusText">Đang kết nối máy chủ...</span></div>
+      <button class="btn-start-game" id="btnStartGame" type="button">▶ Bắt đầu trò chơi</button>
+      <button class="btn-start-config" id="btnStartConfig" type="button">⚙️ Cấu hình LIVE / Camera</button>
+    </div>
+  </div>
+
   <div id="resultsReview" class="hidden" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
     <div class="review-card">
       <div class="review-head">
@@ -964,6 +1097,12 @@
   const sheetHeadEl = document.querySelector('.sheet-head');
   const btnOpenMenu = document.getElementById('btnOpenMenu');
   const btnCloseMenu = document.getElementById('btnCloseMenu');
+  const startGate = document.getElementById('startGate');
+  const btnStartGame = document.getElementById('btnStartGame');
+  const btnStartConfig = document.getElementById('btnStartConfig');
+  const startStatusDot = document.getElementById('startStatusDot');
+  const startStatusText = document.getElementById('startStatusText');
+  let gameStarted = false;
 
   if (window.AndroidBridge && typeof window.AndroidBridge.openServerSetup === 'function') {
     btnServerSetup.style.display = 'inline-flex';
@@ -1036,10 +1175,17 @@
       );
     } catch {}
   }
+  function notifyStartGateToFrame() {
+    if (!gameStarted) return;
+    try {
+      stageFrame.contentWindow?.postMessage({ type: 'kcn-start-game' }, location.origin);
+    } catch {}
+  }
   stageFrame.addEventListener('load', () => {
     syncCamSlotFromOverlay();
     notifyCamBgToFrame();
     notifyStageFitToFrame();
+    notifyStartGateToFrame();
     if (camPrefs.mode === 'pip') {
       requestAnimationFrame(applyPipPosition);
       setTimeout(applyPipPosition, 80);
@@ -1438,7 +1584,24 @@
       setTimeout(() => holdHint.classList.remove('show'), 3200);
     }
   }
-  document.getElementById('btnCleanStage').addEventListener('click', () => setCleanMode(true));
+  function enterGameFromStartGate() {
+    if (!gameStarted) {
+      gameStarted = true;
+      startGate.classList.add('hidden');
+      document.body.classList.remove('start-gate-open');
+      // Mở khóa toàn bộ audio trong overlay, không reload iframe và không nối lại LIVE.
+      notifyStartGateToFrame();
+    }
+    setCleanMode(true);
+  }
+  btnStartGame.addEventListener('click', enterGameFromStartGate);
+  btnStartConfig.addEventListener('click', () => {
+    startGate.classList.add('hidden');
+    drawerWrap.classList.remove('hidden');
+    sheetEl.scrollTop = 0;
+    syncToastHost();
+  });
+  document.getElementById('btnCleanStage').addEventListener('click', enterGameFromStartGate);
   btnOpenMenu.addEventListener('click', () => {
     drawerWrap.classList.remove('hidden');
     sheetEl.scrollTop = 0;
@@ -1447,6 +1610,7 @@
   btnCloseMenu.addEventListener('click', () => {
     drawerWrap.classList.add('hidden');
     syncToastHost();
+    if (!gameStarted && !isClean) startGate.classList.remove('hidden');
   });
 
   // Long-press 2s ở góc trên trái để mở lại Menu
@@ -1818,6 +1982,22 @@
       liveStatusBar.textContent = demoRunning ? `🎮 Đang chạy thử · 👁️ ${fmt(viewers)}` : '';
     }
     liveStatusBar.classList.toggle('show', isClean && liveStatusBar.textContent.trim().length > 0);
+
+    if (startStatusText && startStatusDot) {
+      if (s === 'connected') {
+        startStatusDot.className = 'dot ok';
+        startStatusText.textContent = `LIVE @${live.username || ''} · ${fmt(viewers)} người xem`;
+      } else if (s === 'connecting' || s === 'reconnecting') {
+        startStatusDot.className = 'dot wait';
+        startStatusText.textContent = `Đang kết nối LIVE @${live.username || ''}...`;
+      } else if (s === 'error') {
+        startStatusDot.className = 'dot err';
+        startStatusText.textContent = 'LIVE gặp lỗi kết nối';
+      } else {
+        startStatusDot.className = 'dot';
+        startStatusText.textContent = Boolean(st.demo) ? 'Đang chạy thử' : 'Chưa kết nối TikTok LIVE';
+      }
+    }
 
     demoRunning = Boolean(st.demo);
     btnDemo.textContent = demoRunning ? '⏹ Tắt Thử' : '🎮 Thử';

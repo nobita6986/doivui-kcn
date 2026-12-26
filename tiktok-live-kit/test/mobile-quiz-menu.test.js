@@ -27,6 +27,18 @@ test('mobile game screen exposes Menu open and Back close controls', () => {
   assert.match(inlineScript, /btnCloseMenu\.addEventListener\('click',\s*\(\)\s*=>\s*\{\s*drawerWrap\.classList\.add\('hidden'\)/);
 });
 
+test('mobile start gate exposes a visible Start Game button and unlocks overlay audio without reconnecting', () => {
+  assert.match(html, /id="startGate"[^>]*role="dialog"/);
+  assert.match(html, /id="btnStartGame"[^>]*>▶ Bắt đầu trò chơi</);
+  assert.match(html, /id="btnStartConfig"/);
+  assert.match(inlineScript, /stageFrame\.contentWindow\?\.postMessage\(\{ type: 'kcn-start-game' \}, location\.origin\)/);
+  assert.match(inlineScript, /function enterGameFromStartGate\(\)/);
+  assert.match(inlineScript, /btnStartGame\.addEventListener\('click', enterGameFromStartGate\)/);
+  assert.match(inlineScript, /notifyStartGateToFrame\(\)/);
+  assert.match(inlineScript, /setCleanMode\(true\)/);
+  assert.doesNotMatch(inlineScript, /btnStartGame\.addEventListener\('click',[^\n]*applyStageSrc/);
+});
+
 test('clean stage keeps 2 second top-left hold to reopen menu', () => {
   assert.match(inlineScript, /const HOLD_MS = 2000;/);
   assert.match(inlineScript, /unlockHotspot\.addEventListener\('pointerdown'/);
