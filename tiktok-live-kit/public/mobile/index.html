@@ -190,59 +190,6 @@
   }
   #liveStatusBar.show { display: inline-flex; }
 
-  /* Vùng nhấn giữ 2 giây góc trên trái để mở lại Menu */
-  #unlockHotspot {
-    position: fixed;
-    top: 0; left: 0;
-    width: 96px; height: 96px;
-    z-index: 90;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-  #unlockHotspot.active { display: flex; }
-  .hold-ring {
-    width: 56px; height: 56px;
-    border-radius: 50%;
-    background: rgba(15, 23, 42, 0.82);
-    display: grid;
-    place-items: center;
-    opacity: 0;
-    transform: scale(0.85);
-    transition: opacity 0.15s ease, transform 0.15s ease;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-  }
-  #unlockHotspot.holding .hold-ring { opacity: 1; transform: scale(1); }
-  .hold-ring svg { width: 48px; height: 48px; transform: rotate(-90deg); }
-  .hold-ring circle.bg { fill: none; stroke: rgba(255,255,255,0.2); stroke-width: 4; }
-  .hold-ring circle.fg {
-    fill: none; stroke: #38bdf8; stroke-width: 4;
-    stroke-linecap: round;
-    stroke-dasharray: 125.66;
-    stroke-dashoffset: 125.66;
-  }
-  .hold-hint {
-    position: fixed;
-    bottom: max(18px, env(safe-area-inset-bottom));
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.88);
-    color: #e2e8f0;
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    z-index: 80;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    white-space: nowrap;
-  }
-  .hold-hint.show { opacity: 1; }
-
   /* Bảng điều khiển nổi */
   #drawerWrap {
     position: fixed;
@@ -530,8 +477,14 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  body.start-gate-open #btnOpenMenu { display: none; }
+  #startGate:not(.hidden) ~ #btnOpenMenu { display: none; }
   .btn-sm { height: 39px; font-size: 12.5px; padding: 0 9px; flex: 1; }
+  .btn-restart-match {
+    flex: none;
+    width: 100%;
+    height: 42px;
+    font-size: 13.5px;
+  }
   .btn-sm.active { background: #0284c7; border-color: #38bdf8; }
   .btn-danger { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
 
@@ -652,9 +605,30 @@
     font-size: 13.5px;
     font-weight: 800;
     box-shadow: 0 8px 22px rgba(2, 6, 23, 0.55);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-  #drawerWrap:not(.hidden) ~ #btnOpenMenu,
-  #unlockHotspot.active ~ #btnOpenMenu { display: none; }
+  /* Lên Sóng Sạch: nút Menu gọn (chỉ icon) nằm ở dải trống bên trái đồng hồ,
+     dưới ticker, không chồng logo, Camera MC hay nội dung câu hỏi/đáp án. */
+  body.clean-stage .game-menu-btn {
+    top: calc(34.048vw + 4px);
+    left: 0;
+    width: calc(7.441vw - 2px);
+    height: 34px;
+    padding: 0;
+    gap: 0;
+    border-radius: 10px;
+    font-size: 0;
+    line-height: 1;
+    box-shadow: 0 6px 16px rgba(2, 6, 23, 0.55);
+  }
+  body.clean-stage .game-menu-btn::before {
+    content: '☰';
+    font-size: 15px;
+    line-height: 1;
+  }
+  #drawerWrap:not(.hidden) ~ #btnOpenMenu { display: none; }
   .btn-menu-back {
     width: 100%;
     height: 40px;
@@ -723,6 +697,21 @@
   }
   .sheet > #toast.show { transform: translateY(0); }
   .sheet > #toast:not(.show) { display: none; }
+  /* Màn thường (Menu đóng, không ở cổng Bắt đầu/Lên Sóng Sạch): giữ toast trong dải
+     trên cùng bên phải nút ☰ Menu để nút Menu vẫn nhìn rõ sau khi thao tác. */
+  body:not(.clean-stage):not(.start-gate-open) > #toast {
+    left: 104px;
+    right: 8px;
+    max-width: none;
+    transform: translateY(-10px);
+    padding: 6px 10px;
+    font-size: 12.5px;
+    line-height: 1.3;
+    white-space: normal;
+    text-align: center;
+    border-radius: 14px;
+  }
+  body:not(.clean-stage):not(.start-gate-open) > #toast.show { transform: translateY(0); }
 
   /* Full results review after "Chốt trao quà" (available even after LIVE disconnects) */
   #btnFinalizeReward:not(:disabled) {
@@ -1076,16 +1065,6 @@
 
   <div id="liveStatusBar"></div>
 
-  <div id="unlockHotspot" title="Nhấn giữ 2 giây để mở lại Menu">
-    <div class="hold-ring">
-      <svg viewBox="0 0 48 48">
-        <circle class="bg" cx="24" cy="24" r="20"></circle>
-        <circle class="fg" id="holdCircle" cx="24" cy="24" r="20"></circle>
-      </svg>
-    </div>
-  </div>
-  <div class="hold-hint" id="holdHint">💡 Nhấn giữ 2 giây góc trên bên trái để mở lại Menu</div>
-
   <div id="drawerWrap" class="hidden">
     <div class="sheet">
       <div class="sheet-head">
@@ -1165,11 +1144,11 @@
           <div class="quiz-topic-note">Đang quay hoặc có câu hỏi: chủ đề mới áp dụng từ câu kế tiếp.</div>
           <div class="quiz-topic-pending" id="quizTopicPending" role="status" aria-live="polite"></div>
         </div>
-        <div class="grid-3">
+        <div class="grid-2">
           <button class="btn btn-sm" data-qact="hint">💡 Gợi ý</button>
           <button class="btn btn-sm" data-qact="x2">⚡ X2</button>
-          <button class="btn btn-sm" data-qact="newMatch">🔄 Trận mới</button>
         </div>
+        <button class="btn btn-restart-match" id="btnRestartMatch" type="button" data-qact="newMatch">↻ Chơi lại từ đầu</button>
         <div class="grid-2">
           <button class="btn btn-sm" data-qact="finalizeReward" id="btnFinalizeReward">🏆 Chốt trao quà</button>
           <button class="btn btn-sm" data-qact="newRewardSession" id="btnNewRewardSession">🔄 Phiên trao quà mới</button>
@@ -1227,10 +1206,10 @@
         </div>
       </div>
 
-      <button class="btn btn-clean" id="btnCleanStage">🎬 Lên Sóng Sạch (Ẩn Menu)</button>
+      <button class="btn btn-clean" id="btnCleanStage">🎬 Lên Sóng Sạch</button>
 
       <div class="tip-note">
-        <b>Mẹo:</b> Kết nối kênh rồi bấm <b>Lên Sóng Sạch</b>. Cần chỉnh lại chỉ cần <b>nhấn giữ 2 giây góc trên trái</b> (vòng tròn xanh sẽ chạy đầy).
+        <b>Mẹo:</b> Kết nối kênh rồi bấm <b>Lên Sóng Sạch</b>. Cần chỉnh lại chỉ cần bấm nút <b>☰ gọn ở góc trên trái</b> để mở lại Menu.
       </div>
     </div>
   </div>
@@ -1293,9 +1272,6 @@
 <script>
   if (typeof KitNav !== 'undefined') KitNav.recordPage();
   const drawerWrap = document.getElementById('drawerWrap');
-  const unlockHotspot = document.getElementById('unlockHotspot');
-  const holdCircle = document.getElementById('holdCircle');
-  const holdHint = document.getElementById('holdHint');
   const stageFrame = document.getElementById('stageFrame');
   const liveStatusBar = document.getElementById('liveStatusBar');
   const themeSelect = document.getElementById('themeSelect');
@@ -1813,12 +1789,16 @@
   }
 
   let isClean = false;
+  const btnCleanStage = document.getElementById('btnCleanStage');
+  function syncCleanStageButton() {
+    if (btnCleanStage) btnCleanStage.textContent = isClean ? '🎬 Thoát Lên Sóng Sạch' : '🎬 Lên Sóng Sạch';
+  }
   function setCleanMode(clean) {
     isClean = clean;
     document.body.classList.toggle('clean-stage', clean);
     drawerWrap.classList.toggle('hidden', clean);
     syncToastHost();
-    unlockHotspot.classList.toggle('active', clean);
+    syncCleanStageButton();
     liveStatusBar.classList.toggle('show', clean && liveStatusBar.textContent.trim().length > 0);
     notifyStageFitToFrame();
     if (camPrefs.mode === 'pip') {
@@ -1826,11 +1806,7 @@
       setTimeout(applyPipPosition, 80);
     }
     layoutGameComments();
-    if (clean) {
-      keepAwake();
-      holdHint.classList.add('show');
-      setTimeout(() => holdHint.classList.remove('show'), 3200);
-    }
+    if (clean) keepAwake();
   }
   function startGameFromGate() {
     if (!gameStarted) {
@@ -1841,15 +1817,14 @@
       notifyStartGateToFrame();
     }
     // Màn game thường: ẩn bảng điều khiển nhưng vẫn hiện nút ☰ Menu.
-    // Không bật clean-stage ở đây — chỉ nút "Lên Sóng Sạch" mới ẩn Menu.
+    // Không bật clean-stage ở đây — chỉ nút "Lên Sóng Sạch" mới chuyển sang chế độ gọn.
     isClean = false;
     document.body.classList.remove('clean-stage', 'start-gate-open');
     drawerWrap.classList.add('hidden');
     startGate.classList.add('hidden');
     syncToastHost();
-    unlockHotspot.classList.remove('active');
+    syncCleanStageButton();
     liveStatusBar.classList.toggle('show', false);
-    holdHint.classList.remove('show');
     notifyStageFitToFrame();
     if (camPrefs.mode === 'pip') {
       requestAnimationFrame(applyPipPosition);
@@ -1865,9 +1840,11 @@
     syncToastHost();
     scrollCommentsToLatest();
   });
-  // Chỉ chuyển sang chế độ ẩn Menu khi người vận hành chủ động bấm "Lên Sóng Sạch".
+  // Chỉ chuyển sang chế độ Lên Sóng Sạch khi người vận hành chủ động bấm nút.
   // Không mở khóa audio: game vẫn im tiếng nếu chưa bấm "Bắt đầu trò chơi".
-  document.getElementById('btnCleanStage').addEventListener('click', () => setCleanMode(true));
+  btnCleanStage.addEventListener('click', () => setCleanMode(!isClean));
+  // Mở/đóng Menu chỉ ẩn/hiện drawer, giữ nguyên câu đang chạy, iframe và kết nối LIVE.
+  // Ở Lên Sóng Sạch, Menu mở trên nền fill-tall; đóng Menu trở lại đúng chế độ gọn.
   btnOpenMenu.addEventListener('click', () => {
     drawerWrap.classList.remove('hidden');
     sheetEl.scrollTop = 0;
@@ -1879,40 +1856,6 @@
     if (readerOpen) closeCommentsReader({ toGame: false });
     syncToastHost();
     if (!gameStarted && !isClean) startGate.classList.remove('hidden');
-  });
-
-  // Long-press 2s ở góc trên trái để mở lại Menu
-  const CIRC = 125.66;
-  const HOLD_MS = 2000;
-  let holdRaf = null;
-  let holdStart = 0;
-  function cancelHold() {
-    if (holdRaf) cancelAnimationFrame(holdRaf);
-    holdRaf = null;
-    unlockHotspot.classList.remove('holding');
-    holdCircle.style.strokeDashoffset = String(CIRC);
-  }
-  function stepHold(ts) {
-    if (!holdStart) holdStart = ts;
-    const pct = Math.min(1, (ts - holdStart) / HOLD_MS);
-    holdCircle.style.strokeDashoffset = String(CIRC * (1 - pct));
-    if (pct >= 1) {
-      cancelHold();
-      setCleanMode(false);
-      showToast('⚙️ Đã mở lại bảng điều khiển');
-      return;
-    }
-    holdRaf = requestAnimationFrame(stepHold);
-  }
-  unlockHotspot.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    cancelHold();
-    holdStart = 0;
-    unlockHotspot.classList.add('holding');
-    holdRaf = requestAnimationFrame(stepHold);
-  });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach((evt) => {
-    unlockHotspot.addEventListener(evt, cancelHold);
   });
 
   // WebSocket Control connection
@@ -2679,19 +2622,47 @@
     }
   }
 
-  // Quiz buttons
+  // Quiz buttons: one confirmation sends at most one action; ignore double taps while in flight.
+  const quizActionBusy = new Set();
+  const QUIZ_OK_MSGS = {
+    newMatch: '↻ Đã bắt đầu lại từ Chặng 1 · Câu 1',
+    finalizeReward: '🏆 Đã chốt trao quà',
+    newRewardSession: '🔄 Đã mở phiên trao quà mới',
+  };
+  function closeMenuAfterRestart() {
+    drawerWrap.classList.add('hidden');
+    if (readerOpen) {
+      readerOpen = false;
+      commentsReader.classList.add('hidden');
+    }
+    syncToastHost();
+  }
   document.querySelectorAll('[data-qact]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       const action = btn.dataset.qact;
-      if (action === 'newMatch' && !confirm('Bắt đầu trận mới?')) return;
+      if (quizActionBusy.has(action)) return;
+      if (action === 'newMatch' && !confirm('Chơi lại từ đầu?\nThao tác này sẽ xóa điểm trận hiện tại và bắt đầu lại từ Chặng 1 · Câu 1.')) return;
       if (action === 'finalizeReward' && !confirm('Chốt bảng xếp hạng trao quà hiện tại? Bản chốt sẽ được lưu để xem lại.')) return;
       if (action === 'newRewardSession' && !confirm('Mở phiên trao quà mới? Bảng mới bắt đầu từ 0; bản chốt trước vẫn được giữ.')) return;
-      const okMsgs = {
-        finalizeReward: '🏆 Đã chốt trao quà',
-        newRewardSession: '🔄 Đã mở phiên trao quà mới',
-      };
-      postJson('/api/quiz/action', { action }, okMsgs[action] || '✅ Đã gửi lệnh Game Show')
-        .then((d) => { if (d?.state) applyQuizState(d.state); });
+      quizActionBusy.add(action);
+      const wasDisabled = btn.disabled;
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      try {
+        const d = await postJson('/api/quiz/action', { action }, action === 'newMatch' ? null : (QUIZ_OK_MSGS[action] || '✅ Đã gửi lệnh Game Show'));
+        if (!d || d.ok === false) return;
+        if (d.state) applyQuizState(d.state);
+        if (action === 'newMatch') {
+          closeMenuAfterRestart();
+          showToast(QUIZ_OK_MSGS.newMatch);
+        }
+      } finally {
+        quizActionBusy.delete(action);
+        btn.removeAttribute('aria-busy');
+        btn.disabled = action === 'finalizeReward'
+          ? Boolean(quizState?.rewardSession?.finalized || quizState?.phase === 'question')
+          : wasDisabled;
+      }
     });
   });
   rewardHistorySelect.addEventListener('change', () => {
