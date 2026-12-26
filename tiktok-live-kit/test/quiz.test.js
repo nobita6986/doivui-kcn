@@ -395,6 +395,161 @@ test('createQuiz: full lifecycle, hidden correctIndex, 50/50, hint, X2/VIP shiel
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test('newMatch ends spinning/question/reveal/paused, clears scores and votes, resets the clock and auto-enters Trận 1 · Chặng 1 · Câu 1', () => {
+  for (const scenario of ['spinning', 'question', 'reveal', 'paused']) {
+    const dir = tmpDir();
+    const bank = createQuizBank({ file: path.join(dir, 'bank.json'), seedFile: SEED_PATH });
+    bank.importData({
+      format: 'json',
+      mode: 'replace',
+      data: {
+        topics: [{ id: 't1', name: 'Chủ đề 1', icon: '🏭', color: '#38bdf8' }],
+        questions: [
+          { id: 'q1', topic: 't1', question: 'Q1?', options: ['A0', 'B1', 'C2', 'D3'], correctIndex: 0, eliminateIndices: [1, 2], hint: 'A', funFact: 'F1' },
+          { id: 'q2', topic: 't1', question: 'Q2?', options: ['A0', 'B1', 'C2', 'D3'], correctIndex: 0, eliminateIndices: [1, 2], hint: 'A', funFact: 'F2' },
+        ],
+      },
+    });
+    let now = 1_700_000_000_000;
+    const events = [];
+    const quiz = createQuiz({
+      config: { intermissionMs: 5000, spinningMs: 4500, questionMs: 20000, revealMs: 8000, leaderboardMs: 7000, podiumMs: 12000, questionsPerBlock: 2, totalBlocks: 2 },
+      bank,
+      weeklyFile: path.join(dir, 'weekly.json'),
+      rewardFile: path.join(dir, 'reward.json'),
+      emit: (ev) => events.push(ev),
+      nowFn: () => now,
+    });
+
+    if (scenario === 'spinning') {
+      quiz.handleAction({ action: 'skip' }); // intermission → spinning
+    } else {
+      quiz.handleAction({ action: 'skip' }); // intermission → spinning
+      quiz.handleAction({ action: 'skip' }); // spinning → question
+      quiz.handleChat({ id: 'u1', name: 'An' }, 'A');
+      quiz.handleChat({ id: 'u2', name: 'Bình' }, 'B');
+      quiz.handleLike({ id: 'u1', name: 'An' }, 50);
+      quiz.handleShare({ id: 'u1', name: 'An' });
+      quiz.handleShare({ id: 'u1', name: 'An' });
+      quiz.handleShare({ id: 'u1', name: 'An' });
+      if (scenario === 'paused') quiz.handleAction({ action: 'pause' });
+      if (scenario === 'reveal') quiz.handleAction({ action: 'skip' }); // question → reveal
+    }
+    const before = quiz.getState();
+    assert.equal(before.phase, scenario === 'paused' ? 'question' : scenario === 'reveal' ? 'reveal' : scenario);
+    if (scenario === 'paused') assert.equal(before.paused, true);
+    if (scenario !== 'spinning') {
+      assert.ok(before.responderCount > 0, `${scenario}: has votes before new match`);
+      assert.ok(before.leaderboard.length > 0, `${scenario}: has match players before new match`);
+    }
+    const matchBefore = before.matchNumber;
+    const newMatchEvents = events.filter((e) => e.kind === 'quiz.newMatch').length;
+
+    const out = quiz.handleAction({ action: 'newMatch' });
+    assert.equal(out.ok, true);
+    assert.equal(out.action, 'newMatch');
+    const st = quiz.getState();
+    assert.equal(st.matchNumber, 1, `${scenario}: exactly one new match, always Trận 1`);
+    assert.equal(st.blockNumber, 1);
+    assert.equal(st.questionInBlock, 0);
+    assert.equal(st.phase, 'intermission');
+    assert.equal(st.paused, false, `${scenario}: pause is cleared`);
+    assert.equal(st.timeLeftMs, 5000, `${scenario}: clock resets to intermission`);
+    assert.equal(st.question, null);
+    assert.equal(st.selectedTopic, null);
+    assert.equal(st.leaderboard.length, 0, `${scenario}: match points cleared`);
+    assert.equal(st.responderCount, 0, `${scenario}: ballots cleared`);
+    assert.deepEqual(st.optionCounts, [0, 0, 0, 0]);
+    assert.deepEqual(st.optionVoters, [[], [], [], []]);
+    assert.equal(st.questionLikes, 0);
+    assert.equal(st.questionShares, 0);
+    assert.equal(st.fiftyFiftyTriggered, false);
+    assert.equal(st.shareHintTriggered, false);
+    assert.equal(st.correctSolverCount, 0);
+    assert.deepEqual(st.fastestSolvers, []);
+    assert.equal(events.filter((e) => e.kind === 'quiz.newMatch').length, newMatchEvents + 1, `${scenario}: one event per action`);
+
+    // The normal clock auto-advances the new match into Chặng 1 · Câu 1 without another action.
+    now += 5000;
+    quiz.tick();
+    const spinning = quiz.getState();
+    assert.equal(spinning.phase, 'spinning');
+    assert.equal(spinning.blockNumber, 1);
+    assert.equal(spinning.questionInBlock, 1);
+    now += 4500;
+    quiz.tick();
+    const q1 = quiz.getState();
+    assert.equal(q1.phase, 'question');
+    assert.equal(q1.matchNumber, 1);
+    assert.equal(q1.blockNumber, 1);
+    assert.equal(q1.questionInBlock, 1);
+    assert.ok(q1.question?.id, `${scenario}: question 1 is live`);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('newMatch keeps question bank, finalized reward history and weekly scores; opens a fresh live reward session', () => {
+  const dir = tmpDir();
+  const bank = createQuizBank({ file: path.join(dir, 'bank.json'), seedFile: SEED_PATH });
+  bank.importData({
+    format: 'json',
+    mode: 'replace',
+    data: {
+      topics: [{ id: 't1', name: 'Chủ đề 1', icon: '🏭', color: '#38bdf8' }],
+      questions: [
+        { id: 'q1', topic: 't1', question: 'Q1?', options: ['A0', 'B1', 'C2', 'D3'], correctIndex: 0, eliminateIndices: [1, 2], hint: 'A', funFact: 'F1' },
+        { id: 'q2', topic: 't1', question: 'Q2?', options: ['A0', 'B1', 'C2', 'D3'], correctIndex: 0, eliminateIndices: [1, 2], hint: 'A', funFact: 'F2' },
+      ],
+    },
+  });
+  let now = 1_700_000_000_000;
+  const quiz = createQuiz({
+    config: { intermissionMs: 5000, spinningMs: 4500, questionMs: 20000, revealMs: 8000, leaderboardMs: 7000, podiumMs: 12000, questionsPerBlock: 2, totalBlocks: 2 },
+    bank,
+    weeklyFile: path.join(dir, 'weekly.json'),
+    rewardFile: path.join(dir, 'reward.json'),
+    nowFn: () => now,
+  });
+  quiz.handleAction({ action: 'skip' });
+  quiz.handleAction({ action: 'skip' });
+  quiz.handleChat({ id: 'u1', name: 'An', uniqueId: 'an_tk' }, 'A');
+  quiz.handleAction({ action: 'skip' }); // reveal → grade
+  const graded = quiz.getState();
+  assert.equal(graded.rewardLeaderboard.length, 1);
+  assert.equal(graded.rewardLeaderboard[0].correctCount, 1);
+  assert.equal(graded.weeklyTop.length, 1);
+  assert.ok(graded.leaderboard.length > 0);
+  const finalOut = quiz.handleAction({ action: 'finalizeReward' });
+  assert.equal(finalOut.ok, true);
+  const finalSnap = finalOut.snapshot;
+
+  quiz.handleAction({ action: 'newMatch' });
+  const after = quiz.getState();
+  assert.equal(after.matchNumber, 1);
+  assert.equal(after.leaderboard.length, 0, 'per-match scoreboard cleared');
+  assert.equal(after.rewardSession.finalized, false, 'newMatch opens a fresh live session and leaves the award screen');
+  assert.equal(after.rewardSession.number, 2);
+  assert.deepEqual(after.rewardFinal, finalSnap, 'finalized snapshot kept for review');
+  assert.equal(after.rewardHistory.length, 1);
+  assert.equal(after.rewardHistory[0].id, finalSnap.id, 'finalized history remains viewable');
+  assert.equal(after.rewardLeaderboard.length, 0, 'fresh live reward session starts at 0');
+  assert.equal(after.weeklyTop.length, 1, 'weekly scores preserved');
+  assert.equal(after.bankStats.totalQuestions, 2, 'question bank preserved');
+
+  // Opening another reward session still works and preserves finalized history.
+  const sessionOut = quiz.handleAction({ action: 'newRewardSession' });
+  assert.equal(sessionOut.ok, true);
+  assert.equal(sessionOut.session.number, 3);
+  assert.equal(sessionOut.previousFinal.id, finalSnap.id);
+  const next = quiz.getState();
+  assert.equal(next.rewardSession.finalized, false);
+  assert.equal(next.rewardLeaderboard.length, 0);
+  assert.equal(next.rewardHistory.length, 1);
+  assert.deepEqual(next.rewardFinal, finalSnap);
+  assert.equal(next.bankStats.totalQuestions, 2);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test('setTopic during spinning keeps the current turn and applies the chosen topic from the next question', () => {
   const dir = tmpDir();
   const bank = createQuizBank({ file: path.join(dir, 'bank.json'), seedFile: SEED_PATH });
