@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { planRetry } from '../src/providers/manager.js';
+import { createManager, planRetry } from '../src/providers/manager.js';
 
 const DEFAULTS = {
   stableMs: 300000,
@@ -54,6 +54,52 @@ test('planRetry starts rate limits at 60s, grows, and honors retry-after', () =>
   );
   assert.deepEqual(
     planRetry({ ...DEFAULTS, failures: 0, rateLimited: true, retryAfterMs: 3600000 }),
-    { delayMs: 1800000, nextFailures: 1 },
+    { delayMs: 3600000, nextFailures: 1 },
   );
+});
+
+test('manager does not hammer the provider when connect is tapped repeatedly during a 429 cooldown', async () => {
+  const config = {
+    provider: 'connector',
+    retryBaseMs: 1000,
+    retryMaxMs: 60000,
+    rateLimitRetryMs: 60000,
+    stableConnectionMs: 300000,
+  };
+  let starts = 0;
+  const manager = createManager({
+    config,
+    onEvent() {},
+    onStatus() {},
+    lastEventAt: () => Date.now(),
+    createConnector: () => ({
+      name: 'connector',
+      async start() {
+        starts++;
+        const err = new Error('Euler/TikTok giới hạn kết nối (429) — chờ vài phút');
+        err.rateLimited = true;
+        err.retryAfterMs = 120000;
+        throw err;
+      },
+      async stop() {},
+    }),
+  });
+  try {
+    await manager.connect('hrponline', 'connector');
+    assert.equal(starts, 1);
+    assert.match(manager.status.message, /thử lại sau 2 phút/);
+
+    // Same channel/credentials: second tap must reuse the cooldown, not call start again.
+    await manager.connect('hrponline', 'connector');
+    assert.equal(starts, 1);
+    assert.equal(manager.status.state, 'reconnecting');
+    assert.match(manager.status.message, /thử lại sau/);
+
+    // Adding an Euler key changes the credential identity, so an immediate retry is allowed.
+    config.signApiKey = 'free-key';
+    await manager.connect('hrponline', 'connector');
+    assert.equal(starts, 2);
+  } finally {
+    await manager.stop();
+  }
 });

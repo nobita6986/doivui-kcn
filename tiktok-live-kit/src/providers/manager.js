@@ -22,7 +22,7 @@ export function planRetry({
   const effective = prior + (rateLimited ? 5 : 0);
   let delay = Math.min(Number(maxMs) || 300000, (Number(baseMs) || 2000) * 2 ** Math.min(effective, 10));
   if (rateLimited) delay = Math.max(delay, Number(rateLimitMs) || 60000);
-  if (Number(retryAfterMs) > 0) delay = Math.max(delay, Math.min(Number(retryAfterMs), 30 * 60 * 1000));
+  if (Number(retryAfterMs) > 0) delay = Math.max(delay, Math.min(Number(retryAfterMs), 60 * 60 * 1000));
   return {
     delayMs: Math.max(1000, Math.round(delay)),
     nextFailures: prior + 1,
@@ -33,13 +33,22 @@ function isRateLimitText(text) {
   return /\b429\b|rate[_ -]?limit|too many connections|too many requests/i.test(String(text || ''));
 }
 
-export function createManager({ config, onEvent, onStatus, lastEventAt }) {
+function formatWait(ms) {
+  const seconds = Math.max(1, Math.ceil(Number(ms) / 1000));
+  if (seconds < 60) return `${seconds}s`;
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  return rest ? `${minutes} phút ${rest}s` : `${minutes} phút`;
+}
+
+export function createManager({ config, onEvent, onStatus, lastEventAt, createConnector: makeConnector = createConnector }) {
   let active = null;
   let wanted = null; // { username, provider }
   let failures = 0;
   let retryTimer = null;
   let attempt = 0;
   let connectedAt = 0;
+  let rateLimit = null; // { key, until, reason }
   const status = { state: 'idle', provider: null, username: '', message: '' };
 
   const set = (state, message = '', provider = status.provider) => {
@@ -50,6 +59,28 @@ export function createManager({ config, onEvent, onStatus, lastEventAt }) {
 
   const order = (p) => (p === 'tikfinity' ? ['tikfinity'] : p === 'connector' ? ['connector'] : ['tikfinity', 'connector']);
 
+  function credentialKey(w) {
+    const signApiKey = String(config.signApiKey || process.env.EULER_API_KEY || '');
+    const proxyUrl = String(config.tiktokProxyUrl || process.env.TIKTOK_PROXY_URL || '');
+    return [w?.username || '', w?.provider || '', signApiKey, proxyUrl].join('\u0000');
+  }
+
+  function remainingRateLimitMs() {
+    if (!wanted || !rateLimit) return 0;
+    if (rateLimit.key !== credentialKey(wanted)) { rateLimit = null; return 0; }
+    const remaining = rateLimit.until - Date.now();
+    if (remaining <= 0) { rateLimit = null; return 0; }
+    return remaining;
+  }
+
+  function scheduleCooldown(reason, delayMs) {
+    clearTimeout(retryTimer);
+    const delay = Math.max(1000, Math.round(Number(delayMs) || 1000));
+    set('reconnecting', `${reason} · thử lại sau ${formatWait(delay)}`);
+    retryTimer = setTimeout(() => { if (wanted) tryConnect(); }, delay);
+    retryTimer.unref?.();
+  }
+
   function build(name, my) {
     const common = {
       onEvent: (ev) => { if (my === attempt) onEvent(ev); },
@@ -57,7 +88,7 @@ export function createManager({ config, onEvent, onStatus, lastEventAt }) {
     };
     return name === 'tikfinity'
       ? createTikFinity({ url: config.tikfinityUrl, ...common })
-      : createConnector({
+      : makeConnector({
           username: wanted.username,
           roomId: wanted.roomId || '',
           signApiKey: config.signApiKey || process.env.EULER_API_KEY,
@@ -73,12 +104,28 @@ export function createManager({ config, onEvent, onStatus, lastEventAt }) {
       provider,
       roomId: String(opts?.roomId || '').replace(/\D/g, ''),
     };
+    // Repeated taps on "Kết nối LIVE" must not bypass an active 429 cooldown and burn
+    // more Euler quota. Only a different channel/provider/key/proxy may retry immediately.
+    const waitMs = remainingRateLimitMs();
+    if (waitMs > 0) {
+      failures = Math.max(failures, 1);
+      connectedAt = 0;
+      scheduleCooldown(rateLimit.reason, waitMs);
+      return;
+    }
     failures = 0;
     connectedAt = 0;
     return tryConnect();
   }
 
   async function tryConnect() {
+    if (!wanted) return;
+    const waitMs = remainingRateLimitMs();
+    if (waitMs > 0) {
+      failures = Math.max(failures, 1);
+      scheduleCooldown(rateLimit.reason, waitMs);
+      return;
+    }
     clearTimeout(retryTimer);
     const my = ++attempt;
     const errors = [];
@@ -92,6 +139,7 @@ export function createManager({ config, onEvent, onStatus, lastEventAt }) {
         const info = await p.start();
         if (my !== attempt) { await p.stop(); return; }
         active = p;
+        rateLimit = null;
         // Keep the failure counter until the connection proves stable (see retry()),
         // otherwise a connect → immediate drop loop resets the 429 backoff every time.
         connectedAt = Date.now();
@@ -116,10 +164,11 @@ export function createManager({ config, onEvent, onStatus, lastEventAt }) {
     if (!wanted) return;
     const connectedForMs = connectedAt ? Date.now() - connectedAt : 0;
     connectedAt = 0;
+    const rateLimited = Boolean(meta.rateLimited) || isRateLimitText(reason);
     const plan = planRetry({
       failures,
       connectedForMs,
-      rateLimited: Boolean(meta.rateLimited) || isRateLimitText(reason),
+      rateLimited,
       retryAfterMs: meta.retryAfterMs || 0,
       stableMs: Number(config.stableConnectionMs) || 300000,
       baseMs: Number(config.retryBaseMs) || 2000,
@@ -127,9 +176,13 @@ export function createManager({ config, onEvent, onStatus, lastEventAt }) {
       rateLimitMs: Number(config.rateLimitRetryMs) || 60000,
     });
     failures = plan.nextFailures;
-    set('reconnecting', `${reason} · thử lại sau ${Math.round(plan.delayMs / 1000)}s`);
-    clearTimeout(retryTimer);
-    retryTimer = setTimeout(() => { if (wanted) tryConnect(); }, plan.delayMs);
+    if (rateLimited) {
+      rateLimit = { key: credentialKey(wanted), until: Date.now() + plan.delayMs, reason };
+    } else {
+      const waitMs = remainingRateLimitMs();
+      if (!waitMs) rateLimit = null;
+    }
+    scheduleCooldown(reason, plan.delayMs);
   }
 
   async function stop(keep = false) {
