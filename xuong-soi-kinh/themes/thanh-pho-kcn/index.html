@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Optional Camera MC slot in the 1080x1920 stage: left,top,width,height.
-     Toạ độ lấy đúng ô Camera MC trong ảnh T0 (887x1774) nhân hệ số 1080/887. -->
-<meta name="cam-slot" content="745,30,312,332">
+<!-- Camera MC ×1,5 trên sân khấu 1080×1920: trái, trên, rộng, cao. -->
+<meta name="cam-slot" content="590,30,467,498">
 <title>Đố vui KCN — HR Partner LIVE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -245,6 +244,7 @@
      đồng đều cả khung theo một tỷ lệ duy nhất; phần màn hình dư (Galaxy A56
      19.5:9) để nền sân khấu phủ kín. */
   .t0-frame {
+    --main-panels-top: 544px;
     position: absolute;
     left: 0;
     top: 0;
@@ -253,20 +253,23 @@
     transform-origin: 0 0;
     z-index: 5;
   }
+  @media (max-aspect-ratio: 1/2) {
+    #stage[data-tall] .t0-frame { --main-panels-top: 483px; }
+  }
   .t0-frame .hud { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
 
-  /* ===== TOP BAR — TOẠ ĐỘ THEO ẢNH T0 ===== */
+  /* ===== THANH THÔNG TIN BÊN TRÁI CAMERA MC ===== */
   .topbar {
     position: absolute;
     left: 17px;
     top: 22px;
-    width: 579px;
-    height: 241px;
+    width: 418px;
+    height: 266px;
     padding: 0;
     display: block;
     background: linear-gradient(180deg, rgba(6, 20, 38, 0.87), rgba(4, 13, 27, 0.84));
     border: 2.5px solid rgba(56, 189, 248, 0.88);
-    border-radius: 34px;
+    border-radius: 28px;
     box-shadow:
       0 0 0 1px rgba(56, 189, 248, 0.22),
       0 14px 34px rgba(2, 6, 23, 0.56),
@@ -275,11 +278,11 @@
   .logo-badge {
     position: absolute;
     left: 20px;
-    top: 26px;
-    width: 122px;
-    height: 122px;
-    padding: 7px;
-    border-radius: 24px;
+    top: 14px;
+    width: 110px;
+    height: 110px;
+    padding: 6px;
+    border-radius: 20px;
     background: #ffffff;
     box-shadow: 0 8px 22px rgba(56, 189, 248, 0.28);
     display: grid;
@@ -294,24 +297,24 @@
   .brand-divider {
     position: absolute;
     left: 153px;
-    top: 33px;
+    top: 18px;
     width: 1.5px;
-    height: 108px;
+    height: 104px;
     background: rgba(226, 232, 240, 0.45);
     box-shadow: 0 0 6px rgba(255, 255, 255, 0.22);
   }
   .brand-title {
     position: absolute;
-    left: 167px;
-    top: 12px;
-    /* Padding rộng để hộp nền background-clip:text chứa trọn dấu tiếng Việt */
-    padding: 16px 12px 6px 0;
+    left: 166px;
+    top: 8px;
+    /* Chừa khoảng nền để hiển thị đủ dấu tiếng Việt. */
+    padding: 10px 8px 0 0;
     font-family: 'Be Vietnam Pro', 'Chakra Petch', sans-serif;
     font-weight: 900;
-    font-size: 57px;
-    line-height: 1.2;
-    letter-spacing: 0.6px;
-    transform: rotate(-2.4deg);
+    font-size: 54px;
+    line-height: 1.05;
+    letter-spacing: 0.4px;
+    transform: rotate(-2deg);
     transform-origin: 0 50%;
     background: linear-gradient(180deg, #fff6cf 0%, #ffd77a 26%, #f0a92e 52%, #c2410c 78%, #7c2d12 100%);
     -webkit-background-clip: text;
@@ -336,10 +339,10 @@
   }
   .topbar .pill.match {
     position: absolute;
-    left: 161.5px;
-    top: 90.5px;
-    width: 408px;
-    height: 53px;
+    left: 12px;
+    right: 12px;
+    top: 139px;
+    height: 52px;
     padding: 0 10px;
     display: flex;
     align-items: center;
@@ -348,7 +351,7 @@
     background: linear-gradient(180deg, rgba(9, 27, 50, 0.96), rgba(5, 16, 32, 0.96));
     border: 2.5px solid rgba(56, 189, 248, 0.88);
     color: #f8fafc;
-    font-size: 27px;
+    font-size: 24px;
     font-weight: 800;
     letter-spacing: 0;
     box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.12), 0 0 14px rgba(56, 189, 248, 0.16);
@@ -356,47 +359,51 @@
   }
   .topbar .pill.viewer {
     position: absolute;
-    left: 54.5px;
-    top: 159.5px;
-    width: 211px;
-    height: 59px;
+    left: 16px;
+    top: 200px;
+    width: 162px;
+    height: 52px;
     padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 17px;
+    gap: 8px;
     border-radius: 999px;
     background: rgba(6, 18, 36, 0.88);
     border: 2.5px solid rgba(56, 189, 248, 0.85);
     color: #ffffff;
-    font-size: 35px;
+    font-size: 27px;
     font-weight: 800;
     letter-spacing: 0.5px;
     box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.10);
   }
-  .viewer-eye { width: 46px; height: 32px; flex: none; color: #ffffff; }
-  .topbar .pill.mute-btn {
+  #viewerCount { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .viewer-eye { width: 34px; height: 24px; flex: none; color: #ffffff; }
+  .topbar .pill.mute-btn,
+  #audioUnlockBtn {
     position: absolute;
-    left: 302.5px;
-    top: 159.5px;
-    width: 226px;
-    height: 59px;
+    left: 188px;
+    right: 16px;
+    top: 200px;
+    height: 52px;
+  }
+  .topbar .pill.mute-btn {
     padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 15px;
+    gap: 10px;
     border-radius: 999px;
     background: rgba(6, 18, 36, 0.88);
     border: 2.5px solid rgba(56, 189, 248, 0.85);
     color: #ffffff;
-    font-size: 32px;
+    font-size: 26px;
     font-weight: 800;
     pointer-events: auto;
     cursor: pointer;
     box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.10);
   }
-  .mute-btn svg { width: 38px; height: 34px; flex: none; color: #ffffff; }
+  .mute-btn svg { width: 30px; height: 27px; flex: none; color: #ffffff; }
   .mute-btn .ico-on { display: none; }
   .mute-btn.muted .ico-off { display: none; }
   .mute-btn.muted .ico-on { display: inline; }
@@ -407,9 +414,9 @@
   /* Ticker bar — ẩn trên màn Câu hỏi để giữ đúng bố cục T0 */
   .ticker-bar {
     position: absolute;
-    top: 268px;
-    left: 44px;
-    right: 44px;
+    top: 298px;
+    left: 66px;
+    width: 369px;
     height: 34px;
     border-radius: 999px;
     background: rgba(7, 17, 36, 0.9);
@@ -456,16 +463,18 @@
   /* Golden VIP Sponsor / X2 Banner */
   .vip-banner {
     position: absolute;
-    top: 270px;
-    left: 44px;
-    right: 44px;
-    padding: 8px 14px;
+    top: 348px;
+    left: 17px;
+    width: 418px;
+    max-height: 44px;
+    padding: 3px 8px;
     border-radius: 16px;
     background: linear-gradient(90deg, rgba(180, 83, 9, 0.9), rgba(245, 158, 11, 0.92), rgba(180, 83, 9, 0.9));
     border: 2px solid #fef08a;
     box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35);
     color: #fffbeb;
     font-size: 17px;
+    line-height: 1.1;
     font-weight: 900;
     text-align: center;
     letter-spacing: 0.3px;
@@ -478,6 +487,7 @@
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+  body.view-question .vip-banner { top: 435px; }
 
   /* ===== MAIN PHASE STAGE — TRONG KHUNG T0 887×1774 ===== */
   .phase-area {
@@ -517,7 +527,7 @@
   .gate-badge {
     position: absolute;
     left: 50%;
-    top: 286px;
+    top: var(--main-panels-top);
     transform: translateX(-50%);
     padding: 4px;
     background: linear-gradient(180deg, #fde68a 0%, #f5b942 40%, #b45309 100%);
@@ -541,7 +551,7 @@
   .kcn-gate .wheel-shell {
     position: absolute;
     left: 50%;
-    top: 380px;
+    top: calc(var(--main-panels-top) + 94px);
     width: 700px;
     height: 700px;
     margin-left: -350px;
@@ -753,21 +763,21 @@
   }
   .q-header { position: absolute; inset: 0; display: block; }
 
-  /* Đồng hồ tròn: tâm (142, 352), đường kính ngoài ~152 */
+  /* Chừa dải bên trái cho nút Menu khi Lên Sóng Sạch. */
   .timer-ring {
     position: absolute;
     left: 66px;
-    top: 276px;
-    width: 152px;
-    height: 152px;
+    top: 307px;
+    width: 108px;
+    height: 108px;
     display: grid;
     place-items: center;
   }
   .timer-ring svg {
     position: absolute;
     inset: 0;
-    width: 152px;
-    height: 152px;
+    width: 100%;
+    height: 100%;
     transform: rotate(-90deg);
   }
   .timer-ring circle.bg {
@@ -786,52 +796,51 @@
   .timer-num {
     position: relative;
     font-family: 'Be Vietnam Pro', 'Chakra Petch', sans-serif;
-    font-size: 78px;
+    font-size: 55px;
     font-weight: 800;
     line-height: 1;
     color: #fff4d6;
     text-shadow: 0 0 18px rgba(249, 115, 22, 0.45), 0 3px 0 rgba(124, 45, 18, 0.45);
   }
 
-  /* Badge chủ đề: hộp 244..667 × 313..381 */
+  /* Chủ đề và huy hiệu X2 xếp dọc trong phần bên trái camera. */
   .q-topic-group {
     position: absolute;
-    left: 244px;
-    top: 313px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-    max-width: 610px;
+    left: 184px;
+    top: 332px;
+    width: 252px;
+    display: grid;
+    justify-items: start;
+    gap: 6px;
   }
   .q-topic-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 50px;
-    height: 68px;
-    padding: 0 30px 0 28px;
+    display: grid;
+    align-content: safe center;
+    max-width: 100%;
+    height: 59px;
+    padding: 0 8px;
     border-radius: 999px;
     background: linear-gradient(180deg, rgba(10, 30, 54, 0.94), rgba(4, 16, 32, 0.94));
     border: 2.5px solid rgba(56, 189, 248, 0.9);
-    font-size: 38px;
-    line-height: 1.1;
+    font-size: 24px;
+    line-height: 26px;
     font-weight: 800;
     color: #ffffff;
-    white-space: nowrap;
+    text-align: center;
+    overflow-wrap: anywhere;
     box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.12), 0 0 16px rgba(56, 189, 248, 0.2);
     overflow: hidden;
-    text-overflow: ellipsis;
   }
   .x2-badge {
     display: none;
     align-items: center;
     gap: 6px;
-    height: 54px;
-    padding: 0 18px;
+    height: 36px;
+    padding: 0 12px;
     border-radius: 999px;
     background: linear-gradient(135deg, #f59e0b, #ea580c);
     border: 2px solid #fef08a;
-    font-size: 25px;
+    font-size: 20px;
     font-weight: 900;
     color: #fff;
     box-shadow: 0 6px 20px rgba(245, 158, 11, 0.42);
@@ -841,13 +850,13 @@
   }
   .x2-badge.show { display: inline-flex; }
 
-  /* Ô câu hỏi: 33..856 × 440..681 */
+  /* Thu gọn ô câu hỏi từ cạnh dưới Camera MC, giữ nguyên vị trí các nút bên dưới. */
   .q-card {
     position: absolute;
     left: 33px;
-    top: 440px;
+    top: var(--main-panels-top);
     width: 823px;
-    height: 241px;
+    height: calc(681px - var(--main-panels-top));
     min-height: 0;
     padding: 12px 38px;
     border: 2.5px solid transparent;
@@ -1284,7 +1293,7 @@
     position: absolute;
     left: 24px;
     right: 24px;
-    top: 280px;
+    top: var(--main-panels-top);
     bottom: 204px;
     display: grid;
     justify-items: center;
@@ -2132,21 +2141,17 @@
   }
 
 
-  /* Tap-to-unlock sound pill (only appears if autoplay blocked) */
+  /* Khi cần mở khóa âm thanh, dùng vị trí của nút Bật/Tắt âm. */
   #audioUnlockBtn {
-    /* Nằm dưới ô Camera MC (kết thúc y≈298 trong khung T0) */
-    position: absolute;
-    top: 310px;
-    left: auto;
-    right: 24px;
-    transform: none;
-    padding: 7px 12px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
     border-radius: 999px;
     border: 2px solid #fef08a;
     background: linear-gradient(135deg, #f59e0b, #ea580c);
     color: #fff;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 900;
     box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
     pointer-events: auto;
@@ -2157,7 +2162,7 @@
 
   /* Các màn khác giữ nội dung trong vùng an toàn của khung T0 (trên dải bình luận 18%) */
   #view-leaderboard .lb-layout {
-    padding: 280px 24px 204px;
+    padding: var(--main-panels-top) 24px 204px;
     box-sizing: border-box;
   }
   /* Màn trao quà: dải MC theo mẫu T0 mới (rộng 728px trong khung 887, sát đáy khung) */
@@ -2169,7 +2174,7 @@
   }
   body.view-final .mc-text { font-size: 21px; }
   #view-podium .podium-wrap {
-    padding: 280px 24px 204px;
+    padding: var(--main-panels-top) 24px 204px;
     box-sizing: border-box;
   }
 </style>
@@ -2187,7 +2192,7 @@
     <header class="glass-card topbar">
       <div class="logo-badge"><img src="assets/hrpartner-logo.png" alt="HR Partner"></div>
       <span class="brand-divider"></span>
-      <div class="brand-title">ĐỐ VUI KCN</div>
+      <div class="brand-title">ĐỐ VUI <br>KCN</div>
       <div class="pill match" id="matchPill">TRẬN #1 · CHẶNG 1/3</div>
       <div class="pill viewer" id="viewerPill" title="Người xem">
         <svg class="viewer-eye" viewBox="0 0 46 32" aria-hidden="true">
@@ -2207,6 +2212,7 @@
         </svg>
         <span id="muteLabel">Tắt âm</span>
       </button>
+      <button id="audioUnlockBtn" type="button">🔊 Chạm để bật âm thanh</button>
       <div class="brand-sub" id="brandSubText" hidden></div>
     </header>
 
@@ -2443,8 +2449,6 @@
       </div>
       <div class="mc-text" id="mcText">Chào mừng đến Đố vui KCN — HR Partner! Comment A, B, C hoặc D để cùng tranh tài.</div>
     </div>
-
-    <button id="audioUnlockBtn">🔊 Chạm để bật âm thanh</button>
   </div>
   </div>
 
