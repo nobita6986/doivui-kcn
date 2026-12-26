@@ -88,12 +88,16 @@ test('manager does not hammer the provider when connect is tapped repeatedly dur
     await manager.connect('hrponline', 'connector');
     assert.equal(starts, 1);
     assert.match(manager.status.message, /thử lại sau 2 phút/);
+    const firstRetryAt = manager.status.retryAt;
+    assert.ok(firstRetryAt > Date.now());
+    assert.ok(firstRetryAt <= Date.now() + 120000 + 50);
 
     // Same channel/credentials: second tap must reuse the cooldown, not call start again.
     await manager.connect('hrponline', 'connector');
     assert.equal(starts, 1);
     assert.equal(manager.status.state, 'reconnecting');
     assert.match(manager.status.message, /thử lại sau/);
+    assert.equal(manager.status.retryAt, firstRetryAt);
 
     // Changing channel during the same 429 cooldown must keep the single wait, not retry immediately.
     await manager.connect('another_channel', 'connector');
@@ -105,8 +109,11 @@ test('manager does not hammer the provider when connect is tapped repeatedly dur
     config.signApiKey = 'free-key';
     await manager.connect('hrponline', 'connector');
     assert.equal(starts, 2);
+    assert.ok(manager.status.retryAt >= firstRetryAt);
   } finally {
     await manager.stop();
+    assert.equal(manager.status.state, 'idle');
+    assert.equal(manager.status.retryAt, 0);
   }
 });
 

@@ -219,6 +219,22 @@ test('mobile LIVE auth settings saves Euler API key and proxy through /api/live/
   assert.match(inlineScript, /payload\.tiktokProxyUrl = tiktokProxyUrl/);
 });
 
+test('mobile shows absolute retry clock and locks Connect LIVE during cooldown', () => {
+  assert.match(html, /\.btn:disabled\s*\{[^}]*cursor:\s*not-allowed/);
+  assert.match(inlineScript, /function formatRetryClock\(ts\)/);
+  assert.match(inlineScript, /function updateConnectButton\(\)/);
+  assert.match(inlineScript, /function setConnectCooldown\(until\)/);
+  assert.match(inlineScript, /if \(connectRetryAt > Date\.now\(\)\)/);
+  assert.match(inlineScript, /btnConnect\.disabled = true/);
+  assert.match(inlineScript, /btnConnect\.textContent = `⏳ Chờ \$\{clock\}`/);
+  assert.match(inlineScript, /Hệ thống sẽ tự thử lại lúc \$\{clock\}/);
+  assert.match(inlineScript, /const rawRetryAt = Number\(live\.retryAt\) \|\| 0/);
+  assert.match(inlineScript, /setConnectCooldown\(retryAt\)/);
+  assert.match(inlineScript, /liveText\.textContent = `⏳ Thử lại lúc \$\{retryClock\}`/);
+  assert.match(inlineScript, /startStatusText\.textContent = retryClock\s*\?\s*`LIVE @\$\{live\.username \|\| ''\} sẽ thử lại lúc \$\{retryClock\}`/);
+  assert.match(inlineScript, /bypassRetryAt = Number\(lastStateMsg\?\.live\?\.retryAt\) \|\| 0/);
+});
+
 test('mobile inline script parses', () => {
   assert.ok(inlineScript.length > 1000);
   assert.doesNotThrow(() => new vm.Script(inlineScript, { filename: 'mobile/index.html' }));
