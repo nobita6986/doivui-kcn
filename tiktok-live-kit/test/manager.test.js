@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { planRetry } from '../src/providers/manager.js';
 
 const DEFAULTS = {
-  stableMs: 120000,
+  stableMs: 300000,
   baseMs: 2000,
   maxMs: 300000,
   rateLimitMs: 60000,
@@ -23,9 +23,14 @@ test('planRetry keeps failure count for short-lived connections and resets only 
     planRetry({ ...DEFAULTS, failures: 3, connectedForMs: 1000 }),
     { delayMs: 16000, nextFailures: 4 },
   );
-  // Connected for the full stability window: reset to the initial 2s retry.
+  // Four minutes is still below the 5-minute stability window.
   assert.deepEqual(
-    planRetry({ ...DEFAULTS, failures: 3, connectedForMs: 120000 }),
+    planRetry({ ...DEFAULTS, failures: 3, connectedForMs: 240000 }),
+    { delayMs: 16000, nextFailures: 4 },
+  );
+  // Connected for the full 5-minute stability window: reset to the initial 2s retry.
+  assert.deepEqual(
+    planRetry({ ...DEFAULTS, failures: 3, connectedForMs: 300000 }),
     { delayMs: 2000, nextFailures: 1 },
   );
 });
