@@ -326,3 +326,16 @@ test('admin UI (quiz-admin + mobile menu) exposes Chốt trao quà, new session,
   assert.match(inlineScript, /q\.rewardLeaderboard/);
   assert.doesNotThrow(() => new vm.Script(inlineScript, { filename: 'mobile/index.html' }));
 });
+
+test('admin newMatch controls are single-flight so one confirmation creates one match', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const admin = fs.readFileSync(path.join(root, 'public/quiz-admin/index.html'), 'utf8');
+  const adminScript = admin.match(/<script>([\s\S]*?)<\/script>/)?.[1] || '';
+  assert.match(admin, /data-qact="newMatch"/);
+  assert.match(admin, /const actionBusy = new Set\(\);/);
+  assert.match(adminScript, /if \(actionBusy\.has\(action\)\) return null;/);
+  assert.match(adminScript, /if \(actionBusy\.has\(act\)\) return;/);
+  assert.match(adminScript, /btn\.setAttribute\('aria-busy', 'true'\)/);
+  assert.match(adminScript, /btn\.disabled = true;/);
+  assert.doesNotThrow(() => new vm.Script(adminScript, { filename: 'quiz-admin/index.html' }));
+});

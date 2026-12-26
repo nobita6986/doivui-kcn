@@ -115,6 +115,15 @@ test('server and theme wire the TTS start boundary end to end', () => {
   assert.match(THEME, /audioGate\?\.boundarySeq/);
 });
 
+test('theme match-start cue fires once per new match and respects operator mute/award silence', () => {
+  assert.match(THEME, /if \(matchNo !== cueMatchNumber\)/);
+  assert.match(THEME, /if \(startCueMatch !== matchNo\)/);
+  assert.match(THEME, /if \(!award && !isMuted\(\)\) playSfx\('matchStart'\)/);
+  assert.match(THEME, /return awardSilent \|\| localMuted \|\| Boolean\(window\.Live\?\.muted\)/);
+  assert.match(THEME, /function updateMatchCues\(q, phase, finalSnap\)/);
+  assert.match(THEME, /updateMatchCues\(q, phase, finalSnap\)/);
+});
+
 test('KCN default voice is Google Translate and first-sentence latency is measured', () => {
   assert.equal(THEME_JSON.voice.voice, 'vi-VN-Google');
   assert.match(SERVER, /requestedAt: now/);
