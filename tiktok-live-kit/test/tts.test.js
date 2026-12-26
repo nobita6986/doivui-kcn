@@ -36,3 +36,28 @@ test('tts: minor lines are dropped while a real line is playing', async () => {
   assert.equal(tts.say('Chào Bình!', { low: true }), false);
   fake.release();
 });
+
+test('tts: request seq is carried to onReady and stale queued lines are dropped at audio.start', async () => {
+  const fake = fakeSynth();
+  const ready = [];
+  let boundary = 0;
+  const tts = createTTS({
+    dir: tmpDir('out'),
+    cacheDir: tmpDir('cache'),
+    synthesize: fake.synthesize,
+    isStale: (meta) => Number(meta?.seq) > 0 && Number(meta.seq) <= boundary,
+    onReady: (r) => ready.push(r),
+  });
+  assert.equal(tts.say('Cau 1', { meta: { seq: 1 } }), true);
+  assert.equal(tts.say('Cau 2', { meta: { seq: 2 } }), true);
+  boundary = 2;
+  assert.equal(tts.dropBefore(boundary), 1, 'queued seq 2 is removed; seq 1 is already synthesizing');
+  fake.release(); // seq 1 finishes late after the boundary
+  await wait(30);
+  assert.deepEqual(ready, [], 'late response for pre-start speech is discarded');
+  assert.equal(tts.say('Cau 3', { meta: { seq: 3 } }), true);
+  await wait(360); // pump spaces real lines by 300ms
+  fake.release();
+  await wait(30);
+  assert.deepEqual(ready.map((r) => [r.text, r.seq]), [['Cau 3', 3]]);
+});

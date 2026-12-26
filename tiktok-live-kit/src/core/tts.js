@@ -16,7 +16,7 @@ const escXml = (s) => String(s).replace(/[<>&"']/g, (c) => ({ '<': '&lt;', '>': 
 const psQuote = (s) => `'${String(s).replace(/'/g, "''")}'`;
 const PWSH = process.env.KIT_PWSH || 'pwsh';
 
-export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keepFiles = 40, synthesize }) {
+export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keepFiles = 40, synthesize, isStale }) {
   fs.mkdirSync(dir, { recursive: true });
   for (const f of fs.readdirSync(dir)) { try { fs.unlinkSync(path.join(dir, f)); } catch {} }
   if (cacheDir) fs.mkdirSync(cacheDir, { recursive: true });
@@ -31,11 +31,25 @@ export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keep
   const cacheFile = (text, voice) => cacheDir && path.join(cacheDir, crypto.createHash('sha1').update(`${voice}|${text}`).digest('hex').slice(0, 20) + '.mp3');
   const pickVoice = (v) => (VOICES.includes(v) ? v : VOICES[0]);
   function publish(audio, ext, text, meta) {
+    // A line requested before the operator pressed "Bắt đầu trò chơi" must not play when it arrives late.
+    if (meta && isStale?.(meta)) return;
     const file = `tts-${Date.now()}-${++seq}.${ext}`;
     fs.writeFileSync(path.join(dir, file), audio);
     onReady?.({ file, text, ...meta });
     const old = fs.readdirSync(dir).sort();
     while (old.length > keepFiles) { try { fs.unlinkSync(path.join(dir, old.shift())); } catch {} }
+  }
+
+  /** Drop queued (not yet synthesized) lines whose request sequence is at or before boundary. */
+  function dropBefore(boundary) {
+    const b = Number(boundary) || 0;
+    if (!b) return 0;
+    let dropped = 0;
+    for (let i = queue.length - 1; i >= 0; i--) {
+      const s = Number(queue[i].opts?.meta?.seq) || 0;
+      if (s && s <= b) { queue.splice(i, 1); dropped++; }
+    }
+    return dropped;
   }
 
   function say(text, opts = {}) {
@@ -136,6 +150,12 @@ export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keep
     if (busy || (!queue.length && !warmQ.length)) return;
     busy = true;
     const { text, opts } = queue.length ? queue.shift() : warmQ.shift();
+    if (!opts.warm && opts.meta && isStale?.(opts.meta)) {
+      busy = false;
+      speaking = false;
+      queueMicrotask(pump);
+      return;
+    }
     speaking = !opts.warm;
     const voice = pickVoice(opts.voice);
     let audio = null, ext = 'mp3', lastErr = null;
@@ -205,5 +225,5 @@ export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keep
     return n;
   }
 
-  return { say, warm, get pending() { return queue.length; } };
+  return { say, warm, dropBefore, get pending() { return queue.length; } };
 }

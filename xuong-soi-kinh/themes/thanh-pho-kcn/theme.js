@@ -181,8 +181,11 @@
   function prewarmAudio() {
     if (prewarmedCtx) return prewarmedCtx;
     try {
-      if (window.Live?.audio && !window.Live.muted) prewarmedCtx = window.Live.audio() || null;
-      if (!prewarmedCtx) {
+      if (window.Live?.muted) return null;
+      // Live.prewarmAudio() creates the shared AudioContext silently without opening the gate.
+      if (window.Live?.prewarmAudio) prewarmedCtx = window.Live.prewarmAudio() || null;
+      else if (window.Live?.audio) prewarmedCtx = window.Live.audio() || null;
+      if (!prewarmedCtx && !window.Live) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) prewarmedCtx = new AC();
       }
@@ -192,6 +195,9 @@
   function openStartGate() {
     if (startGateOpen) return;
     startGateOpen = true;
+    // Tell the SDK/server this is the start boundary: any TTS requested before now (even if it
+    // finishes synthesizing later) must be dropped instead of played.
+    try { window.Live?.audioStart?.(); } catch {}
     stopTtsPlayback();
     cancelActiveTones();
     const ctx = prewarmAudio();
@@ -324,6 +330,9 @@
     if (!ev || !ev.url) return;
     // Trước khi bấm Bắt đầu trò chơi: bỏ toàn bộ lời thoại (kể cả TTS đến muộn), không xếp hàng.
     if (!startGateOpen) return;
+    // Lớp bảo vệ thứ hai: bỏ TTS có seq trước mốc bắt đầu (SDK cũng đã lọc).
+    const gateSeq = Number(window.Live?.audioGate?.boundarySeq || 0);
+    if (gateSeq && Number(ev.seq || 0) > 0 && Number(ev.seq) <= gateSeq) return;
     if (awardSilent) return; // Màn trao quà không phát và không đổi dải MC
     if (isMuted()) {
       if (ev.text) setMcSubtitle(ev.text, false);
