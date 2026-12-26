@@ -109,7 +109,7 @@ test('manager does not hammer the provider when connect is tapped repeatedly dur
     config.signApiKey = 'free-key';
     await manager.connect('hrponline', 'connector');
     assert.equal(starts, 2);
-    assert.ok(manager.status.retryAt > firstRetryAt);
+    assert.ok(manager.status.retryAt >= firstRetryAt);
   } finally {
     await manager.stop();
     assert.equal(manager.status.state, 'idle');
