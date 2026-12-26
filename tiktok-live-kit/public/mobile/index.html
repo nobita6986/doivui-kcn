@@ -1584,7 +1584,7 @@
       setTimeout(() => holdHint.classList.remove('show'), 3200);
     }
   }
-  function enterGameFromStartGate() {
+  function startGameFromGate() {
     if (!gameStarted) {
       gameStarted = true;
       startGate.classList.add('hidden');
@@ -1592,16 +1592,32 @@
       // Mở khóa toàn bộ audio trong overlay, không reload iframe và không nối lại LIVE.
       notifyStartGateToFrame();
     }
-    setCleanMode(true);
+    // Màn game thường: ẩn bảng điều khiển nhưng vẫn hiện nút ☰ Menu.
+    // Không bật clean-stage ở đây — chỉ nút "Lên Sóng Sạch" mới ẩn Menu.
+    isClean = false;
+    document.body.classList.remove('clean-stage', 'start-gate-open');
+    drawerWrap.classList.add('hidden');
+    startGate.classList.add('hidden');
+    syncToastHost();
+    unlockHotspot.classList.remove('active');
+    liveStatusBar.classList.toggle('show', false);
+    holdHint.classList.remove('show');
+    notifyStageFitToFrame();
+    if (camPrefs.mode === 'pip') {
+      requestAnimationFrame(applyPipPosition);
+      setTimeout(applyPipPosition, 80);
+    }
   }
-  btnStartGame.addEventListener('click', enterGameFromStartGate);
+  btnStartGame.addEventListener('click', startGameFromGate);
   btnStartConfig.addEventListener('click', () => {
     startGate.classList.add('hidden');
     drawerWrap.classList.remove('hidden');
     sheetEl.scrollTop = 0;
     syncToastHost();
   });
-  document.getElementById('btnCleanStage').addEventListener('click', enterGameFromStartGate);
+  // Chỉ chuyển sang chế độ ẩn Menu khi người vận hành chủ động bấm "Lên Sóng Sạch".
+  // Không mở khóa audio: game vẫn im tiếng nếu chưa bấm "Bắt đầu trò chơi".
+  document.getElementById('btnCleanStage').addEventListener('click', () => setCleanMode(true));
   btnOpenMenu.addEventListener('click', () => {
     drawerWrap.classList.remove('hidden');
     sheetEl.scrollTop = 0;

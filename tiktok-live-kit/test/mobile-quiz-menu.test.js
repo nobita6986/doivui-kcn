@@ -27,15 +27,22 @@ test('mobile game screen exposes Menu open and Back close controls', () => {
   assert.match(inlineScript, /btnCloseMenu\.addEventListener\('click',\s*\(\)\s*=>\s*\{\s*drawerWrap\.classList\.add\('hidden'\)/);
 });
 
-test('mobile start gate exposes a visible Start Game button and unlocks overlay audio without reconnecting', () => {
+test('mobile start gate opens normal game with Menu button; only Lên Sóng Sạch hides Menu', () => {
   assert.match(html, /id="startGate"[^>]*role="dialog"/);
   assert.match(html, /id="btnStartGame"[^>]*>▶ Bắt đầu trò chơi</);
   assert.match(html, /id="btnStartConfig"/);
   assert.match(inlineScript, /stageFrame\.contentWindow\?\.postMessage\(\{ type: 'kcn-start-game' \}, location\.origin\)/);
-  assert.match(inlineScript, /function enterGameFromStartGate\(\)/);
-  assert.match(inlineScript, /btnStartGame\.addEventListener\('click', enterGameFromStartGate\)/);
+  assert.match(inlineScript, /function startGameFromGate\(\)/);
+  assert.match(inlineScript, /btnStartGame\.addEventListener\('click', startGameFromGate\)/);
   assert.match(inlineScript, /notifyStartGateToFrame\(\)/);
-  assert.match(inlineScript, /setCleanMode\(true\)/);
+  const startBlock = inlineScript.match(/function startGameFromGate\(\) \{[\s\S]*?\n  \}/)?.[0] || '';
+  assert.ok(startBlock.length > 100);
+  assert.match(startBlock, /document\.body\.classList\.remove\('clean-stage', 'start-gate-open'\)/);
+  assert.match(startBlock, /unlockHotspot\.classList\.remove\('active'\)/);
+  assert.match(startBlock, /drawerWrap\.classList\.add\('hidden'\)/);
+  assert.match(startBlock, /notifyStageFitToFrame\(\)/);
+  assert.doesNotMatch(startBlock, /setCleanMode\(true\)/);
+  assert.match(inlineScript, /getElementById\('btnCleanStage'\)\.addEventListener\('click', \(\) => setCleanMode\(true\)\)/);
   assert.doesNotMatch(inlineScript, /btnStartGame\.addEventListener\('click',[^\n]*applyStageSrc/);
 });
 
