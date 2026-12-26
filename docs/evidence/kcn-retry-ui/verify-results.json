@@ -1,0 +1,160 @@
+{
+  "startedAt": "2026-12-26T09:00:53.583Z",
+  "gitSha": "bebaecb7a26663f4a8395ba61892f8206efbf38c",
+  "checks": {
+    "renderStateGlobal": true,
+    "buttonLockedDuringCooldown": true,
+    "buttonShowsRetryClock": true,
+    "buttonRowFitsViewport": true,
+    "smartErrShowsRetryClock": true,
+    "liveTextShowsRetryClock": true,
+    "liveStatusBarShowsRetryClock": true,
+    "startStatusShowsRetryClock": true,
+    "shortCooldownLocks": true,
+    "unlocksAfterRetryClock": true,
+    "authSaveUnlocksConnect": true,
+    "connectedStateUnlocksAndClearsError": true
+  },
+  "errors": [],
+  "cooldown": {
+    "retryAt": {
+      "at": 1798275716347,
+      "clock": "16:01:56"
+    },
+    "btnDisabled": true,
+    "btnText": "⏳ Chờ 16:01:56",
+    "btnTitle": "Hệ thống sẽ tự thử lại lúc 16:01:56",
+    "btnRect": {
+      "left": 42,
+      "right": 153,
+      "width": 111,
+      "clientWidth": 109,
+      "scrollWidth": 109
+    },
+    "demoRect": {
+      "left": 243,
+      "right": 318,
+      "width": 75,
+      "clientWidth": 73,
+      "scrollWidth": 73
+    },
+    "rowOverflow": false,
+    "liveText": "⏳ Thử lại lúc 16:01:56",
+    "liveTextClipped": false,
+    "liveStatusBar": "🟡 Chờ thử lại @hrponline lúc 16:01:56",
+    "smartErr": "⏳ TikTok/Euler giới hạn kết nối (429). Hệ thống sẽ tự thử lại lúc 16:01:56. Hoặc mở Menu → “Euler API Key / Proxy” để dán EULER_API_KEY miễn phí (eulerstream.com) rồi bấm Kết nối lại.",
+    "smartErrShown": true,
+    "startStatus": "LIVE @hrponline sẽ thử lại lúc 16:01:56"
+  },
+  "afterExpiry": {
+    "shortLocked": true,
+    "unlocked": {
+      "btnDisabled": false,
+      "btnText": "🚀 Kết nối LIVE",
+      "btnTitle": "",
+      "btnRect": {
+        "left": 42,
+        "right": 153,
+        "width": 111,
+        "clientWidth": 109,
+        "scrollWidth": 109
+      },
+      "demoRect": {
+        "left": 243,
+        "right": 318,
+        "width": 75,
+        "clientWidth": 73,
+        "scrollWidth": 73
+      },
+      "rowOverflow": false,
+      "liveText": "Đang thử nối lại @hrponline...",
+      "liveTextClipped": true,
+      "liveStatusBar": "🟡 Đang kết nối @hrponline…",
+      "smartErr": "⏳ TikTok/Euler giới hạn kết nối (429). Hệ thống sẽ tự thử lại sau 1s. Hoặc mở Menu → “Euler API Key / Proxy” để dán EULER_API_KEY miễn phí (eulerstream.com) rồi bấm Kết nối lại.",
+      "smartErrShown": true,
+      "startStatus": "Đang kết nối LIVE @hrponline..."
+    }
+  },
+  "authBypass": {
+    "beforeAuth": {
+      "btnDisabled": true,
+      "btnText": "⏳ Chờ 16:01:58",
+      "btnTitle": "Hệ thống sẽ tự thử lại lúc 16:01:58",
+      "btnRect": {
+        "left": 42,
+        "right": 153,
+        "width": 111,
+        "clientWidth": 109,
+        "scrollWidth": 109
+      },
+      "demoRect": {
+        "left": 243,
+        "right": 318,
+        "width": 75,
+        "clientWidth": 73,
+        "scrollWidth": 73
+      },
+      "rowOverflow": false,
+      "liveText": "⏳ Thử lại lúc 16:01:58",
+      "liveTextClipped": false,
+      "liveStatusBar": "🟡 Chờ thử lại @hrponline lúc 16:01:58",
+      "smartErr": "⏳ TikTok/Euler giới hạn kết nối (429). Hệ thống sẽ tự thử lại lúc 16:01:58. Hoặc mở Menu → “Euler API Key / Proxy” để dán EULER_API_KEY miễn phí (eulerstream.com) rồi bấm Kết nối lại.",
+      "smartErrShown": true,
+      "startStatus": "LIVE @hrponline sẽ thử lại lúc 16:01:58"
+    },
+    "afterAuth": {
+      "btnDisabled": false,
+      "btnText": "🚀 Kết nối LIVE",
+      "btnTitle": "",
+      "btnRect": {
+        "left": 42,
+        "right": 153,
+        "width": 111,
+        "clientWidth": 109,
+        "scrollWidth": 109
+      },
+      "demoRect": {
+        "left": 243,
+        "right": 318,
+        "width": 75,
+        "clientWidth": 73,
+        "scrollWidth": 73
+      },
+      "rowOverflow": false,
+      "liveText": "Sẵn sàng thử lại @hrponline với cấu hình mới",
+      "liveTextClipped": true,
+      "liveStatusBar": "🟡 Sẵn sàng kết nối lại @hrponline",
+      "smartErr": "⏳ TikTok/Euler giới hạn kết nối (429). Hệ thống sẽ tự thử lại lúc 16:01:58. Hoặc mở Menu → “Euler API Key / Proxy” để dán EULER_API_KEY miễn phí (eulerstream.com) rồi bấm Kết nối lại.",
+      "smartErrShown": false,
+      "startStatus": "Sẵn sàng kết nối LIVE @hrponline"
+    }
+  },
+  "connected": {
+    "btnDisabled": false,
+    "btnText": "🚀 Kết nối LIVE",
+    "btnTitle": "",
+    "btnRect": {
+      "left": 42,
+      "right": 153,
+      "width": 111,
+      "clientWidth": 109,
+      "scrollWidth": 109
+    },
+    "demoRect": {
+      "left": 243,
+      "right": 318,
+      "width": 75,
+      "clientWidth": 73,
+      "scrollWidth": 73
+    },
+    "rowOverflow": false,
+    "liveText": "🟢 Đang LIVE @hrponline · 👁️ 123 · ❤️ 7",
+    "liveTextClipped": true,
+    "liveStatusBar": "🟢 Đang LIVE @hrponline · 👁️ 123 · ❤️ 7",
+    "smartErr": "⏳ TikTok/Euler giới hạn kết nối (429). Hệ thống sẽ tự thử lại lúc 16:01:58. Hoặc mở Menu → “Euler API Key / Proxy” để dán EULER_API_KEY miễn phí (eulerstream.com) rồi bấm Kết nối lại.",
+    "smartErrShown": false,
+    "startStatus": "LIVE @hrponline · 123 người xem"
+  },
+  "pass": true,
+  "finishedAt": "2026-12-26T09:00:58.888Z"
+}
