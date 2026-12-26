@@ -1,0 +1,368 @@
+{
+  "branch": "feat/kcn-mobile-comments",
+  "base": "integration/kcn-award-audio-google @ 9975ed2",
+  "viewport": "360x780 CSS @ DPR 3 = 1080x2340 (Galaxy A56 19.5:9)",
+  "pass": true,
+  "checks": {
+    "preStartHiddenAndSilentUi": true,
+    "startFlowNormalAndHiddenWhenOff": true,
+    "menuShowsRecentNewestLast": true,
+    "togglePersistsAndOn": true,
+    "readerShowsFeedNewestLast": true,
+    "readerBackReturnsSameGame": true,
+    "gameOverlayShows3NewestInReservedBottom": true,
+    "layoutPreservedAndNoReload": true,
+    "chatEventsDedupeAndSeparate": true,
+    "chatFeedModeSwitchApplied": true,
+    "cleanStageOverlayFollowingGame": true,
+    "cleanStageOnlyWhenOptIn": true,
+    "awardSilenceAndFinalLayoutKept": true,
+    "prefBeforeStartHiddenThenShown": true,
+    "cameraVideoOnly": true
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "preStart": {
+    "page": {
+      "gateVisible": true,
+      "startGateOpen": true,
+      "boxVisible": false,
+      "boxDisplay": "none",
+      "cleanStage": false
+    },
+    "frame": {
+      "view": "view-intermission"
+    }
+  },
+  "afterStart": {
+    "page": {
+      "gateVisible": false,
+      "cleanStage": false,
+      "menuBtnVisible": true,
+      "showGameComments": false,
+      "boxVisible": false
+    },
+    "frame": {
+      "marker": "keep-comments-session",
+      "ws": 1,
+      "activeViewId": "view-question",
+      "qText": "Người lao động làm đủ 12 tháng trong điều kiện bình thường được hưởng tối thiểu bao nhiêu ngày nghỉ phép năm có hưởng lương?",
+      "options": []
+    }
+  },
+  "menuOpen": {
+    "rows": [
+      {
+        "cls": "comment-row",
+        "name": "Minh Anh",
+        "text": "A",
+        "id": "c1"
+      },
+      {
+        "cls": "comment-row",
+        "name": "Trần Văn Hùng",
+        "text": "B nha mọi người ơi",
+        "id": "c2"
+      },
+      {
+        "cls": "comment-row",
+        "name": "Nguyễn Thu Hà",
+        "text": "C",
+        "id": "c3"
+      },
+      {
+        "cls": "comment-row",
+        "name": "Lê Quốc Bảo",
+        "text": "D",
+        "id": "c4"
+      },
+      {
+        "cls": "comment-row",
+        "name": "Phạm Mai",
+        "text": "A đúng rồi nha cả nhà!",
+        "id": "c5"
+      },
+      {
+        "cls": "comment-row",
+        "name": "Hoàng Yến",
+        "text": "B",
+        "id": "c6"
+      },
+      {
+        "cls": "comment-row",
+        "name": "Đức Thắng",
+        "text": "Chọn C nha",
+        "id": "c7"
+      },
+      {
+        "cls": "comment-row newest",
+        "name": "Khánh Linh",
+        "text": "A đúng rồi nha cả nhà ơi!",
+        "id": "c8"
+      }
+    ],
+    "meta": "LIVE · 8 tin",
+    "list": {
+      "sh": 226,
+      "ch": 202,
+      "st": 24,
+      "nearBottom": true
+    }
+  },
+  "reader": {
+    "page": {
+      "readerVisible": true,
+      "drawerHidden": true,
+      "rows": 8,
+      "last": {
+        "cls": "comment-row newest",
+        "name": "Khánh Linh",
+        "text": "A đúng rồi nha cả nhà ơi!",
+        "id": "c8"
+      },
+      "list": {
+        "sh": 658,
+        "ch": 658,
+        "st": 0,
+        "nearBottom": true
+      },
+      "meta": "LIVE · 8 tin · mới nhất ở cuối",
+      "back": "← Quay lại"
+    },
+    "frameView": "view-question",
+    "frameMarker": "keep-comments-session"
+  },
+  "normalGame": {
+    "boxRect": {
+      "x": 30,
+      "y": 641,
+      "w": 299,
+      "h": 76,
+      "right": 329,
+      "bottom": 717
+    },
+    "boxRows": [
+      {
+        "cls": "game-comment-row",
+        "name": "Hoàng Yến",
+        "text": "B",
+        "id": "c6"
+      },
+      {
+        "cls": "game-comment-row",
+        "name": "Đức Thắng",
+        "text": "Chọn C nha",
+        "id": "c7"
+      },
+      {
+        "cls": "game-comment-row newest",
+        "name": "Khánh Linh",
+        "text": "A đúng rồi nha cả nhà ơi!",
+        "id": "c8"
+      }
+    ],
+    "boxZ": "25",
+    "top5Rect": {
+      "x": 30.46,
+      "y": 483.44,
+      "w": 299.08,
+      "h": 154.41,
+      "right": 329.54,
+      "bottom": 637.85
+    },
+    "qCardRect": {
+      "x": 31.91,
+      "y": 228.74,
+      "w": 296.91,
+      "h": 86.94,
+      "right": 328.82,
+      "bottom": 315.68
+    },
+    "optionsRect": {
+      "x": 32.99,
+      "y": 354.64,
+      "w": 294.75,
+      "h": 75.04,
+      "right": 327.73,
+      "bottom": 429.68
+    },
+    "pip": {
+      "shown": false,
+      "videoW": 0,
+      "audioTracks": null
+    },
+    "pipRect": {
+      "x": 248,
+      "y": 80,
+      "w": 104,
+      "h": 110.66,
+      "right": 352,
+      "bottom": 190.66
+    }
+  },
+  "cleanOn": {
+    "boxRect": {
+      "x": 12,
+      "y": 642,
+      "w": 336,
+      "h": 76,
+      "right": 348,
+      "bottom": 718
+    },
+    "boxRows": [
+      {
+        "cls": "game-comment-row",
+        "name": "Hoàng Yến",
+        "text": "B",
+        "id": "c6"
+      },
+      {
+        "cls": "game-comment-row",
+        "name": "Đức Thắng",
+        "text": "Chọn C nha",
+        "id": "c7"
+      },
+      {
+        "cls": "game-comment-row newest",
+        "name": "Khánh Linh",
+        "text": "A đúng rồi nha cả nhà ơi!",
+        "id": "c8"
+      }
+    ],
+    "top5Rect": {
+      "x": 11.77,
+      "y": 465.12,
+      "w": 336.46,
+      "h": 173.71,
+      "right": 348.23,
+      "bottom": 638.83
+    },
+    "stage": {
+      "fit": "fill-tall",
+      "tall": "1",
+      "w": 1080,
+      "h": 2340
+    },
+    "liveBarVisible": false,
+    "liveBarRect": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  "cleanOff": {
+    "cleanStage": true,
+    "boxVisible": false,
+    "showGameComments": false
+  },
+  "final": {
+    "boxRect": {
+      "x": 12,
+      "y": 642,
+      "w": 336,
+      "h": 76,
+      "right": 348,
+      "bottom": 718
+    },
+    "boxRows": [
+      {
+        "cls": "game-comment-row",
+        "name": "Hoàng Yến",
+        "text": "B",
+        "id": "c6"
+      },
+      {
+        "cls": "game-comment-row",
+        "name": "Đức Thắng",
+        "text": "Chọn C nha",
+        "id": "c7"
+      },
+      {
+        "cls": "game-comment-row newest",
+        "name": "Khánh Linh",
+        "text": "A đúng rồi nha cả nhà ơi!",
+        "id": "c8"
+      }
+    ],
+    "mute": {
+      "label": "Đã tắt âm",
+      "className": "pill mute-btn muted award-silent",
+      "icoOff": "block",
+      "icoOn": "none"
+    },
+    "finalRects": {
+      "panel": {
+        "x": 28.41,
+        "y": 389.63,
+        "w": 303.18,
+        "h": 139.21,
+        "right": 331.59,
+        "bottom": 528.84
+      },
+      "action": {
+        "x": 0,
+        "y": 560.9,
+        "w": 360,
+        "h": 38.96,
+        "right": 360,
+        "bottom": 599.86
+      },
+      "button": {
+        "x": 101.26,
+        "y": 560.9,
+        "w": 157.47,
+        "h": 38.96,
+        "right": 258.74,
+        "bottom": 599.86
+      },
+      "mcStrip": {
+        "x": 30.85,
+        "y": 614.48,
+        "w": 298.31,
+        "h": 24.35,
+        "right": 329.15,
+        "bottom": 638.83
+      },
+      "foot": {
+        "x": 134.26,
+        "y": 532.9,
+        "w": 91.47,
+        "h": 13.72,
+        "right": 225.74,
+        "bottom": 546.61
+      }
+    },
+    "finalOverlaps": [],
+    "spyAfterFinalize": {
+      "tts": 0,
+      "plays": 0,
+      "sfx": 0
+    }
+  },
+  "chatFeedModeSwitch": {
+    "feedDemo": "Demo · 1 tin",
+    "afterLive": "Demo · 1 tin",
+    "afterDemo": "Demo · 2 tin",
+    "idle": "Chưa LIVE · 0 tin"
+  },
+  "gum": [
+    {
+      "video": {
+        "facingMode": {
+          "ideal": "user"
+        },
+        "width": {
+          "ideal": 720
+        },
+        "height": {
+          "ideal": 1280
+        }
+      },
+      "audio": false
+    }
+  ],
+  "requestLogAfterStart": []
+}
