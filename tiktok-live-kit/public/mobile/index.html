@@ -1935,6 +1935,21 @@
     if (btnCleanStage) btnCleanStage.textContent = isClean ? '🎬 Thoát Lên Sóng Sạch' : '🎬 Lên Sóng Sạch';
   }
   function setCleanMode(clean) {
+    // Cổng Start là nơi duy nhất mở khóa audio. Nếu chưa bấm "Bắt đầu trò chơi",
+    // không được ẩn cổng này (vào Lên Sóng Sạch từ Cấu hình trước đây làm mất tiếng).
+    if (clean && !gameStarted) {
+      isClean = false;
+      document.body.classList.remove('clean-stage');
+      document.body.classList.add('start-gate-open');
+      drawerWrap.classList.add('hidden');
+      startGate.classList.remove('hidden');
+      syncToastHost();
+      syncCleanStageButton();
+      notifyStageFitToFrame();
+      layoutGameComments();
+      showToast('▶ Bấm "Bắt đầu trò chơi" để mở tiếng trước khi vào Lên Sóng Sạch');
+      return;
+    }
     isClean = clean;
     document.body.classList.toggle('clean-stage', clean);
     drawerWrap.classList.toggle('hidden', clean);

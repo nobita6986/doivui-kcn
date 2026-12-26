@@ -66,6 +66,10 @@ test('clean stage keeps compact Menu top-left clear of logo, Camera MC and game 
   assert.ok(cleanBlock.length > 100);
   assert.match(cleanBlock, /document\.body\.classList\.toggle\('clean-stage', clean\)/);
   assert.match(cleanBlock, /syncCleanStageButton\(\)/);
+  // Chưa bấm Start thì không được ẩn cổng Start (nếu không audio bị khóa vĩnh viễn).
+  assert.match(cleanBlock, /if \(clean && !gameStarted\)/);
+  assert.match(cleanBlock, /startGate\.classList\.remove\('hidden'\)/);
+  assert.match(cleanBlock, /document\.body\.classList\.add\('start-gate-open'\)/);
   assert.doesNotMatch(cleanBlock, /unlockHotspot|holdHint|holdCircle/);
   const openBlock = inlineScript.match(/btnOpenMenu\.addEventListener\('click',[\s\S]*?\n  \}\);/)?.[0] || '';
   assert.ok(openBlock.length > 50);
