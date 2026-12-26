@@ -1219,7 +1219,7 @@
       <img class="start-logo" src="/app/icon.png" alt="HR Partner">
       <div class="start-kicker">HR PARTNER · TRÌNH CHIẾU LIVE</div>
       <h2 class="start-title" id="startGateTitle">ĐỐ VUI KCN</h2>
-      <p class="start-sub">Màn game hiện tại được giữ nguyên câu hỏi, điểm số và kết nối LIVE. Bấm bắt đầu để vào game và mở tiếng.</p>
+      <p class="start-sub">Game luôn quay về Trận 1 · Chặng 1 · Câu 1 khi mở APP. Bấm bắt đầu để vào game và mở tiếng.</p>
       <div class="start-status" role="status" aria-live="polite"><span class="dot wait" id="startStatusDot"></span><span id="startStatusText">Đang kết nối máy chủ...</span></div>
       <button class="btn-start-game" id="btnStartGame" type="button">▶ Bắt đầu trò chơi</button>
       <button class="btn-start-config" id="btnStartConfig" type="button">⚙️ Cấu hình LIVE / Camera</button>
@@ -1325,6 +1325,7 @@
   const startStatusDot = document.getElementById('startStatusDot');
   const startStatusText = document.getElementById('startStatusText');
   let gameStarted = false;
+  let appEntryGameInit = Promise.resolve(null);
 
   if (window.AndroidBridge && typeof window.AndroidBridge.openServerSetup === 'function') {
     btnServerSetup.style.display = 'inline-flex';
@@ -1840,8 +1841,9 @@
     layoutGameComments();
     if (clean) keepAwake();
   }
-  function startGameFromGate() {
-    if (!gameStarted) {
+  async function startGameFromGate() {
+    const firstStart = !gameStarted;
+    if (firstStart) {
       gameStarted = true;
       startGate.classList.add('hidden');
       document.body.classList.remove('start-gate-open');
@@ -1863,6 +1865,18 @@
       setTimeout(applyPipPosition, 80);
     }
     layoutGameComments();
+    if (firstStart) {
+      try {
+        let prep = await appEntryGameInit;
+        if (!prep) prep = await prepareQuizForStartGate();
+        if (prep?.quizEnabled) {
+          // Bắt đầu trò chơi = mở khóa đồng hồ intermission của Trận 1 (đang chờ ở cổng Start).
+          const d = await postJson('/api/quiz/action', { action: 'startGame' }, null);
+          if (!d || d.ok === false) return;
+          if (d.state) applyQuizState(d.state);
+        }
+      } catch {}
+    }
   }
   btnStartGame.addEventListener('click', startGameFromGate);
   btnStartConfig.addEventListener('click', () => {
@@ -2549,6 +2563,7 @@
     if (sendWs({ type: 'setTheme', id })) {
       showToast('🎮 Đang chuyển game...');
       setTimeout(() => applyStageSrc('&t=' + Date.now()), 450);
+      if (!gameStarted) appEntryGameInit = prepareQuizForStartGate();
     }
   });
 
@@ -2654,10 +2669,28 @@
     }
   }
 
+  // Mỗi lần mở lại APP: đưa game về Trận 1 · Chặng 1 · Câu 1 và đóng băng ở màn chờ
+  // cho tới khi người vận hành bấm "Bắt đầu trò chơi" (startGame). Không áp dụng cho theme Xưởng.
+  async function prepareQuizForStartGate() {
+    try {
+      const r = await fetch('/api/quiz', { cache: 'no-store' });
+      if (!r.ok) return null;
+      const q = await r.json();
+      if (!q?.enabled) return { quizEnabled: false };
+      const d = await postJson('/api/quiz/action', { action: 'resetToStart' }, null);
+      if (!d || d.ok === false) return null;
+      if (d.state) applyQuizState(d.state);
+      return { quizEnabled: true, state: d.state || q };
+    } catch {
+      return null;
+    }
+  }
+  appEntryGameInit = prepareQuizForStartGate();
+
   // Quiz buttons: one confirmation sends at most one action; ignore double taps while in flight.
   const quizActionBusy = new Set();
   const QUIZ_OK_MSGS = {
-    newMatch: '↻ Đã bắt đầu lại từ Chặng 1 · Câu 1',
+    newMatch: '↻ Đã quay về Trận 1 · Chặng 1 · Câu 1',
     finalizeReward: '🏆 Đã chốt trao quà',
     newRewardSession: '🔄 Đã mở phiên trao quà mới',
   };
@@ -2673,7 +2706,7 @@
     btn.addEventListener('click', async () => {
       const action = btn.dataset.qact;
       if (quizActionBusy.has(action)) return;
-      if (action === 'newMatch' && !confirm('Chơi lại từ đầu?\nThao tác này sẽ xóa điểm trận hiện tại và bắt đầu lại từ Chặng 1 · Câu 1.')) return;
+      if (action === 'newMatch' && !confirm('Chơi lại từ đầu?\nThao tác này sẽ xóa điểm trận hiện tại và quay về Trận 1 · Chặng 1 · Câu 1.')) return;
       if (action === 'finalizeReward' && !confirm('Chốt bảng xếp hạng trao quà hiện tại? Bản chốt sẽ được lưu để xem lại.')) return;
       if (action === 'newRewardSession' && !confirm('Mở phiên trao quà mới? Bảng mới bắt đầu từ 0; bản chốt trước vẫn được giữ.')) return;
       quizActionBusy.add(action);

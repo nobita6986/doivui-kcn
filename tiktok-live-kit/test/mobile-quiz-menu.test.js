@@ -41,9 +41,21 @@ test('mobile start gate opens normal game with Menu; Lên Sóng Sạch keeps com
   assert.match(startBlock, /document\.body\.classList\.remove\('clean-stage', 'start-gate-open'\)/);
   assert.match(startBlock, /drawerWrap\.classList\.add\('hidden'\)/);
   assert.match(startBlock, /notifyStageFitToFrame\(\)/);
+  assert.match(startBlock, /await appEntryGameInit/);
+  assert.match(startBlock, /postJson\('\/api\/quiz\/action', \{ action: 'startGame' \}, null\)/);
   assert.doesNotMatch(startBlock, /setCleanMode\(true\)/);
   assert.match(inlineScript, /btnCleanStage\.addEventListener\('click', \(\) => setCleanMode\(!isClean\)\)/);
   assert.doesNotMatch(inlineScript, /btnStartGame\.addEventListener\('click',[^\n]*applyStageSrc/);
+});
+
+test('reopening the APP resets the quiz to Trận 1 paused until Start is pressed', () => {
+  assert.match(inlineScript, /let appEntryGameInit = Promise\.resolve\(null\)/);
+  assert.match(inlineScript, /function prepareQuizForStartGate\(\)/);
+  assert.match(inlineScript, /fetch\('\/api\/quiz', \{ cache: 'no-store' \}\)/);
+  assert.match(inlineScript, /postJson\('\/api\/quiz\/action', \{ action: 'resetToStart' \}, null\)/);
+  assert.match(inlineScript, /appEntryGameInit = prepareQuizForStartGate\(\);/);
+  assert.match(inlineScript, /if \(prep\?\.quizEnabled\)/);
+  assert.match(inlineScript, /action: 'startGame'/);
 });
 
 test('clean stage keeps compact Menu top-left clear of logo, Camera MC and game content', () => {
@@ -66,7 +78,8 @@ test('clean stage keeps compact Menu top-left clear of logo, Camera MC and game 
 test('restart match uses newMatch, clear confirmation, single POST guard and closes menu after success', () => {
   assert.match(html, /id="btnRestartMatch"[^>]*data-qact="newMatch"[^>]*>↻ Chơi lại từ đầu</);
   assert.doesNotMatch(html, />[^<]*Trận mới</);
-  assert.match(inlineScript, /Chơi lại từ đầu\?\\nThao tác này sẽ xóa điểm trận hiện tại và bắt đầu lại từ Chặng 1 · Câu 1\./);
+  assert.match(inlineScript, /Chơi lại từ đầu\?\\nThao tác này sẽ xóa điểm trận hiện tại và quay về Trận 1 · Chặng 1 · Câu 1\./);
+  assert.match(inlineScript, /newMatch: '↻ Đã quay về Trận 1 · Chặng 1 · Câu 1'/);
   assert.match(inlineScript, /const quizActionBusy = new Set\(\)/);
   assert.match(inlineScript, /if \(quizActionBusy\.has\(action\)\) return;/);
   assert.match(inlineScript, /quizActionBusy\.add\(action\)/);
