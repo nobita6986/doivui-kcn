@@ -170,6 +170,18 @@ test('mobile game comments toggle is opt-in, persists and only shows when enable
   assert.match(inlineScript, /function setCleanMode\(clean\)[\s\S]*?layoutGameComments\(\);/);
 });
 
+test('mobile resumes Camera MC after Android WebView background/freeze and explains Euler 429 limits', () => {
+  assert.match(inlineScript, /function resumeCameraOnReturn\(\)/);
+  assert.match(inlineScript, /document\.addEventListener\('visibilitychange', handleReturnToForeground\)/);
+  assert.match(inlineScript, /window\.addEventListener\('pageshow', handleReturnToForeground\)/);
+  assert.match(inlineScript, /window\.addEventListener\('focus', handleReturnToForeground\)/);
+  assert.match(inlineScript, /const hasLiveTrack = Boolean\(camStream && camStream\.getVideoTracks\(\)\.some\(\(t\) => t\.readyState === 'live'\)\)/);
+  assert.match(inlineScript, /ensureCameraStream\(camPrefs\.facing\)/);
+  assert.match(inlineScript, /video\.play\?\.\(\)\.catch\(\(\) => \{\}\)/);
+  assert.match(inlineScript, /TikTok\/Euler giới hạn kết nối \(429\)/);
+  assert.match(inlineScript, /EULER_API_KEY miễn phí/);
+});
+
 test('mobile inline script parses', () => {
   assert.ok(inlineScript.length > 1000);
   assert.doesNotThrow(() => new vm.Script(inlineScript, { filename: 'mobile/index.html' }));

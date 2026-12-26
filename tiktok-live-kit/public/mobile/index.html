@@ -1353,7 +1353,7 @@
     const low = msg.toLowerCase();
     if (!low) return '';
     if (low.includes('429') || low.includes('rate') || low.includes('too many') || low.includes('cooldown')) {
-      return '⏳ TikTok đang giới hạn tần suất (429). Chờ 30–60 giây rồi bấm Kết nối lại nhé!';
+      return '⏳ TikTok/Euler giới hạn kết nối (429). Chờ vài phút hoặc thêm EULER_API_KEY miễn phí (eulerstream.com) rồi bấm Kết nối lại.';
     }
     if (low.includes('offline') || low.includes('not live') || low.includes('ended') || low.includes("isn't live") || low.includes('chưa live') || low.includes('chưa lên live') || low.includes('chưa bật live')) {
       return '📴 Kênh hiện chưa phát LIVE trên TikTok. Hãy bấm Phát LIVE trước rồi kết nối lại!';
@@ -1768,6 +1768,30 @@
   });
   window.addEventListener('pagehide', () => stopCameraStream());
 
+  // Android WebView pauses video/streams while the app is in the background (user checks
+  // TikTok LIVE). Resume playback — and reacquire the camera if the track was stopped —
+  // as soon as the app becomes visible again, so Camera MC never stays frozen.
+  let cameraResumeBusy = false;
+  function resumeCameraOnReturn() {
+    if (camPrefs.mode === 'off' || cameraResumeBusy) return;
+    const video = camPrefs.mode === 'bg' ? camBgVideo : camPipVideo;
+    const hasLiveTrack = Boolean(camStream && camStream.getVideoTracks().some((t) => t.readyState === 'live'));
+    if (!hasLiveTrack) {
+      cameraResumeBusy = true;
+      ensureCameraStream(camPrefs.facing)
+        .then(() => {
+          renderCameraUI();
+          if (camPrefs.mode === 'pip') requestAnimationFrame(applyPipPosition);
+        })
+        .catch(() => {})
+        .finally(() => { cameraResumeBusy = false; });
+      return;
+    }
+    if (video.srcObject !== camStream) video.srcObject = camStream;
+    video.play?.().catch(() => {});
+    if (camPrefs.mode === 'pip') requestAnimationFrame(applyPipPosition);
+  }
+
   syncCamSlotFromOverlay();
 
   // Attempt silent restore if user previously enabled Camera MC
@@ -1789,6 +1813,14 @@
   }
 
   let isClean = false;
+  function handleReturnToForeground() {
+    if (document.visibilityState === 'hidden') return;
+    resumeCameraOnReturn();
+    if (isClean) keepAwake();
+  }
+  document.addEventListener('visibilitychange', handleReturnToForeground);
+  window.addEventListener('pageshow', handleReturnToForeground);
+  window.addEventListener('focus', handleReturnToForeground);
   const btnCleanStage = document.getElementById('btnCleanStage');
   function syncCleanStageButton() {
     if (btnCleanStage) btnCleanStage.textContent = isClean ? '🎬 Thoát Lên Sóng Sạch' : '🎬 Lên Sóng Sạch';
