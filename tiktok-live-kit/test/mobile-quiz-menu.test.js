@@ -193,6 +193,18 @@ test('mobile resumes Camera MC after Android WebView background/freeze and expla
   assert.match(inlineScript, /video\.play\?\.\(\)\.catch\(\(\) => \{\}\)/);
   assert.match(inlineScript, /TikTok\/Euler giới hạn kết nối \(429\)/);
   assert.match(inlineScript, /EULER_API_KEY miễn phí/);
+  assert.match(inlineScript, /refreshLiveBadges/);
+});
+
+test('mobile LIVE auth settings saves Euler API key and proxy through /api/live/proxy', () => {
+  assert.match(html, /id="liveAuthDetails"/);
+  assert.match(html, /id="eulerKeyInput"[^>]*type="password"|type="password"[^>]*id="eulerKeyInput"/);
+  assert.match(html, /id="proxyInput"/);
+  assert.match(html, /id="btnSaveLiveAuth"/);
+  assert.match(inlineScript, /btnSaveLiveAuth\.addEventListener\('click'/);
+  assert.match(inlineScript, /\/api\/live\/proxy/);
+  assert.match(inlineScript, /payload\.signApiKey = signApiKey/);
+  assert.match(inlineScript, /payload\.tiktokProxyUrl = tiktokProxyUrl/);
 });
 
 test('mobile inline script parses', () => {

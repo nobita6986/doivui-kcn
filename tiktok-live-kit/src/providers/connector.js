@@ -49,23 +49,48 @@ function readHeader(headers, name) {
   return headers[name] || headers[name.toLowerCase()] || '';
 }
 
-function retryAfterMsFromError(err) {
-  const headers = err?.response?.headers;
-  const retryAfter = readHeader(headers, 'retry-after') || readHeader(headers, 'x-ratelimit-reset');
-  if (retryAfter) {
-    const seconds = Number(retryAfter);
-    if (Number.isFinite(seconds) && seconds > 0) return seconds * 1000;
-    const at = Date.parse(String(retryAfter));
-    if (Number.isFinite(at)) return Math.max(0, at - Date.now());
+function headerDelayMs(value, now = Date.now()) {
+  const raw = String(value ?? '').trim();
+  if (!raw) return 0;
+  const num = Number(raw);
+  if (Number.isFinite(num) && num > 0) {
+    if (num > 1e12) return Math.max(0, num - now); // Unix milliseconds
+    if (num > 1e9) return Math.max(0, num * 1000 - now); // Unix seconds
+    return num * 1000; // relative seconds (Euler: retry-after / ratelimit-reset)
   }
+  const at = Date.parse(raw);
+  return Number.isFinite(at) ? Math.max(0, at - now) : 0;
+}
+
+function sdkDelayMs(value, now = Date.now()) {
+  const num = Number(value);
+  if (!Number.isFinite(num) || num <= 0) return 0;
+  if (num > 1e12) return Math.max(0, num - now); // Unix milliseconds
+  if (num > 1e9) return Math.max(0, num * 1000 - now); // Unix seconds
+  return num; // tiktok-live-connector exposes retryAfter/resetTime in milliseconds
+}
+
+export function retryAfterMsFromError(err, now = Date.now()) {
+  const headers = err?.response?.headers;
+  const fromHeaders = [
+    headerDelayMs(readHeader(headers, 'retry-after'), now),
+    headerDelayMs(readHeader(headers, 'x-ratelimit-reset'), now),
+    headerDelayMs(readHeader(headers, 'ratelimit-reset'), now),
+  ];
+  // tiktok-live-connector 2.5+ converts Euler's headers into numeric properties and
+  // does not attach the raw response headers to SignatureRateLimitError.
+  const fromSdk = [sdkDelayMs(err?.retryAfter, now), sdkDelayMs(err?.resetTime, now)];
+  let waitMs = Math.max(0, ...fromHeaders, ...fromSdk);
+  if (waitMs > 0) return waitMs;
   const match = String(err?.message || '').match(/try again in\s+(\d+)\s*(second|minute)s?/i);
   if (match) return Number(match[1]) * (match[2].toLowerCase() === 'minute' ? 60000 : 1000);
   return 0;
 }
 
 export function isRateLimitError(err) {
-  const combined = `${err?.message || err || ''} ${err?.name || ''}`;
-  return Boolean(err?.rateLimited) || /SignatureRateLimitError|rate[_ -]?limit|too many connections|too many requests|\b429\b/i.test(combined);
+  const combined = `${err?.message || err || ''} ${err?.name || ''} ${err?.reason || ''}`;
+  if (err?.rateLimited || err?.status === 429 || err?.response?.status === 429) return true;
+  return /SignatureRateLimitError|rate[_ -]?limit|too many connections|too many requests|\b429\b/i.test(combined);
 }
 
 export function normalizeConnectorError(err, username = '') {
@@ -128,6 +153,13 @@ export function createConnector({ username, roomId, signApiKey, proxyUrl, onEven
           out.rateLimited = true;
           const waitMs = retryAfterMsFromError(err);
           if (waitMs > 0) out.retryAfterMs = waitMs;
+          const meta = {
+            status: err?.response?.status ?? err?.status ?? 429,
+            reason: err?.reason || err?.name || 'RateLimited',
+            limit: String(err?.message || '').match(/\(([^)]+)\)/)?.[1] || '',
+            retryAfterMs: waitMs,
+          };
+          console.warn(`[connector] rate limited (${meta.reason}${meta.limit ? ` ${meta.limit}` : ''}, status ${meta.status}): chờ ${waitMs > 0 ? Math.round(waitMs / 1000) + 's' : 'không rõ'}`);
         }
         throw out;
       }

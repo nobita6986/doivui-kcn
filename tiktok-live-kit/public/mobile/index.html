@@ -303,7 +303,12 @@
     gap: 8px;
   }
   .row { display: flex; gap: 8px; align-items: center; }
-  input[type="text"], select {
+  .live-auth > summary { list-style: none; cursor: pointer; }
+  .live-auth > summary::-webkit-details-marker { display: none; }
+  .live-auth-body { display: flex; flex-direction: column; gap: 8px; }
+  .live-auth-hint { font-size: 12px; line-height: 1.45; color: #94a3b8; font-weight: 500; }
+  .live-auth-hint a { color: var(--accent); }
+  input[type="text"], input[type="password"], select {
     width: 100%;
     height: 44px;
     border-radius: 12px;
@@ -316,7 +321,7 @@
     font-weight: 600;
     outline: none;
   }
-  input[type="text"]:focus, select:focus { border-color: var(--accent); }
+  input[type="text"]:focus, input[type="password"]:focus, select:focus { border-color: var(--accent); }
 
   .btn {
     border: 1px solid var(--border);
@@ -1122,6 +1127,16 @@
         </div>
       </div>
 
+      <details class="sec live-auth" id="liveAuthDetails">
+        <summary class="sec-title"><span>⚙️ Euler API Key / Proxy (tùy chọn)</span><span>▾</span></summary>
+        <div class="live-auth-body">
+          <input type="password" id="eulerKeyInput" placeholder="Dán Euler API Key — để trống nếu giữ nguyên" autocomplete="off">
+          <input type="text" id="proxyInput" placeholder="Proxy VN: http://user:pass@host:port" autocomplete="off" autocapitalize="none">
+          <button class="btn btn-sky" id="btnSaveLiveAuth" type="button">💾 Lưu cấu hình LIVE</button>
+          <div class="live-auth-hint">Gặp lỗi 429 do hết hạn mức? Tạo key miễn phí tại <a href="https://www.eulerstream.com/pricing" target="_blank" rel="noopener">eulerstream.com</a> rồi dán vào đây để tăng giới hạn kết nối. Lưu xong bấm <b>Kết nối LIVE</b>.</div>
+        </div>
+      </details>
+
       <!-- Quiz Controls (auto-shown when quiz theme is active) -->
       <div class="sec" id="quizSection" style="display:none;">
         <div class="sec-title">
@@ -1314,6 +1329,9 @@
   const gameComments = document.getElementById('gameComments');
   const workshopSection = document.getElementById('workshopSection');
   const proxyBadge = document.getElementById('proxyBadge');
+  const eulerKeyInput = document.getElementById('eulerKeyInput');
+  const proxyInput = document.getElementById('proxyInput');
+  const btnSaveLiveAuth = document.getElementById('btnSaveLiveAuth');
   const toastEl = document.getElementById('toast');
   const sheetEl = document.querySelector('.sheet');
   const sheetHeadEl = document.querySelector('.sheet-head');
@@ -1354,7 +1372,8 @@
     const low = msg.toLowerCase();
     if (!low) return '';
     if (low.includes('429') || low.includes('rate') || low.includes('too many') || low.includes('cooldown')) {
-      return '⏳ TikTok/Euler giới hạn kết nối (429). Chờ vài phút hoặc thêm EULER_API_KEY miễn phí (eulerstream.com) rồi bấm Kết nối lại.';
+      const wait = msg.match(/thử lại sau\s+([^·|]+)/i)?.[1]?.trim();
+      return `⏳ TikTok/Euler giới hạn kết nối (429). ${wait ? `Hệ thống sẽ tự thử lại sau ${wait}. ` : 'Chờ vài phút. '}Hoặc mở Menu → “Euler API Key / Proxy” để dán EULER_API_KEY miễn phí (eulerstream.com) rồi bấm Kết nối lại.`;
     }
     if (low.includes('offline') || low.includes('not live') || low.includes('ended') || low.includes("isn't live") || low.includes('chưa live') || low.includes('chưa lên live') || low.includes('chưa bật live')) {
       return '📴 Kênh hiện chưa phát LIVE trên TikTok. Hãy bấm Phát LIVE trước rồi kết nối lại!';
@@ -2548,15 +2567,18 @@
   }
   connectWs();
 
-  fetch('/api/health', { cache: 'no-store' })
-    .then((r) => r.json())
-    .then((h) => {
-      const tags = [];
-      if (h.proxyEnabled) tags.push('Proxy VN');
-      if (h.eulerKeyEnabled) tags.push('Euler Key');
-      proxyBadge.textContent = tags.length ? `(${tags.join(' + ')})` : '';
-    })
-    .catch(() => {});
+  function refreshLiveBadges() {
+    return fetch('/api/health', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((h) => {
+        const tags = [];
+        if (h.proxyEnabled) tags.push('Proxy VN');
+        if (h.eulerKeyEnabled) tags.push('Euler Key');
+        proxyBadge.textContent = tags.length ? `(${tags.join(' + ')})` : '';
+      })
+      .catch(() => {});
+  }
+  refreshLiveBadges();
 
   themeSelect.addEventListener('change', () => {
     const id = themeSelect.value;
@@ -2668,6 +2690,27 @@
       return null;
     }
   }
+
+  btnSaveLiveAuth.addEventListener('click', async () => {
+    const signApiKey = eulerKeyInput.value.trim();
+    const tiktokProxyUrl = proxyInput.value.trim();
+    if (!signApiKey && !tiktokProxyUrl) return showToast('⚠️ Nhập Euler API Key hoặc Proxy URL');
+    const payload = {};
+    if (signApiKey) payload.signApiKey = signApiKey;
+    if (tiktokProxyUrl) payload.tiktokProxyUrl = tiktokProxyUrl;
+    btnSaveLiveAuth.disabled = true;
+    try {
+      const d = await postJson('/api/live/proxy', payload, null);
+      if (d?.ok) {
+        eulerKeyInput.value = '';
+        proxyInput.value = '';
+        await refreshLiveBadges();
+        showToast('✅ Đã lưu cấu hình LIVE — bấm Kết nối LIVE để dùng');
+      }
+    } finally {
+      btnSaveLiveAuth.disabled = false;
+    }
+  });
 
   // Mỗi lần mở lại APP: đưa game về Trận 1 · Chặng 1 · Câu 1 và đóng băng ở màn chờ
   // cho tới khi người vận hành bấm "Bắt đầu trò chơi" (startGame). Không áp dụng cho theme Xưởng.
