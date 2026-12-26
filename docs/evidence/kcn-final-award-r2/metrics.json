@@ -77,7 +77,20 @@
           "bottom": 578.4
         },
         "drawerHidden": true,
+        "drawerVisible": false,
         "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
         "overlayFrameSrc": "/overlay?obs=1&fit=contain",
         "wsCreated": 1,
         "pipShown": false,
@@ -103,6 +116,192 @@
         "ctxResumed": 0
       },
       "afterClickPage": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": true,
+        "drawerVisible": false,
+        "menuBtnDisplay": "flex",
+        "menuBtnVisible": true,
+        "menuBtnRect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.7,
+          "h": 42,
+          "right": 97.7,
+          "bottom": 54
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": true,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "afterClickStageFit": null,
+      "beforePage": {
+        "wsCreated": 1
+      },
+      "menuBeforeClean": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": false,
+        "drawerVisible": true,
+        "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "cleanPage": {
         "viewport": {
           "w": 360,
           "h": 780,
@@ -169,7 +368,295 @@
           "bottom": 0
         },
         "drawerHidden": true,
+        "drawerVisible": false,
         "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": true,
+        "unlockDisplay": "flex",
+        "toastVisible": false,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "cleanStageFit": "fill-tall",
+      "afterHoldPage": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": false,
+        "drawerVisible": true,
+        "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": true,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "afterCloseMenuPage": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": true,
+        "drawerVisible": false,
+        "menuBtnDisplay": "flex",
+        "menuBtnVisible": true,
+        "menuBtnRect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.7,
+          "h": 42,
+          "right": 97.7,
+          "bottom": 54
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "afterCloseStageFit": null,
+      "finalNormalPage": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": true,
+        "drawerVisible": false,
+        "menuBtnDisplay": "flex",
+        "menuBtnVisible": true,
+        "menuBtnRect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.7,
+          "h": 42,
+          "right": 97.7,
+          "bottom": 54
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
         "overlayFrameSrc": "/overlay?obs=1&fit=contain",
         "wsCreated": 1,
         "pipShown": true,
@@ -184,14 +671,22 @@
         "marker": "keep-session",
         "beforeFrameWs": 1,
         "afterFrameWs": 1,
+        "cleanMarker": "keep-session",
+        "cleanWs": 1,
+        "afterCloseMarker": "keep-session",
+        "afterCloseWs": 1,
         "beforePageWs": 1,
         "afterPageWs": 1,
+        "cleanPageWs": 1,
         "liveConnected": true,
+        "cleanLiveConnected": true,
         "qTextSame": true,
         "optionsSame": true,
         "top5Same": true,
         "serverSame": true,
+        "serverSameAfterModes": true,
         "newRequestsDuringStart": [],
+        "newRequestsDuringModes": [],
         "preStartTtsNotPlayed": true,
         "top5": []
       }
@@ -264,7 +759,20 @@
           "bottom": 625.5
         },
         "drawerHidden": true,
+        "drawerVisible": false,
         "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
         "overlayFrameSrc": "/overlay?obs=1&fit=contain",
         "wsCreated": 1,
         "pipShown": false,
@@ -290,6 +798,192 @@
         "ctxResumed": 0
       },
       "afterClickPage": {
+        "viewport": {
+          "w": 412,
+          "h": 893,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": true,
+        "drawerVisible": false,
+        "menuBtnDisplay": "flex",
+        "menuBtnVisible": true,
+        "menuBtnRect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.7,
+          "h": 42,
+          "right": 97.7,
+          "bottom": 54
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": true,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "afterClickStageFit": null,
+      "beforePage": {
+        "wsCreated": 1
+      },
+      "menuBeforeClean": {
+        "viewport": {
+          "w": 412,
+          "h": 893,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": false,
+        "drawerVisible": true,
+        "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "cleanPage": {
         "viewport": {
           "w": 412,
           "h": 893,
@@ -356,7 +1050,295 @@
           "bottom": 0
         },
         "drawerHidden": true,
+        "drawerVisible": false,
         "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": true,
+        "unlockDisplay": "flex",
+        "toastVisible": false,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "cleanStageFit": "fill-tall",
+      "afterHoldPage": {
+        "viewport": {
+          "w": 412,
+          "h": 893,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": false,
+        "drawerVisible": true,
+        "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": true,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "afterCloseMenuPage": {
+        "viewport": {
+          "w": 412,
+          "h": 893,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": true,
+        "drawerVisible": false,
+        "menuBtnDisplay": "flex",
+        "menuBtnVisible": true,
+        "menuBtnRect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.7,
+          "h": 42,
+          "right": 97.7,
+          "bottom": 54
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "afterCloseStageFit": null,
+      "finalNormalPage": {
+        "viewport": {
+          "w": 412,
+          "h": 893,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": true,
+        "drawerVisible": false,
+        "menuBtnDisplay": "flex",
+        "menuBtnVisible": true,
+        "menuBtnRect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.7,
+          "h": 42,
+          "right": 97.7,
+          "bottom": 54
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
         "overlayFrameSrc": "/overlay?obs=1&fit=contain",
         "wsCreated": 1,
         "pipShown": true,
@@ -371,14 +1353,22 @@
         "marker": "keep-session",
         "beforeFrameWs": 1,
         "afterFrameWs": 1,
+        "cleanMarker": "keep-session",
+        "cleanWs": 1,
+        "afterCloseMarker": "keep-session",
+        "afterCloseWs": 1,
         "beforePageWs": 1,
         "afterPageWs": 1,
+        "cleanPageWs": 1,
         "liveConnected": true,
+        "cleanLiveConnected": true,
         "qTextSame": true,
         "optionsSame": true,
         "top5Same": true,
         "serverSame": true,
+        "serverSameAfterModes": true,
         "newRequestsDuringStart": [],
+        "newRequestsDuringModes": [],
         "preStartTtsNotPlayed": true,
         "top5": []
       }
@@ -451,7 +1441,20 @@
           "bottom": 508.4
         },
         "drawerHidden": true,
+        "drawerVisible": false,
         "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
         "overlayFrameSrc": "/overlay?obs=1&fit=contain",
         "wsCreated": 1,
         "pipShown": false,
@@ -477,6 +1480,192 @@
         "ctxResumed": 0
       },
       "afterClickPage": {
+        "viewport": {
+          "w": 360,
+          "h": 640,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": true,
+        "drawerVisible": false,
+        "menuBtnDisplay": "flex",
+        "menuBtnVisible": true,
+        "menuBtnRect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.7,
+          "h": 42,
+          "right": 97.7,
+          "bottom": 54
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": true,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "afterClickStageFit": null,
+      "beforePage": {
+        "wsCreated": 1
+      },
+      "menuBeforeClean": {
+        "viewport": {
+          "w": 360,
+          "h": 640,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": false,
+        "drawerVisible": true,
+        "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "cleanPage": {
         "viewport": {
           "w": 360,
           "h": 640,
@@ -543,7 +1732,295 @@
           "bottom": 0
         },
         "drawerHidden": true,
+        "drawerVisible": false,
         "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": true,
+        "unlockDisplay": "flex",
+        "toastVisible": false,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "cleanStageFit": "fill-tall",
+      "afterHoldPage": {
+        "viewport": {
+          "w": 360,
+          "h": 640,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": false,
+        "drawerVisible": true,
+        "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": true,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "afterCloseMenuPage": {
+        "viewport": {
+          "w": 360,
+          "h": 640,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": true,
+        "drawerVisible": false,
+        "menuBtnDisplay": "flex",
+        "menuBtnVisible": true,
+        "menuBtnRect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.7,
+          "h": 42,
+          "right": 97.7,
+          "bottom": 54
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "afterCloseStageFit": null,
+      "finalNormalPage": {
+        "viewport": {
+          "w": 360,
+          "h": 640,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": true,
+        "drawerVisible": false,
+        "menuBtnDisplay": "flex",
+        "menuBtnVisible": true,
+        "menuBtnRect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.7,
+          "h": 42,
+          "right": 97.7,
+          "bottom": 54
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
         "overlayFrameSrc": "/overlay?obs=1&fit=contain",
         "wsCreated": 1,
         "pipShown": true,
@@ -558,14 +2035,22 @@
         "marker": "keep-session",
         "beforeFrameWs": 1,
         "afterFrameWs": 1,
+        "cleanMarker": "keep-session",
+        "cleanWs": 1,
+        "afterCloseMarker": "keep-session",
+        "afterCloseWs": 1,
         "beforePageWs": 1,
         "afterPageWs": 1,
+        "cleanPageWs": 1,
         "liveConnected": true,
+        "cleanLiveConnected": true,
         "qTextSame": true,
         "optionsSame": true,
         "top5Same": true,
         "serverSame": true,
+        "serverSameAfterModes": true,
         "newRequestsDuringStart": [],
+        "newRequestsDuringModes": [],
         "preStartTtsNotPlayed": true,
         "top5": []
       }
@@ -577,6 +2062,12 @@
       "empty": {
         "finalActive": true,
         "activeViewId": "view-final",
+        "stage": {
+          "w": 1080,
+          "h": 2340,
+          "commentTopStage": 1918.8,
+          "fit": "fill-tall"
+        },
         "mute": {
           "label": "Đã tắt âm",
           "ariaLabel": "Đã tắt âm",
@@ -752,6 +2243,12 @@
       "top5": {
         "finalActive": true,
         "activeViewId": "view-final",
+        "stage": {
+          "w": 1080,
+          "h": 2340,
+          "commentTopStage": 1918.8,
+          "fit": "fill-tall"
+        },
         "mute": {
           "label": "Đã tắt âm",
           "ariaLabel": "Đã tắt âm",
@@ -897,6 +2394,187 @@
             "y": 24.6,
             "w": 256.2,
             "h": 272.6
+          },
+          "videoW": 720,
+          "videoH": 1280,
+          "readyState": 4,
+          "tracks": [
+            {
+              "kind": "video",
+              "state": "live",
+              "enabled": true
+            }
+          ]
+        }
+      },
+      "finalNormal": {
+        "finalActive": true,
+        "activeViewId": "view-final",
+        "stage": {
+          "w": 1080,
+          "h": 1920,
+          "commentTopStage": 1574.3999999999999,
+          "fit": null
+        },
+        "mute": {
+          "label": "Đã tắt âm",
+          "ariaLabel": "Đã tắt âm",
+          "ariaPressed": "true",
+          "className": "pill mute-btn muted award-silent",
+          "icoOffDisplay": "block",
+          "icoOnDisplay": "none",
+          "liveMuted": false
+        },
+        "texts": {
+          "brandTitle": "ĐỐ VUI KCN",
+          "kicker": "BẢNG KẾT QUẢ CUỐI BUỔI",
+          "finalTitle": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+          "seal": "ĐÃ CHỐT TRAO QUÀ",
+          "meta": "PHIÊN #1 · TRẬN #1 · CHẶNG 1/3",
+          "foot": "Đã chốt lúc 21:14",
+          "empty": "Chưa có ai trả lời đúng trong phiên này.",
+          "newBtn": "Mở phiên mới",
+          "mc": "Đã lưu bảng trao quà của phiên này."
+        },
+        "rects": {
+          "logo": {
+            "x": 39,
+            "y": 50,
+            "w": 122,
+            "h": 122,
+            "right": 161,
+            "bottom": 172
+          },
+          "brandTitle": {
+            "x": 184.1,
+            "y": 20.7,
+            "w": 370.5,
+            "h": 105.7,
+            "right": 554.6,
+            "bottom": 126.4
+          },
+          "kicker": {
+            "x": 229.5,
+            "y": 784,
+            "w": 428,
+            "h": 51,
+            "right": 657.5,
+            "bottom": 835
+          },
+          "finalTitle": {
+            "x": 48.9,
+            "y": 837,
+            "w": 789.1,
+            "h": 73,
+            "right": 838.1,
+            "bottom": 910
+          },
+          "seal": {
+            "x": 115.8,
+            "y": 910,
+            "w": 267.4,
+            "h": 43.2,
+            "right": 383.2,
+            "bottom": 953.2
+          },
+          "meta": {
+            "x": 395.2,
+            "y": 910,
+            "w": 376,
+            "h": 43.2,
+            "right": 771.2,
+            "bottom": 953.2
+          },
+          "panel": {
+            "x": 70,
+            "y": 960,
+            "w": 747,
+            "h": 154,
+            "right": 817,
+            "bottom": 1114
+          },
+          "empty": {
+            "x": 86,
+            "y": 972,
+            "w": 715,
+            "h": 130,
+            "right": 801,
+            "bottom": 1102
+          },
+          "finalFoot": {
+            "x": 330.8,
+            "y": 1124,
+            "w": 225.4,
+            "h": 33.8,
+            "right": 556.2,
+            "bottom": 1157.8
+          },
+          "newBtn": {
+            "x": 249.5,
+            "y": 1382,
+            "w": 388,
+            "h": 96,
+            "right": 637.5,
+            "bottom": 1478
+          },
+          "mc": {
+            "x": 76,
+            "y": 1514,
+            "w": 735,
+            "h": 60,
+            "right": 811,
+            "bottom": 1574
+          }
+        },
+        "fonts": {
+          "brandTitle": "57px",
+          "finalTitle": "53px",
+          "empty": "34px",
+          "seal": "21px",
+          "meta": "21px",
+          "newBtn": "35px",
+          "mc": "21px"
+        },
+        "overflow": {
+          "brandTitle": {
+            "sw": 367,
+            "cw": 367,
+            "sh": 90,
+            "ch": 90
+          },
+          "finalTitle": {
+            "sw": 789,
+            "cw": 789,
+            "sh": 74,
+            "ch": 73
+          },
+          "empty": {
+            "sw": 715,
+            "cw": 715,
+            "sh": 130,
+            "ch": 130
+          },
+          "finalList": {
+            "sh": 130,
+            "ch": 130
+          }
+        },
+        "finalRowCount": 0,
+        "lastRowInsideList": null,
+        "panelOverlapsSubrow": false,
+        "footBelowPanel": true,
+        "footClearOfButton": true,
+        "buttonClearOfMc": true,
+        "mcClearOfCommentZone": false,
+        "buttonCentered": true,
+        "buttonsInFinal": 1,
+        "pip": {
+          "shown": true,
+          "frame": {
+            "x": 632,
+            "y": 27.7,
+            "w": 288.3,
+            "h": 306.7
           },
           "videoW": 720,
           "videoH": 1280,
@@ -933,6 +2611,12 @@
       "empty": {
         "finalActive": true,
         "activeViewId": "view-final",
+        "stage": {
+          "w": 1080,
+          "h": 2341,
+          "commentTopStage": 1919.62,
+          "fit": "fill-tall"
+        },
         "mute": {
           "label": "Đã tắt âm",
           "ariaLabel": "Đã tắt âm",
@@ -1108,6 +2792,12 @@
       "top5": {
         "finalActive": true,
         "activeViewId": "view-final",
+        "stage": {
+          "w": 1080,
+          "h": 2341,
+          "commentTopStage": 1919.62,
+          "fit": "fill-tall"
+        },
         "mute": {
           "label": "Đã tắt âm",
           "ariaLabel": "Đã tắt âm",
@@ -1266,6 +2956,187 @@
           ]
         }
       },
+      "finalNormal": {
+        "finalActive": true,
+        "activeViewId": "view-final",
+        "stage": {
+          "w": 1080,
+          "h": 1920,
+          "commentTopStage": 1574.3999999999999,
+          "fit": null
+        },
+        "mute": {
+          "label": "Đã tắt âm",
+          "ariaLabel": "Đã tắt âm",
+          "ariaPressed": "true",
+          "className": "pill mute-btn muted award-silent",
+          "icoOffDisplay": "block",
+          "icoOnDisplay": "none",
+          "liveMuted": false
+        },
+        "texts": {
+          "brandTitle": "ĐỐ VUI KCN",
+          "kicker": "BẢNG KẾT QUẢ CUỐI BUỔI",
+          "finalTitle": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+          "seal": "ĐÃ CHỐT TRAO QUÀ",
+          "meta": "PHIÊN #1 · TRẬN #1 · CHẶNG 1/3",
+          "foot": "Đã chốt lúc 21:14",
+          "empty": "Chưa có ai trả lời đúng trong phiên này.",
+          "newBtn": "Mở phiên mới",
+          "mc": "Đã lưu bảng trao quà của phiên này."
+        },
+        "rects": {
+          "logo": {
+            "x": 39,
+            "y": 50,
+            "w": 122,
+            "h": 122,
+            "right": 161,
+            "bottom": 172
+          },
+          "brandTitle": {
+            "x": 184.1,
+            "y": 20.7,
+            "w": 370.5,
+            "h": 105.7,
+            "right": 554.6,
+            "bottom": 126.4
+          },
+          "kicker": {
+            "x": 229.5,
+            "y": 784,
+            "w": 428,
+            "h": 51,
+            "right": 657.5,
+            "bottom": 835
+          },
+          "finalTitle": {
+            "x": 48.9,
+            "y": 837,
+            "w": 789.1,
+            "h": 73,
+            "right": 838.1,
+            "bottom": 910
+          },
+          "seal": {
+            "x": 115.8,
+            "y": 910,
+            "w": 267.4,
+            "h": 43.2,
+            "right": 383.2,
+            "bottom": 953.2
+          },
+          "meta": {
+            "x": 395.2,
+            "y": 910,
+            "w": 376,
+            "h": 43.2,
+            "right": 771.2,
+            "bottom": 953.2
+          },
+          "panel": {
+            "x": 70,
+            "y": 960,
+            "w": 747,
+            "h": 154,
+            "right": 817,
+            "bottom": 1114
+          },
+          "empty": {
+            "x": 86,
+            "y": 972,
+            "w": 715,
+            "h": 130,
+            "right": 801,
+            "bottom": 1102
+          },
+          "finalFoot": {
+            "x": 330.8,
+            "y": 1124,
+            "w": 225.4,
+            "h": 33.8,
+            "right": 556.2,
+            "bottom": 1157.8
+          },
+          "newBtn": {
+            "x": 249.5,
+            "y": 1382,
+            "w": 388,
+            "h": 96,
+            "right": 637.5,
+            "bottom": 1478
+          },
+          "mc": {
+            "x": 76,
+            "y": 1514,
+            "w": 735,
+            "h": 60,
+            "right": 811,
+            "bottom": 1574
+          }
+        },
+        "fonts": {
+          "brandTitle": "57px",
+          "finalTitle": "53px",
+          "empty": "34px",
+          "seal": "21px",
+          "meta": "21px",
+          "newBtn": "35px",
+          "mc": "21px"
+        },
+        "overflow": {
+          "brandTitle": {
+            "sw": 367,
+            "cw": 367,
+            "sh": 90,
+            "ch": 90
+          },
+          "finalTitle": {
+            "sw": 789,
+            "cw": 789,
+            "sh": 74,
+            "ch": 73
+          },
+          "empty": {
+            "sw": 715,
+            "cw": 715,
+            "sh": 130,
+            "ch": 130
+          },
+          "finalList": {
+            "sh": 130,
+            "ch": 130
+          }
+        },
+        "finalRowCount": 0,
+        "lastRowInsideList": null,
+        "panelOverlapsSubrow": false,
+        "footBelowPanel": true,
+        "footClearOfButton": true,
+        "buttonClearOfMc": true,
+        "mcClearOfCommentZone": false,
+        "buttonCentered": true,
+        "buttonsInFinal": 1,
+        "pip": {
+          "shown": true,
+          "frame": {
+            "x": 632.4,
+            "y": 28.4,
+            "w": 288.3,
+            "h": 306.7
+          },
+          "videoW": 720,
+          "videoH": 1280,
+          "readyState": 4,
+          "tracks": [
+            {
+              "kind": "video",
+              "state": "live",
+              "enabled": true
+            }
+          ]
+        }
+      },
       "gum": {
         "gum": [
           {
@@ -1289,6 +3160,12 @@
       "empty": {
         "finalActive": true,
         "activeViewId": "view-final",
+        "stage": {
+          "w": 1080,
+          "h": 1920,
+          "commentTopStage": 1574.3999999999999,
+          "fit": "fill-tall"
+        },
         "mute": {
           "label": "Đã tắt âm",
           "ariaLabel": "Đã tắt âm",
@@ -1464,6 +3341,12 @@
       "top5": {
         "finalActive": true,
         "activeViewId": "view-final",
+        "stage": {
+          "w": 1080,
+          "h": 1920,
+          "commentTopStage": 1574.3999999999999,
+          "fit": "fill-tall"
+        },
         "mute": {
           "label": "Đã tắt âm",
           "ariaLabel": "Đã tắt âm",
@@ -1595,6 +3478,187 @@
         },
         "finalRowCount": 5,
         "lastRowInsideList": true,
+        "panelOverlapsSubrow": false,
+        "footBelowPanel": true,
+        "footClearOfButton": true,
+        "buttonClearOfMc": true,
+        "mcClearOfCommentZone": false,
+        "buttonCentered": true,
+        "buttonsInFinal": 1,
+        "pip": {
+          "shown": true,
+          "frame": {
+            "x": 632,
+            "y": 27.7,
+            "w": 288.3,
+            "h": 306.7
+          },
+          "videoW": 720,
+          "videoH": 1280,
+          "readyState": 4,
+          "tracks": [
+            {
+              "kind": "video",
+              "state": "live",
+              "enabled": true
+            }
+          ]
+        }
+      },
+      "finalNormal": {
+        "finalActive": true,
+        "activeViewId": "view-final",
+        "stage": {
+          "w": 1080,
+          "h": 1920,
+          "commentTopStage": 1574.3999999999999,
+          "fit": null
+        },
+        "mute": {
+          "label": "Đã tắt âm",
+          "ariaLabel": "Đã tắt âm",
+          "ariaPressed": "true",
+          "className": "pill mute-btn muted award-silent",
+          "icoOffDisplay": "block",
+          "icoOnDisplay": "none",
+          "liveMuted": false
+        },
+        "texts": {
+          "brandTitle": "ĐỐ VUI KCN",
+          "kicker": "BẢNG KẾT QUẢ CUỐI BUỔI",
+          "finalTitle": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
+          "seal": "ĐÃ CHỐT TRAO QUÀ",
+          "meta": "PHIÊN #1 · TRẬN #1 · CHẶNG 1/3",
+          "foot": "Đã chốt lúc 21:14",
+          "empty": "Chưa có ai trả lời đúng trong phiên này.",
+          "newBtn": "Mở phiên mới",
+          "mc": "Đã lưu bảng trao quà của phiên này."
+        },
+        "rects": {
+          "logo": {
+            "x": 39,
+            "y": 50,
+            "w": 122,
+            "h": 122,
+            "right": 161,
+            "bottom": 172
+          },
+          "brandTitle": {
+            "x": 184.1,
+            "y": 20.7,
+            "w": 370.5,
+            "h": 105.7,
+            "right": 554.6,
+            "bottom": 126.4
+          },
+          "kicker": {
+            "x": 229.5,
+            "y": 784,
+            "w": 428,
+            "h": 51,
+            "right": 657.5,
+            "bottom": 835
+          },
+          "finalTitle": {
+            "x": 48.9,
+            "y": 837,
+            "w": 789.1,
+            "h": 73,
+            "right": 838.1,
+            "bottom": 910
+          },
+          "seal": {
+            "x": 115.8,
+            "y": 910,
+            "w": 267.4,
+            "h": 43.2,
+            "right": 383.2,
+            "bottom": 953.2
+          },
+          "meta": {
+            "x": 395.2,
+            "y": 910,
+            "w": 376,
+            "h": 43.2,
+            "right": 771.2,
+            "bottom": 953.2
+          },
+          "panel": {
+            "x": 70,
+            "y": 960,
+            "w": 747,
+            "h": 154,
+            "right": 817,
+            "bottom": 1114
+          },
+          "empty": {
+            "x": 86,
+            "y": 972,
+            "w": 715,
+            "h": 130,
+            "right": 801,
+            "bottom": 1102
+          },
+          "finalFoot": {
+            "x": 330.8,
+            "y": 1124,
+            "w": 225.4,
+            "h": 33.8,
+            "right": 556.2,
+            "bottom": 1157.8
+          },
+          "newBtn": {
+            "x": 249.5,
+            "y": 1382,
+            "w": 388,
+            "h": 96,
+            "right": 637.5,
+            "bottom": 1478
+          },
+          "mc": {
+            "x": 76,
+            "y": 1514,
+            "w": 735,
+            "h": 60,
+            "right": 811,
+            "bottom": 1574
+          }
+        },
+        "fonts": {
+          "brandTitle": "57px",
+          "finalTitle": "53px",
+          "empty": "34px",
+          "seal": "21px",
+          "meta": "21px",
+          "newBtn": "35px",
+          "mc": "21px"
+        },
+        "overflow": {
+          "brandTitle": {
+            "sw": 367,
+            "cw": 367,
+            "sh": 90,
+            "ch": 90
+          },
+          "finalTitle": {
+            "sw": 789,
+            "cw": 789,
+            "sh": 74,
+            "ch": 73
+          },
+          "empty": {
+            "sw": 715,
+            "cw": 715,
+            "sh": 130,
+            "ch": 130
+          },
+          "finalList": {
+            "sh": 130,
+            "ch": 130
+          }
+        },
+        "finalRowCount": 0,
+        "lastRowInsideList": null,
         "panelOverlapsSubrow": false,
         "footBelowPanel": true,
         "footClearOfButton": true,
@@ -1658,7 +3722,293 @@
       "tones": []
     },
     {
-      "name": "start_opens_gate_without_replaying_prestart_tts_or_cues",
+      "name": "clean_stage_before_start_stays_silent_and_hold2s_reopens_menu",
+      "pass": true,
+      "cleanPage": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 2
+        },
+        "bodyClass": "start-gate-open cam-slot-mode clean-stage",
+        "cleanStage": true,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": true,
+        "drawerVisible": false,
+        "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": true,
+        "unlockDisplay": "flex",
+        "toastVisible": true,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "cleanStageFit": "fill-tall",
+      "spy": {
+        "tts": [],
+        "plays": [],
+        "pauses": [],
+        "sfx": [],
+        "ctxCreated": 1,
+        "ctxResumed": 0
+      },
+      "holdPage": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 2
+        },
+        "bodyClass": "start-gate-open cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": false,
+        "drawerVisible": true,
+        "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": true,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "backGatePage": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 2
+        },
+        "bodyClass": "start-gate-open cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": true,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 780,
+          "right": 360,
+          "bottom": 780
+        },
+        "cardRect": {
+          "x": 18,
+          "y": 182.6,
+          "w": 324,
+          "h": 414.8,
+          "right": 342,
+          "bottom": 597.4
+        },
+        "startBtnRect": {
+          "x": 37,
+          "y": 482.4,
+          "w": 286,
+          "h": 62,
+          "right": 323,
+          "bottom": 544.4
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": true,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 81,
+          "y": 316.6,
+          "w": 198.1,
+          "h": 40.6,
+          "right": 279,
+          "bottom": 357.2
+        },
+        "startLogoRect": {
+          "x": 143,
+          "y": 205.6,
+          "w": 74,
+          "h": 74,
+          "right": 217,
+          "bottom": 279.6
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 142,
+          "cw": 142
+        },
+        "configBtnRect": {
+          "x": 88.3,
+          "y": 556.4,
+          "w": 183.4,
+          "h": 22,
+          "right": 271.7,
+          "bottom": 578.4
+        },
+        "drawerHidden": true,
+        "drawerVisible": false,
+        "menuBtnDisplay": "none",
+        "menuBtnVisible": false,
+        "menuBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 322,
+          "cw": 322,
+          "sh": 413,
+          "ch": 413
+        }
+      }
+    },
+    {
+      "name": "start_opens_gate_normal_game_with_menu_without_replaying_prestart_tts_or_cues",
       "pass": true,
       "spy": {
         "tts": [],
@@ -1679,7 +4029,99 @@
         "liveMuted": false
       },
       "view": "view-intermission",
-      "audioStartCalls": 1
+      "audioStartCalls": 1,
+      "pageP": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 2
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "gateRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "cardRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startBtnText": "▶ Bắt đầu trò chơi",
+        "startBtnFont": "20px",
+        "startBtnVisible": false,
+        "startTitle": "ĐỐ VUI KCN",
+        "startTitleRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startLogoRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "startStatus": "Chưa kết nối TikTok LIVE",
+        "startStatusOverflow": {
+          "sw": 0,
+          "cw": 0
+        },
+        "configBtnRect": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "right": 0,
+          "bottom": 0
+        },
+        "drawerHidden": true,
+        "drawerVisible": false,
+        "menuBtnDisplay": "flex",
+        "menuBtnVisible": true,
+        "menuBtnRect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.7,
+          "h": 42,
+          "right": 97.7,
+          "bottom": 54
+        },
+        "unlockActive": false,
+        "unlockDisplay": "none",
+        "toastVisible": false,
+        "overlayFrameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "pipShown": true,
+        "cardOverflow": {
+          "sw": 0,
+          "cw": 0,
+          "sh": 0,
+          "ch": 0
+        }
+      },
+      "stageFit": null
     },
     {
       "name": "post_start_tts_plays_new_only_and_drops_old_seq",
@@ -1751,6 +4193,26 @@
       "wheelAnimCount": 1
     },
     {
+      "name": "mode_switch_to_clean_stage_keeps_iframe_spin_fps_without_reload",
+      "pass": true,
+      "before": {
+        "wheelAnim": 1,
+        "ws": 1,
+        "pageWs": 1,
+        "fit": null
+      },
+      "after": {
+        "marker": "spin-keep",
+        "wheelAnim": 1,
+        "ws": 1,
+        "pageWs": 1,
+        "fit": "fill-tall",
+        "cleanStage": true,
+        "unlockActive": true,
+        "newReq": []
+      }
+    },
+    {
       "name": "award_event_stops_tts_fly_wheel_sfx_immediately",
       "pass": true,
       "pre": {
@@ -1791,7 +4253,7 @@
           "h": 780,
           "dpr": 2
         },
-        "marker": null,
+        "marker": "spin-keep",
         "wsCreated": 1,
         "liveConnected": true,
         "stage": {
@@ -1847,7 +4309,7 @@
           },
           "kicker": {
             "x": 229.5,
-            "y": 784.1,
+            "y": 784.2,
             "w": 428,
             "h": 51,
             "right": 657.5,
@@ -1879,28 +4341,28 @@
           },
           "panel": {
             "x": 70,
-            "y": 960.1,
+            "y": 960.2,
             "w": 747,
             "h": 343,
             "right": 817,
-            "bottom": 1303.1
+            "bottom": 1303.2
           },
           "empty": null,
           "finalFoot": {
             "x": 330.8,
-            "y": 1313.1,
+            "y": 1313.2,
             "w": 225.4,
             "h": 33.8,
             "right": 556.2,
-            "bottom": 1346.9
+            "bottom": 1347
           },
           "newBtn": {
             "x": 249.5,
-            "y": 1382.1,
+            "y": 1382.2,
             "w": 388,
             "h": 96,
             "right": 637.5,
-            "bottom": 1478.1
+            "bottom": 1478.2
           },
           "mc": {
             "x": 76,
@@ -2082,13 +4544,13 @@
     "before": {
       "sessionNumber": 1,
       "finalized": true,
-      "rewardFinalId": "rf-rw-my3u3d8j-1",
+      "rewardFinalId": "rf-rw-my3wizdm-1",
       "history": 1
     },
     "after": {
       "sessionNumber": 2,
       "finalized": false,
-      "rewardFinalId": "rf-rw-my3u3d8j-1",
+      "rewardFinalId": "rf-rw-my3wizdm-1",
       "history": 1,
       "activeRows": 0
     },
@@ -2110,7 +4572,7 @@
         "finalTitle": "TRẢ LỜI ĐÚNG NHIỀU NHẤT",
         "seal": "ĐÃ CHỐT TRAO QUÀ",
         "meta": "PHIÊN #1 · TRẬN #1 · CHẶNG 1/3",
-        "foot": "Đã chốt lúc 10:03",
+        "foot": "Đã chốt lúc 11:12",
         "empty": "Chưa có ai trả lời đúng trong phiên này.",
         "newBtn": "Mở phiên mới",
         "mc": "Chuẩn bị bước vào trận đấu mới! Thả tim & bình luận A/B/C/D để ghi điểm!"
@@ -2118,10 +4580,10 @@
       "pip": {
         "shown": true,
         "frame": {
-          "x": 611,
-          "y": 24.6,
-          "w": 256.2,
-          "h": 272.6
+          "x": 632,
+          "y": 27.7,
+          "w": 288.3,
+          "h": 306.7
         },
         "videoW": 720,
         "videoH": 1280,
@@ -2134,7 +4596,15 @@
           }
         ]
       },
-      "buttonsInFinal": 1
+      "buttonsInFinal": 1,
+      "stageFit": null
+    },
+    "afterProbePage": {
+      "gateVisible": false,
+      "cleanStage": false,
+      "menuBtnVisible": true,
+      "drawerHidden": true,
+      "unlockActive": false
     },
     "afterTones": [],
     "mobileAfter": {
