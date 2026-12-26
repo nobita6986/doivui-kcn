@@ -342,11 +342,13 @@
     text-decoration: none;
   }
   .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
   .btn-gold {
     background: linear-gradient(135deg, #f59e0b, #ea580c);
     border-color: transparent;
     color: #fff;
     flex: 1;
+    min-width: 0;
   }
   .btn-sky {
     background: linear-gradient(135deg, #0284c7, #0d9488);
@@ -1320,6 +1322,7 @@
   const liveDot = document.getElementById('liveDot');
   const liveText = document.getElementById('liveText');
   const smartErr = document.getElementById('smartErr');
+  const btnConnect = document.getElementById('btnConnect');
   const btnDemo = document.getElementById('btnDemo');
   const btnTtsToggle = document.getElementById('btnTtsToggle');
   const btnServerSetup = document.getElementById('btnServerSetup');
@@ -1370,6 +1373,10 @@
   const startStatusText = document.getElementById('startStatusText');
   let gameStarted = false;
   let appEntryGameInit = Promise.resolve(null);
+  let lastStateMsg = null;
+  let connectRetryAt = 0;
+  let connectRetryTimer = null;
+  let bypassRetryAt = 0;
 
   if (window.AndroidBridge && typeof window.AndroidBridge.openServerSetup === 'function') {
     btnServerSetup.style.display = 'inline-flex';
@@ -1393,13 +1400,69 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
 
-  function friendlyViError(raw) {
+  function formatRetryClock(ts) {
+    const value = Number(ts) || 0;
+    if (value <= 0) return '';
+    const d = new Date(value);
+    if (!Number.isFinite(d.getTime())) return '';
+    const time = d.toLocaleTimeString('vi-VN', {
+      hour12: false,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+    const now = new Date();
+    const sameDay = d.getFullYear() === now.getFullYear()
+      && d.getMonth() === now.getMonth()
+      && d.getDate() === now.getDate();
+    return sameDay ? time : `${time} ${d.toLocaleDateString('vi-VN')}`;
+  }
+
+  function updateConnectButton() {
+    if (!btnConnect) return;
+    if (connectRetryAt > Date.now()) {
+      const clock = formatRetryClock(connectRetryAt);
+      btnConnect.disabled = true;
+      btnConnect.textContent = `⏳ Chờ ${clock}`;
+      btnConnect.title = `Hệ thống sẽ tự thử lại lúc ${clock}`;
+    } else {
+      btnConnect.disabled = false;
+      btnConnect.textContent = '🚀 Kết nối LIVE';
+      btnConnect.title = '';
+    }
+  }
+
+  function setConnectCooldown(until) {
+    const at = Number(until) > Date.now() ? Number(until) : 0;
+    if (at === connectRetryAt) {
+      updateConnectButton();
+      return;
+    }
+    connectRetryAt = at;
+    clearTimeout(connectRetryTimer);
+    connectRetryTimer = null;
+    if (at) {
+      connectRetryTimer = setTimeout(() => {
+        connectRetryTimer = null;
+        connectRetryAt = 0;
+        updateConnectButton();
+        if (lastStateMsg) renderState(lastStateMsg);
+      }, Math.max(0, at - Date.now()) + 100);
+    }
+    updateConnectButton();
+  }
+
+  function friendlyViError(raw, retryAt = 0) {
     const msg = String(raw || '').trim();
     const low = msg.toLowerCase();
     if (!low) return '';
     if (low.includes('429') || low.includes('rate') || low.includes('too many') || low.includes('cooldown')) {
       const wait = msg.match(/thử lại sau\s+([^·|]+)/i)?.[1]?.trim();
-      return `⏳ TikTok/Euler giới hạn kết nối (429). ${wait ? `Hệ thống sẽ tự thử lại sau ${wait}. ` : 'Chờ vài phút. '}Hoặc mở Menu → “Euler API Key / Proxy” để dán EULER_API_KEY miễn phí (eulerstream.com) rồi bấm Kết nối lại.`;
+      const clock = Number(retryAt) > Date.now() ? formatRetryClock(retryAt) : '';
+      const retryHint = clock
+        ? `Hệ thống sẽ tự thử lại lúc ${clock}. `
+        : wait ? `Hệ thống sẽ tự thử lại sau ${wait}. ` : 'Chờ vài phút. ';
+      return `⏳ TikTok/Euler giới hạn kết nối (429). ${retryHint}Hoặc mở Menu → “Euler API Key / Proxy” để dán EULER_API_KEY miễn phí (eulerstream.com) rồi bấm Kết nối lại.`;
     }
     if (low.includes('offline') || low.includes('not live') || low.includes('ended') || low.includes("isn't live") || low.includes('chưa live') || low.includes('chưa lên live') || low.includes('chưa bật live')) {
       return '📴 Kênh hiện chưa phát LIVE trên TikTok. Hãy bấm Phát LIVE trước rồi kết nối lại!';
@@ -1413,8 +1476,8 @@
     return '⚠️ ' + msg.split(/\r?\n/)[0].slice(0, 140);
   }
 
-  function showSmartError(raw) {
-    const txt = friendlyViError(raw);
+  function showSmartError(raw, retryAt = 0) {
+    const txt = friendlyViError(raw, retryAt);
     if (!txt) { smartErr.classList.remove('show'); return; }
     smartErr.textContent = txt;
     smartErr.classList.add('show');
@@ -2579,11 +2642,18 @@
 
   function renderState(st) {
     if (!st) return;
+    lastStateMsg = st;
     const live = st.live || {};
     const s = live.state || 'idle';
     liveState = s;
     const viewers = st.viewers ?? live.viewerCount ?? 0;
     const likes = st.totals?.likes ?? live.likeCount ?? 0;
+    const rawRetryAt = Number(live.retryAt) || 0;
+    const bypassed = Boolean(bypassRetryAt && rawRetryAt === bypassRetryAt);
+    if (bypassRetryAt && !bypassed) bypassRetryAt = 0;
+    const retryAt = rawRetryAt > Date.now() && !bypassed ? rawRetryAt : 0;
+    const retryClock = retryAt ? formatRetryClock(retryAt) : '';
+    setConnectCooldown(retryAt);
 
     liveDot.className = 'dot ' + (s === 'connected' ? 'ok' : s === 'connecting' || s === 'reconnecting' ? 'wait' : s === 'error' ? 'err' : '');
     if (s === 'connected') {
@@ -2592,15 +2662,24 @@
       liveStatusBar.textContent = txt;
       showSmartError('');
     } else if (s === 'connecting' || s === 'reconnecting') {
-      liveText.textContent = s === 'reconnecting'
-        ? `Đang thử nối lại @${live.username || ''}...`
-        : `Đang kết nối @${live.username || ''}...`;
-      liveStatusBar.textContent = `🟡 Đang kết nối @${live.username || ''}…`;
-      if (live.message) showSmartError(live.message);
+      if (retryClock) {
+        liveText.textContent = `⏳ Thử lại lúc ${retryClock}`;
+        liveStatusBar.textContent = `🟡 Chờ thử lại @${live.username || ''} lúc ${retryClock}`;
+      } else if (bypassed) {
+        liveText.textContent = `Sẵn sàng thử lại @${live.username || ''} với cấu hình mới`;
+        liveStatusBar.textContent = `🟡 Sẵn sàng kết nối lại @${live.username || ''}`;
+      } else {
+        liveText.textContent = s === 'reconnecting'
+          ? `Đang thử nối lại @${live.username || ''}...`
+          : `Đang kết nối @${live.username || ''}...`;
+        liveStatusBar.textContent = `🟡 Đang kết nối @${live.username || ''}…`;
+      }
+      if (bypassed) showSmartError('');
+      else if (live.message) showSmartError(live.message, retryAt);
     } else if (s === 'error') {
       liveText.textContent = 'Lỗi kết nối TikTok';
       liveStatusBar.textContent = '🔴 Mất kết nối LIVE';
-      if (live.message) showSmartError(live.message);
+      if (live.message) showSmartError(live.message, rawRetryAt);
     } else {
       liveText.textContent = 'Sẵn sàng · Chưa kết nối TikTok';
       liveStatusBar.textContent = demoRunning ? `🎮 Đang chạy thử · 👁️ ${fmt(viewers)}` : '';
@@ -2614,7 +2693,11 @@
         startStatusText.textContent = `LIVE @${live.username || ''} · ${fmt(viewers)} người xem`;
       } else if (s === 'connecting' || s === 'reconnecting') {
         startStatusDot.className = 'dot wait';
-        startStatusText.textContent = `Đang kết nối LIVE @${live.username || ''}...`;
+        startStatusText.textContent = retryClock
+          ? `LIVE @${live.username || ''} sẽ thử lại lúc ${retryClock}`
+          : bypassed
+            ? `Sẵn sàng kết nối LIVE @${live.username || ''}`
+            : `Đang kết nối LIVE @${live.username || ''}...`;
       } else if (s === 'error') {
         startStatusDot.className = 'dot err';
         startStatusText.textContent = 'LIVE gặp lỗi kết nối';
@@ -2751,12 +2834,14 @@
     });
   }
 
-  document.getElementById('btnConnect').addEventListener('click', async () => {
+  btnConnect.addEventListener('click', async () => {
+    if (connectRetryAt > Date.now()) {
+      return showToast(`⏳ Hệ thống sẽ tự thử lại lúc ${formatRetryClock(connectRetryAt)}`);
+    }
     const username = channelInput.value.trim().replace(/^@/, '');
     if (!username) return showToast('⚠️ Hãy nhập tên kênh TikTok');
     showSmartError('');
-    const btn = document.getElementById('btnConnect');
-    btn.disabled = true;
+    btnConnect.disabled = true;
     try {
       let roomId = '';
       if (window.AndroidBridge && typeof window.AndroidBridge.fetchTikTokRoomIdAsync === 'function') {
@@ -2779,7 +2864,7 @@
         showToast(`🚀 Đang kết nối tới @${username}...`);
       }
     } finally {
-      btn.disabled = false;
+      updateConnectButton();
     }
   });
 
@@ -2835,6 +2920,10 @@
         eulerKeyInput.value = '';
         proxyInput.value = '';
         await refreshLiveBadges();
+        // Cấu hình key/proxy mới đổi danh tính hạn mức → backend cho thử lại ngay.
+        bypassRetryAt = Number(lastStateMsg?.live?.retryAt) || 0;
+        setConnectCooldown(0);
+        if (lastStateMsg) renderState(lastStateMsg);
         showToast('✅ Đã lưu cấu hình LIVE — bấm Kết nối LIVE để dùng');
       }
     } finally {

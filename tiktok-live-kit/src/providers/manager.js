@@ -49,10 +49,16 @@ export function createManager({ config, onEvent, onStatus, lastEventAt, createCo
   let attempt = 0;
   let connectedAt = 0;
   let rateLimit = null; // { key, until, reason }
-  const status = { state: 'idle', provider: null, username: '', message: '' };
+  const status = { state: 'idle', provider: null, username: '', message: '', retryAt: 0 };
 
-  const set = (state, message = '', provider = status.provider) => {
-    Object.assign(status, { state, message, provider, username: wanted?.username || '' });
+  const set = (state, message = '', provider = status.provider, retryAt = 0) => {
+    Object.assign(status, {
+      state,
+      message,
+      provider,
+      username: wanted?.username || '',
+      retryAt: Math.max(0, Number(retryAt) || 0),
+    });
     console.log(`[live] ${state}${provider ? ' (' + provider + ')' : ''}${message ? ': ' + message : ''}`);
     onStatus({ ...status });
   };
@@ -75,11 +81,14 @@ export function createManager({ config, onEvent, onStatus, lastEventAt, createCo
     return remaining;
   }
 
-  function scheduleCooldown(reason, delayMs) {
+  function scheduleCooldown(reason, delayMs, retryAt = 0) {
     clearTimeout(retryTimer);
+    const now = Date.now();
     const delay = Math.max(1000, Math.round(Number(delayMs) || 1000));
-    set('reconnecting', `${reason} · thử lại sau ${formatWait(delay)}`);
-    retryTimer = setTimeout(() => { if (wanted) tryConnect(); }, delay);
+    const at = Number(retryAt) > now ? Math.round(Number(retryAt)) : now + delay;
+    const waitMs = Math.max(1000, Math.round(at - now));
+    set('reconnecting', `${reason} · thử lại sau ${formatWait(waitMs)}`, status.provider, at);
+    retryTimer = setTimeout(() => { if (wanted) tryConnect(); }, waitMs);
     retryTimer.unref?.();
   }
 
@@ -112,7 +121,7 @@ export function createManager({ config, onEvent, onStatus, lastEventAt, createCo
     if (waitMs > 0) {
       failures = Math.max(failures, 1);
       connectedAt = 0;
-      scheduleCooldown(rateLimit.reason, waitMs);
+      scheduleCooldown(rateLimit.reason, waitMs, rateLimit.until);
       return;
     }
     failures = 0;
@@ -125,7 +134,7 @@ export function createManager({ config, onEvent, onStatus, lastEventAt, createCo
     const waitMs = remainingRateLimitMs();
     if (waitMs > 0) {
       failures = Math.max(failures, 1);
-      scheduleCooldown(rateLimit.reason, waitMs);
+      scheduleCooldown(rateLimit.reason, waitMs, rateLimit.until);
       return;
     }
     clearTimeout(retryTimer);
@@ -178,13 +187,21 @@ export function createManager({ config, onEvent, onStatus, lastEventAt, createCo
       rateLimitMs: Number(config.rateLimitRetryMs) || 60000,
     });
     failures = plan.nextFailures;
+    let delayMs = plan.delayMs;
+    let retryAt = 0;
     if (rateLimited) {
-      rateLimit = { key: credentialKey(wanted), until: Date.now() + plan.delayMs, reason };
+      retryAt = Date.now() + plan.delayMs;
+      rateLimit = { key: credentialKey(wanted), until: retryAt, reason };
     } else {
       const waitMs = remainingRateLimitMs();
-      if (!waitMs) rateLimit = null;
+      if (waitMs > 0) {
+        delayMs = waitMs;
+        retryAt = rateLimit.until;
+      } else {
+        rateLimit = null;
+      }
     }
-    scheduleCooldown(reason, plan.delayMs);
+    scheduleCooldown(reason, delayMs, retryAt);
   }
 
   async function stop(keep = false) {
