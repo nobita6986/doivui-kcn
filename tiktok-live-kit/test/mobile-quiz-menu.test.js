@@ -22,12 +22,13 @@ test('mobile game screen exposes Menu open and Back close controls', () => {
   assert.match(html, /id="btnCloseMenu"[^>]*>← Quay lại</);
   assert.match(html, /id="btnOpenMenu"[^>]*>☰ Menu</);
   assert.match(html, /#drawerWrap:not\(\.hidden\)\s*~\s*#btnOpenMenu/);
-  assert.match(html, /#unlockHotspot\.active\s*~\s*#btnOpenMenu/);
+  assert.match(html, /#startGate:not\(\.hidden\)\s*~\s*#btnOpenMenu/);
+  assert.doesNotMatch(html, /#unlockHotspot\.active\s*~\s*#btnOpenMenu/);
   assert.match(inlineScript, /btnOpenMenu\.addEventListener\('click',\s*\(\)\s*=>\s*\{\s*drawerWrap\.classList\.remove\('hidden'\)/);
   assert.match(inlineScript, /btnCloseMenu\.addEventListener\('click',\s*\(\)\s*=>\s*\{\s*drawerWrap\.classList\.add\('hidden'\)/);
 });
 
-test('mobile start gate opens normal game with Menu button; only Lên Sóng Sạch hides Menu', () => {
+test('mobile start gate opens normal game with Menu; Lên Sóng Sạch keeps compact Menu visible', () => {
   assert.match(html, /id="startGate"[^>]*role="dialog"/);
   assert.match(html, /id="btnStartGame"[^>]*>▶ Bắt đầu trò chơi</);
   assert.match(html, /id="btnStartConfig"/);
@@ -38,19 +39,49 @@ test('mobile start gate opens normal game with Menu button; only Lên Sóng Sạ
   const startBlock = inlineScript.match(/function startGameFromGate\(\) \{[\s\S]*?\n  \}/)?.[0] || '';
   assert.ok(startBlock.length > 100);
   assert.match(startBlock, /document\.body\.classList\.remove\('clean-stage', 'start-gate-open'\)/);
-  assert.match(startBlock, /unlockHotspot\.classList\.remove\('active'\)/);
   assert.match(startBlock, /drawerWrap\.classList\.add\('hidden'\)/);
   assert.match(startBlock, /notifyStageFitToFrame\(\)/);
   assert.doesNotMatch(startBlock, /setCleanMode\(true\)/);
-  assert.match(inlineScript, /getElementById\('btnCleanStage'\)\.addEventListener\('click', \(\) => setCleanMode\(true\)\)/);
+  assert.match(inlineScript, /btnCleanStage\.addEventListener\('click', \(\) => setCleanMode\(!isClean\)\)/);
   assert.doesNotMatch(inlineScript, /btnStartGame\.addEventListener\('click',[^\n]*applyStageSrc/);
 });
 
-test('clean stage keeps 2 second top-left hold to reopen menu', () => {
-  assert.match(inlineScript, /const HOLD_MS = 2000;/);
-  assert.match(inlineScript, /unlockHotspot\.addEventListener\('pointerdown'/);
-  assert.match(inlineScript, /setCleanMode\(false\)/);
-  assert.match(inlineScript, /unlockHotspot\.classList\.toggle\('active', clean\)/);
+test('clean stage keeps compact Menu top-left clear of logo, Camera MC and game content', () => {
+  assert.match(html, /body\.clean-stage \.game-menu-btn \{[\s\S]*?top: calc\(34\.048vw \+ 4px\);[\s\S]*?left: 0;[\s\S]*?width: calc\(7\.441vw - 2px\);[\s\S]*?height: 34px;/);
+  assert.match(html, /body\.clean-stage \.game-menu-btn::before \{\s*content: '☰';/);
+  assert.doesNotMatch(html, /id="unlockHotspot"|id="holdHint"/);
+  const cleanBlock = inlineScript.match(/function setCleanMode\(clean\) \{[\s\S]*?\n  \}/)?.[0] || '';
+  assert.ok(cleanBlock.length > 100);
+  assert.match(cleanBlock, /document\.body\.classList\.toggle\('clean-stage', clean\)/);
+  assert.match(cleanBlock, /syncCleanStageButton\(\)/);
+  assert.doesNotMatch(cleanBlock, /unlockHotspot|holdHint|holdCircle/);
+  const openBlock = inlineScript.match(/btnOpenMenu\.addEventListener\('click',[\s\S]*?\n  \}\);/)?.[0] || '';
+  assert.ok(openBlock.length > 50);
+  assert.doesNotMatch(openBlock, /setCleanMode|applyStageSrc|connectWs/);
+  const closeBlock = inlineScript.match(/btnCloseMenu\.addEventListener\('click',[\s\S]*?\n  \}\);/)?.[0] || '';
+  assert.ok(closeBlock.length > 50);
+  assert.doesNotMatch(closeBlock, /setCleanMode|applyStageSrc|connectWs/);
+});
+
+test('restart match uses newMatch, clear confirmation, single POST guard and closes menu after success', () => {
+  assert.match(html, /id="btnRestartMatch"[^>]*data-qact="newMatch"[^>]*>↻ Chơi lại từ đầu</);
+  assert.doesNotMatch(html, />[^<]*Trận mới</);
+  assert.match(inlineScript, /Chơi lại từ đầu\?\\nThao tác này sẽ xóa điểm trận hiện tại và bắt đầu lại từ Chặng 1 · Câu 1\./);
+  assert.match(inlineScript, /const quizActionBusy = new Set\(\)/);
+  assert.match(inlineScript, /if \(quizActionBusy\.has\(action\)\) return;/);
+  assert.match(inlineScript, /quizActionBusy\.add\(action\)/);
+  assert.match(inlineScript, /postJson\('\/api\/quiz\/action', \{ action \}/);
+  assert.match(inlineScript, /if \(action === 'newMatch'\) \{\s*closeMenuAfterRestart\(\);\s*showToast\(QUIZ_OK_MSGS\.newMatch\);/);
+  assert.match(inlineScript, /function closeMenuAfterRestart\(\) \{\s*drawerWrap\.classList\.add\('hidden'\);/);
+  const restartBlock = inlineScript.match(/function closeMenuAfterRestart\(\) \{[\s\S]*?\n  \}/)?.[0] || '';
+  assert.ok(restartBlock.length > 50);
+  assert.doesNotMatch(restartBlock, /applyStageSrc|connectWs|location\.reload/);
+});
+
+test('normal-mode toast leaves the top-left Menu button unobstructed; clean-mode toast keeps its top placement', () => {
+  assert.match(html, /body:not\(\.clean-stage\):not\(\.start-gate-open\) > #toast \{[\s\S]*?left: 104px;[\s\S]*?right: 8px;[\s\S]*?white-space: normal;/);
+  assert.match(html, /body:not\(\.clean-stage\):not\(\.start-gate-open\) > #toast\.show \{ transform: translateY\(0\); \}/);
+  assert.doesNotMatch(html, /body\.clean-stage[^\{]*#toast/);
 });
 
 test('mobile quiz menu syncs pause state and posts pause/resume/setTopic actions', () => {
