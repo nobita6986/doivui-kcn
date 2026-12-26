@@ -9,12 +9,14 @@ export function createEngine({ getRules, session, catalog, emit, onChange, maxJo
   const cooldowns = new Map();
   let bucket = { at: Date.now(), tokens: maxJoinsPerSecond };
   let lastEventAt = 0;
+  let autoEventSeq = 0;
 
-  function duplicate(id) {
+  function duplicate(id, source = 'live') {
     if (!id) return false;
+    const key = `${source}:${id}`;
     const now = Date.now();
-    if (seen.has(id)) return true;
-    seen.set(id, now);
+    if (seen.has(key)) return true;
+    seen.set(key, now);
     if (seen.size > 3000) for (const [k, t] of seen) { if (now - t > 600000 || seen.size > 2500) seen.delete(k); else break; }
     return false;
   }
@@ -48,7 +50,11 @@ export function createEngine({ getRules, session, catalog, emit, onChange, maxJo
   function goals(hits) { for (const h of hits) emit({ kind: 'goal', at: Date.now(), ...h }); }
 
   function ingest(ev, { simulated = false } = {}) {
-    if (!ev || duplicate(ev.eventId)) return;
+    if (!ev) return;
+    const source = simulated ? 'demo' : 'live';
+    const rawId = ev.eventId == null ? '' : String(ev.eventId).trim();
+    const eventId = rawId || `${source}-auto-${++autoEventSeq}`;
+    if (duplicate(eventId, source)) return;
     lastEventAt = Date.now();
     const rules = getRules();
 
@@ -76,7 +82,7 @@ export function createEngine({ getRules, session, catalog, emit, onChange, maxJo
           workshop.recordChatActivity(p);
         }
         const cmd = resolveChat(rules, ev.text);
-        send('chat', p, { text: ev.text, ...(cmd ? { command: cmd.action } : {}) });
+        send('chat', p, { eventId, source, text: ev.text, ...(cmd ? { command: cmd.action } : {}) });
         if (cmd && p.joined) {
           const key = `${p.id}:${cmd.action}`;
           if (!cmd.cooldownMs || Date.now() - (cooldowns.get(key) || 0) >= cmd.cooldownMs) {
@@ -134,6 +140,6 @@ export function createEngine({ getRules, session, catalog, emit, onChange, maxJo
   return {
     ingest,
     get lastEventAt() { return lastEventAt; },
-    reset() { streaks.clear(); seen.clear(); workshop?.resetSession(); quiz?.resetMatch(); },
+    reset() { streaks.clear(); seen.clear(); autoEventSeq = 0; workshop?.resetSession(); quiz?.resetMatch(); },
   };
 }
