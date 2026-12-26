@@ -47,7 +47,7 @@
   ],
   "voice": {
     "enabled": true,
-    "voice": "vi-VN-HoaiMyNeural",
+    "voice": "vi-VN-Google",
     "fallback": "local",
     "nameFallback": "bạn",
     "giftMinCoins": 10,

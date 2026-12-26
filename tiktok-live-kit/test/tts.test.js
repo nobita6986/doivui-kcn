@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { createTTS } from '../src/core/tts.js';
 
 const tmpDir = (name) => fs.mkdtempSync(path.join(os.tmpdir(), `tlk-tts-${name}-`));
@@ -60,4 +61,48 @@ test('tts: request seq is carried to onReady and stale queued lines are dropped 
   fake.release();
   await wait(30);
   assert.deepEqual(ready.map((r) => [r.text, r.seq]), [['Cau 3', 3]]);
+});
+
+test('tts: voice cache is separated by engine/voice (old female recording is not reused)', async () => {
+  const cache = tmpDir('cache');
+  const calls = [];
+  const synthesize = async (text, voice) => { calls.push(voice); return Buffer.from(`${voice}:${text}`); };
+  const t1 = createTTS({ dir: tmpDir('out1'), cacheDir: cache, synthesize });
+  assert.equal(t1.say('Cau chung', { voice: 'vi-VN-HoaiMyNeural', cache: true }), true);
+  await wait(30);
+  const t2 = createTTS({ dir: tmpDir('out2'), cacheDir: cache, synthesize });
+  assert.equal(t2.say('Cau chung', { voice: 'vi-VN-Google', cache: true }), true);
+  await wait(30);
+  assert.deepEqual(calls, ['vi-VN-HoaiMyNeural', 'vi-VN-Google']);
+  assert.equal(fs.readdirSync(cache).length, 2, 'Edge female and Google voices have separate cache files');
+  // A legacy cache file keyed only by the old female voice must not satisfy the Google voice.
+  const legacy = crypto.createHash('sha1').update('vi-VN-HoaiMyNeural|Cau chung').digest('hex').slice(0, 20) + '.mp3';
+  assert.ok(!fs.readdirSync(cache).includes(legacy), 'legacy female cache key is not reused by the new voice key');
+});
+
+test('tts: Google voice uses the existing Google Translate Vietnamese integration', async () => {
+  const dir = tmpDir('out-google');
+  const cache = tmpDir('cache-google');
+  const ready = [];
+  const urls = [];
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    urls.push(String(url));
+    return new Response(Buffer.from('GOOGLE_MP3'), { status: 200 });
+  };
+  try {
+    const tts = createTTS({ dir, cacheDir: cache, onReady: (r) => ready.push(r) });
+    assert.equal(tts.say('Xin chào, bắt đầu trận!', { voice: 'vi-VN-Google', cache: true, meta: { seq: 1 } }), true);
+    await wait(80);
+    assert.equal(urls.length, 1);
+    assert.match(urls[0], /^https:\/\/translate\.google\.com\/translate_tts\?/);
+    assert.match(urls[0], /tl=vi/);
+    assert.equal(ready[0].text, 'Xin chào, bắt đầu trận!');
+    assert.equal(ready[0].seq, 1);
+    assert.equal(fs.readFileSync(path.join(dir, ready[0].file), 'utf8'), 'GOOGLE_MP3');
+    assert.equal(tts.say('Xin chào, bắt đầu trận!', { voice: 'vi-VN-Google', cache: true, meta: { seq: 2 } }), true);
+    assert.equal(urls.length, 1, 'cached Google line plays without another network call');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });

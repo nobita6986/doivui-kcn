@@ -1,8 +1,9 @@
-// Vietnamese text-to-speech via Microsoft Edge's read-aloud service (msedge-tts, free, needs internet).
-// Falls back cleanly to Google Translate Vietnamese TTS (MP3) when Edge closes/blocks the stream,
-// and on Windows can also fall back to System.Speech when voice.fallback = "local".
+// Vietnamese text-to-speech: Microsoft Edge read-aloud (msedge-tts) for Edge voices, or the
+// existing Google Translate Vietnamese TTS integration ("chị Google") when voice = vi-VN-Google.
+// On Windows voice.fallback = "local" can also fall back to System.Speech.
 // Bounded queue; important lines (priority) jump to the front, minor lines (low) are dropped when backed up.
-// Repeated lines (draw readings...) are cached in cacheDir: played instantly next time without waiting on the service. warm() pre-synthesizes in the background.
+// Cache files are separated by engine+voice so switching voice never replays a recording in the old voice.
+// warm() pre-synthesizes in the background.
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -12,6 +13,10 @@ import crypto from 'node:crypto';
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts';
 
 export const VOICES = ['vi-VN-HoaiMyNeural', 'vi-VN-NamMinhNeural'];
+// Default voice for Đố vui KCN (Google Translate Vietnamese read-aloud; existing integration below).
+export const GOOGLE_VOICE = 'vi-VN-Google';
+const isGoogleVoice = (v) => /google/i.test(String(v || '').trim());
+const cacheKeyVoice = (voice) => `${voice === GOOGLE_VOICE ? 'google' : 'edge'}:${voice}`;
 const escXml = (s) => String(s).replace(/[<>&"']/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c]));
 const psQuote = (s) => `'${String(s).replace(/'/g, "''")}'`;
 const PWSH = process.env.KIT_PWSH || 'pwsh';
@@ -28,8 +33,8 @@ export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keep
   let edgeFailStreak = 0;
   let edgeCooldownUntil = 0;
   let lastErrorEmitAt = 0;
-  const cacheFile = (text, voice) => cacheDir && path.join(cacheDir, crypto.createHash('sha1').update(`${voice}|${text}`).digest('hex').slice(0, 20) + '.mp3');
-  const pickVoice = (v) => (VOICES.includes(v) ? v : VOICES[0]);
+  const cacheFile = (text, voice) => cacheDir && path.join(cacheDir, crypto.createHash('sha1').update(`${cacheKeyVoice(voice)}|${text}`).digest('hex').slice(0, 20) + '.mp3');
+  const pickVoice = (v) => (isGoogleVoice(v) ? GOOGLE_VOICE : (VOICES.includes(v) ? v : VOICES[0]));
   function publish(audio, ext, text, meta) {
     // A line requested before the operator pressed "Bắt đầu trò chơi" must not play when it arrives late.
     if (meta && isStale?.(meta)) return;
@@ -163,6 +168,17 @@ export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keep
       for (let tryNo = 0; tryNo < 3 && !audio; tryNo++) {
         if (tryNo) await new Promise((r) => setTimeout(r, 800 * tryNo));
         try { audio = await synthesize(text, voice, 12000); } catch (err) { lastErr = err; }
+      }
+    } else if (voice === GOOGLE_VOICE) {
+      // Dedicated Google Translate voice: do not fall back to Edge, otherwise an Edge/Female
+      // recording could be saved/played under the Google cache key.
+      for (let tryNo = 0; tryNo < 2 && !audio; tryNo++) {
+        if (tryNo) await new Promise((r) => setTimeout(r, 600));
+        try {
+          audio = await googleTtsSynth(text, 12000);
+        } catch (err) {
+          lastErr = err;
+        }
       }
     } else {
       if (Date.now() >= edgeCooldownUntil) {

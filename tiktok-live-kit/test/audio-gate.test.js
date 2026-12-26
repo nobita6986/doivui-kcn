@@ -8,6 +8,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const SDK = fs.readFileSync(path.join(ROOT, 'public/sdk/live-sdk.js'), 'utf8');
 const SERVER = fs.readFileSync(path.join(ROOT, 'src/server.js'), 'utf8');
 const THEME = fs.readFileSync(path.join(ROOT, '..', 'xuong-soi-kinh/themes/thanh-pho-kcn/theme.js'), 'utf8');
+const THEME_JSON = JSON.parse(fs.readFileSync(path.join(ROOT, '..', 'xuong-soi-kinh/themes/thanh-pho-kcn/theme.json'), 'utf8'));
 
 function makeSdkSandbox({ framed }) {
   const sent = [];
@@ -103,4 +104,17 @@ test('server and theme wire the TTS start boundary end to end', () => {
   assert.match(THEME, /Live\?\.audioStart\?\.\(\)/);
   assert.match(THEME, /Live\?\.prewarmAudio/);
   assert.match(THEME, /audioGate\?\.boundarySeq/);
+});
+
+test('KCN default voice is Google Translate and first-sentence latency is measured', () => {
+  assert.equal(THEME_JSON.voice.voice, 'vi-VN-Google');
+  assert.match(SERVER, /requestedAt: now/);
+  assert.match(SERVER, /requestedAt: r\.requestedAt \|\| 0/);
+  assert.match(SERVER, /synthMs:/);
+  assert.match(THEME, /window\.__kcnAudioMetrics = audioMetrics/);
+  assert.match(THEME, /addEventListener\('playing'/);
+  assert.match(THEME, /playStartLatencyMs/);
+  assert.match(THEME, /sinceGateMs/);
+  assert.match(THEME, /audioMetrics\.firstPlay/);
+  assert.match(THEME, /window\.parent\.__kcnAudioMetrics = audioMetrics/);
 });

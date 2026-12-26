@@ -77,7 +77,18 @@ const tts = createTTS({
   dir: path.join(DATA, 'tts'),
   cacheDir: path.join(DATA, 'tts-cache'),
   isStale: isTtsStale,
-  onReady: (r) => broadcast({ type: 'event', ev: { kind: 'tts', at: Date.now(), seq: r.seq || 0, url: `/tts/${r.file}`, text: r.text, for: r.for || '', about: r.about || '' } }),
+  onReady: (r) => {
+    const readyAt = Date.now();
+    broadcast({
+      type: 'event',
+      ev: {
+        kind: 'tts', at: readyAt, seq: r.seq || 0,
+        requestedAt: r.requestedAt || 0,
+        synthMs: r.requestedAt ? Math.max(0, readyAt - r.requestedAt) : 0,
+        url: `/tts/${r.file}`, text: r.text, for: r.for || '', about: r.about || '',
+      },
+    });
+  },
   onError: (msg) => { console.warn('[giọng đọc]', msg); broadcast({ type: 'error', message: msg }, 'control'); },
 });
 function audioStart() {
@@ -101,7 +112,7 @@ function speak(text, meta = {}) {
   if (minGap > 0 && !meta.urgent && now - lastSpokeAt < minGap) return;
   lastSpokeAt = now;
   const seq = ++ttsRequestSeq;
-  const metaWithSeq = { ...meta, seq };
+  const metaWithSeq = { ...meta, seq, requestedAt: now };
   const go = () => {
     if (isTtsStale(metaWithSeq)) return;
     tts.say(text, { voice: v.voice, meta: metaWithSeq, fallback: v.fallback, priority: PRIORITY.has(meta.about), low: LOW.has(meta.about), cache: CACHED.has(meta.about) });
