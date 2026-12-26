@@ -12,6 +12,8 @@
   let sfxList = [];
   const vol = { music: 0.3, sfx: 0.6, voice: 0.9 };
   let soundsCfg = {};
+  let preloaded = false, preloading = false, preloadPromise = null;
+  const musicBlobs = new Map(); // file name -> object URL prefetched before the gate opens
 
   function init() {
     if (ctx) return ctx;
@@ -48,9 +50,51 @@
 
   const listDir = async (dir) => { try { return (await (await fetch(`/api/theme-files?dir=${dir}`)).json()).files || []; } catch { return []; } };
 
+  // Fetch/decode sound files in the background without creating nodes or music, so the first
+  // sound after the operator presses start does not stutter. Safe while the audio gate is closed.
+  function preload() {
+    if (preloaded) return Promise.resolve(true);
+    if (preloadPromise) return preloadPromise;
+    if (!window.Live || window.Live.muted) return Promise.resolve(false);
+    const pctx = (typeof Live.prewarmAudio === 'function' ? Live.prewarmAudio() : null)
+      || (typeof Live.audio === 'function' ? Live.audio() : null);
+    if (!pctx) return Promise.resolve(false);
+    preloading = true;
+    preloadPromise = (async () => {
+      try {
+        const [sfxFiles, musicFiles] = await Promise.all([listDir('sfx'), listDir('music')]);
+        sfxList = sfxFiles.filter((f) => /\.(mp3|ogg|wav|m4a)$/i.test(f));
+        playlist = musicFiles.filter((f) => /\.(mp3|ogg|wav|m4a)$/i.test(f));
+        for (const f of sfxList) {
+          if (buffers.has(f.replace(/\.[^.]+$/, '').toLowerCase())) continue;
+          try { buffers.set(f.replace(/\.[^.]+$/, '').toLowerCase(), await pctx.decodeAudioData(await (await fetch('assets/sfx/' + encodeURIComponent(f))).arrayBuffer())); }
+          catch (e) { console.warn('[Kit.audio] không đọc được', f, e); }
+        }
+        if (playlist.length && !musicBlobs.has(playlist[0])) {
+          try {
+            const res = await fetch('assets/music/' + encodeURIComponent(playlist[0]));
+            if (res.ok) musicBlobs.set(playlist[0], URL.createObjectURL(await res.blob()));
+          } catch {}
+        }
+        preloaded = true;
+      } finally { preloading = false; }
+      return true;
+    })();
+    return preloadPromise;
+  }
+  function schedulePreload() {
+    if (preloaded || preloading || !window.Live || window.Live.muted) return;
+    const run = () => { preload().catch(() => {}); };
+    if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(run, { timeout: 2500 });
+    else setTimeout(run, 600);
+  }
+
   async function loadSfx() {
+    if (preloadPromise) await preloadPromise;
+    if (preloaded) return;
     sfxList = (await listDir('sfx')).filter((f) => /\.(mp3|ogg|wav|m4a)$/i.test(f));
     for (const f of sfxList) {
+      if (buffers.has(f.replace(/\.[^.]+$/, '').toLowerCase())) continue;
       try { buffers.set(f.replace(/\.[^.]+$/, '').toLowerCase(), await ctx.decodeAudioData(await (await fetch('assets/sfx/' + encodeURIComponent(f))).arrayBuffer())); }
       catch (e) { console.warn('[Kit.audio] không đọc được', f, e); }
     }
@@ -82,14 +126,19 @@
   // ---------- Background music ----------
   let musicEl = null, playlist = [], idx = 0;
   async function startMusic() {
-    playlist = (await listDir('music')).filter((f) => /\.(mp3|ogg|wav|m4a)$/i.test(f));
+    if (preloadPromise && !preloaded) await preloadPromise;
+    if (!playlist.length) playlist = (await listDir('music')).filter((f) => /\.(mp3|ogg|wav|m4a)$/i.test(f));
     if (!playlist.length) return;
     musicEl = new Audio();
     musicEl.onended = () => { idx = (idx + 1) % playlist.length; playTrack(); };
     ctx.createMediaElementSource(musicEl).connect(musicBus);
     playTrack();
   }
-  function playTrack() { musicEl.src = 'assets/music/' + encodeURIComponent(playlist[idx]); musicEl.play().catch(() => {}); }
+  function playTrack() {
+    const name = playlist[idx];
+    musicEl.src = musicBlobs.get(name) || ('assets/music/' + encodeURIComponent(name));
+    musicEl.play().catch(() => {});
+  }
 
   // ---------- Voice ----------
   const voiceQ = [];
@@ -120,8 +169,18 @@
     vol.voice = (settings.voiceVolume ?? 90) / 100;
     soundsCfg = Object.fromEntries(Object.entries(sounds || {}).map(([k, v]) => [k.toLowerCase(), v]));
     if (init()) apply();
+    else schedulePreload();
+  }
+
+  // If the theme called configure() while the operator start gate was closed, start the graph
+  // (and music) as soon as the operator presses "Bắt đầu trò chơi".
+  if (window.Live && typeof Live.on === 'function') {
+    Live.on('audio-start', () => {
+      if (!ctx && !Live.muted) { init(); }
+      else if (ctx) apply();
+    });
   }
 
   window.Kit = window.Kit || {};
-  window.Kit.audio = { init, sfx, voice, configure, duckMusic, has: (n) => buffers.has(String(n).toLowerCase()), get list() { return sfxList; } };
+  window.Kit.audio = { init, sfx, voice, configure, preload, duckMusic, has: (n) => buffers.has(String(n).toLowerCase()), get list() { return sfxList; } };
 })();

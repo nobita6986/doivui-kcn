@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer } from 'ws';
 import { createEngine } from './core/engine.js';
+import { createChatFeed } from './core/chat-feed.js';
 import { createSession } from './core/session.js';
 import { createGiftCatalog } from './core/gift-catalog.js';
 import { sanitizeRules } from './core/rules.js';
@@ -63,12 +64,42 @@ let promptTimer = null; let promptIdx = 0; let lastPromptAt = 0; let lastChatAt 
 const catalog = createGiftCatalog(path.join(DATA, 'gifts.json'));
 const voice = createVoice();
 const draws = createDraws();
+const chatFeed = createChatFeed({ limit: Number(config.chatFeedLimit) || 30 });
+let chatMode = 'idle';
+// Operator start boundary: every TTS request gets a monotonic seq. Pressing "Bắt đầu trò chơi"
+// (overlay sends audio.start) records the last request seq as the boundary; lines requested at or
+// before it are dropped even if their synthesis finishes after the button press.
+let ttsRequestSeq = 0;
+let audioGate = { startedAt: 0, boundarySeq: 0 };
+const isTtsStale = (meta) => {
+  const seq = Number(meta?.seq) || 0;
+  return seq > 0 && seq <= audioGate.boundarySeq;
+};
+const audioGateMsg = () => ({ type: 'audio-state', startedAt: audioGate.startedAt, boundarySeq: audioGate.boundarySeq });
 const tts = createTTS({
   dir: path.join(DATA, 'tts'),
   cacheDir: path.join(DATA, 'tts-cache'),
-  onReady: (r) => broadcast({ type: 'event', ev: { kind: 'tts', at: Date.now(), url: `/tts/${r.file}`, text: r.text, for: r.for || '', about: r.about || '' } }),
+  isStale: isTtsStale,
+  onReady: (r) => {
+    const readyAt = Date.now();
+    broadcast({
+      type: 'event',
+      ev: {
+        kind: 'tts', at: readyAt, seq: r.seq || 0,
+        requestedAt: r.requestedAt || 0,
+        synthMs: r.requestedAt ? Math.max(0, readyAt - r.requestedAt) : 0,
+        url: `/tts/${r.file}`, text: r.text, for: r.for || '', about: r.about || '',
+      },
+    });
+  },
   onError: (msg) => { console.warn('[giọng đọc]', msg); broadcast({ type: 'error', message: msg }, 'control'); },
 });
+function audioStart() {
+  audioGate = { startedAt: Date.now(), boundarySeq: ttsRequestSeq };
+  tts.dropBefore(audioGate.boundarySeq);
+  broadcast(audioGateMsg());
+  return audioGate;
+}
 
 /** Speak a line in the theme's voice (if enabled). */
 // Draw readings, gifts, titles and goals jump the queue; greetings for joiners and chat read-outs play only when idle
@@ -83,7 +114,12 @@ function speak(text, meta = {}) {
   const now = Date.now();
   if (minGap > 0 && !meta.urgent && now - lastSpokeAt < minGap) return;
   lastSpokeAt = now;
-  const go = () => tts.say(text, { voice: v.voice, meta, fallback: v.fallback, priority: PRIORITY.has(meta.about), low: LOW.has(meta.about), cache: CACHED.has(meta.about) });
+  const seq = ++ttsRequestSeq;
+  const metaWithSeq = { ...meta, seq, requestedAt: now };
+  const go = () => {
+    if (isTtsStale(metaWithSeq)) return;
+    tts.say(text, { voice: v.voice, meta: metaWithSeq, fallback: v.fallback, priority: PRIORITY.has(meta.about), low: LOW.has(meta.about), cache: CACHED.has(meta.about) });
+  };
   // voice.delay: { "draw": 2300 } waits to sync with the visuals (the fortune card opens after the fortune-stick cup is shaken)
   const wait = Number(v.delay?.[meta.about]) || 0;
   if (wait) setTimeout(go, wait); else go();
@@ -110,10 +146,18 @@ function warmDraws() {
 
 /** Every event bound for the overlay passes through here: remember what viewers said, speak lines from the theme's templates. */
 function emitEvent(ev) {
-  if (ev.kind === 'chat') { voice.remember(ev.user?.id, ev.text); lastChatAt = Date.now(); }
+  if (ev.kind === 'chat') {
+    voice.remember(ev.user?.id, ev.text);
+    lastChatAt = Date.now();
+    const source = ev.source === 'demo' ? 'demo' : 'live';
+    setChatMode(source);
+    const item = chatFeed.add(source, { id: ev.eventId, name: ev.user?.name, text: ev.text, at: ev.at });
+    if (item) broadcast({ type: 'chat', source, item }, 'control');
+  }
   // chat commands with a draw: the server draws so the overlay and the voice share one result
   if (ev.kind === 'command' && typeof ev.draw === 'string') { const d = draws.pick(theme.draws, ev.draw, ev.user?.id || ''); if (d) ev.draw = d; else delete ev.draw; }
   broadcast({ type: 'event', ev });
+  if (ev.kind === 'chat') return; // comments are read by the MC from the control feed, never synthesized as game speech
   if (ev.kind === 'workshop.disband') {
     session.reset();
     engine.reset();
@@ -706,6 +750,28 @@ function broadcast(msg, role) {
   for (const c of wss.clients) if (c.role && (!role || c.role === role)) send(c, data);
 }
 
+// ---------- MC chat feed (control WebSocket only) ----------
+function chatFeedView() {
+  return {
+    mode: chatMode,
+    limit: chatFeed.limit,
+    items: chatMode === 'idle' ? [] : chatFeed.items(chatMode),
+  };
+}
+function broadcastChatFeed() {
+  broadcast({ type: 'chat-feed', ...chatFeedView() }, 'control');
+}
+function setChatMode(mode) {
+  const next = mode === 'live' || mode === 'demo' ? mode : 'idle';
+  if (next === chatMode) return;
+  chatMode = next;
+  broadcastChatFeed();
+}
+function clearChatFeed(source) {
+  chatFeed.clear(source);
+  broadcastChatFeed();
+}
+
 let stateTimer = null;
 function stateMsg() {
   return {
@@ -737,8 +803,8 @@ const publicTheme = () => ({
 const guideData = () => ({ rules, gifts: catalog.list().map((g) => ({ id: g.id, name: g.name, coins: g.coins, image: g.image })) });
 
 function init(ws) {
-  const base = { type: 'init', theme: publicTheme(), state: stateMsg(), settings: themeSettings };
-  if (ws.role === 'control') send(ws, { ...base, rules, gifts: catalog.list(), presetGifts: demo.gifts.map((g) => ({ id: g.id, name: g.name, coins: g.unitCoins, image: '' })), themes: listThemes(THEME_DIRS).map(({ dir, ...t }) => t), config: { provider: config.provider || 'auto', tiktokUsername: config.tiktokUsername || '', tikfinityUrl: config.tikfinityUrl } });
+  const base = { type: 'init', theme: publicTheme(), state: stateMsg(), settings: themeSettings, audioGate: { ...audioGate } };
+  if (ws.role === 'control') send(ws, { ...base, rules, chatFeed: chatFeedView(), gifts: catalog.list(), presetGifts: demo.gifts.map((g) => ({ id: g.id, name: g.name, coins: g.unitCoins, image: '' })), themes: listThemes(THEME_DIRS).map(({ dir, ...t }) => t), config: { provider: config.provider || 'auto', tiktokUsername: config.tiktokUsername || '', tikfinityUrl: config.tikfinityUrl } });
   else send(ws, { ...base, players: session.active(config.snapshotPlayers || 300), guide: guideData() });
 }
 
@@ -747,13 +813,24 @@ const demo = createDemo({ onEvent: (ev) => engine.ingest(ev, { simulated: true }
 const CONTROL = {
   async connect(m) {
     demo.stop();
+    clearChatFeed('live');
+    setChatMode('live');
     saveConfig({ tiktokUsername: String(m.username || '').replace(/^@/, '').trim(), provider: ['auto', 'tikfinity', 'connector'].includes(m.provider) ? m.provider : 'auto' });
     manager.connect(config.tiktokUsername, config.provider, { roomId: m.roomId || '' });
   },
-  async disconnect() { await manager.stop(); },
+  async disconnect() { await manager.stop(); setChatMode('idle'); },
   sim(m) { demo.fire(m.kind, m.arg, m.arg2, m.gift); },
   crowd(m) { demo.crowd(m.n, (config.maxJoinsPerSecond || 15) * 0.8); },
-  demo(m) { demo.auto(Number(m.rate) || 0, { gifts: manager.status.state === 'idle' }); pushState(); }, // connected to a real live: the simulator creates no gifts
+  demo(m) {
+    const rate = Number(m.rate) || 0;
+    if (rate > 0 && !demo.running) {
+      clearChatFeed('demo');
+      if (manager.status.state === 'idle') setChatMode('demo');
+    }
+    demo.auto(rate, { gifts: manager.status.state === 'idle' });
+    if (!rate && manager.status.state === 'idle' && chatMode === 'demo') setChatMode('idle');
+    pushState();
+  }, // connected to a real live: the simulator creates no gifts
   test(m) {
     // Fire a theme action directly to preview the effect, without adding points
     const a = theme.actions.find((x) => x.id === m.action);
@@ -766,7 +843,7 @@ const CONTROL = {
     broadcast({ type: 'event', ev });
     speak(voice.line(theme.voice, { ...ev, test: false }), { for: p.id });
   },
-  reset() { session.reset(); engine.reset(); broadcast({ type: 'reset' }); pushState(); },
+  reset() { session.reset(); engine.reset(); clearChatFeed(); setChatMode('idle'); broadcast({ type: 'reset' }); pushState(); },
   saveRules(m) {
     rules = sanitizeRules(m.rules, theme.actions.map((a) => a.id));
     fs.mkdirSync(DATA, { recursive: true });
@@ -787,6 +864,8 @@ const CONTROL = {
     if (!listThemes(THEME_DIRS).some((t) => t.id === m.id)) return;
     saveConfig({ theme: m.id });
     activate(m.id);
+    clearChatFeed();
+    setChatMode('idle');
     broadcast({ type: 'reload' }, 'overlay');
     for (const c of wss.clients) if (c.role === 'control') init(c);
   },
@@ -815,6 +894,10 @@ wss.on('connection', (ws, req) => {
       return init(ws);
     }
     if (m.type === 'ping') return send(ws, { type: 'pong', t: m.t });
+    if (m.type === 'audio.start') {
+      if (ws.role !== 'overlay' && ws.role !== 'control') return;
+      return audioStart();
+    }
     if (ws.role !== 'control') return send(ws, { type: 'error', message: 'Lệnh chỉ dành cho bảng điều khiển' });
     const fn = CONTROL[m.type];
     if (!fn) return;
@@ -834,6 +917,7 @@ const manager = createManager({
   onStatus: (st) => {
     // once a real live is connected, turn off the simulator: only real viewers from here on
     if (st?.state === 'connected' && demo.running) { demo.stop(); console.log('[live] đã nối, tắt giả lập'); }
+    if (st?.state === 'connected' || st?.state === 'connecting' || st?.state === 'reconnecting') setChatMode('live');
     pushState();
   },
   lastEventAt: () => engine.lastEventAt,

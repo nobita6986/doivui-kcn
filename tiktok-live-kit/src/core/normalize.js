@@ -71,7 +71,7 @@ export function normalize(kindName, data = {}) {
     kind = t.includes('follow') ? 'follow' : t.includes('share') ? 'share' : null;
     if (!kind) return null;
   }
-  const eventId = text(data.msgId, data.common?.msgId, data.event?.msgId, data.eventId);
+  const eventId = text(data.msgId, data.common?.msgId, data.event?.msgId, data.eventId, data.commentId, data.chatId, data.id);
   if (kind === 'viewers') return { kind, eventId, viewers: Number(data.viewerCount ?? data.total ?? data.totalUser) || 0 };
   if (kind === 'streamEnd') return { kind, eventId };
   const ev = { kind, eventId, user: normUser(data) };

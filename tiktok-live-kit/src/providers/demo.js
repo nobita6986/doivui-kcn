@@ -15,8 +15,10 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
 export function createDemo({ onEvent, extraChats = [] }) {
   let seq = 0;
+  let eventSeq = 0;
   let timer = null;
   const known = [];
+  const nextEventId = () => `demo-${++eventSeq}`;
 
   const newUser = () => {
     const i = seq++;
@@ -28,16 +30,16 @@ export function createDemo({ onEvent, extraChats = [] }) {
   const someone = () => (known.length && Math.random() < 0.85 ? pick(known) : newUser());
 
   const make = {
-    member: () => ({ kind: 'member', user: newUser() }),
-    chat: (text) => ({ kind: 'chat', user: someone(), text: text || pick([...CHATS, ...extraChats]) }),
-    like: (n) => ({ kind: 'like', user: someone(), likeCount: n || 1 + Math.floor(Math.random() * 15) }),
-    follow: () => ({ kind: 'follow', user: someone() }),
-    share: () => ({ kind: 'share', user: someone() }),
+    member: () => ({ eventId: nextEventId(), kind: 'member', user: newUser() }),
+    chat: (text) => ({ eventId: nextEventId(), kind: 'chat', user: someone(), text: text || pick([...CHATS, ...extraChats]) }),
+    like: (n) => ({ eventId: nextEventId(), kind: 'like', user: someone(), likeCount: n || 1 + Math.floor(Math.random() * 15) }),
+    follow: () => ({ eventId: nextEventId(), kind: 'follow', user: someone() }),
+    share: () => ({ eventId: nextEventId(), kind: 'share', user: someone() }),
     // gift: a specific gift (from the catalog of gifts seen) to test rules by ID / name
     gift: (coins, count = 1, gift) => {
       const g = gift?.id ? { id: String(gift.id), name: String(gift.name || 'Quà'), unitCoins: Number(gift.coins) || Number(coins) || 1, image: String(gift.image || '') }
         : GIFTS.find((x) => x.unitCoins === Number(coins)) || { id: 'demo-' + coins, name: `Quà ${coins} xu`, unitCoins: Number(coins) || 1 };
-      return { kind: 'gift', user: someone(), gift: { image: '', ...g, streakable: false, repeatCount: Number(count) || 1, repeatEnd: true, groupId: '' } };
+      return { eventId: nextEventId(), kind: 'gift', user: someone(), gift: { image: '', ...g, streakable: false, repeatCount: Number(count) || 1, repeatEnd: true, groupId: '' } };
     },
   };
 

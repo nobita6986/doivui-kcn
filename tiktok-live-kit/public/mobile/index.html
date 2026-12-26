@@ -410,6 +410,127 @@
     border-color: transparent;
     box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
   }
+
+  /* Màn vào game: nút "Bắt đầu trò chơi" nổi bật ngay khi mở /mobile/.
+     Audio của overlay bị khóa cho tới khi bấm nút này. */
+  #startGate {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(22px, env(safe-area-inset-top)) 18px max(22px, env(safe-area-inset-bottom));
+    background:
+      radial-gradient(circle at 50% 18%, rgba(14, 165, 233, 0.32), transparent 56%),
+      radial-gradient(circle at 50% 86%, rgba(245, 158, 11, 0.16), transparent 52%),
+      linear-gradient(180deg, rgba(4, 13, 28, 0.97), rgba(5, 20, 32, 0.99));
+    backdrop-filter: blur(5px);
+  }
+  #startGate.hidden { display: none; }
+  .start-card {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    padding: 22px 18px 18px;
+    border-radius: 26px;
+    border: 1.5px solid rgba(251, 191, 36, 0.46);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.97), rgba(7, 17, 36, 0.99));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(56, 189, 248, 0.12);
+  }
+  .start-logo {
+    width: 74px;
+    height: 74px;
+    border-radius: 18px;
+    background: #fff;
+    padding: 6px;
+    object-fit: contain;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  .start-kicker {
+    font-size: 11.5px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #7dd3fc;
+  }
+  .start-title {
+    margin: -2px 0 0;
+    padding: 2px 2px 4px;
+    font-size: 33px;
+    line-height: 1.05;
+    font-weight: 900;
+    letter-spacing: -0.4px;
+    background: linear-gradient(180deg, #fff7d6, #fbbf24 55%, #f59e0b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .start-sub {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    font-weight: 600;
+    color: #cbd5e1;
+  }
+  .start-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    background: rgba(15, 23, 42, 0.78);
+    color: #e0f2fe;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .start-status .dot { width: 7px; height: 7px; }
+  .start-status span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .btn-start-game {
+    width: 100%;
+    height: 62px;
+    margin-top: 4px;
+    border-radius: 18px;
+    border: 1.5px solid rgba(255, 255, 255, 0.48);
+    background: linear-gradient(135deg, #fde047, #fbbf24 42%, #f59e0b 72%, #ea580c);
+    color: #1c0a00;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.1px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 12px 30px rgba(245, 158, 11, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  }
+  .btn-start-game:active { transform: scale(0.98); }
+  .btn-start-config {
+    border: 0;
+    background: transparent;
+    color: #93c5fd;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 4px 10px 2px;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  body.start-gate-open #btnOpenMenu { display: none; }
   .btn-sm { height: 39px; font-size: 12.5px; padding: 0 9px; flex: 1; }
   .btn-sm.active { background: #0284c7; border-color: #38bdf8; }
   .btn-danger { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
@@ -732,14 +853,221 @@
   .review-count b { font-size: 15.5px; color: #6ee7b7; }
   .review-empty { padding: 28px 14px; text-align: center; font-size: 13px; font-weight: 700; color: #94a3b8; }
   .review-foot { flex: none; padding-top: 2px; font-size: 10.5px; line-height: 1.4; color: #94a3b8; }
+
+  /* ===== Bình luận LIVE: mục đọc trong menu + khung 2-3 tin trên màn game ===== */
+  .comments-meta {
+    font-size: 11px;
+    font-weight: 700;
+    color: #cbd5e1;
+    text-transform: none;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .comment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 46px;
+    max-height: 204px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 6px 7px;
+    border-radius: 11px;
+    background: rgba(2, 6, 23, 0.45);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    font-size: 12.5px;
+    line-height: 1.38;
+  }
+  .comment-empty {
+    color: #94a3b8;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-align: center;
+    padding: 10px 4px;
+  }
+  .comment-row {
+    padding: 3px 5px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.035);
+    overflow-wrap: anywhere;
+  }
+  .comment-row.newest {
+    background: rgba(56, 189, 248, 0.11);
+  }
+  .comment-name { font-weight: 800; color: #7dd3fc; }
+  .comment-sep { color: #64748b; }
+  .comment-text { color: #f1f5f9; font-weight: 600; }
+  .comment-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 9px;
+    border-radius: 11px;
+    background: rgba(2, 6, 23, 0.45);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    cursor: pointer;
+  }
+  .comment-toggle input {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    width: 42px;
+    height: 24px;
+    margin: 1px 0 0;
+    border-radius: 999px;
+    border: 1.5px solid rgba(148, 163, 184, 0.45);
+    background: rgba(51, 65, 85, 0.9);
+    position: relative;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+  }
+  .comment-toggle input::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    transition: transform 0.18s ease;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  }
+  .comment-toggle input:checked { background: #0284c7; border-color: #38bdf8; }
+  .comment-toggle input:checked::after { transform: translateX(18px); background: #fff; }
+  .comment-toggle-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .comment-toggle-text b { font-size: 12.5px; color: #e0f2fe; }
+  .comment-toggle-text small { font-size: 10.8px; line-height: 1.35; color: #94a3b8; font-weight: 600; }
+
+  #commentsReader {
+    position: fixed;
+    inset: 0;
+    z-index: 96;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(6, 24, 46, 0.98), rgba(2, 6, 23, 0.99));
+    backdrop-filter: blur(4px);
+  }
+  #commentsReader.hidden { display: none; }
+  .comments-reader-card {
+    width: 100%;
+    max-width: 560px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 12px 12px;
+    border-radius: 20px;
+    border: 1.5px solid rgba(56, 189, 248, 0.5);
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(7, 17, 36, 0.99));
+    box-shadow: 0 18px 50px rgba(2, 6, 23, 0.7);
+  }
+  .comments-reader-head {
+    flex: none;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .comments-reader-kicker { font-size: 11px; font-weight: 900; letter-spacing: 0.8px; color: #7dd3fc; }
+  .comments-reader-head h2 { margin: 3px 0 2px; font-size: 20px; line-height: 1.15; color: #fff7e8; }
+  .comments-reader-meta { font-size: 11.5px; font-weight: 700; color: #cbd5e1; }
+  .comments-reader-head .btn-menu-back { width: auto; flex: none; height: 40px; padding: 0 12px; }
+  .comments-reader-card .comment-list {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    font-size: 14px;
+    line-height: 1.42;
+    padding: 8px 9px;
+    gap: 5px;
+  }
+  .comments-reader-card .comment-row { padding: 7px 9px; border-radius: 10px; background: rgba(255, 255, 255, 0.045); }
+  .comments-reader-card .comment-row.newest { background: rgba(56, 189, 248, 0.13); border: 1px solid rgba(56, 189, 248, 0.25); }
+  .comments-reader-card .comment-name,
+  .comments-reader-card .comment-text { font-size: 14.5px; }
+
+  /* Khung 2-3 bình luận mới nhất nằm trong vùng đáy đang chừa của khung game.
+     JS tự tính left/top/width/max-height theo stage hiện tại (contain hoặc tall). */
+  #gameComments {
+    position: fixed;
+    left: 30px;
+    top: 642px;
+    width: calc(100vw - 60px);
+    max-height: 120px;
+    z-index: 25;
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 8px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(56, 189, 248, 0.68);
+    background: rgba(4, 12, 28, 0.82);
+    box-shadow: 0 8px 22px rgba(2, 6, 23, 0.48);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    pointer-events: none;
+    overflow: hidden;
+  }
+  body.show-game-comments #gameComments { display: flex; }
+  body.start-gate-open #gameComments { display: none !important; }
+  .game-comment-row {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    min-width: 0;
+    height: 20px;
+    line-height: 20px;
+    font-size: 11.5px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .game-comment-row.newest .comment-name { color: #bae6fd; }
+  .game-comment-row .comment-name {
+    flex: none;
+    max-width: 38%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11.5px;
+    color: #7dd3fc;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  }
+  .game-comment-row .comment-sep { flex: none; color: #38bdf8; font-weight: 800; }
+  .game-comment-row .comment-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11.5px;
+    color: #f8fafc;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  }
+  .game-comment-empty {
+    height: 24px;
+    line-height: 24px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #cbd5e1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 </style>
 </head>
-<body>
+<body class="start-gate-open">
   <div id="camBgWrap">
     <video id="camBgVideo" autoplay playsinline muted></video>
   </div>
 
   <iframe id="stageFrame" src="/overlay?obs=1&fit=contain" allow="autoplay" allowtransparency="true"></iframe>
+
+  <div id="gameComments" aria-label="Bình luận mới nhất trên màn game"></div>
 
   <div id="camPipWrap" class="shape-circle size-md" title="Kéo thả để di chuyển khung Camera MC">
     <video id="camPipVideo" autoplay playsinline muted></video>
@@ -758,7 +1086,7 @@
   </div>
   <div class="hold-hint" id="holdHint">💡 Nhấn giữ 2 giây góc trên bên trái để mở lại Menu</div>
 
-  <div id="drawerWrap">
+  <div id="drawerWrap" class="hidden">
     <div class="sheet">
       <div class="sheet-head">
         <div class="brand">
@@ -780,6 +1108,22 @@
       <button class="btn btn-menu-back" id="btnCloseMenu" type="button" title="Đóng menu và trở lại màn game">← Quay lại</button>
 
       <div class="error-banner" id="smartErr"></div>
+
+      <div class="sec" id="commentsSection">
+        <div class="sec-title">
+          <span>💬 Bình luận</span>
+          <span class="comments-meta" id="commentsMenuMeta">0 tin</span>
+        </div>
+        <label class="comment-toggle" for="chkShowGameComments">
+          <input type="checkbox" id="chkShowGameComments">
+          <span class="comment-toggle-text">
+            <b>Hiện bình luận trên màn game</b>
+            <small>Bật để hiện 2–3 bình luận mới nhất ở vùng đáy đang chừa, kể cả khi Lên Sóng Sạch.</small>
+          </span>
+        </label>
+        <div class="comment-list" id="commentsMenuList" role="log" aria-live="polite" aria-label="Bình luận mới nhất"></div>
+        <button class="btn btn-sky" id="btnOpenCommentsReader" type="button" style="height:40px;font-size:13px;">🔎 Đọc to bình luận gần đây</button>
+      </div>
 
       <div class="sec">
         <div class="sec-title"><span>1. Chọn Game cho phiên LIVE</span></div>
@@ -891,6 +1235,18 @@
     </div>
   </div>
 
+  <div id="startGate" role="dialog" aria-modal="true" aria-labelledby="startGateTitle">
+    <div class="start-card">
+      <img class="start-logo" src="/app/icon.png" alt="HR Partner">
+      <div class="start-kicker">HR PARTNER · TRÌNH CHIẾU LIVE</div>
+      <h2 class="start-title" id="startGateTitle">ĐỐ VUI KCN</h2>
+      <p class="start-sub">Màn game hiện tại được giữ nguyên câu hỏi, điểm số và kết nối LIVE. Bấm bắt đầu để vào game và mở tiếng.</p>
+      <div class="start-status" role="status" aria-live="polite"><span class="dot wait" id="startStatusDot"></span><span id="startStatusText">Đang kết nối máy chủ...</span></div>
+      <button class="btn-start-game" id="btnStartGame" type="button">▶ Bắt đầu trò chơi</button>
+      <button class="btn-start-config" id="btnStartConfig" type="button">⚙️ Cấu hình LIVE / Camera</button>
+    </div>
+  </div>
+
   <div id="resultsReview" class="hidden" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
     <div class="review-card">
       <div class="review-head">
@@ -912,6 +1268,20 @@
         <div class="review-list" id="reviewList"></div>
       </div>
       <div class="review-foot" id="reviewFoot"></div>
+    </div>
+  </div>
+
+  <div id="commentsReader" class="hidden" role="dialog" aria-modal="true" aria-labelledby="commentsReaderTitle">
+    <div class="comments-reader-card">
+      <div class="comments-reader-head">
+        <div>
+          <div class="comments-reader-kicker">💬 BÌNH LUẬN TRỰC TIẾP</div>
+          <h2 id="commentsReaderTitle">Bình luận gần đây</h2>
+          <div class="comments-reader-meta" id="commentsReaderMeta">0 tin · mới nhất ở cuối</div>
+        </div>
+        <button class="btn btn-menu-back" id="btnCommentsReaderBack" type="button" title="Đóng bình luận và quay lại câu đang chơi">← Quay lại</button>
+      </div>
+      <div class="comment-list" id="commentsReaderList" role="log" aria-live="polite" aria-label="Danh sách bình luận gần đây"></div>
     </div>
   </div>
 
@@ -957,6 +1327,15 @@
   const reviewSummary = document.getElementById('reviewSummary');
   const reviewList = document.getElementById('reviewList');
   const reviewFoot = document.getElementById('reviewFoot');
+  const commentsMenuList = document.getElementById('commentsMenuList');
+  const commentsMenuMeta = document.getElementById('commentsMenuMeta');
+  const commentsReader = document.getElementById('commentsReader');
+  const commentsReaderList = document.getElementById('commentsReaderList');
+  const commentsReaderMeta = document.getElementById('commentsReaderMeta');
+  const btnOpenCommentsReader = document.getElementById('btnOpenCommentsReader');
+  const btnCommentsReaderBack = document.getElementById('btnCommentsReaderBack');
+  const chkShowGameComments = document.getElementById('chkShowGameComments');
+  const gameComments = document.getElementById('gameComments');
   const workshopSection = document.getElementById('workshopSection');
   const proxyBadge = document.getElementById('proxyBadge');
   const toastEl = document.getElementById('toast');
@@ -964,6 +1343,12 @@
   const sheetHeadEl = document.querySelector('.sheet-head');
   const btnOpenMenu = document.getElementById('btnOpenMenu');
   const btnCloseMenu = document.getElementById('btnCloseMenu');
+  const startGate = document.getElementById('startGate');
+  const btnStartGame = document.getElementById('btnStartGame');
+  const btnStartConfig = document.getElementById('btnStartConfig');
+  const startStatusDot = document.getElementById('startStatusDot');
+  const startStatusText = document.getElementById('startStatusText');
+  let gameStarted = false;
 
   if (window.AndroidBridge && typeof window.AndroidBridge.openServerSetup === 'function') {
     btnServerSetup.style.display = 'inline-flex';
@@ -1036,10 +1421,17 @@
       );
     } catch {}
   }
+  function notifyStartGateToFrame() {
+    if (!gameStarted) return;
+    try {
+      stageFrame.contentWindow?.postMessage({ type: 'kcn-start-game' }, location.origin);
+    } catch {}
+  }
   stageFrame.addEventListener('load', () => {
     syncCamSlotFromOverlay();
     notifyCamBgToFrame();
     notifyStageFitToFrame();
+    notifyStartGateToFrame();
     if (camPrefs.mode === 'pip') {
       requestAnimationFrame(applyPipPosition);
       setTimeout(applyPipPosition, 80);
@@ -1396,6 +1788,7 @@
   camPipWrap.addEventListener('pointercancel', endPipDrag);
   window.addEventListener('resize', () => {
     if (camPrefs.mode === 'pip') applyPipPosition();
+    layoutGameComments();
   });
   window.addEventListener('pagehide', () => stopCameraStream());
 
@@ -1432,21 +1825,60 @@
       requestAnimationFrame(applyPipPosition);
       setTimeout(applyPipPosition, 80);
     }
+    layoutGameComments();
     if (clean) {
       keepAwake();
       holdHint.classList.add('show');
       setTimeout(() => holdHint.classList.remove('show'), 3200);
     }
   }
+  function startGameFromGate() {
+    if (!gameStarted) {
+      gameStarted = true;
+      startGate.classList.add('hidden');
+      document.body.classList.remove('start-gate-open');
+      // Mở khóa toàn bộ audio trong overlay, không reload iframe và không nối lại LIVE.
+      notifyStartGateToFrame();
+    }
+    // Màn game thường: ẩn bảng điều khiển nhưng vẫn hiện nút ☰ Menu.
+    // Không bật clean-stage ở đây — chỉ nút "Lên Sóng Sạch" mới ẩn Menu.
+    isClean = false;
+    document.body.classList.remove('clean-stage', 'start-gate-open');
+    drawerWrap.classList.add('hidden');
+    startGate.classList.add('hidden');
+    syncToastHost();
+    unlockHotspot.classList.remove('active');
+    liveStatusBar.classList.toggle('show', false);
+    holdHint.classList.remove('show');
+    notifyStageFitToFrame();
+    if (camPrefs.mode === 'pip') {
+      requestAnimationFrame(applyPipPosition);
+      setTimeout(applyPipPosition, 80);
+    }
+    layoutGameComments();
+  }
+  btnStartGame.addEventListener('click', startGameFromGate);
+  btnStartConfig.addEventListener('click', () => {
+    startGate.classList.add('hidden');
+    drawerWrap.classList.remove('hidden');
+    sheetEl.scrollTop = 0;
+    syncToastHost();
+    scrollCommentsToLatest();
+  });
+  // Chỉ chuyển sang chế độ ẩn Menu khi người vận hành chủ động bấm "Lên Sóng Sạch".
+  // Không mở khóa audio: game vẫn im tiếng nếu chưa bấm "Bắt đầu trò chơi".
   document.getElementById('btnCleanStage').addEventListener('click', () => setCleanMode(true));
   btnOpenMenu.addEventListener('click', () => {
     drawerWrap.classList.remove('hidden');
     sheetEl.scrollTop = 0;
     syncToastHost();
+    scrollCommentsToLatest();
   });
   btnCloseMenu.addEventListener('click', () => {
     drawerWrap.classList.add('hidden');
+    if (readerOpen) closeCommentsReader({ toGame: false });
     syncToastHost();
+    if (!gameStarted && !isClean) startGate.classList.remove('hidden');
   });
 
   // Long-press 2s ở góc trên trái để mở lại Menu
@@ -1780,6 +2212,229 @@
     }
   }
 
+  // ===== Bình luận TikTok trên mobile/MC =====
+  // Hợp đồng với T1B (control WS đã đăng nhập):
+  //   init  { chatFeed: { mode: 'live'|'demo'|'idle', items: [{ id, name, text, at }] } }
+  //   chat  { type: 'chat', source: 'live'|'demo', item: { id, name, text, at } }
+  // - giữ list ngắn trong RAM phía client; dedupe theo id; sắp xếp cũ -> mới (mới nhất ở cuối).
+  // - tùy chọn "Hiện bình luận trên màn game" lưu localStorage, mặc định tắt; bật lên thì
+  //   khung hiện ở vùng đáy đang chừa của cả màn game thường và Lên Sóng Sạch.
+  const COMMENTS_PREFS_KEY = 'kcn_comments_prefs';
+  const COMMENTS_MAX = 80;
+  const COMMENT_T0_W = 887;
+  const COMMENT_TOP5_BOTTOM = 1574;
+  const commentPrefs = { showOnGame: false };
+  try {
+    const saved = JSON.parse(localStorage.getItem(COMMENTS_PREFS_KEY) || 'null');
+    if (saved && typeof saved === 'object') commentPrefs.showOnGame = Boolean(saved.showOnGame);
+  } catch {}
+  function saveCommentPrefs() {
+    try { localStorage.setItem(COMMENTS_PREFS_KEY, JSON.stringify(commentPrefs)); } catch {}
+  }
+
+  let chatItems = [];
+  let chatFeedMode = 'idle';
+  let readerOpen = false;
+
+  const chatModeLabel = () => {
+    if (chatFeedMode === 'demo') return 'Demo';
+    if (chatFeedMode === 'live' || liveState === 'connected') return 'LIVE';
+    return 'Chưa LIVE';
+  };
+
+  function normalizeChatItem(raw, fallbackSource) {
+    if (!raw || typeof raw !== 'object') return null;
+    const user = raw.user && typeof raw.user === 'object' ? raw.user : {};
+    const name = String(raw.name ?? user.name ?? user.nickname ?? '').trim() || 'Khán giả';
+    const text = String(raw.text ?? raw.comment ?? '').trim();
+    if (!text) return null;
+    const at = Number(raw.at) || 0;
+    const source = String(raw.source ?? fallbackSource ?? '');
+    const id = String(raw.id ?? raw.msgId ?? `${source}:${at}:${name}:${text}`);
+    return {
+      id: id.slice(0, 120),
+      name: name.slice(0, 60),
+      text: text.slice(0, 300),
+      at,
+      source,
+    };
+  }
+
+  function mergeChatItems(rawItems, { replace = false } = {}) {
+    const next = replace ? [] : chatItems.slice();
+    const byId = new Map(next.map((it, idx) => [it.id, idx]));
+    for (const raw of Array.isArray(rawItems) ? rawItems : []) {
+      const it = normalizeChatItem(raw, chatFeedMode === 'demo' ? 'demo' : 'live');
+      if (!it) continue;
+      if (byId.has(it.id)) {
+        next[byId.get(it.id)] = { ...next[byId.get(it.id)], ...it };
+      } else {
+        byId.set(it.id, next.length);
+        next.push(it);
+      }
+    }
+    next.sort((a, b) => (Number(a.at) || 0) - (Number(b.at) || 0));
+    chatItems = next.slice(-COMMENTS_MAX);
+  }
+
+  function commentRowsHtml(items) {
+    if (!items.length) return '<div class="comment-empty">Chưa có bình luận nào. Tin mới sẽ hiện ở cuối danh sách.</div>';
+    return items.map((it, idx) => {
+      const newest = idx === items.length - 1 ? ' newest' : '';
+      return `<div class="comment-row${newest}" data-comment-id="${escHtml(it.id)}"><span class="comment-name">${escHtml(it.name)}</span><span class="comment-sep">: </span><span class="comment-text">${escHtml(it.text)}</span></div>`;
+    }).join('');
+  }
+
+  function scrollCommentListToBottom(el) {
+    if (el) el.scrollTop = el.scrollHeight;
+  }
+  function isNearBottom(el) {
+    return !el || (el.scrollHeight - el.scrollTop - el.clientHeight) <= 36;
+  }
+
+  function updateCommentsMeta() {
+    const label = chatModeLabel();
+    if (commentsMenuMeta) commentsMenuMeta.textContent = `${label} · ${chatItems.length} tin`;
+    if (commentsReaderMeta) commentsReaderMeta.textContent = `${label} · ${chatItems.length} tin · mới nhất ở cuối`;
+  }
+
+  // Tọa độ vùng đáy đang chừa (dưới Top 5 / MC strip, trên dải an toàn) theo đúng khung T0
+  // đang scale trong iframe: contain khi màn thường, fill-tall khi Lên Sóng Sạch.
+  function layoutGameComments() {
+    if (!gameComments) return { available: 90 };
+    const stage = stageViewportRect();
+    const scaleInStage = stage.width / STAGE_W;
+    const designH = stage.height / Math.max(0.0001, scaleInStage);
+    const frameScale = Math.min(STAGE_W / COMMENT_T0_W, designH / 1774);
+    const t0Width = COMMENT_T0_W * frameScale * scaleInStage;
+    const t0Left = stage.left + (stage.width - t0Width) / 2;
+    const top5Bottom = stage.top + COMMENT_TOP5_BOTTOM * frameScale * scaleInStage;
+    const top = Math.max(0, Math.ceil(top5Bottom + 3));
+    const left = Math.max(6, Math.round(t0Left + (29 / COMMENT_T0_W) * t0Width));
+    const width = Math.max(120, Math.round((829 / COMMENT_T0_W) * t0Width));
+    // Trong Lên Sóng Sạch chừa chỗ cho thanh trạng thái LIVE ở đáy (bottom 8px, cao ~28px).
+    const bottomOffset = isClean ? 44 : 8;
+    const available = Math.max(24, Math.floor(window.innerHeight - top - bottomOffset));
+    gameComments.style.left = left + 'px';
+    gameComments.style.width = width + 'px';
+    gameComments.style.top = top + 'px';
+    gameComments.style.right = 'auto';
+    gameComments.style.maxHeight = available + 'px';
+    return { top, left, width, available };
+  }
+
+  function renderGameComments() {
+    if (!gameComments) return;
+    const geom = layoutGameComments();
+    const limit = geom.available >= 78 ? 3 : geom.available >= 55 ? 2 : 1;
+    const items = chatItems.slice(-limit);
+    if (!items.length) {
+      gameComments.innerHTML = '<div class="game-comment-empty">💬 Chưa có bình luận — tin mới sẽ hiện tại đây</div>';
+    } else {
+      gameComments.innerHTML = items.map((it, idx) => {
+        const newest = idx === items.length - 1 ? ' newest' : '';
+        return `<div class="game-comment-row${newest}" data-comment-id="${escHtml(it.id)}"><span class="comment-name">${escHtml(it.name)}</span><span class="comment-sep">:</span><span class="comment-text">${escHtml(it.text)}</span></div>`;
+      }).join('');
+    }
+    gameComments.dataset.count = String(items.length);
+  }
+
+  function renderComments({ forceScroll = false } = {}) {
+    const menuStick = forceScroll || isNearBottom(commentsMenuList);
+    const readerStick = forceScroll || isNearBottom(commentsReaderList);
+    const menuScroll = commentsMenuList ? commentsMenuList.scrollTop : 0;
+    const readerScroll = commentsReaderList ? commentsReaderList.scrollTop : 0;
+    const rowsHtml = commentRowsHtml(chatItems);
+    if (commentsMenuList) {
+      commentsMenuList.innerHTML = rowsHtml;
+      commentsMenuList.scrollTop = menuStick ? commentsMenuList.scrollHeight : menuScroll;
+    }
+    if (commentsReaderList) {
+      commentsReaderList.innerHTML = rowsHtml;
+      commentsReaderList.scrollTop = readerStick ? commentsReaderList.scrollHeight : readerScroll;
+    }
+    updateCommentsMeta();
+    renderGameComments();
+  }
+
+  function scrollCommentsToLatest() {
+    updateCommentsMeta();
+    requestAnimationFrame(() => {
+      scrollCommentListToBottom(commentsMenuList);
+      scrollCommentListToBottom(commentsReaderList);
+    });
+  }
+
+  function applyChatFeedInit(feed) {
+    if (!feed || typeof feed !== 'object') return;
+    chatFeedMode = ['live', 'demo', 'idle'].includes(feed.mode) ? feed.mode : 'idle';
+    mergeChatItems(Array.isArray(feed.items) ? feed.items : [], { replace: true });
+    renderComments({ forceScroll: true });
+  }
+
+  function handleChatMessage(msg) {
+    if (!msg || msg.type !== 'chat') return false;
+    const source = String(msg.source || '');
+    if (source && (chatFeedMode === 'live' || chatFeedMode === 'demo') && source !== chatFeedMode) return false;
+    const raw = msg.item && typeof msg.item === 'object' ? msg.item : null;
+    if (!raw) return false;
+    const it = normalizeChatItem({ ...raw, source }, source);
+    if (!it) return false;
+    mergeChatItems([{ ...raw, source }]);
+    renderComments();
+    return true;
+  }
+
+  function applyCommentsPrefs() {
+    document.body.classList.toggle('show-game-comments', Boolean(commentPrefs.showOnGame));
+    if (chkShowGameComments) chkShowGameComments.checked = Boolean(commentPrefs.showOnGame);
+    renderGameComments();
+  }
+
+  function openCommentsReader() {
+    renderComments({ forceScroll: true });
+    readerOpen = true;
+    // Ẩn toast cũ để không che tiêu đề/nút Quay lại của màn đọc bình luận.
+    toastEl.classList.remove('show');
+    clearTimeout(toastTimer);
+    commentsReader.classList.remove('hidden');
+    drawerWrap.classList.add('hidden');
+    syncToastHost();
+    requestAnimationFrame(() => scrollCommentListToBottom(commentsReaderList));
+  }
+
+  // "Quay lại" đóng bình luận và đưa MC về đúng màn game/câu đang chơi (không reload iframe).
+  function closeCommentsReader({ toGame = true } = {}) {
+    readerOpen = false;
+    commentsReader.classList.add('hidden');
+    if (toGame) {
+      drawerWrap.classList.add('hidden');
+      syncToastHost();
+      if (!gameStarted && !isClean) startGate.classList.remove('hidden');
+    } else {
+      drawerWrap.classList.remove('hidden');
+      syncToastHost();
+    }
+  }
+
+  if (chkShowGameComments) {
+    chkShowGameComments.addEventListener('change', () => {
+      commentPrefs.showOnGame = Boolean(chkShowGameComments.checked);
+      saveCommentPrefs();
+      applyCommentsPrefs();
+      showToast(commentPrefs.showOnGame ? '💬 Đã bật bình luận trên màn game' : '💬 Đã tắt bình luận trên màn game');
+    });
+  }
+  if (btnOpenCommentsReader) btnOpenCommentsReader.addEventListener('click', openCommentsReader);
+  if (btnCommentsReaderBack) btnCommentsReaderBack.addEventListener('click', () => closeCommentsReader({ toGame: true }));
+  if (commentsReader) {
+    commentsReader.addEventListener('click', (e) => {
+      if (e.target === commentsReader) closeCommentsReader({ toGame: true });
+    });
+  }
+  renderComments({ forceScroll: true });
+  applyCommentsPrefs();
+
   function sendWs(payload) {
     if (ws && ws.readyState === 1) {
       ws.send(JSON.stringify(payload));
@@ -1818,6 +2473,23 @@
       liveStatusBar.textContent = demoRunning ? `🎮 Đang chạy thử · 👁️ ${fmt(viewers)}` : '';
     }
     liveStatusBar.classList.toggle('show', isClean && liveStatusBar.textContent.trim().length > 0);
+    updateCommentsMeta();
+
+    if (startStatusText && startStatusDot) {
+      if (s === 'connected') {
+        startStatusDot.className = 'dot ok';
+        startStatusText.textContent = `LIVE @${live.username || ''} · ${fmt(viewers)} người xem`;
+      } else if (s === 'connecting' || s === 'reconnecting') {
+        startStatusDot.className = 'dot wait';
+        startStatusText.textContent = `Đang kết nối LIVE @${live.username || ''}...`;
+      } else if (s === 'error') {
+        startStatusDot.className = 'dot err';
+        startStatusText.textContent = 'LIVE gặp lỗi kết nối';
+      } else {
+        startStatusDot.className = 'dot';
+        startStatusText.textContent = Boolean(st.demo) ? 'Đang chạy thử' : 'Chưa kết nối TikTok LIVE';
+      }
+    }
 
     demoRunning = Boolean(st.demo);
     btnDemo.textContent = demoRunning ? '⏹ Tắt Thử' : '🎮 Thử';
@@ -1863,8 +2535,13 @@
           workshopSection.style.display = !isQuiz && isWk ? 'flex' : 'none';
         }
         renderState(msg.state);
+        if (msg.chatFeed) applyChatFeedInit(msg.chatFeed);
       } else if (msg.type === 'state') {
         renderState(msg);
+      } else if (msg.type === 'chat-feed') {
+        applyChatFeedInit(msg);
+      } else if (msg.type === 'chat') {
+        handleChatMessage(msg);
       } else if (msg.type === 'error' && msg.message) {
         if (/giọng đọc|tts/i.test(msg.message)) {
           console.warn('[TTS]', msg.message);
@@ -2030,7 +2707,9 @@
     if (e.target === resultsReview) closeResultsReview();
   });
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && reviewOpen) closeResultsReview();
+    if (e.key !== 'Escape') return;
+    if (readerOpen) closeCommentsReader({ toGame: true });
+    else if (reviewOpen) closeResultsReview();
   });
   btnQuizPause.addEventListener('click', async () => {
     const action = quizPaused ? 'resume' : 'pause';

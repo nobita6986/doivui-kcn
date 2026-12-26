@@ -27,6 +27,25 @@ test('mobile game screen exposes Menu open and Back close controls', () => {
   assert.match(inlineScript, /btnCloseMenu\.addEventListener\('click',\s*\(\)\s*=>\s*\{\s*drawerWrap\.classList\.add\('hidden'\)/);
 });
 
+test('mobile start gate opens normal game with Menu button; only Lên Sóng Sạch hides Menu', () => {
+  assert.match(html, /id="startGate"[^>]*role="dialog"/);
+  assert.match(html, /id="btnStartGame"[^>]*>▶ Bắt đầu trò chơi</);
+  assert.match(html, /id="btnStartConfig"/);
+  assert.match(inlineScript, /stageFrame\.contentWindow\?\.postMessage\(\{ type: 'kcn-start-game' \}, location\.origin\)/);
+  assert.match(inlineScript, /function startGameFromGate\(\)/);
+  assert.match(inlineScript, /btnStartGame\.addEventListener\('click', startGameFromGate\)/);
+  assert.match(inlineScript, /notifyStartGateToFrame\(\)/);
+  const startBlock = inlineScript.match(/function startGameFromGate\(\) \{[\s\S]*?\n  \}/)?.[0] || '';
+  assert.ok(startBlock.length > 100);
+  assert.match(startBlock, /document\.body\.classList\.remove\('clean-stage', 'start-gate-open'\)/);
+  assert.match(startBlock, /unlockHotspot\.classList\.remove\('active'\)/);
+  assert.match(startBlock, /drawerWrap\.classList\.add\('hidden'\)/);
+  assert.match(startBlock, /notifyStageFitToFrame\(\)/);
+  assert.doesNotMatch(startBlock, /setCleanMode\(true\)/);
+  assert.match(inlineScript, /getElementById\('btnCleanStage'\)\.addEventListener\('click', \(\) => setCleanMode\(true\)\)/);
+  assert.doesNotMatch(inlineScript, /btnStartGame\.addEventListener\('click',[^\n]*applyStageSrc/);
+});
+
 test('clean stage keeps 2 second top-left hold to reopen menu', () => {
   assert.match(inlineScript, /const HOLD_MS = 2000;/);
   assert.match(inlineScript, /unlockHotspot\.addEventListener\('pointerdown'/);
@@ -65,6 +84,59 @@ test('mobile award review screen uses T1B reward session data for the full list 
   assert.match(inlineScript, /LIVE đã ngắt/);
   assert.match(inlineScript, /btnReviewResults\.addEventListener\('click', openResultsReview\)/);
   assert.match(inlineScript, /applyQuizState\(st\.quiz\)/);
+});
+
+test('mobile comments feed shows viewer name/text newest last and keeps a short deduped RAM list', () => {
+  assert.match(html, /id="commentsSection"/);
+  assert.match(html, /id="commentsMenuList"[^>]*role="log"/);
+  assert.match(html, /id="commentsReader"[^>]*role="dialog"/);
+  assert.match(html, /id="commentsReaderList"[^>]*role="log"/);
+  assert.match(html, /id="btnOpenCommentsReader"[^>]*>🔎 Đọc to bình luận gần đây</);
+  assert.match(html, /id="btnCommentsReaderBack"[^>]*>← Quay lại</);
+  assert.match(inlineScript, /msg\.type === 'chat'/);
+  assert.match(inlineScript, /msg\.type === 'chat-feed'/);
+  assert.match(inlineScript, /\} else if \(msg\.type === 'chat-feed'\) \{\s*applyChatFeedInit\(msg\);/);
+  assert.match(inlineScript, /msg\.chatFeed/);
+  assert.match(inlineScript, /function applyChatFeedInit\(feed\)/);
+  assert.match(inlineScript, /chatFeedMode = \['live', 'demo', 'idle'\]\.includes\(feed\.mode\) \? feed\.mode : 'idle'/);
+  assert.match(inlineScript, /function handleChatMessage\(msg\)/);
+  assert.match(inlineScript, /chatFeedMode = \['live', 'demo', 'idle'\]\.includes\(feed\.mode\)/);
+  assert.match(inlineScript, /raw\.name \?\? user\.name/);
+  assert.match(inlineScript, /raw\.text \?\? raw\.comment/);
+  assert.match(inlineScript, /const at = Number\(raw\.at\) \|\| 0;/);
+  assert.match(inlineScript, /const id = String\(raw\.id \?\? raw\.msgId/);
+  assert.match(inlineScript, /const byId = new Map\(next\.map\(\(it, idx\) => \[it\.id, idx\]\)\)/);
+  assert.match(inlineScript, /next\.sort\(\(a, b\) => \(Number\(a\.at\) \|\| 0\) - \(Number\(b\.at\) \|\| 0\)\)/);
+  assert.match(inlineScript, /chatItems = next\.slice\(-COMMENTS_MAX\)/);
+  assert.match(inlineScript, /comment-name/);
+  assert.match(inlineScript, /comment-text/);
+  assert.match(inlineScript, /const newest = idx === items\.length - 1 \? ' newest' : ''/);
+  assert.match(inlineScript, /scrollTop = menuStick \? commentsMenuList\.scrollHeight : menuScroll/);
+  assert.match(inlineScript, /function openCommentsReader\(\)/);
+  assert.match(inlineScript, /function closeCommentsReader\(\{ toGame = true \} = \{\}\)/);
+  assert.match(inlineScript, /btnCommentsReaderBack\.addEventListener\('click', \(\) => closeCommentsReader\(\{ toGame: true \}\)\)/);
+  assert.match(inlineScript, /drawerWrap\.classList\.add\('hidden'\)/);
+  assert.doesNotMatch(inlineScript, /applyStageSrc\([^)]*comments/i);
+});
+
+test('mobile game comments toggle is opt-in, persists and only shows when enabled including Clean Stage', () => {
+  assert.match(html, /id="chkShowGameComments"[^>]*type="checkbox"|type="checkbox"[^>]*id="chkShowGameComments"/);
+  assert.match(html, /Hiện bình luận trên màn game/);
+  assert.match(html, /2–3 bình luận mới nhất ở vùng đáy đang chừa/);
+  assert.match(html, /id="gameComments"[^>]*aria-label="Bình luận mới nhất trên màn game"/);
+  assert.match(inlineScript, /const COMMENTS_PREFS_KEY = 'kcn_comments_prefs'/);
+  assert.match(inlineScript, /const commentPrefs = \{ showOnGame: false \}/);
+  assert.match(inlineScript, /localStorage\.setItem\(COMMENTS_PREFS_KEY, JSON\.stringify\(commentPrefs\)\)/);
+  assert.match(inlineScript, /document\.body\.classList\.toggle\('show-game-comments', Boolean\(commentPrefs\.showOnGame\)\)/);
+  assert.match(inlineScript, /function layoutGameComments\(\)/);
+  assert.match(inlineScript, /const COMMENT_TOP5_BOTTOM = 1574/);
+  assert.match(inlineScript, /const geom = layoutGameComments\(\)/);
+  assert.match(inlineScript, /const limit = geom\.available >= 78 \? 3 : geom\.available >= 55 \? 2 : 1/);
+  assert.match(html, /body\.show-game-comments #gameComments \{ display: flex; \}/);
+  assert.match(html, /body\.start-gate-open #gameComments \{ display: none !important; \}/);
+  assert.match(inlineScript, /layoutGameComments\(\);\r?\n    if \(clean\)/);
+  assert.match(inlineScript, /function startGameFromGate\(\)[\s\S]*?layoutGameComments\(\);/);
+  assert.match(inlineScript, /function setCleanMode\(clean\)[\s\S]*?layoutGameComments\(\);/);
 });
 
 test('mobile inline script parses', () => {

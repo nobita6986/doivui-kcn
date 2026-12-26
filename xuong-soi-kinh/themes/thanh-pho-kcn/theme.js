@@ -92,6 +92,8 @@
   const finalMeta = document.getElementById('finalMeta');
   const finalList = document.getElementById('finalList');
   const finalFoot = document.getElementById('finalFoot');
+  const finalNewBtn = document.getElementById('finalNewSessionBtn');
+  const finalNewLabel = document.getElementById('finalNewLabel');
   const podiumStage = document.getElementById('podiumStage');
   const honorRoll = document.getElementById('honorRoll');
   const podiumCountdown = document.getElementById('podiumCountdown');
@@ -103,6 +105,7 @@
   document.fonts?.ready?.then(() => {
     fitMatchPill();
     fitGiftLine();
+    fitFinalCopy();
     if (latestQuiz && (latestQuiz.phase === 'question' || latestQuiz.phase === 'reveal')) fitQuestionCopy();
   }).catch(() => {});
 
@@ -141,7 +144,12 @@
   // Mobile clean-stage mode asks for a full-bleed tall stage without reloading
   // the iframe (keeps audio, quiz state and camera video alive).
   window.addEventListener('message', (e) => {
-    if (e.origin !== location.origin || !e.data || e.data.type !== 'kcn-stage-fit') return;
+    if (e.origin !== location.origin || !e.data) return;
+    if (e.data.type === 'kcn-start-game') {
+      openStartGate();
+      return;
+    }
+    if (e.data.type !== 'kcn-stage-fit') return;
     if (e.data.mode === 'tall') stage.dataset.fit = 'fill-tall';
     else delete stage.dataset.fit;
     if (typeof stageFit === 'function') stageFit();
@@ -150,27 +158,110 @@
 
   // ===== AUDIO & TTS =====
   let localMuted = Boolean(window.Live?.muted);
+  // Cổng âm thanh: khi app/WebView mở hoặc reload, toàn bộ tiếng game bị khóa cho tới khi
+  // người vận hành bấm "Bắt đầu trò chơi" (mobile gửi message kcn-start-game vào iframe).
+  // Overlay mở trực tiếp top-level (OBS) vẫn phát bình thường vì không có nút bấm trong iframe.
+  let startGateOpen = window.parent === window;
+  // Màn trao quà luôn im tiếng game (TTS/SFX/confetti) nhưng KHÔNG ghi đè thiết lập tiếng của người dùng.
+  let awardSilent = false;
   let lastTickSec = -1;
   const ttsQueue = [];
   let ttsPlaying = false;
   let ttsSubtitle = '';
   let lastTtsEl = null;
+  const activeTones = new Set();
+  let prewarmedCtx = null;
+  // T1B server/SDK gắn requestSeq cho TTS và trả mốc audio.start; theme lọc bỏ mọi TTS có seq <= mốc.
+  let audioBoundarySeq = null;
+  let audioStartPending = false;
+  const pendingTts = [];
+  // First-sentence playback latency probe for T1C's startup jank capture (read via CDP on the
+  // mobile page or the overlay iframe). Measures request -> TTS ready (server) and event
+  // received -> HTMLAudio playing (client), plus time since the operator pressed Start.
+  const audioMetrics = {
+    gateOpenedAt: startGateOpen ? performance.now() : null,
+    gateOpenedWall: startGateOpen ? Date.now() : null,
+    tts: [],
+    firstPlay: null,
+  };
+  window.__kcnAudioMetrics = audioMetrics;
+  function syncAudioMetrics() {
+    try {
+      if (window.parent && window.parent !== window) window.parent.__kcnAudioMetrics = audioMetrics;
+    } catch {}
+  }
+  syncAudioMetrics();
 
   function isMuted() {
-    return localMuted || Boolean(window.Live?.muted);
+    return awardSilent || localMuted || Boolean(window.Live?.muted);
+  }
+  function audioGateOpen() {
+    return startGateOpen && !awardSilent;
+  }
+  function prewarmAudio() {
+    if (prewarmedCtx) return prewarmedCtx;
+    try {
+      if (window.Live?.muted) return null;
+      // Live.prewarmAudio() creates the shared AudioContext silently without opening the gate.
+      if (window.Live?.prewarmAudio) prewarmedCtx = window.Live.prewarmAudio() || null;
+      else if (window.Live?.audio) prewarmedCtx = window.Live.audio() || null;
+      if (!prewarmedCtx && !window.Live) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) prewarmedCtx = new AC();
+      }
+    } catch {}
+    return prewarmedCtx;
+  }
+  function openStartGate() {
+    if (startGateOpen) return;
+    startGateOpen = true;
+    audioMetrics.gateOpenedAt = performance.now();
+    audioMetrics.gateOpenedWall = Date.now();
+    // Tell the SDK/server this is the start boundary: any TTS requested before now (even if it
+    // finishes synthesizing later) must be dropped instead of played.
+    let startResult = null;
+    try { startResult = window.Live?.audioStart?.(); } catch {}
+    stopTtsPlayback();
+    cancelActiveTones();
+    const ctx = prewarmAudio();
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+    updateMuteIcon();
+    if (!awardSilent && !isMuted() && latestQuiz?.mcSubtitle && !ttsPlaying) {
+      setMcSubtitle(latestQuiz.mcSubtitle, false);
+    }
+    // T1B SDK API: Live.audioStart() -> Promise<boundarySeq>, server chốt mốc và trả seq.
+    // Trong lúc chờ mốc, TTS mới được giữ tạm rồi lọc bỏ seq <= boundary (gồm bản tổng hợp về muộn).
+    if (startResult && typeof startResult.then === 'function') {
+      audioStartPending = true;
+      Promise.resolve(startResult)
+        .then((seq) => {
+          const n = Number(seq);
+          if (Number.isFinite(n)) audioBoundarySeq = n;
+          audioStartPending = false;
+          for (const item of pendingTts.splice(0)) enqueueTts(item, { fromBuffer: true });
+        })
+        .catch(() => {
+          audioStartPending = false;
+          for (const item of pendingTts.splice(0)) enqueueTts(item, { fromBuffer: true });
+        });
+    }
   }
   function updateMuteIcon() {
     const muted = isMuted();
     muteBtn.classList.toggle('muted', muted);
-    const label = muted ? 'Bật âm' : 'Tắt âm';
+    muteBtn.classList.toggle('award-silent', awardSilent);
+    const label = awardSilent ? 'Đã tắt âm' : muted ? 'Bật âm' : 'Tắt âm';
     if (muteLabel) muteLabel.textContent = label;
     else muteBtn.textContent = label;
     muteBtn.setAttribute('aria-label', label);
     muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+    muteBtn.title = awardSilent ? 'Đang tắt tiếng trong màn trao quà' : 'Bật/Tắt âm thanh';
   }
   updateMuteIcon();
 
   muteBtn.addEventListener('click', () => {
+    // Trong màn trao quà luôn im tiếng: bấm nút không đổi thiết lập đã lưu trước đó.
+    if (awardSilent || !startGateOpen) return;
     localMuted = !localMuted;
     if (window.Live) Live.muted = localMuted;
     updateMuteIcon();
@@ -182,6 +273,7 @@
   });
 
   audioUnlockBtn.addEventListener('click', () => {
+    if (awardSilent || !startGateOpen) return;
     localMuted = false;
     if (window.Live) Live.muted = false;
     updateMuteIcon();
@@ -194,19 +286,30 @@
 
   let fallbackCtx = null;
   function getAudioCtx() {
-    if (isMuted()) return null;
+    if (!audioGateOpen() || isMuted()) return null;
     if (window.Live?.audio) {
       const c = Live.audio();
       if (c) return c;
     }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
-    if (!fallbackCtx) fallbackCtx = new AC();
+    if (!fallbackCtx) fallbackCtx = prewarmedCtx || new AC();
     if (fallbackCtx.state === 'suspended') {
       fallbackCtx.resume().catch(() => {});
     }
     return fallbackCtx;
   }
+  // Khởi tạo AudioContext sớm nhưng trì hoãn tới sau paint/idle để không gây jank lúc mở app;
+  // chưa tạo oscillator/graph nào nên hoàn toàn im lặng trước khi bấm Bắt đầu trò chơi.
+  function schedulePrewarmAudio() {
+    const run = () => { prewarmAudio(); };
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(run, { timeout: 1800 });
+    } else {
+      setTimeout(run, 300);
+    }
+  }
+  schedulePrewarmAudio();
 
   function sfxGainMul() {
     const v = Number(window.Live?.settings?.sfxVolume ?? 65);
@@ -225,11 +328,14 @@
     g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
     osc.connect(g);
     g.connect(ctx.destination);
+    activeTones.add(osc);
+    osc.onended = () => activeTones.delete(osc);
     osc.start(now);
     osc.stop(now + dur + 0.04);
   }
 
   function playSfx(kind) {
+    if (!audioGateOpen()) return;
     const ctx = getAudioCtx();
     if (!ctx) return;
     try {
@@ -247,6 +353,9 @@
         [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(ctx, f, i * 0.09, 0.6, 'sine', 0.13));
       } else if (kind === 'x2') {
         [440, 554.37, 659.25, 880, 1108.73].forEach((f, i) => tone(ctx, f, i * 0.065, 0.52, 'triangle', 0.11));
+      } else if (kind === 'matchStart') {
+        // Âm báo bắt đầu trận: 1 lần/trận, cùng cấp độ với các SFX khác.
+        [392, 523.25, 659.25].forEach((f, i) => tone(ctx, f, i * 0.085, 0.34, 'triangle', 0.11));
       } else if (kind === 'podium') {
         [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => {
           const t = i < 4 ? i * 0.11 : 0.48 + (i - 4) * 0.14;
@@ -256,21 +365,52 @@
     } catch {}
   }
 
-  function enqueueTts(ev) {
+  function enqueueTts(ev, opts = {}) {
     if (!ev || !ev.url) return;
+    // Trước khi bấm Bắt đầu trò chơi: bỏ toàn bộ lời thoại (kể cả TTS đến muộn), không xếp hàng.
+    if (!startGateOpen) return;
+    if (!opts.fromBuffer && audioStartPending) {
+      if (pendingTts.length < 12) pendingTts.push(ev);
+      return;
+    }
+    // Lớp bảo vệ thứ hai: bỏ TTS có seq trước mốc bắt đầu (SDK cũng đã lọc).
+    const gateSeq = audioBoundarySeq != null ? audioBoundarySeq : Number(window.Live?.audioGate?.boundarySeq || 0);
+    if (!opts.fromBuffer && gateSeq && Number(ev.seq || 0) > 0 && Number(ev.seq) <= gateSeq) return;
+    if (awardSilent) return; // Màn trao quà không phát và không đổi dải MC
     if (isMuted()) {
       if (ev.text) setMcSubtitle(ev.text, false);
       return;
     }
-    if (ttsQueue.length >= 6) ttsQueue.shift();
-    ttsQueue.push({ url: ev.url, text: ev.text || '' });
+    if (ttsQueue.length >= 6) {
+      const dropped = ttsQueue.shift();
+      if (dropped?.metric) dropped.metric.state = 'dropped-queue';
+    }
+    const metric = {
+      seq: Number(ev.seq) || 0,
+      text: ev.text || '',
+      requestedAt: Number(ev.requestedAt) || 0,
+      readyAt: Number(ev.at) || 0,
+      synthMs: Number(ev.synthMs) || 0,
+      receivedAt: performance.now(),
+      receivedWall: Date.now(),
+      url: ev.url,
+      state: 'queued',
+    };
+    audioMetrics.tts.push(metric);
+    if (audioMetrics.tts.length > 30) audioMetrics.tts.shift();
+    ttsQueue.push({ url: ev.url, text: ev.text || '', metric });
+    syncAudioMetrics();
     drainTts();
   }
 
   function drainTts() {
-    if (ttsPlaying || !ttsQueue.length || isMuted()) return;
+    if (ttsPlaying || !ttsQueue.length || !audioGateOpen() || isMuted()) return;
     ttsPlaying = true;
     const item = ttsQueue.shift();
+    const metric = item.metric || { state: 'queued' };
+    metric.playRequestedAt = performance.now();
+    metric.playRequestedWall = Date.now();
+    metric.state = 'loading';
     ttsSubtitle = item.text;
     if (ttsSubtitle) setMcSubtitle(ttsSubtitle, true);
     const el = new Audio(item.url);
@@ -288,10 +428,34 @@
       if (latestQuiz?.mcSubtitle) setMcSubtitle(latestQuiz.mcSubtitle, false);
       setTimeout(drainTts, 220);
     };
+    el.addEventListener('playing', () => {
+      const now = performance.now();
+      const playStartLatencyMs = Math.round(now - metric.playRequestedAt);
+      const clientLatencyMs = Math.round(now - metric.receivedAt);
+      Object.assign(metric, {
+        playStartedAt: now,
+        playStartedWall: Date.now(),
+        playStartLatencyMs,
+        clientLatencyMs,
+        sinceGateMs: audioMetrics.gateOpenedAt != null ? Math.round(now - audioMetrics.gateOpenedAt) : null,
+        boundarySeq: Number(window.Live?.audioGate?.boundarySeq || 0),
+        state: 'playing',
+      });
+      if (!audioMetrics.firstPlay) {
+        audioMetrics.firstPlay = {
+          ...metric,
+          approxEndToEndMs: (Number(metric.synthMs) || 0) + clientLatencyMs,
+        };
+      }
+      syncAudioMetrics();
+    });
     el.onended = el.onerror = finish;
     el.play()
       .then(() => { audioUnlockBtn.style.display = 'none'; })
       .catch(() => {
+        metric.state = 'error';
+        metric.errorAt = performance.now();
+        syncAudioMetrics();
         if (!isMuted()) audioUnlockBtn.style.display = 'inline-flex';
         finish();
       });
@@ -301,6 +465,60 @@
     if (!text) return;
     mcText.textContent = text;
     mcStrip.classList.toggle('speaking', speaking);
+  }
+
+  function cancelActiveTones() {
+    for (const osc of activeTones) {
+      try { osc.onended = null; osc.stop(); } catch {}
+      try { osc.disconnect(); } catch {}
+    }
+    activeTones.clear();
+  }
+
+  function stopTtsPlayback() {
+    ttsQueue.length = 0;
+    pendingTts.length = 0;
+    if (lastTtsEl) {
+      const el = lastTtsEl;
+      lastTtsEl = null;
+      try {
+        el.onended = null;
+        el.onerror = null;
+        el.pause();
+        el.currentTime = 0;
+      } catch {}
+    }
+    ttsPlaying = false;
+    ttsSubtitle = '';
+    mcStrip.classList.remove('speaking');
+  }
+
+  function stopGameEffects() {
+    stopWheelSpin();
+    lastSpinKey = '';
+    confetti.length = 0;
+    if (flyLayer) flyLayer.replaceChildren();
+    try { fxCtx.clearRect(0, 0, 1080, 1920); } catch {}
+  }
+
+  function enterAwardSilence() {
+    if (awardSilent) return;
+    awardSilent = true;
+    stopTtsPlayback();
+    cancelActiveTones();
+    stopGameEffects();
+    audioUnlockBtn.style.display = 'none';
+    resetFinalNewButton();
+    updateMuteIcon();
+  }
+
+  function exitAwardSilence() {
+    if (!awardSilent) return;
+    awardSilent = false;
+    resetFinalNewButton();
+    updateMuteIcon();
+    if (latestQuiz?.mcSubtitle && !ttsPlaying) setMcSubtitle(latestQuiz.mcSubtitle, false);
+    drainTts();
   }
 
   // ===== AMBIENT PARTICLES & GENTLE CONFETTI CANVAS (ZERO FLASH/STROBE) =====
@@ -316,6 +534,7 @@
   const confetti = [];
 
   function spawnConfetti(count = 70) {
+    if (awardSilent) return;
     const colors = ['#fbbf24', '#38bdf8', '#34d399', '#a78bfa', '#fb7185', '#fef08a'];
     for (let i = 0; i < count; i++) {
       confetti.push({
@@ -399,6 +618,7 @@
   }
 
   function spawnFlyVoter(user, optIdx) {
+    if (awardSilent) return;
     const card = optCards[optIdx];
     if (!card || !flyLayer) return;
     const layout = getFlyLayout();
@@ -596,6 +816,7 @@
   }
 
   function startWheelSpin(topics, selectedTopic, spinKey) {
+    if (awardSilent) return;
     if (!topics?.length || spinKey === lastSpinKey) return;
     lastSpinKey = spinKey;
     buildWheel(topics);
@@ -692,8 +913,12 @@
   let lastFifty = false;
   let lastHint = false;
   let lastX2 = 0;
-  let lastFinalActive = false;
-  let lastFinalKey = '';
+  // Dedupe âm báo bắt đầu/kết thúc trận theo số trận
+  let cuesReady = false;
+  let cueMatchNumber = 0;
+  let cuePhase = '';
+  let startCueMatch = 0;
+  let endCueMatch = 0;
 
   function applyThemeMeta(theme) {
     if (!theme) return;
@@ -716,6 +941,7 @@
     // Gate frame + big wheel live outside the phase views so switching intermission -> spinning never repaints them
     document.body.classList.toggle('gate-on', viewKey === 'intermission' || viewKey === 'spinning');
     document.body.classList.toggle('view-question', viewKey === 'question');
+    document.body.classList.toggle('view-final', viewKey === 'final');
   }
 
   // BXH Top 5 trong màn Câu hỏi: lấy đúng rewardTop5 (số câu đúng cả phiên LIVE).
@@ -770,6 +996,57 @@
   }
   function fitGiftLine() {
     fitLineToBox(qtGiftText, 27, 17, 0.5);
+  }
+
+  let finalNewBusy = false;
+  let finalNewResetTimer = null;
+  function resetFinalNewButton() {
+    if (!finalNewBtn) return;
+    if (finalNewResetTimer) { clearTimeout(finalNewResetTimer); finalNewResetTimer = null; }
+    finalNewBtn.disabled = false;
+    finalNewBtn.classList.remove('busy', 'is-error');
+    if (finalNewLabel) finalNewLabel.textContent = 'Mở phiên mới';
+    finalNewBtn.title = 'Mở phiên trao quà mới; bảng đã chốt vẫn được giữ để xem lại';
+  }
+  if (finalNewBtn) {
+    finalNewBtn.addEventListener('click', async () => {
+      if (finalNewBusy) return;
+      finalNewBusy = true;
+      if (finalNewResetTimer) { clearTimeout(finalNewResetTimer); finalNewResetTimer = null; }
+      finalNewBtn.disabled = true;
+      finalNewBtn.classList.remove('is-error');
+      finalNewBtn.classList.add('busy');
+      finalNewBtn.title = '';
+      if (finalNewLabel) finalNewLabel.textContent = 'Đang mở phiên mới…';
+      try {
+        const res = await fetch('/api/quiz/action', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'newRewardSession' }),
+        });
+        let data = null;
+        try { data = await res.json(); } catch {}
+        if (!res.ok || !data || data.ok === false) {
+          const msg = res.status === 401 ? 'Cần đăng nhập lại để mở phiên mới' : (data?.error || 'Không mở được phiên mới');
+          throw new Error(msg);
+        }
+        finalNewBusy = false;
+        resetFinalNewButton();
+        if (data.state) renderQuiz(data.state);
+      } catch (err) {
+        finalNewBusy = false;
+        finalNewBtn.disabled = false;
+        finalNewBtn.classList.remove('busy');
+        finalNewBtn.classList.add('is-error');
+        if (finalNewLabel) finalNewLabel.textContent = 'Thử lại';
+        finalNewBtn.title = String(err?.message || 'Lỗi kết nối máy chủ');
+        finalNewResetTimer = setTimeout(() => {
+          finalNewResetTimer = null;
+          if (!finalNewBusy) resetFinalNewButton();
+        }, 2600);
+      }
+    });
   }
 
   function renderLeaderboardRows(target, list, emptyMsg, limit = 8) {
@@ -863,24 +1140,60 @@
     };
   }
 
+  function fitFinalCopy() {
+    const empty = finalList?.querySelector('.kq-empty');
+    if (empty) fitLineToBox(empty, 34, 22, 0.5);
+    const title = document.querySelector('#view-final .final-title');
+    if (title) fitLineToBox(title, 53, 36, 0.5);
+  }
+
   function renderFinalResults(snap, q) {
     const top = Array.isArray(snap?.top5) ? snap.top5.slice(0, 5) : [];
     const matchNo = snap?.matchNumber ?? q?.matchNumber ?? 1;
     const blockNo = snap?.blockNumber ?? q?.blockNumber ?? 1;
     const totalBlocks = Math.max(1, Number(q?.totalBlocks || 3));
-    const entryCount = Math.max(0, Number(snap?.entryCount ?? snap?.entries?.length ?? 0));
     const metaParts = [`PHIÊN #${snap?.sessionNumber || 1}`, `TRẬN #${matchNo}`, `CHẶNG ${blockNo}/${totalBlocks}`];
-    if (entryCount > 0) metaParts.push(`${fmt(entryCount)} NGƯỜI`);
     setText(finalMeta, metaParts.join(' · '));
-    setClass(finalList, 'dense', top.length > 8);
-    renderCorrectRows(finalList, top, 'Chưa có ai trả lời đúng trong phiên này — hẹn gặp lại ở phiên sau nhé!');
-    const footBits = [];
-    if (top.length > 0) footBits.push(`🎁 ${fmt(top.length)} suất trao quà`);
+    renderCorrectRows(finalList, top, 'Chưa có ai trả lời đúng trong phiên này.');
+    fitFinalCopy();
+    let foot = '';
     if (snap?.finalizedAt) {
       const timeText = new Date(snap.finalizedAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
-      footBits.push(`Đã chốt lúc ${timeText}`);
+      foot = `Đã chốt lúc ${timeText}`;
     }
-    setText(finalFoot, footBits.join(' · '));
+    setText(finalFoot, foot);
+    // Dải MC luôn giữ thông báo đã lưu bảng trao quà trên màn trao quà.
+    setMcSubtitle('Đã lưu bảng trao quà của phiên này.', false);
+  }
+
+  // Âm báo bắt đầu/kết thúc trận: mỗi trận tối đa 1 lần, chỉ khi tiếng game bật và không ở màn trao quà.
+  function updateMatchCues(q, phase, finalSnap) {
+    const matchNo = Number(q?.matchNumber || 1) || 1;
+    const award = Boolean(finalSnap) || awardSilent;
+    if (!cuesReady) {
+      cuesReady = true;
+      cueMatchNumber = matchNo;
+      cuePhase = phase;
+      if (phase === 'podium') endCueMatch = matchNo;
+      return;
+    }
+    if (matchNo !== cueMatchNumber) {
+      cueMatchNumber = matchNo;
+      if (startCueMatch !== matchNo) {
+        startCueMatch = matchNo;
+        if (!award && !isMuted()) playSfx('matchStart');
+      }
+    }
+    if (phase === 'podium' && cuePhase !== 'podium') {
+      if (endCueMatch !== matchNo) {
+        endCueMatch = matchNo;
+        if (!award && !isMuted()) {
+          playSfx('podium');
+          spawnConfetti(140);
+        }
+      }
+    }
+    cuePhase = phase;
   }
 
   function renderPodium(list) {
@@ -917,8 +1230,7 @@
 
   function renderQuiz(q) {
     if (!q || !q.enabled) {
-      lastFinalActive = false;
-      lastFinalKey = '';
+      if (awardSilent) exitAwardSilence();
       showPhase('intermission');
       interCountdown.textContent = 'Đang kết nối dữ liệu câu hỏi…';
       return;
@@ -929,6 +1241,8 @@
     // Operator "Chốt trao quà": a finalized reward session wins over the live phase
     // and stays on screen until a new reward session is opened.
     const finalSnap = getFinalRewardSnapshot(q);
+    if (finalSnap) enterAwardSilence();
+    else if (awardSilent) exitAwardSilence();
     if (q.timeLeftMs > 0) localEndsAt = Date.now() + Number(q.timeLeftMs);
     else if (q.phaseEndsAt) localEndsAt = Number(q.phaseEndsAt);
 
@@ -964,31 +1278,20 @@
       mcStrip.classList.remove('speaking');
     }
 
-    // MC Subtitle (don't clobber active TTS sentence)
-    if (!ttsPlaying && q.mcSubtitle) {
+    // MC Subtitle (don't clobber active TTS sentence; màn trao quà giữ câu thông báo riêng)
+    if (!finalSnap && !ttsPlaying && q.mcSubtitle) {
       setMcSubtitle(q.mcSubtitle, false);
     }
 
     // SFX on phase/milestone transitions (suppressed while the final screen overrides the view)
     if (phaseChanged) {
-      if (!finalSnap) {
+      if (!finalSnap && !awardSilent) {
         if (phase === 'reveal') { playSfx('correct'); spawnConfetti(42); }
-        if (phase === 'podium') { playSfx('podium'); spawnConfetti(140); }
       }
       lastPhase = phase;
       lastTickSec = -1;
     }
-    // Gentle one-shot entrance when the reward session is finalized (never repeats on state ticks;
-    // one new snapshot = new session/finalizedAt means it plays again on the next finalization).
-    const finalKey = finalSnap
-      ? `${finalSnap.id}|${finalSnap.sessionId}|${finalSnap.finalizedAt}`
-      : '';
-    if (finalSnap && (!lastFinalActive || finalKey !== lastFinalKey)) {
-      playSfx('podium');
-      spawnConfetti(110);
-    }
-    lastFinalActive = Boolean(finalSnap);
-    lastFinalKey = finalKey;
+    updateMatchCues(q, phase, finalSnap);
 
     if (q.fiftyFiftyTriggered && !lastFifty) playSfx('fiftyFifty');
     if (q.shareHintTriggered && !lastHint) playSfx('hint');
@@ -1189,6 +1492,7 @@
       if (s?.quiz) renderQuiz(s.quiz);
     });
     Live.on('tts', (ev) => enqueueTts(ev));
+    Live.on('quiz.rewardFinalized', () => enterAwardSilence());
     Live.on('quiz.vote', (ev) => {
       const idx = Number(ev?.optionIndex ?? ev?.choice);
       if (ev?.user && idx >= 0 && idx <= 3) spawnFlyVoter(ev.user, idx);
