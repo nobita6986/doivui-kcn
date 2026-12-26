@@ -395,7 +395,7 @@ test('createQuiz: full lifecycle, hidden correctIndex, 50/50, hint, X2/VIP shiel
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test('newMatch ends spinning/question/reveal/paused, clears scores and votes, resets the clock and auto-enters block 1 question 1', () => {
+test('newMatch ends spinning/question/reveal/paused, clears scores and votes, resets the clock and auto-enters Trận 1 · Chặng 1 · Câu 1', () => {
   for (const scenario of ['spinning', 'question', 'reveal', 'paused']) {
     const dir = tmpDir();
     const bank = createQuizBank({ file: path.join(dir, 'bank.json'), seedFile: SEED_PATH });
@@ -449,7 +449,7 @@ test('newMatch ends spinning/question/reveal/paused, clears scores and votes, re
     assert.equal(out.ok, true);
     assert.equal(out.action, 'newMatch');
     const st = quiz.getState();
-    assert.equal(st.matchNumber, matchBefore + 1, `${scenario}: exactly one new match`);
+    assert.equal(st.matchNumber, 1, `${scenario}: exactly one new match, always Trận 1`);
     assert.equal(st.blockNumber, 1);
     assert.equal(st.questionInBlock, 0);
     assert.equal(st.phase, 'intermission');
@@ -480,7 +480,7 @@ test('newMatch ends spinning/question/reveal/paused, clears scores and votes, re
     quiz.tick();
     const q1 = quiz.getState();
     assert.equal(q1.phase, 'question');
-    assert.equal(q1.matchNumber, matchBefore + 1);
+    assert.equal(q1.matchNumber, 1);
     assert.equal(q1.blockNumber, 1);
     assert.equal(q1.questionInBlock, 1);
     assert.ok(q1.question?.id, `${scenario}: question 1 is live`);
@@ -488,7 +488,7 @@ test('newMatch ends spinning/question/reveal/paused, clears scores and votes, re
   }
 });
 
-test('newMatch keeps question bank, cumulative reward board, finalized reward history and weekly scores; newRewardSession stays the finalized-session action', () => {
+test('newMatch keeps question bank, finalized reward history and weekly scores; opens a fresh live reward session', () => {
   const dir = tmpDir();
   const bank = createQuizBank({ file: path.join(dir, 'bank.json'), seedFile: SEED_PATH });
   bank.importData({
@@ -525,21 +525,21 @@ test('newMatch keeps question bank, cumulative reward board, finalized reward hi
 
   quiz.handleAction({ action: 'newMatch' });
   const after = quiz.getState();
-  assert.equal(after.matchNumber, 2);
+  assert.equal(after.matchNumber, 1);
   assert.equal(after.leaderboard.length, 0, 'per-match scoreboard cleared');
-  assert.equal(after.rewardSession.finalized, true, 'finalized session unchanged by newMatch');
-  assert.deepEqual(after.rewardFinal, finalSnap);
+  assert.equal(after.rewardSession.finalized, false, 'newMatch opens a fresh live session and leaves the award screen');
+  assert.equal(after.rewardSession.number, 2);
+  assert.deepEqual(after.rewardFinal, finalSnap, 'finalized snapshot kept for review');
   assert.equal(after.rewardHistory.length, 1);
-  assert.equal(after.rewardLeaderboard.length, 1);
-  assert.equal(after.rewardLeaderboard[0].id, 'u1');
-  assert.equal(after.rewardLeaderboard[0].correctCount, 1);
+  assert.equal(after.rewardHistory[0].id, finalSnap.id, 'finalized history remains viewable');
+  assert.equal(after.rewardLeaderboard.length, 0, 'fresh live reward session starts at 0');
   assert.equal(after.weeklyTop.length, 1, 'weekly scores preserved');
   assert.equal(after.bankStats.totalQuestions, 2, 'question bank preserved');
 
-  // The finalized session is opened with newRewardSession, not newMatch.
+  // Opening another reward session still works and preserves finalized history.
   const sessionOut = quiz.handleAction({ action: 'newRewardSession' });
   assert.equal(sessionOut.ok, true);
-  assert.equal(sessionOut.session.number, 2);
+  assert.equal(sessionOut.session.number, 3);
   assert.equal(sessionOut.previousFinal.id, finalSnap.id);
   const next = quiz.getState();
   assert.equal(next.rewardSession.finalized, false);
