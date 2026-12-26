@@ -101,15 +101,15 @@ test('reward board: separate session data, one credit per viewer per graded roun
   assert.equal(byId.u4.rank, 3);
   assert.equal(byId.u5.rank, 3);
 
-  // New match resets per-match players but keeps the LIVE reward board.
+  // New match returns to Trận 1, resets per-match players, but keeps the LIVE reward board.
   quiz.handleAction({ action: 'newMatch' });
   st = quiz.getState();
-  assert.equal(st.matchNumber, 2);
+  assert.equal(st.matchNumber, 1);
   assert.equal(st.leaderboard.length, 0, 'per-match board cleared');
   assert.equal(st.rewardLeaderboard.length, 5, 'reward board survives new match');
   assert.equal(st.rewardLeaderboard.find((p) => p.id === 'u1').correctCount, 2);
 
-  // Round in match 2 still adds to the same LIVE session board.
+  // Round in the restarted Trận 1 still adds to the same LIVE session board.
   quiz.handleAction({ action: 'skip' }); // intermission → spinning
   quiz.handleAction({ action: 'skip' }); // spinning → question
   quiz.handleChat({ id: 'u1', name: 'An Mới', uniqueId: 'an_tk' }, 'A');

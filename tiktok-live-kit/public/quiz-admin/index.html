@@ -596,7 +596,7 @@
       <button class="btn warn" data-qact="fiftyFifty">½ 50/50</button>
       <button class="btn" data-qact="hint">💡 Gợi ý</button>
       <button class="btn warn" data-qact="x2">⚡ Bật X2</button>
-      <button class="btn" data-qact="newMatch">🔄 Trận mới</button>
+      <button class="btn" data-qact="newMatch">🔄 Trận mới (về Trận 1)</button>
       <button class="btn btn-amber" id="btnFinalizeReward" title="Chốt bảng xếp hạng trao quà sau khi câu hiện tại đã chấm xong">🏆 Chốt trao quà</button>
       <button class="btn" id="btnNewRewardSession" title="Bắt đầu bảng trao quà mới từ 0, giữ bản chốt trước để xem lại">🔄 Phiên trao quà mới</button>
       <button class="btn danger" id="btnResetWeekly">🗑️ Reset BXH Tuần</button>
@@ -1039,7 +1039,7 @@
   document.querySelectorAll('[data-qact]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const act = btn.dataset.qact;
-      if (act === 'newMatch' && !confirm('Bắt đầu trận mới và xóa điểm trận hiện tại?')) return;
+      if (act === 'newMatch' && !confirm('Quay về Trận 1 và bắt đầu lại game từ đầu? Điểm trận hiện tại sẽ bị xóa.')) return;
       quizAction(act);
     });
   });
