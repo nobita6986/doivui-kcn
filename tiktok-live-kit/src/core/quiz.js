@@ -308,6 +308,7 @@ export function createQuiz({
   // Live match state
   let phase = 'intermission';
   let paused = false;
+  let awaitingStart = false;
   let phaseStartedAt = nowFn();
   let phaseEndsAt = phaseStartedAt + cfg.intermissionMs;
   let pausedRemainingMs = 0;
@@ -520,6 +521,7 @@ export function createQuiz({
             name: p.name,
             avatar: p.avatar,
             elapsedMs: vote.elapsedMs,
+            timeSec: Number((vote.elapsedMs / 1000).toFixed(2)),
             points,
             streak: p.streak,
           });
@@ -581,21 +583,29 @@ export function createQuiz({
     if (top[0]) speak(`Chúc mừng quán quân ${top[0].name} đã vô địch trận ${matchNumber}!`, { about: 'quiz', urgent: true });
   }
 
-  function startNewMatch() {
-    matchNumber += 1;
+  function startNewMatch({ matchNumber: nextMatchNumber, start = true } = {}) {
+    const requested = Number(nextMatchNumber);
+    matchNumber = Number.isFinite(requested) && requested >= 1 ? Math.floor(requested) : matchNumber + 1;
     blockNumber = 1;
     questionInBlock = 0;
     players = new Map();
     usedInMatch = new Set();
     currentQuestion = null;
     selectedTopic = null;
+    forcedTopicId = null;
+    roomX2QuestionsLeft = 0;
+    roomX2Sponsor = '';
+    vipBanner = null;
+    vipBannerUntil = 0;
     resetQuestionState();
+    awaitingStart = !start;
     setPhase('intermission', cfg.intermissionMs);
     mcSubtitle = `Trận #${matchNumber} sắp bắt đầu! Gõ A/B/C/D để tranh Top 1!`;
-    emit({ kind: 'quiz.newMatch', at: nowFn(), matchNumber });
+    emit({ kind: 'quiz.newMatch', at: nowFn(), matchNumber, awaitingStart });
   }
 
   function advancePhase() {
+    if (awaitingStart) return;
     if (phase === 'intermission') {
       enterSpinning();
     } else if (phase === 'spinning') {
@@ -719,7 +729,7 @@ export function createQuiz({
       vipBanner = null;
       onChange();
     }
-    if (paused) return;
+    if (awaitingStart || paused) return;
     if (now >= phaseEndsAt) advancePhase();
   }
 
@@ -787,23 +797,58 @@ export function createQuiz({
     onChange();
   }
 
+  function openNewRewardSession() {
+    const previousFinal = getRewardFinal();
+    const hadUnfinalized = !rewardSession.finalized && Object.keys(rewardSession.players).length > 0;
+    const nextNumber = Math.max(
+      Number(rewardSession.number) || 0,
+      ...rewardFinalized.map((s) => Number(s.sessionNumber) || 0),
+    ) + 1;
+    rewardSession = makeRewardSession(nextNumber);
+    saveRewardState();
+    emit({
+      kind: 'quiz.rewardSession',
+      at: nowFn(),
+      sessionId: rewardSession.id,
+      sessionNumber: rewardSession.number,
+      previousFinalId: previousFinal?.id || null,
+      discardedUnfinalized: hadUnfinalized,
+    });
+    return { previousFinal, hadUnfinalized };
+  }
+
+  // A finalized reward session keeps the overlay on the award screen. Manual restart
+  // actions must leave that screen so Trận 1 is actually visible again; the finalized
+  // snapshot stays in rewardHistory for review.
+  function ensureRestartableRewardSession() {
+    if (!rewardSession.finalized) return;
+    openNewRewardSession();
+  }
+
   function handleAction({ action, topicId } = {}) {
     switch (action) {
       case 'skip':
         advancePhase();
         return { ok: true, action, state: getState() };
       case 'pause':
-        if (!paused) {
+        if (!awaitingStart && !paused) {
           pausedRemainingMs = Math.max(0, phaseEndsAt - nowFn());
           paused = true;
           onChange();
         }
         return { ok: true, action, state: getState() };
       case 'resume':
-        if (paused) {
+        if (!awaitingStart && paused) {
           paused = false;
           phaseEndsAt = nowFn() + pausedRemainingMs;
           pausedRemainingMs = 0;
+          onChange();
+        }
+        return { ok: true, action, state: getState() };
+      case 'startGame':
+        if (awaitingStart) {
+          awaitingStart = false;
+          setPhase('intermission', cfg.intermissionMs);
           onChange();
         }
         return { ok: true, action, state: getState() };
@@ -820,7 +865,15 @@ export function createQuiz({
         onChange();
         return { ok: true, action, state: getState() };
       case 'newMatch':
-        startNewMatch();
+        // "Trận mới / Chơi lại từ đầu" always restarts from Trận 1 · Chặng 1 · Câu 1.
+        ensureRestartableRewardSession();
+        startNewMatch({ matchNumber: 1 });
+        onChange();
+        return { ok: true, action, state: getState() };
+      case 'resetToStart':
+        // Fresh app entry: back to Trận 1 and frozen at intermission until Start.
+        ensureRestartableRewardSession();
+        startNewMatch({ matchNumber: 1, start: false });
         onChange();
         return { ok: true, action, state: getState() };
       case 'resetWeekly':
@@ -851,22 +904,7 @@ export function createQuiz({
         return { ok: true, action, snapshot: cloneReward(snapshot), state: getState() };
       }
       case 'newRewardSession': {
-        const previousFinal = getRewardFinal();
-        const hadUnfinalized = !rewardSession.finalized && Object.keys(rewardSession.players).length > 0;
-        const nextNumber = Math.max(
-          Number(rewardSession.number) || 0,
-          ...rewardFinalized.map((s) => Number(s.sessionNumber) || 0),
-        ) + 1;
-        rewardSession = makeRewardSession(nextNumber);
-        saveRewardState();
-        emit({
-          kind: 'quiz.rewardSession',
-          at: nowFn(),
-          sessionId: rewardSession.id,
-          sessionNumber: rewardSession.number,
-          previousFinalId: previousFinal?.id || null,
-          discardedUnfinalized: hadUnfinalized,
-        });
+        const { previousFinal, hadUnfinalized } = openNewRewardSession();
         onChange();
         return {
           ok: true,
@@ -893,15 +931,16 @@ export function createQuiz({
   }
 
   function resetMatch() {
-    matchNumber = 0;
-    startNewMatch();
+    startNewMatch({ matchNumber: 1 });
     onChange();
   }
 
   function getState() {
     const now = nowFn();
     const isReveal = phase === 'reveal';
-    const timeLeftMs = paused ? pausedRemainingMs : Math.max(0, phaseEndsAt - now);
+    const timeLeftMs = awaitingStart
+      ? cfg.intermissionMs
+      : (paused ? pausedRemainingMs : Math.max(0, phaseEndsAt - now));
     const activeVip = vipBanner && now < vipBannerUntil ? vipBanner : null;
     const pendingTopic = forcedTopicId ? (topics.find((t) => t.id === forcedTopicId) || null) : null;
     const rewardEntries = getRewardEntries();
@@ -910,8 +949,9 @@ export function createQuiz({
     return {
       enabled: true,
       phase,
-      paused,
-      phaseEndsAt: paused ? null : phaseEndsAt,
+      paused: paused || awaitingStart,
+      awaitingStart,
+      phaseEndsAt: paused || awaitingStart ? null : phaseEndsAt,
       timeLeftMs,
       matchNumber,
       blockNumber,

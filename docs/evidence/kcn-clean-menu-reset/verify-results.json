@@ -1,0 +1,3153 @@
+{
+  "repo": "D:/HRP-app/doivui-kcn-menu",
+  "gitSha": "74a358b8fb2b8da7f9d51a504b54743370447d56",
+  "gitStatus": "",
+  "startedAt": "2026-12-26T07:49:44.826Z",
+  "served": {
+    "mobileStatus": 200,
+    "mobileHtmlSha256": "a6c37a8574b3d4252c9e5757b23e246ab2997b72b4ea7eed071a6d65d6ff1f46",
+    "hasCompactMenuCss": true,
+    "hasRestartLabel": true,
+    "hasOldNewMatchLabel": false,
+    "hasNewMatchAction": true,
+    "hasConfirmText": true,
+    "hasNoHotspot": true
+  },
+  "checks": {
+    "startGateVisibleMenuHiddenBeforeStart": {
+      "pass": true,
+      "detail": {
+        "gateVisible": true,
+        "menuBtnVisible": false,
+        "rect": null
+      }
+    },
+    "startShowsNormalMenuButton": {
+      "pass": true,
+      "detail": {
+        "rect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.67,
+          "h": 42,
+          "right": 97.67,
+          "bottom": 54
+        },
+        "toast": {
+          "x": 104,
+          "y": 14,
+          "w": 248,
+          "h": 46.5,
+          "right": 352,
+          "bottom": 60.5
+        },
+        "toastText": "🟢 Đã bật Khung MC — kéo thả để đổi chỗ",
+        "cleanStage": false,
+        "text": "☰ Menu",
+        "liveConnected": true
+      }
+    },
+    "menuHasRestartButtonLabelAndNoOverflow": {
+      "pass": true,
+      "detail": {
+        "text": "↻ Chơi lại từ đầu",
+        "qact": "newMatch",
+        "overflow": {
+          "scrollWidth": 274,
+          "clientWidth": 274
+        },
+        "sheet": {
+          "scrollWidth": 334,
+          "clientWidth": 334
+        }
+      }
+    },
+    "openCloseNormalMenuPreservesGameAndConnections": {
+      "pass": true,
+      "detail": {
+        "marker": "menu-clean-a56",
+        "frameWs": 1,
+        "pageWs": 1
+      }
+    },
+    "openCloseNormalMenuKeepsSameQuestion": {
+      "pass": true,
+      "detail": {
+        "before": {
+          "qid": null
+        },
+        "after": {
+          "qid": null
+        }
+      }
+    },
+    "cleanCompactMenuNoOverlapWheelTickerLogoOrCam": {
+      "pass": true,
+      "detail": {
+        "overlaps": {
+          "frame_logo": false,
+          "frame_topbar": false,
+          "frame_brandTitle": false,
+          "frame_ticker": false,
+          "frame_timerRing": false,
+          "frame_qCard": false,
+          "frame_options": false,
+          "frame_qFoot": false,
+          "frame_qTop5": false,
+          "frame_mcStrip": false,
+          "frame_finalPanel": false,
+          "frame_finalNewBtn": false,
+          "camPip": false,
+          "liveStatusBar": false,
+          "commentsBox": false
+        },
+        "pip": {
+          "x": 248,
+          "y": 10,
+          "w": 104,
+          "h": 110.66,
+          "right": 352,
+          "bottom": 120.66
+        },
+        "logo": {
+          "x": 15.83,
+          "y": 20.29,
+          "w": 49.52,
+          "h": 49.52,
+          "right": 65.34,
+          "bottom": 69.81
+        },
+        "topbar": {
+          "x": 6.9,
+          "y": 8.93,
+          "w": 234.99,
+          "h": 97.81,
+          "right": 241.89,
+          "bottom": 106.74
+        },
+        "ticker": {
+          "x": 17.86,
+          "y": 108.77,
+          "w": 324.28,
+          "h": 13.8,
+          "right": 342.14,
+          "bottom": 122.57
+        },
+        "btn": {
+          "x": 0,
+          "y": 126.56,
+          "w": 24.78,
+          "h": 34,
+          "right": 24.78,
+          "bottom": 160.56
+        }
+      }
+    },
+    "cleanStageShowsCompactMenuTopLeft": {
+      "pass": true,
+      "detail": {
+        "rect": {
+          "x": 0,
+          "y": 126.56,
+          "w": 24.78,
+          "h": 34,
+          "right": 24.78,
+          "bottom": 160.56
+        },
+        "css": {
+          "fontSize": "0px",
+          "display": "flex",
+          "zIndex": "45",
+          "borderRadius": "10px",
+          "beforeContent": "\"☰\"",
+          "beforeFontSize": "15px"
+        },
+        "fit": "fill-tall",
+        "hit": "btnOpenMenu"
+      }
+    },
+    "cleanCompactMenuNoOverlapWithQuestionTimerLogoCam": {
+      "pass": true,
+      "detail": {
+        "overlaps": {
+          "frame_logo": false,
+          "frame_topbar": false,
+          "frame_brandTitle": false,
+          "frame_ticker": false,
+          "frame_timerRing": false,
+          "frame_qCard": false,
+          "frame_options": false,
+          "frame_qFoot": false,
+          "frame_qTop5": false,
+          "frame_mcStrip": false,
+          "frame_finalPanel": false,
+          "frame_finalNewBtn": false,
+          "camPip": false,
+          "liveStatusBar": false,
+          "commentsBox": false
+        },
+        "pip": {
+          "x": 248,
+          "y": 10,
+          "w": 104,
+          "h": 110.66,
+          "right": 352,
+          "bottom": 120.66
+        },
+        "logo": {
+          "x": 15.83,
+          "y": 20.29,
+          "w": 49.52,
+          "h": 49.52,
+          "right": 65.34,
+          "bottom": 69.81
+        },
+        "timer": {
+          "x": 26.79,
+          "y": 112.37,
+          "w": 61.69,
+          "h": 61.69,
+          "right": 88.48,
+          "bottom": 174.06
+        },
+        "qCard": {
+          "x": 13.39,
+          "y": 178.93,
+          "w": 334.02,
+          "h": 97.81,
+          "right": 347.42,
+          "bottom": 276.74
+        },
+        "options": {
+          "x": 14.61,
+          "y": 320.57,
+          "w": 331.59,
+          "h": 84.42,
+          "right": 346.2,
+          "bottom": 404.99
+        },
+        "topbar": {
+          "x": 6.9,
+          "y": 8.93,
+          "w": 234.99,
+          "h": 97.81,
+          "right": 241.89,
+          "bottom": 106.74
+        },
+        "btn": {
+          "x": 0,
+          "y": 126.56,
+          "w": 24.78,
+          "h": 34,
+          "right": 24.78,
+          "bottom": 160.56
+        }
+      }
+    },
+    "cleanMenuOpenPreservesGameIframeLive": {
+      "pass": true,
+      "detail": {
+        "cleanStage": true,
+        "fit": "fill-tall",
+        "marker": "menu-clean-a56",
+        "qid": null
+      }
+    },
+    "cleanMenuCloseRestoresCompactMenuAndGame": {
+      "pass": true,
+      "detail": {
+        "cleanStage": true,
+        "marker": "menu-clean-a56",
+        "qid": null
+      }
+    },
+    "restartCancelSendsNoPostAndKeepsMenuOpen": {
+      "pass": true,
+      "detail": {
+        "posts": 0,
+        "drawerVisible": true,
+        "disabled": false
+      }
+    },
+    "restartConfirmTextIsClear": {
+      "pass": true,
+      "detail": {
+        "count": 1,
+        "message": "Chơi lại từ đầu?\nThao tác này sẽ xóa điểm trận hiện tại và bắt đầu lại từ Chặng 1 · Câu 1."
+      }
+    },
+    "restartOneConfirmOnePostOneMatchAndBusyGuard": {
+      "pass": true,
+      "detail": {
+        "posts": 1,
+        "before": {
+          "matchNumber": 1,
+          "phase": "question",
+          "paused": true,
+          "blockNumber": 1,
+          "questionInBlock": 1,
+          "qid": "hp_02"
+        },
+        "after": {
+          "matchNumber": 2,
+          "phase": "intermission",
+          "paused": false,
+          "blockNumber": 1,
+          "questionInBlock": 0,
+          "qid": null,
+          "leaderboardLen": 0,
+          "responderCount": 0
+        },
+        "busyBtn": {
+          "disabled": true,
+          "ariaBusy": "true"
+        }
+      }
+    },
+    "restartSuccessClosesMenuKeepsCompactMenuAndConnections": {
+      "pass": true,
+      "detail": {
+        "drawerVisible": false,
+        "cleanStage": true,
+        "menuVisible": true,
+        "menuRect": {
+          "x": 0,
+          "y": 126.56,
+          "w": 24.78,
+          "h": 34,
+          "right": 24.78,
+          "bottom": 160.56
+        },
+        "toast": "↻ Đã bắt đầu lại từ Chặng 1 · Câu 1",
+        "toastRect": {
+          "x": 55.46,
+          "y": 14,
+          "w": 249.08,
+          "h": 38,
+          "right": 304.54,
+          "bottom": 52
+        },
+        "toastInSheet": false,
+        "marker": "menu-clean-a56",
+        "frameWs": 1,
+        "pageWs": 1
+      }
+    },
+    "cleanToggleExitsBackToNormalWithFullMenu": {
+      "pass": true,
+      "detail": {
+        "menuTextBefore": "🎬 Thoát Lên Sóng Sạch",
+        "afterToggle": {
+          "cleanStage": false,
+          "drawerVisible": true,
+          "fit": null
+        },
+        "afterClose": {
+          "cleanStage": false,
+          "menuBtnVisible": true,
+          "menuBtnText": "☰ Menu",
+          "fit": null
+        }
+      }
+    },
+    "openCloseNormalMenuKeepsRunningQuestionAndLive": {
+      "pass": true,
+      "detail": {
+        "qid": "lc_02",
+        "text": "Làm việc vào ban đêm (từ 22h00 đến 06h00 hôm sau) được trả t",
+        "marker": "menu-clean-a56"
+      }
+    },
+    "normalRestartFromPausedQuestionResetsAndKeepsFullMenu": {
+      "pass": true,
+      "detail": {
+        "before": {
+          "matchNumber": 2,
+          "phase": "question",
+          "paused": true,
+          "qid": "lc_02"
+        },
+        "after": {
+          "matchNumber": 3,
+          "phase": "intermission",
+          "paused": false,
+          "blockNumber": 1,
+          "questionInBlock": 0,
+          "qid": null,
+          "leaderboardLen": 0
+        },
+        "dialog": {
+          "count": 1,
+          "message": "Chơi lại từ đầu?\nThao tác này sẽ xóa điểm trận hiện tại và bắt đầu lại từ Chặng 1 · Câu 1."
+        },
+        "postsInFlight": 1,
+        "page": {
+          "viewport": {
+            "w": 360,
+            "h": 780,
+            "dpr": 3
+          },
+          "bodyClass": "cam-slot-mode",
+          "cleanStage": false,
+          "gateVisible": false,
+          "drawerVisible": false,
+          "drawerHidden": true,
+          "menuBtnVisible": true,
+          "menuBtnText": "☰ Menu",
+          "menuBtnRect": {
+            "x": 12,
+            "y": 12,
+            "w": 85.67,
+            "h": 42,
+            "right": 97.67,
+            "bottom": 54
+          },
+          "menuBtnCss": {
+            "fontSize": "13.5px",
+            "display": "flex",
+            "zIndex": "45",
+            "borderRadius": "999px",
+            "beforeContent": "none",
+            "beforeFontSize": "13.5px"
+          },
+          "menuBtnHitId": "btnOpenMenu",
+          "menuBtnHitInside": true,
+          "cleanBtnText": "🎬 Lên Sóng Sạch",
+          "restartBtnVisible": true,
+          "restartBtnText": "↻ Chơi lại từ đầu",
+          "restartBtnQact": "newMatch",
+          "restartBtnDisabled": false,
+          "restartBtnRect": {
+            "x": 42,
+            "y": 369.09,
+            "w": 276,
+            "h": 42,
+            "right": 318,
+            "bottom": 411.09
+          },
+          "restartBtnOverflow": {
+            "scrollWidth": 274,
+            "clientWidth": 274
+          },
+          "sheetOverflow": {
+            "scrollWidth": 334,
+            "clientWidth": 334
+          },
+          "btnReviewVisible": false,
+          "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+          "toastVisible": true,
+          "toastText": "↻ Đã bắt đầu lại từ Chặng 1 · Câu 1",
+          "toastRect": {
+            "x": 104,
+            "y": 14,
+            "w": 248,
+            "h": 30.25,
+            "right": 352,
+            "bottom": 44.25
+          },
+          "toastOverflow": {
+            "scrollWidth": 246,
+            "clientWidth": 246,
+            "scrollHeight": 28,
+            "clientHeight": 28
+          },
+          "toastInSheet": false,
+          "pip": {
+            "shown": true,
+            "rect": {
+              "x": 248,
+              "y": 80,
+              "w": 104,
+              "h": 110.66,
+              "right": 352,
+              "bottom": 190.66
+            },
+            "videoW": 720,
+            "videoH": 1280
+          },
+          "liveStatusRect": null,
+          "liveStatusVisible": false,
+          "liveStatusText": "",
+          "gameCommentsRect": null,
+          "gameCommentsVisible": false,
+          "frameRect": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 780,
+            "right": 360,
+            "bottom": 780
+          },
+          "frameSrc": "/overlay?obs=1&fit=contain",
+          "wsCreated": 1,
+          "gumCalls": [
+            {
+              "video": {
+                "facingMode": {
+                  "ideal": "user"
+                },
+                "width": {
+                  "ideal": 720
+                },
+                "height": {
+                  "ideal": 1280
+                }
+              },
+              "audio": false
+            }
+          ]
+        },
+        "frame": {
+          "marker": "menu-clean-a56",
+          "wsCreated": 1,
+          "liveConnected": true,
+          "viewport": {
+            "w": 360,
+            "h": 780,
+            "dpr": 3
+          },
+          "bodyClass": "gate-on",
+          "stage": {
+            "fit": null,
+            "tall": null,
+            "stageRect": {
+              "x": 0,
+              "y": 70,
+              "w": 360,
+              "h": 640,
+              "right": 360,
+              "bottom": 710
+            },
+            "frameRect": {
+              "x": 20,
+              "y": 70,
+              "w": 320,
+              "h": 640,
+              "right": 340,
+              "bottom": 710
+            }
+          },
+          "activeViewId": "view-intermission",
+          "questionText": null,
+          "questionId": null,
+          "rects": {
+            "logo": {
+              "x": 34.07,
+              "y": 88.04,
+              "w": 44.01,
+              "h": 44.01,
+              "right": 78.08,
+              "bottom": 132.05
+            },
+            "topbar": {
+              "x": 26.13,
+              "y": 77.94,
+              "w": 208.88,
+              "h": 86.94,
+              "right": 235.02,
+              "bottom": 164.88
+            },
+            "brandTitle": {
+              "x": 86.42,
+              "y": 77.46,
+              "w": 133.68,
+              "h": 38.13,
+              "right": 220.1,
+              "bottom": 115.58
+            },
+            "ticker": {
+              "x": 35.87,
+              "y": 166.69,
+              "w": 288.25,
+              "h": 12.27,
+              "right": 324.13,
+              "bottom": 178.95
+            },
+            "timerRing": null,
+            "qCard": null,
+            "options": null,
+            "qFoot": null,
+            "qTop5": null,
+            "mcStrip": {
+              "x": 35.87,
+              "y": 616.2,
+              "w": 288.25,
+              "h": 21.65,
+              "right": 324.13,
+              "bottom": 637.85
+            },
+            "finalPanel": null,
+            "finalNewBtn": null
+          },
+          "visible": {
+            "logo": true,
+            "topbar": true,
+            "ticker": true,
+            "timerRing": false,
+            "qCard": false,
+            "options": false,
+            "qFoot": false,
+            "qTop5": false,
+            "mcStrip": true
+          }
+        }
+      }
+    },
+    "startShowsNormalMenuButton412x916": {
+      "pass": true,
+      "detail": {
+        "rect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.67,
+          "h": 42,
+          "right": 97.67,
+          "bottom": 54
+        },
+        "cleanStage": false,
+        "text": "☰ Menu",
+        "liveConnected": true
+      }
+    },
+    "cleanCompactMenuFits412x916WithoutOverlap": {
+      "pass": true,
+      "detail": {
+        "rect": {
+          "x": 0,
+          "y": 144.27,
+          "w": 28.66,
+          "h": 34,
+          "right": 28.66,
+          "bottom": 178.27
+        },
+        "overlaps": {
+          "frame_logo": false,
+          "frame_topbar": false,
+          "frame_brandTitle": false,
+          "frame_ticker": false,
+          "frame_timerRing": false,
+          "frame_qCard": false,
+          "frame_options": false,
+          "frame_qFoot": false,
+          "frame_qTop5": false,
+          "frame_mcStrip": false,
+          "frame_finalPanel": false,
+          "frame_finalNewBtn": false,
+          "camPip": false,
+          "liveStatusBar": false,
+          "commentsBox": false
+        },
+        "logo": {
+          "x": 18.11,
+          "y": 23.22,
+          "w": 56.67,
+          "h": 56.67,
+          "right": 74.78,
+          "bottom": 79.89
+        },
+        "timer": null,
+        "topbar": {
+          "x": 7.9,
+          "y": 10.22,
+          "w": 268.94,
+          "h": 111.94,
+          "right": 276.83,
+          "bottom": 122.16
+        },
+        "pip": {
+          "x": 284,
+          "y": 11,
+          "w": 119.02,
+          "h": 126.64,
+          "right": 403.02,
+          "bottom": 137.64
+        }
+      }
+    },
+    "restartButtonFits412x916Menu": {
+      "pass": true,
+      "detail": {
+        "overflow": {
+          "scrollWidth": 326,
+          "clientWidth": 326
+        },
+        "sheet": {
+          "scrollWidth": 386,
+          "clientWidth": 386
+        }
+      }
+    },
+    "cleanCompactMenuFits412x916QuestionWithoutOverlap": {
+      "pass": true,
+      "detail": {
+        "rect": {
+          "x": 0,
+          "y": 144.27,
+          "w": 28.66,
+          "h": 34,
+          "right": 28.66,
+          "bottom": 178.27
+        },
+        "overlaps": {
+          "frame_logo": false,
+          "frame_topbar": false,
+          "frame_brandTitle": false,
+          "frame_ticker": false,
+          "frame_timerRing": false,
+          "frame_qCard": false,
+          "frame_options": false,
+          "frame_qFoot": false,
+          "frame_qTop5": false,
+          "frame_mcStrip": false,
+          "frame_finalPanel": false,
+          "frame_finalNewBtn": false,
+          "camPip": false,
+          "liveStatusBar": false,
+          "commentsBox": false
+        },
+        "logo": {
+          "x": 18.11,
+          "y": 23.22,
+          "w": 56.67,
+          "h": 56.67,
+          "right": 74.78,
+          "bottom": 79.89
+        },
+        "timer": {
+          "x": 30.66,
+          "y": 128.2,
+          "w": 70.6,
+          "h": 70.6,
+          "right": 101.26,
+          "bottom": 198.8
+        },
+        "qCard": {
+          "x": 15.33,
+          "y": 204.37,
+          "w": 382.27,
+          "h": 111.94,
+          "right": 397.6,
+          "bottom": 316.32
+        },
+        "options": {
+          "x": 16.72,
+          "y": 366.48,
+          "w": 379.49,
+          "h": 96.61,
+          "right": 396.21,
+          "bottom": 463.09
+        },
+        "pip": {
+          "x": 284,
+          "y": 11,
+          "w": 119.02,
+          "h": 126.64,
+          "right": 403.02,
+          "bottom": 137.64
+        }
+      }
+    }
+  },
+  "timeline": {
+    "beforeStart": {
+      "page": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 3
+        },
+        "bodyClass": "start-gate-open cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": true,
+        "drawerVisible": false,
+        "drawerHidden": true,
+        "menuBtnVisible": false,
+        "menuBtnText": "☰ Menu",
+        "menuBtnRect": null,
+        "menuBtnCss": {
+          "fontSize": "13.5px",
+          "display": "none",
+          "zIndex": "45",
+          "borderRadius": "999px",
+          "beforeContent": "none",
+          "beforeFontSize": "13.5px"
+        },
+        "menuBtnHitId": "",
+        "menuBtnHitInside": false,
+        "cleanBtnText": "🎬 Lên Sóng Sạch",
+        "restartBtnVisible": true,
+        "restartBtnText": "↻ Chơi lại từ đầu",
+        "restartBtnQact": "newMatch",
+        "restartBtnDisabled": false,
+        "restartBtnRect": {
+          "x": 42,
+          "y": 941.09,
+          "w": 276,
+          "h": 42,
+          "right": 318,
+          "bottom": 983.09
+        },
+        "restartBtnOverflow": {
+          "scrollWidth": 274,
+          "clientWidth": 274
+        },
+        "sheetOverflow": {
+          "scrollWidth": 334,
+          "clientWidth": 334
+        },
+        "btnReviewVisible": false,
+        "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+        "toastVisible": false,
+        "toastText": "",
+        "toastRect": {
+          "x": 163,
+          "y": 4,
+          "w": 34,
+          "h": 20,
+          "right": 197,
+          "bottom": 24
+        },
+        "toastOverflow": {
+          "scrollWidth": 32,
+          "clientWidth": 32,
+          "scrollHeight": 18,
+          "clientHeight": 18
+        },
+        "toastInSheet": false,
+        "pip": {
+          "shown": false,
+          "rect": null,
+          "videoW": 0,
+          "videoH": 0
+        },
+        "liveStatusRect": null,
+        "liveStatusVisible": false,
+        "liveStatusText": "",
+        "gameCommentsRect": null,
+        "gameCommentsVisible": false,
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 780,
+          "right": 360,
+          "bottom": 780
+        },
+        "frameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "gumCalls": []
+      },
+      "afterEnableCamera": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 3
+        },
+        "bodyClass": "start-gate-open cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": true,
+        "drawerVisible": false,
+        "drawerHidden": true,
+        "menuBtnVisible": false,
+        "menuBtnText": "☰ Menu",
+        "menuBtnRect": null,
+        "menuBtnCss": {
+          "fontSize": "13.5px",
+          "display": "none",
+          "zIndex": "45",
+          "borderRadius": "999px",
+          "beforeContent": "none",
+          "beforeFontSize": "13.5px"
+        },
+        "menuBtnHitId": "",
+        "menuBtnHitInside": false,
+        "cleanBtnText": "🎬 Lên Sóng Sạch",
+        "restartBtnVisible": true,
+        "restartBtnText": "↻ Chơi lại từ đầu",
+        "restartBtnQact": "newMatch",
+        "restartBtnDisabled": false,
+        "restartBtnRect": {
+          "x": 42,
+          "y": 941.09,
+          "w": 276,
+          "h": 42,
+          "right": 318,
+          "bottom": 983.09
+        },
+        "restartBtnOverflow": {
+          "scrollWidth": 274,
+          "clientWidth": 274
+        },
+        "sheetOverflow": {
+          "scrollWidth": 334,
+          "clientWidth": 334
+        },
+        "btnReviewVisible": false,
+        "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+        "toastVisible": true,
+        "toastText": "🟢 Đã bật Khung MC — kéo thả để đổi chỗ",
+        "toastRect": {
+          "x": 31.45,
+          "y": 14,
+          "w": 297.09,
+          "h": 37,
+          "right": 328.55,
+          "bottom": 51
+        },
+        "toastOverflow": {
+          "scrollWidth": 295,
+          "clientWidth": 295,
+          "scrollHeight": 35,
+          "clientHeight": 35
+        },
+        "toastInSheet": false,
+        "pip": {
+          "shown": true,
+          "rect": {
+            "x": 248,
+            "y": 80,
+            "w": 104,
+            "h": 110.66,
+            "right": 352,
+            "bottom": 190.66
+          },
+          "videoW": 720,
+          "videoH": 1280
+        },
+        "liveStatusRect": null,
+        "liveStatusVisible": false,
+        "liveStatusText": "",
+        "gameCommentsRect": null,
+        "gameCommentsVisible": false,
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 780,
+          "right": 360,
+          "bottom": 780
+        },
+        "frameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "gumCalls": [
+          {
+            "video": {
+              "facingMode": {
+                "ideal": "user"
+              },
+              "width": {
+                "ideal": 720
+              },
+              "height": {
+                "ideal": 1280
+              }
+            },
+            "audio": false
+          }
+        ]
+      }
+    },
+    "afterStartNormal": {
+      "page": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 3
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "drawerVisible": false,
+        "drawerHidden": true,
+        "menuBtnVisible": true,
+        "menuBtnText": "☰ Menu",
+        "menuBtnRect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.67,
+          "h": 42,
+          "right": 97.67,
+          "bottom": 54
+        },
+        "menuBtnCss": {
+          "fontSize": "13.5px",
+          "display": "flex",
+          "zIndex": "45",
+          "borderRadius": "999px",
+          "beforeContent": "none",
+          "beforeFontSize": "13.5px"
+        },
+        "menuBtnHitId": "btnOpenMenu",
+        "menuBtnHitInside": true,
+        "cleanBtnText": "🎬 Lên Sóng Sạch",
+        "restartBtnVisible": true,
+        "restartBtnText": "↻ Chơi lại từ đầu",
+        "restartBtnQact": "newMatch",
+        "restartBtnDisabled": false,
+        "restartBtnRect": {
+          "x": 42,
+          "y": 941.09,
+          "w": 276,
+          "h": 42,
+          "right": 318,
+          "bottom": 983.09
+        },
+        "restartBtnOverflow": {
+          "scrollWidth": 274,
+          "clientWidth": 274
+        },
+        "sheetOverflow": {
+          "scrollWidth": 334,
+          "clientWidth": 334
+        },
+        "btnReviewVisible": false,
+        "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+        "toastVisible": true,
+        "toastText": "🟢 Đã bật Khung MC — kéo thả để đổi chỗ",
+        "toastRect": {
+          "x": 104,
+          "y": 14,
+          "w": 248,
+          "h": 46.5,
+          "right": 352,
+          "bottom": 60.5
+        },
+        "toastOverflow": {
+          "scrollWidth": 246,
+          "clientWidth": 246,
+          "scrollHeight": 45,
+          "clientHeight": 45
+        },
+        "toastInSheet": false,
+        "pip": {
+          "shown": true,
+          "rect": {
+            "x": 248,
+            "y": 80,
+            "w": 104,
+            "h": 110.66,
+            "right": 352,
+            "bottom": 190.66
+          },
+          "videoW": 720,
+          "videoH": 1280
+        },
+        "liveStatusRect": null,
+        "liveStatusVisible": false,
+        "liveStatusText": "",
+        "gameCommentsRect": null,
+        "gameCommentsVisible": false,
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 780,
+          "right": 360,
+          "bottom": 780
+        },
+        "frameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "gumCalls": [
+          {
+            "video": {
+              "facingMode": {
+                "ideal": "user"
+              },
+              "width": {
+                "ideal": 720
+              },
+              "height": {
+                "ideal": 1280
+              }
+            },
+            "audio": false
+          }
+        ]
+      },
+      "frame": {
+        "marker": "menu-clean-a56",
+        "wsCreated": 1,
+        "liveConnected": true,
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 3
+        },
+        "bodyClass": "gate-on",
+        "stage": {
+          "fit": null,
+          "tall": null,
+          "stageRect": {
+            "x": 0,
+            "y": 70,
+            "w": 360,
+            "h": 640,
+            "right": 360,
+            "bottom": 710
+          },
+          "frameRect": {
+            "x": 20,
+            "y": 70,
+            "w": 320,
+            "h": 640,
+            "right": 340,
+            "bottom": 710
+          }
+        },
+        "activeViewId": "view-intermission",
+        "questionText": null,
+        "questionId": null,
+        "rects": {
+          "logo": {
+            "x": 34.07,
+            "y": 88.04,
+            "w": 44.01,
+            "h": 44.01,
+            "right": 78.08,
+            "bottom": 132.05
+          },
+          "topbar": {
+            "x": 26.13,
+            "y": 77.94,
+            "w": 208.88,
+            "h": 86.94,
+            "right": 235.02,
+            "bottom": 164.88
+          },
+          "brandTitle": {
+            "x": 86.42,
+            "y": 77.46,
+            "w": 133.68,
+            "h": 38.13,
+            "right": 220.1,
+            "bottom": 115.58
+          },
+          "ticker": {
+            "x": 35.87,
+            "y": 166.69,
+            "w": 288.25,
+            "h": 12.27,
+            "right": 324.13,
+            "bottom": 178.95
+          },
+          "timerRing": null,
+          "qCard": null,
+          "options": null,
+          "qFoot": null,
+          "qTop5": null,
+          "mcStrip": {
+            "x": 35.87,
+            "y": 612.1,
+            "w": 288.25,
+            "h": 25.75,
+            "right": 324.13,
+            "bottom": 637.85
+          },
+          "finalPanel": null,
+          "finalNewBtn": null
+        },
+        "visible": {
+          "logo": true,
+          "topbar": true,
+          "ticker": true,
+          "timerRing": false,
+          "qCard": false,
+          "options": false,
+          "qFoot": false,
+          "qTop5": false,
+          "mcStrip": true
+        }
+      }
+    },
+    "normalMenu": {
+      "viewport": {
+        "w": 360,
+        "h": 780,
+        "dpr": 3
+      },
+      "bodyClass": "cam-slot-mode",
+      "cleanStage": false,
+      "gateVisible": false,
+      "drawerVisible": true,
+      "drawerHidden": false,
+      "menuBtnVisible": false,
+      "menuBtnText": "☰ Menu",
+      "menuBtnRect": null,
+      "menuBtnCss": {
+        "fontSize": "13.5px",
+        "display": "none",
+        "zIndex": "45",
+        "borderRadius": "999px",
+        "beforeContent": "none",
+        "beforeFontSize": "13.5px"
+      },
+      "menuBtnHitId": "",
+      "menuBtnHitInside": false,
+      "cleanBtnText": "🎬 Lên Sóng Sạch",
+      "restartBtnVisible": true,
+      "restartBtnText": "↻ Chơi lại từ đầu",
+      "restartBtnQact": "newMatch",
+      "restartBtnDisabled": false,
+      "restartBtnRect": {
+        "x": 42,
+        "y": 941.09,
+        "w": 276,
+        "h": 42,
+        "right": 318,
+        "bottom": 983.09
+      },
+      "restartBtnOverflow": {
+        "scrollWidth": 274,
+        "clientWidth": 274
+      },
+      "sheetOverflow": {
+        "scrollWidth": 334,
+        "clientWidth": 334
+      },
+      "btnReviewVisible": false,
+      "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+      "toastVisible": false,
+      "toastText": "🟢 Đã bật Khung MC — kéo thả để đổi chỗ",
+      "toastRect": null,
+      "toastOverflow": {
+        "scrollWidth": 0,
+        "clientWidth": 0,
+        "scrollHeight": 0,
+        "clientHeight": 0
+      },
+      "toastInSheet": true,
+      "pip": {
+        "shown": true,
+        "rect": {
+          "x": 248,
+          "y": 80,
+          "w": 104,
+          "h": 110.66,
+          "right": 352,
+          "bottom": 190.66
+        },
+        "videoW": 720,
+        "videoH": 1280
+      },
+      "liveStatusRect": null,
+      "liveStatusVisible": false,
+      "liveStatusText": "",
+      "gameCommentsRect": null,
+      "gameCommentsVisible": false,
+      "frameRect": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 780,
+        "right": 360,
+        "bottom": 780
+      },
+      "frameSrc": "/overlay?obs=1&fit=contain",
+      "wsCreated": 1,
+      "gumCalls": [
+        {
+          "video": {
+            "facingMode": {
+              "ideal": "user"
+            },
+            "width": {
+              "ideal": 720
+            },
+            "height": {
+              "ideal": 1280
+            }
+          },
+          "audio": false
+        }
+      ]
+    },
+    "normalMenuScroll": {
+      "viewport": {
+        "w": 360,
+        "h": 780,
+        "dpr": 3
+      },
+      "bodyClass": "cam-slot-mode",
+      "cleanStage": false,
+      "gateVisible": false,
+      "drawerVisible": true,
+      "drawerHidden": false,
+      "menuBtnVisible": false,
+      "menuBtnText": "☰ Menu",
+      "menuBtnRect": null,
+      "menuBtnCss": {
+        "fontSize": "13.5px",
+        "display": "none",
+        "zIndex": "45",
+        "borderRadius": "999px",
+        "beforeContent": "none",
+        "beforeFontSize": "13.5px"
+      },
+      "menuBtnHitId": "",
+      "menuBtnHitInside": false,
+      "cleanBtnText": "🎬 Lên Sóng Sạch",
+      "restartBtnVisible": true,
+      "restartBtnText": "↻ Chơi lại từ đầu",
+      "restartBtnQact": "newMatch",
+      "restartBtnDisabled": false,
+      "restartBtnRect": {
+        "x": 42,
+        "y": 369.09,
+        "w": 276,
+        "h": 42,
+        "right": 318,
+        "bottom": 411.09
+      },
+      "restartBtnOverflow": {
+        "scrollWidth": 274,
+        "clientWidth": 274
+      },
+      "sheetOverflow": {
+        "scrollWidth": 334,
+        "clientWidth": 334
+      },
+      "btnReviewVisible": false,
+      "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+      "toastVisible": false,
+      "toastText": "🟢 Đã bật Khung MC — kéo thả để đổi chỗ",
+      "toastRect": null,
+      "toastOverflow": {
+        "scrollWidth": 0,
+        "clientWidth": 0,
+        "scrollHeight": 0,
+        "clientHeight": 0
+      },
+      "toastInSheet": true,
+      "pip": {
+        "shown": true,
+        "rect": {
+          "x": 248,
+          "y": 80,
+          "w": 104,
+          "h": 110.66,
+          "right": 352,
+          "bottom": 190.66
+        },
+        "videoW": 720,
+        "videoH": 1280
+      },
+      "liveStatusRect": null,
+      "liveStatusVisible": false,
+      "liveStatusText": "",
+      "gameCommentsRect": null,
+      "gameCommentsVisible": false,
+      "frameRect": {
+        "x": 0,
+        "y": 0,
+        "w": 360,
+        "h": 780,
+        "right": 360,
+        "bottom": 780
+      },
+      "frameSrc": "/overlay?obs=1&fit=contain",
+      "wsCreated": 1,
+      "gumCalls": [
+        {
+          "video": {
+            "facingMode": {
+              "ideal": "user"
+            },
+            "width": {
+              "ideal": 720
+            },
+            "height": {
+              "ideal": 1280
+            }
+          },
+          "audio": false
+        }
+      ]
+    },
+    "cleanWheel": {
+      "page": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 3
+        },
+        "bodyClass": "cam-slot-mode clean-stage",
+        "cleanStage": true,
+        "gateVisible": false,
+        "drawerVisible": false,
+        "drawerHidden": true,
+        "menuBtnVisible": true,
+        "menuBtnText": "☰ Menu",
+        "menuBtnRect": {
+          "x": 0,
+          "y": 126.56,
+          "w": 24.78,
+          "h": 34,
+          "right": 24.78,
+          "bottom": 160.56
+        },
+        "menuBtnCss": {
+          "fontSize": "0px",
+          "display": "flex",
+          "zIndex": "45",
+          "borderRadius": "10px",
+          "beforeContent": "\"☰\"",
+          "beforeFontSize": "15px"
+        },
+        "menuBtnHitId": "btnOpenMenu",
+        "menuBtnHitInside": true,
+        "cleanBtnText": "🎬 Thoát Lên Sóng Sạch",
+        "restartBtnVisible": true,
+        "restartBtnText": "↻ Chơi lại từ đầu",
+        "restartBtnQact": "newMatch",
+        "restartBtnDisabled": false,
+        "restartBtnRect": {
+          "x": 42,
+          "y": 64.09,
+          "w": 276,
+          "h": 42,
+          "right": 318,
+          "bottom": 106.09
+        },
+        "restartBtnOverflow": {
+          "scrollWidth": 274,
+          "clientWidth": 274
+        },
+        "sheetOverflow": {
+          "scrollWidth": 334,
+          "clientWidth": 334
+        },
+        "btnReviewVisible": false,
+        "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+        "toastVisible": false,
+        "toastText": "🟢 Đã bật Khung MC — kéo thả để đổi chỗ",
+        "toastRect": {
+          "x": 31.45,
+          "y": 4,
+          "w": 297.09,
+          "h": 37,
+          "right": 328.55,
+          "bottom": 41
+        },
+        "toastOverflow": {
+          "scrollWidth": 295,
+          "clientWidth": 295,
+          "scrollHeight": 35,
+          "clientHeight": 35
+        },
+        "toastInSheet": false,
+        "pip": {
+          "shown": true,
+          "rect": {
+            "x": 248,
+            "y": 10,
+            "w": 104,
+            "h": 110.66,
+            "right": 352,
+            "bottom": 120.66
+          },
+          "videoW": 720,
+          "videoH": 1280
+        },
+        "liveStatusRect": null,
+        "liveStatusVisible": false,
+        "liveStatusText": "",
+        "gameCommentsRect": null,
+        "gameCommentsVisible": false,
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 780,
+          "right": 360,
+          "bottom": 780
+        },
+        "frameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "gumCalls": [
+          {
+            "video": {
+              "facingMode": {
+                "ideal": "user"
+              },
+              "width": {
+                "ideal": 720
+              },
+              "height": {
+                "ideal": 1280
+              }
+            },
+            "audio": false
+          }
+        ]
+      },
+      "frame": {
+        "marker": "menu-clean-a56",
+        "wsCreated": 1,
+        "liveConnected": true,
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 3
+        },
+        "bodyClass": "gate-on",
+        "stage": {
+          "fit": "fill-tall",
+          "tall": "1",
+          "stageRect": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 780,
+            "right": 360,
+            "bottom": 780
+          },
+          "frameRect": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 720,
+            "right": 360,
+            "bottom": 720
+          }
+        },
+        "activeViewId": "view-intermission",
+        "questionText": null,
+        "questionId": null,
+        "rects": {
+          "logo": {
+            "x": 15.83,
+            "y": 20.29,
+            "w": 49.52,
+            "h": 49.52,
+            "right": 65.34,
+            "bottom": 69.81
+          },
+          "topbar": {
+            "x": 6.9,
+            "y": 8.93,
+            "w": 234.99,
+            "h": 97.81,
+            "right": 241.89,
+            "bottom": 106.74
+          },
+          "brandTitle": {
+            "x": 74.72,
+            "y": 8.39,
+            "w": 150.39,
+            "h": 42.89,
+            "right": 225.11,
+            "bottom": 51.28
+          },
+          "ticker": {
+            "x": 17.86,
+            "y": 108.77,
+            "w": 324.28,
+            "h": 13.8,
+            "right": 342.14,
+            "bottom": 122.57
+          },
+          "timerRing": null,
+          "qCard": null,
+          "options": null,
+          "qFoot": null,
+          "qTop5": null,
+          "mcStrip": {
+            "x": 17.86,
+            "y": 609.86,
+            "w": 324.28,
+            "h": 28.97,
+            "right": 342.14,
+            "bottom": 638.83
+          },
+          "finalPanel": null,
+          "finalNewBtn": null
+        },
+        "visible": {
+          "logo": true,
+          "topbar": true,
+          "ticker": true,
+          "timerRing": false,
+          "qCard": false,
+          "options": false,
+          "qFoot": false,
+          "qTop5": false,
+          "mcStrip": true
+        }
+      },
+      "overlaps": {
+        "frame_logo": false,
+        "frame_topbar": false,
+        "frame_brandTitle": false,
+        "frame_ticker": false,
+        "frame_timerRing": false,
+        "frame_qCard": false,
+        "frame_options": false,
+        "frame_qFoot": false,
+        "frame_qTop5": false,
+        "frame_mcStrip": false,
+        "frame_finalPanel": false,
+        "frame_finalNewBtn": false,
+        "camPip": false,
+        "liveStatusBar": false,
+        "commentsBox": false
+      }
+    },
+    "cleanQuestion": {
+      "page": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 3
+        },
+        "bodyClass": "cam-slot-mode clean-stage",
+        "cleanStage": true,
+        "gateVisible": false,
+        "drawerVisible": false,
+        "drawerHidden": true,
+        "menuBtnVisible": true,
+        "menuBtnText": "☰ Menu",
+        "menuBtnRect": {
+          "x": 0,
+          "y": 126.56,
+          "w": 24.78,
+          "h": 34,
+          "right": 24.78,
+          "bottom": 160.56
+        },
+        "menuBtnCss": {
+          "fontSize": "0px",
+          "display": "flex",
+          "zIndex": "45",
+          "borderRadius": "10px",
+          "beforeContent": "\"☰\"",
+          "beforeFontSize": "15px"
+        },
+        "menuBtnHitId": "btnOpenMenu",
+        "menuBtnHitInside": true,
+        "cleanBtnText": "🎬 Thoát Lên Sóng Sạch",
+        "restartBtnVisible": true,
+        "restartBtnText": "↻ Chơi lại từ đầu",
+        "restartBtnQact": "newMatch",
+        "restartBtnDisabled": false,
+        "restartBtnRect": {
+          "x": 42,
+          "y": 64.09,
+          "w": 276,
+          "h": 42,
+          "right": 318,
+          "bottom": 106.09
+        },
+        "restartBtnOverflow": {
+          "scrollWidth": 274,
+          "clientWidth": 274
+        },
+        "sheetOverflow": {
+          "scrollWidth": 334,
+          "clientWidth": 334
+        },
+        "btnReviewVisible": false,
+        "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+        "toastVisible": false,
+        "toastText": "🟢 Đã bật Khung MC — kéo thả để đổi chỗ",
+        "toastRect": {
+          "x": 31.45,
+          "y": 4,
+          "w": 297.09,
+          "h": 37,
+          "right": 328.55,
+          "bottom": 41
+        },
+        "toastOverflow": {
+          "scrollWidth": 295,
+          "clientWidth": 295,
+          "scrollHeight": 35,
+          "clientHeight": 35
+        },
+        "toastInSheet": false,
+        "pip": {
+          "shown": true,
+          "rect": {
+            "x": 248,
+            "y": 10,
+            "w": 104,
+            "h": 110.66,
+            "right": 352,
+            "bottom": 120.66
+          },
+          "videoW": 720,
+          "videoH": 1280
+        },
+        "liveStatusRect": null,
+        "liveStatusVisible": false,
+        "liveStatusText": "",
+        "gameCommentsRect": null,
+        "gameCommentsVisible": false,
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 780,
+          "right": 360,
+          "bottom": 780
+        },
+        "frameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "gumCalls": [
+          {
+            "video": {
+              "facingMode": {
+                "ideal": "user"
+              },
+              "width": {
+                "ideal": 720
+              },
+              "height": {
+                "ideal": 1280
+              }
+            },
+            "audio": false
+          }
+        ]
+      },
+      "frame": {
+        "marker": "menu-clean-a56",
+        "wsCreated": 1,
+        "liveConnected": true,
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 3
+        },
+        "bodyClass": "view-question",
+        "stage": {
+          "fit": "fill-tall",
+          "tall": "1",
+          "stageRect": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 780,
+            "right": 360,
+            "bottom": 780
+          },
+          "frameRect": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 720,
+            "right": 360,
+            "bottom": 720
+          }
+        },
+        "activeViewId": "view-question",
+        "questionText": "Khu công nghiệp nào tại Thủy Nguyên (Hải Phòng) là liên doanh giữa Việt Nam và Singapore?",
+        "questionId": null,
+        "rects": {
+          "logo": {
+            "x": 15.83,
+            "y": 20.29,
+            "w": 49.52,
+            "h": 49.52,
+            "right": 65.34,
+            "bottom": 69.81
+          },
+          "topbar": {
+            "x": 6.9,
+            "y": 8.93,
+            "w": 234.99,
+            "h": 97.81,
+            "right": 241.89,
+            "bottom": 106.74
+          },
+          "brandTitle": {
+            "x": 74.72,
+            "y": 8.39,
+            "w": 150.39,
+            "h": 42.89,
+            "right": 225.11,
+            "bottom": 51.28
+          },
+          "ticker": null,
+          "timerRing": {
+            "x": 26.79,
+            "y": 112.37,
+            "w": 61.69,
+            "h": 61.69,
+            "right": 88.48,
+            "bottom": 174.06
+          },
+          "qCard": {
+            "x": 13.39,
+            "y": 178.93,
+            "w": 334.02,
+            "h": 97.81,
+            "right": 347.42,
+            "bottom": 276.74
+          },
+          "options": {
+            "x": 14.61,
+            "y": 320.57,
+            "w": 331.59,
+            "h": 84.42,
+            "right": 346.2,
+            "bottom": 404.99
+          },
+          "qFoot": {
+            "x": 17.86,
+            "y": 413.11,
+            "w": 324.69,
+            "h": 28,
+            "right": 342.55,
+            "bottom": 441.11
+          },
+          "qTop5": {
+            "x": 11.77,
+            "y": 465.47,
+            "w": 336.46,
+            "h": 173.71,
+            "right": 348.23,
+            "bottom": 639.17
+          },
+          "mcStrip": null,
+          "finalPanel": null,
+          "finalNewBtn": null
+        },
+        "visible": {
+          "logo": true,
+          "topbar": true,
+          "ticker": false,
+          "timerRing": true,
+          "qCard": true,
+          "options": true,
+          "qFoot": true,
+          "qTop5": true,
+          "mcStrip": false
+        }
+      },
+      "overlaps": {
+        "frame_logo": false,
+        "frame_topbar": false,
+        "frame_brandTitle": false,
+        "frame_ticker": false,
+        "frame_timerRing": false,
+        "frame_qCard": false,
+        "frame_options": false,
+        "frame_qFoot": false,
+        "frame_qTop5": false,
+        "frame_mcStrip": false,
+        "frame_finalPanel": false,
+        "frame_finalNewBtn": false,
+        "camPip": false,
+        "liveStatusBar": false,
+        "commentsBox": false
+      }
+    },
+    "cleanRestartCancel": {
+      "dialog": "Chơi lại từ đầu?\nThao tác này sẽ xóa điểm trận hiện tại và bắt đầu lại từ Chặng 1 · Câu 1.",
+      "posts": 0,
+      "page": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 3
+        },
+        "bodyClass": "cam-slot-mode clean-stage",
+        "cleanStage": true,
+        "gateVisible": false,
+        "drawerVisible": true,
+        "drawerHidden": false,
+        "menuBtnVisible": false,
+        "menuBtnText": "☰ Menu",
+        "menuBtnRect": null,
+        "menuBtnCss": {
+          "fontSize": "0px",
+          "display": "none",
+          "zIndex": "45",
+          "borderRadius": "10px",
+          "beforeContent": "\"☰\"",
+          "beforeFontSize": "15px"
+        },
+        "menuBtnHitId": "",
+        "menuBtnHitInside": false,
+        "cleanBtnText": "🎬 Thoát Lên Sóng Sạch",
+        "restartBtnVisible": true,
+        "restartBtnText": "↻ Chơi lại từ đầu",
+        "restartBtnQact": "newMatch",
+        "restartBtnDisabled": false,
+        "restartBtnRect": {
+          "x": 42,
+          "y": 369.09,
+          "w": 276,
+          "h": 42,
+          "right": 318,
+          "bottom": 411.09
+        },
+        "restartBtnOverflow": {
+          "scrollWidth": 274,
+          "clientWidth": 274
+        },
+        "sheetOverflow": {
+          "scrollWidth": 334,
+          "clientWidth": 334
+        },
+        "btnReviewVisible": false,
+        "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+        "toastVisible": false,
+        "toastText": "🟢 Đã bật Khung MC — kéo thả để đổi chỗ",
+        "toastRect": null,
+        "toastOverflow": {
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "scrollHeight": 0,
+          "clientHeight": 0
+        },
+        "toastInSheet": true,
+        "pip": {
+          "shown": true,
+          "rect": {
+            "x": 248,
+            "y": 10,
+            "w": 104,
+            "h": 110.66,
+            "right": 352,
+            "bottom": 120.66
+          },
+          "videoW": 720,
+          "videoH": 1280
+        },
+        "liveStatusRect": null,
+        "liveStatusVisible": false,
+        "liveStatusText": "",
+        "gameCommentsRect": null,
+        "gameCommentsVisible": false,
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 780,
+          "right": 360,
+          "bottom": 780
+        },
+        "frameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "gumCalls": [
+          {
+            "video": {
+              "facingMode": {
+                "ideal": "user"
+              },
+              "width": {
+                "ideal": 720
+              },
+              "height": {
+                "ideal": 1280
+              }
+            },
+            "audio": false
+          }
+        ]
+      }
+    },
+    "cleanRestart": {
+      "before": {
+        "matchNumber": 1,
+        "phase": "question",
+        "paused": true,
+        "blockNumber": 1,
+        "questionInBlock": 1,
+        "qid": "hp_02"
+      },
+      "after": {
+        "matchNumber": 2,
+        "phase": "intermission",
+        "paused": false,
+        "blockNumber": 1,
+        "questionInBlock": 0,
+        "qid": null,
+        "leaderboardLen": 0,
+        "responderCount": 0
+      },
+      "dialog": {
+        "count": 1,
+        "message": "Chơi lại từ đầu?\nThao tác này sẽ xóa điểm trận hiện tại và bắt đầu lại từ Chặng 1 · Câu 1."
+      },
+      "postsInFlight": 1,
+      "busyBtn": {
+        "disabled": true,
+        "ariaBusy": "true"
+      },
+      "page": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 3
+        },
+        "bodyClass": "cam-slot-mode clean-stage",
+        "cleanStage": true,
+        "gateVisible": false,
+        "drawerVisible": false,
+        "drawerHidden": true,
+        "menuBtnVisible": true,
+        "menuBtnText": "☰ Menu",
+        "menuBtnRect": {
+          "x": 0,
+          "y": 126.56,
+          "w": 24.78,
+          "h": 34,
+          "right": 24.78,
+          "bottom": 160.56
+        },
+        "menuBtnCss": {
+          "fontSize": "0px",
+          "display": "flex",
+          "zIndex": "45",
+          "borderRadius": "10px",
+          "beforeContent": "\"☰\"",
+          "beforeFontSize": "15px"
+        },
+        "menuBtnHitId": "btnOpenMenu",
+        "menuBtnHitInside": true,
+        "cleanBtnText": "🎬 Thoát Lên Sóng Sạch",
+        "restartBtnVisible": true,
+        "restartBtnText": "↻ Chơi lại từ đầu",
+        "restartBtnQact": "newMatch",
+        "restartBtnDisabled": false,
+        "restartBtnRect": {
+          "x": 42,
+          "y": 369.09,
+          "w": 276,
+          "h": 42,
+          "right": 318,
+          "bottom": 411.09
+        },
+        "restartBtnOverflow": {
+          "scrollWidth": 274,
+          "clientWidth": 274
+        },
+        "sheetOverflow": {
+          "scrollWidth": 334,
+          "clientWidth": 334
+        },
+        "btnReviewVisible": false,
+        "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+        "toastVisible": true,
+        "toastText": "↻ Đã bắt đầu lại từ Chặng 1 · Câu 1",
+        "toastRect": {
+          "x": 55.46,
+          "y": 14,
+          "w": 249.08,
+          "h": 38,
+          "right": 304.54,
+          "bottom": 52
+        },
+        "toastOverflow": {
+          "scrollWidth": 247,
+          "clientWidth": 247,
+          "scrollHeight": 36,
+          "clientHeight": 36
+        },
+        "toastInSheet": false,
+        "pip": {
+          "shown": true,
+          "rect": {
+            "x": 248,
+            "y": 10,
+            "w": 104,
+            "h": 110.66,
+            "right": 352,
+            "bottom": 120.66
+          },
+          "videoW": 720,
+          "videoH": 1280
+        },
+        "liveStatusRect": null,
+        "liveStatusVisible": false,
+        "liveStatusText": "",
+        "gameCommentsRect": null,
+        "gameCommentsVisible": false,
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 780,
+          "right": 360,
+          "bottom": 780
+        },
+        "frameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "gumCalls": [
+          {
+            "video": {
+              "facingMode": {
+                "ideal": "user"
+              },
+              "width": {
+                "ideal": 720
+              },
+              "height": {
+                "ideal": 1280
+              }
+            },
+            "audio": false
+          }
+        ]
+      },
+      "frame": {
+        "marker": "menu-clean-a56",
+        "wsCreated": 1,
+        "liveConnected": true,
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 3
+        },
+        "bodyClass": "gate-on",
+        "stage": {
+          "fit": "fill-tall",
+          "tall": "1",
+          "stageRect": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 780,
+            "right": 360,
+            "bottom": 780
+          },
+          "frameRect": {
+            "x": 0,
+            "y": 0,
+            "w": 360,
+            "h": 720,
+            "right": 360,
+            "bottom": 720
+          }
+        },
+        "activeViewId": "view-intermission",
+        "questionText": null,
+        "questionId": null,
+        "rects": {
+          "logo": {
+            "x": 15.83,
+            "y": 20.29,
+            "w": 49.52,
+            "h": 49.52,
+            "right": 65.34,
+            "bottom": 69.81
+          },
+          "topbar": {
+            "x": 6.9,
+            "y": 8.93,
+            "w": 234.99,
+            "h": 97.81,
+            "right": 241.89,
+            "bottom": 106.74
+          },
+          "brandTitle": {
+            "x": 74.72,
+            "y": 8.39,
+            "w": 150.39,
+            "h": 42.89,
+            "right": 225.11,
+            "bottom": 51.28
+          },
+          "ticker": {
+            "x": 17.86,
+            "y": 108.77,
+            "w": 324.28,
+            "h": 13.8,
+            "right": 342.14,
+            "bottom": 122.57
+          },
+          "timerRing": null,
+          "qCard": null,
+          "options": null,
+          "qFoot": null,
+          "qTop5": null,
+          "mcStrip": {
+            "x": 17.86,
+            "y": 614.48,
+            "w": 324.28,
+            "h": 24.35,
+            "right": 342.14,
+            "bottom": 638.83
+          },
+          "finalPanel": null,
+          "finalNewBtn": null
+        },
+        "visible": {
+          "logo": true,
+          "topbar": true,
+          "ticker": true,
+          "timerRing": false,
+          "qCard": false,
+          "options": false,
+          "qFoot": false,
+          "qTop5": false,
+          "mcStrip": true
+        }
+      }
+    },
+    "exitClean": {
+      "menuTextBefore": "🎬 Thoát Lên Sóng Sạch",
+      "afterToggle": {
+        "cleanStage": false,
+        "drawerVisible": true,
+        "fit": null
+      },
+      "afterClose": {
+        "cleanStage": false,
+        "menuBtnVisible": true,
+        "menuBtnText": "☰ Menu",
+        "fit": null
+      }
+    },
+    "normalRestart": {
+      "before": {
+        "matchNumber": 2,
+        "phase": "question",
+        "paused": true,
+        "qid": "lc_02"
+      },
+      "after": {
+        "matchNumber": 3,
+        "phase": "intermission",
+        "paused": false,
+        "blockNumber": 1,
+        "questionInBlock": 0,
+        "qid": null,
+        "leaderboardLen": 0
+      },
+      "dialog": {
+        "count": 1,
+        "message": "Chơi lại từ đầu?\nThao tác này sẽ xóa điểm trận hiện tại và bắt đầu lại từ Chặng 1 · Câu 1."
+      },
+      "postsInFlight": 1,
+      "page": {
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 3
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "drawerVisible": false,
+        "drawerHidden": true,
+        "menuBtnVisible": true,
+        "menuBtnText": "☰ Menu",
+        "menuBtnRect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.67,
+          "h": 42,
+          "right": 97.67,
+          "bottom": 54
+        },
+        "menuBtnCss": {
+          "fontSize": "13.5px",
+          "display": "flex",
+          "zIndex": "45",
+          "borderRadius": "999px",
+          "beforeContent": "none",
+          "beforeFontSize": "13.5px"
+        },
+        "menuBtnHitId": "btnOpenMenu",
+        "menuBtnHitInside": true,
+        "cleanBtnText": "🎬 Lên Sóng Sạch",
+        "restartBtnVisible": true,
+        "restartBtnText": "↻ Chơi lại từ đầu",
+        "restartBtnQact": "newMatch",
+        "restartBtnDisabled": false,
+        "restartBtnRect": {
+          "x": 42,
+          "y": 369.09,
+          "w": 276,
+          "h": 42,
+          "right": 318,
+          "bottom": 411.09
+        },
+        "restartBtnOverflow": {
+          "scrollWidth": 274,
+          "clientWidth": 274
+        },
+        "sheetOverflow": {
+          "scrollWidth": 334,
+          "clientWidth": 334
+        },
+        "btnReviewVisible": false,
+        "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+        "toastVisible": true,
+        "toastText": "↻ Đã bắt đầu lại từ Chặng 1 · Câu 1",
+        "toastRect": {
+          "x": 104,
+          "y": 14,
+          "w": 248,
+          "h": 30.25,
+          "right": 352,
+          "bottom": 44.25
+        },
+        "toastOverflow": {
+          "scrollWidth": 246,
+          "clientWidth": 246,
+          "scrollHeight": 28,
+          "clientHeight": 28
+        },
+        "toastInSheet": false,
+        "pip": {
+          "shown": true,
+          "rect": {
+            "x": 248,
+            "y": 80,
+            "w": 104,
+            "h": 110.66,
+            "right": 352,
+            "bottom": 190.66
+          },
+          "videoW": 720,
+          "videoH": 1280
+        },
+        "liveStatusRect": null,
+        "liveStatusVisible": false,
+        "liveStatusText": "",
+        "gameCommentsRect": null,
+        "gameCommentsVisible": false,
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 360,
+          "h": 780,
+          "right": 360,
+          "bottom": 780
+        },
+        "frameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "gumCalls": [
+          {
+            "video": {
+              "facingMode": {
+                "ideal": "user"
+              },
+              "width": {
+                "ideal": 720
+              },
+              "height": {
+                "ideal": 1280
+              }
+            },
+            "audio": false
+          }
+        ]
+      },
+      "frame": {
+        "marker": "menu-clean-a56",
+        "wsCreated": 1,
+        "liveConnected": true,
+        "viewport": {
+          "w": 360,
+          "h": 780,
+          "dpr": 3
+        },
+        "bodyClass": "gate-on",
+        "stage": {
+          "fit": null,
+          "tall": null,
+          "stageRect": {
+            "x": 0,
+            "y": 70,
+            "w": 360,
+            "h": 640,
+            "right": 360,
+            "bottom": 710
+          },
+          "frameRect": {
+            "x": 20,
+            "y": 70,
+            "w": 320,
+            "h": 640,
+            "right": 340,
+            "bottom": 710
+          }
+        },
+        "activeViewId": "view-intermission",
+        "questionText": null,
+        "questionId": null,
+        "rects": {
+          "logo": {
+            "x": 34.07,
+            "y": 88.04,
+            "w": 44.01,
+            "h": 44.01,
+            "right": 78.08,
+            "bottom": 132.05
+          },
+          "topbar": {
+            "x": 26.13,
+            "y": 77.94,
+            "w": 208.88,
+            "h": 86.94,
+            "right": 235.02,
+            "bottom": 164.88
+          },
+          "brandTitle": {
+            "x": 86.42,
+            "y": 77.46,
+            "w": 133.68,
+            "h": 38.13,
+            "right": 220.1,
+            "bottom": 115.58
+          },
+          "ticker": {
+            "x": 35.87,
+            "y": 166.69,
+            "w": 288.25,
+            "h": 12.27,
+            "right": 324.13,
+            "bottom": 178.95
+          },
+          "timerRing": null,
+          "qCard": null,
+          "options": null,
+          "qFoot": null,
+          "qTop5": null,
+          "mcStrip": {
+            "x": 35.87,
+            "y": 616.2,
+            "w": 288.25,
+            "h": 21.65,
+            "right": 324.13,
+            "bottom": 637.85
+          },
+          "finalPanel": null,
+          "finalNewBtn": null
+        },
+        "visible": {
+          "logo": true,
+          "topbar": true,
+          "ticker": true,
+          "timerRing": false,
+          "qCard": false,
+          "options": false,
+          "qFoot": false,
+          "qTop5": false,
+          "mcStrip": true
+        }
+      }
+    },
+    "afterStartNormal412": {
+      "page": {
+        "viewport": {
+          "w": 412,
+          "h": 916,
+          "dpr": 3
+        },
+        "bodyClass": "cam-slot-mode",
+        "cleanStage": false,
+        "gateVisible": false,
+        "drawerVisible": false,
+        "drawerHidden": true,
+        "menuBtnVisible": true,
+        "menuBtnText": "☰ Menu",
+        "menuBtnRect": {
+          "x": 12,
+          "y": 12,
+          "w": 85.67,
+          "h": 42,
+          "right": 97.67,
+          "bottom": 54
+        },
+        "menuBtnCss": {
+          "fontSize": "13.5px",
+          "display": "flex",
+          "zIndex": "45",
+          "borderRadius": "999px",
+          "beforeContent": "none",
+          "beforeFontSize": "13.5px"
+        },
+        "menuBtnHitId": "btnOpenMenu",
+        "menuBtnHitInside": true,
+        "cleanBtnText": "🎬 Lên Sóng Sạch",
+        "restartBtnVisible": true,
+        "restartBtnText": "↻ Chơi lại từ đầu",
+        "restartBtnQact": "newMatch",
+        "restartBtnDisabled": false,
+        "restartBtnRect": {
+          "x": 42,
+          "y": 910.67,
+          "w": 328,
+          "h": 42,
+          "right": 370,
+          "bottom": 952.67
+        },
+        "restartBtnOverflow": {
+          "scrollWidth": 326,
+          "clientWidth": 326
+        },
+        "sheetOverflow": {
+          "scrollWidth": 386,
+          "clientWidth": 386
+        },
+        "btnReviewVisible": false,
+        "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+        "toastVisible": true,
+        "toastText": "🟢 Đã bật Khung MC — kéo thả để đổi chỗ",
+        "toastRect": {
+          "x": 104,
+          "y": 14,
+          "w": 300,
+          "h": 30.25,
+          "right": 404,
+          "bottom": 44.25
+        },
+        "toastOverflow": {
+          "scrollWidth": 298,
+          "clientWidth": 298,
+          "scrollHeight": 28,
+          "clientHeight": 28
+        },
+        "toastInSheet": false,
+        "pip": {
+          "shown": true,
+          "rect": {
+            "x": 284,
+            "y": 103,
+            "w": 119.02,
+            "h": 126.64,
+            "right": 403.02,
+            "bottom": 229.64
+          },
+          "videoW": 720,
+          "videoH": 1280
+        },
+        "liveStatusRect": null,
+        "liveStatusVisible": false,
+        "liveStatusText": "",
+        "gameCommentsRect": null,
+        "gameCommentsVisible": false,
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916,
+          "right": 412,
+          "bottom": 916
+        },
+        "frameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "gumCalls": [
+          {
+            "video": {
+              "facingMode": {
+                "ideal": "user"
+              },
+              "width": {
+                "ideal": 720
+              },
+              "height": {
+                "ideal": 1280
+              }
+            },
+            "audio": false
+          }
+        ]
+      },
+      "frame": {
+        "marker": "menu-clean-412",
+        "wsCreated": 1,
+        "liveConnected": true,
+        "viewport": {
+          "w": 412,
+          "h": 916,
+          "dpr": 3
+        },
+        "bodyClass": "gate-on",
+        "stage": {
+          "fit": null,
+          "tall": null,
+          "stageRect": {
+            "x": 0,
+            "y": 91.77,
+            "w": 412,
+            "h": 732.44,
+            "right": 412,
+            "bottom": 824.21
+          },
+          "frameRect": {
+            "x": 22.89,
+            "y": 91.77,
+            "w": 366.22,
+            "h": 732.44,
+            "right": 389.11,
+            "bottom": 824.21
+          }
+        },
+        "activeViewId": "view-intermission",
+        "questionText": null,
+        "questionId": null,
+        "rects": {
+          "logo": {
+            "x": 38.99,
+            "y": 112.41,
+            "w": 50.37,
+            "h": 50.37,
+            "right": 89.36,
+            "bottom": 162.78
+          },
+          "topbar": {
+            "x": 29.91,
+            "y": 100.85,
+            "w": 239.06,
+            "h": 99.5,
+            "right": 268.96,
+            "bottom": 200.35
+          },
+          "brandTitle": {
+            "x": 98.9,
+            "y": 100.3,
+            "w": 152.99,
+            "h": 43.63,
+            "right": 251.89,
+            "bottom": 143.93
+          },
+          "ticker": {
+            "x": 41.06,
+            "y": 202.42,
+            "w": 329.89,
+            "h": 14.04,
+            "right": 370.94,
+            "bottom": 216.45
+          },
+          "timerRing": null,
+          "qCard": null,
+          "options": null,
+          "qFoot": null,
+          "qTop5": null,
+          "mcStrip": {
+            "x": 41.06,
+            "y": 716.86,
+            "w": 329.89,
+            "h": 24.77,
+            "right": 370.94,
+            "bottom": 741.63
+          },
+          "finalPanel": null,
+          "finalNewBtn": null
+        },
+        "visible": {
+          "logo": true,
+          "topbar": true,
+          "ticker": true,
+          "timerRing": false,
+          "qCard": false,
+          "options": false,
+          "qFoot": false,
+          "qTop5": false,
+          "mcStrip": true
+        }
+      }
+    },
+    "clean412": {
+      "page": {
+        "viewport": {
+          "w": 412,
+          "h": 916,
+          "dpr": 3
+        },
+        "bodyClass": "cam-slot-mode clean-stage",
+        "cleanStage": true,
+        "gateVisible": false,
+        "drawerVisible": false,
+        "drawerHidden": true,
+        "menuBtnVisible": true,
+        "menuBtnText": "☰ Menu",
+        "menuBtnRect": {
+          "x": 0,
+          "y": 144.27,
+          "w": 28.66,
+          "h": 34,
+          "right": 28.66,
+          "bottom": 178.27
+        },
+        "menuBtnCss": {
+          "fontSize": "0px",
+          "display": "flex",
+          "zIndex": "45",
+          "borderRadius": "10px",
+          "beforeContent": "\"☰\"",
+          "beforeFontSize": "15px"
+        },
+        "menuBtnHitId": "btnOpenMenu",
+        "menuBtnHitInside": true,
+        "cleanBtnText": "🎬 Thoát Lên Sóng Sạch",
+        "restartBtnVisible": true,
+        "restartBtnText": "↻ Chơi lại từ đầu",
+        "restartBtnQact": "newMatch",
+        "restartBtnDisabled": false,
+        "restartBtnRect": {
+          "x": 42,
+          "y": 217.67,
+          "w": 328,
+          "h": 42,
+          "right": 370,
+          "bottom": 259.67
+        },
+        "restartBtnOverflow": {
+          "scrollWidth": 326,
+          "clientWidth": 326
+        },
+        "sheetOverflow": {
+          "scrollWidth": 386,
+          "clientWidth": 386
+        },
+        "btnReviewVisible": false,
+        "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+        "toastVisible": false,
+        "toastText": "🟢 Đã bật Khung MC — kéo thả để đổi chỗ",
+        "toastRect": {
+          "x": 57.45,
+          "y": 4,
+          "w": 297.09,
+          "h": 37,
+          "right": 354.55,
+          "bottom": 41
+        },
+        "toastOverflow": {
+          "scrollWidth": 295,
+          "clientWidth": 295,
+          "scrollHeight": 35,
+          "clientHeight": 35
+        },
+        "toastInSheet": false,
+        "pip": {
+          "shown": true,
+          "rect": {
+            "x": 284,
+            "y": 11,
+            "w": 119.02,
+            "h": 126.64,
+            "right": 403.02,
+            "bottom": 137.64
+          },
+          "videoW": 720,
+          "videoH": 1280
+        },
+        "liveStatusRect": null,
+        "liveStatusVisible": false,
+        "liveStatusText": "",
+        "gameCommentsRect": null,
+        "gameCommentsVisible": false,
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916,
+          "right": 412,
+          "bottom": 916
+        },
+        "frameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "gumCalls": [
+          {
+            "video": {
+              "facingMode": {
+                "ideal": "user"
+              },
+              "width": {
+                "ideal": 720
+              },
+              "height": {
+                "ideal": 1280
+              }
+            },
+            "audio": false
+          }
+        ]
+      },
+      "frame": {
+        "marker": "menu-clean-412",
+        "wsCreated": 1,
+        "liveConnected": true,
+        "viewport": {
+          "w": 412,
+          "h": 916,
+          "dpr": 3
+        },
+        "bodyClass": "gate-on",
+        "stage": {
+          "fit": "fill-tall",
+          "tall": "1",
+          "stageRect": {
+            "x": 0,
+            "y": 0,
+            "w": 412,
+            "h": 916,
+            "right": 412,
+            "bottom": 916
+          },
+          "frameRect": {
+            "x": 0,
+            "y": 0,
+            "w": 412,
+            "h": 824,
+            "right": 412,
+            "bottom": 824
+          }
+        },
+        "activeViewId": "view-intermission",
+        "questionText": null,
+        "questionId": null,
+        "rects": {
+          "logo": {
+            "x": 18.11,
+            "y": 23.22,
+            "w": 56.67,
+            "h": 56.67,
+            "right": 74.78,
+            "bottom": 79.89
+          },
+          "topbar": {
+            "x": 7.9,
+            "y": 10.22,
+            "w": 268.94,
+            "h": 111.94,
+            "right": 276.83,
+            "bottom": 122.16
+          },
+          "brandTitle": {
+            "x": 85.52,
+            "y": 9.6,
+            "w": 172.11,
+            "h": 49.09,
+            "right": 257.63,
+            "bottom": 58.69
+          },
+          "ticker": {
+            "x": 20.44,
+            "y": 124.48,
+            "w": 371.13,
+            "h": 15.79,
+            "right": 391.56,
+            "bottom": 140.28
+          },
+          "timerRing": null,
+          "qCard": null,
+          "options": null,
+          "qFoot": null,
+          "qTop5": null,
+          "mcStrip": {
+            "x": 20.44,
+            "y": 703.23,
+            "w": 371.13,
+            "h": 27.87,
+            "right": 391.56,
+            "bottom": 731.1
+          },
+          "finalPanel": null,
+          "finalNewBtn": null
+        },
+        "visible": {
+          "logo": true,
+          "topbar": true,
+          "ticker": true,
+          "timerRing": false,
+          "qCard": false,
+          "options": false,
+          "qFoot": false,
+          "qTop5": false,
+          "mcStrip": true
+        }
+      },
+      "overlaps": {
+        "frame_logo": false,
+        "frame_topbar": false,
+        "frame_brandTitle": false,
+        "frame_ticker": false,
+        "frame_timerRing": false,
+        "frame_qCard": false,
+        "frame_options": false,
+        "frame_qFoot": false,
+        "frame_qTop5": false,
+        "frame_mcStrip": false,
+        "frame_finalPanel": false,
+        "frame_finalNewBtn": false,
+        "camPip": false,
+        "liveStatusBar": false,
+        "commentsBox": false
+      }
+    },
+    "clean412Question": {
+      "page": {
+        "viewport": {
+          "w": 412,
+          "h": 916,
+          "dpr": 3
+        },
+        "bodyClass": "cam-slot-mode clean-stage",
+        "cleanStage": true,
+        "gateVisible": false,
+        "drawerVisible": false,
+        "drawerHidden": true,
+        "menuBtnVisible": true,
+        "menuBtnText": "☰ Menu",
+        "menuBtnRect": {
+          "x": 0,
+          "y": 144.27,
+          "w": 28.66,
+          "h": 34,
+          "right": 28.66,
+          "bottom": 178.27
+        },
+        "menuBtnCss": {
+          "fontSize": "0px",
+          "display": "flex",
+          "zIndex": "45",
+          "borderRadius": "10px",
+          "beforeContent": "\"☰\"",
+          "beforeFontSize": "15px"
+        },
+        "menuBtnHitId": "btnOpenMenu",
+        "menuBtnHitInside": true,
+        "cleanBtnText": "🎬 Thoát Lên Sóng Sạch",
+        "restartBtnVisible": true,
+        "restartBtnText": "↻ Chơi lại từ đầu",
+        "restartBtnQact": "newMatch",
+        "restartBtnDisabled": false,
+        "restartBtnRect": {
+          "x": 42,
+          "y": 910.67,
+          "w": 328,
+          "h": 42,
+          "right": 370,
+          "bottom": 952.67
+        },
+        "restartBtnOverflow": {
+          "scrollWidth": 326,
+          "clientWidth": 326
+        },
+        "sheetOverflow": {
+          "scrollWidth": 386,
+          "clientWidth": 386
+        },
+        "btnReviewVisible": false,
+        "rewardMeta": "Phiên #1 · Đang mở · 0 người",
+        "toastVisible": false,
+        "toastText": "🟢 Đã bật Khung MC — kéo thả để đổi chỗ",
+        "toastRect": {
+          "x": 57.45,
+          "y": 4,
+          "w": 297.09,
+          "h": 37,
+          "right": 354.55,
+          "bottom": 41
+        },
+        "toastOverflow": {
+          "scrollWidth": 295,
+          "clientWidth": 295,
+          "scrollHeight": 35,
+          "clientHeight": 35
+        },
+        "toastInSheet": false,
+        "pip": {
+          "shown": true,
+          "rect": {
+            "x": 284,
+            "y": 11,
+            "w": 119.02,
+            "h": 126.64,
+            "right": 403.02,
+            "bottom": 137.64
+          },
+          "videoW": 720,
+          "videoH": 1280
+        },
+        "liveStatusRect": null,
+        "liveStatusVisible": false,
+        "liveStatusText": "",
+        "gameCommentsRect": null,
+        "gameCommentsVisible": false,
+        "frameRect": {
+          "x": 0,
+          "y": 0,
+          "w": 412,
+          "h": 916,
+          "right": 412,
+          "bottom": 916
+        },
+        "frameSrc": "/overlay?obs=1&fit=contain",
+        "wsCreated": 1,
+        "gumCalls": [
+          {
+            "video": {
+              "facingMode": {
+                "ideal": "user"
+              },
+              "width": {
+                "ideal": 720
+              },
+              "height": {
+                "ideal": 1280
+              }
+            },
+            "audio": false
+          }
+        ]
+      },
+      "frame": {
+        "marker": "menu-clean-412",
+        "wsCreated": 1,
+        "liveConnected": true,
+        "viewport": {
+          "w": 412,
+          "h": 916,
+          "dpr": 3
+        },
+        "bodyClass": "view-question",
+        "stage": {
+          "fit": "fill-tall",
+          "tall": "1",
+          "stageRect": {
+            "x": 0,
+            "y": 0,
+            "w": 412,
+            "h": 916,
+            "right": 412,
+            "bottom": 916
+          },
+          "frameRect": {
+            "x": 0,
+            "y": 0,
+            "w": 412,
+            "h": 824,
+            "right": 412,
+            "bottom": 824
+          }
+        },
+        "activeViewId": "view-question",
+        "questionText": "Người lao động làm đủ 12 tháng trong điều kiện bình thường được hưởng tối thiểu bao nhiêu ngày nghỉ phép năm có hưởng lương?",
+        "questionId": null,
+        "rects": {
+          "logo": {
+            "x": 18.11,
+            "y": 23.22,
+            "w": 56.67,
+            "h": 56.67,
+            "right": 74.78,
+            "bottom": 79.89
+          },
+          "topbar": {
+            "x": 7.9,
+            "y": 10.22,
+            "w": 268.94,
+            "h": 111.94,
+            "right": 276.83,
+            "bottom": 122.16
+          },
+          "brandTitle": {
+            "x": 85.52,
+            "y": 9.6,
+            "w": 172.11,
+            "h": 49.09,
+            "right": 257.63,
+            "bottom": 58.69
+          },
+          "ticker": null,
+          "timerRing": {
+            "x": 30.66,
+            "y": 128.2,
+            "w": 70.6,
+            "h": 70.6,
+            "right": 101.26,
+            "bottom": 198.8
+          },
+          "qCard": {
+            "x": 15.33,
+            "y": 204.37,
+            "w": 382.27,
+            "h": 111.94,
+            "right": 397.6,
+            "bottom": 316.32
+          },
+          "options": {
+            "x": 16.72,
+            "y": 366.48,
+            "w": 379.49,
+            "h": 96.61,
+            "right": 396.21,
+            "bottom": 463.09
+          },
+          "qFoot": {
+            "x": 20.44,
+            "y": 472.38,
+            "w": 371.59,
+            "h": 32.05,
+            "right": 392.03,
+            "bottom": 504.43
+          },
+          "qTop5": {
+            "x": 13.47,
+            "y": 532.3,
+            "w": 385.06,
+            "h": 198.8,
+            "right": 398.53,
+            "bottom": 731.1
+          },
+          "mcStrip": null,
+          "finalPanel": null,
+          "finalNewBtn": null
+        },
+        "visible": {
+          "logo": true,
+          "topbar": true,
+          "ticker": false,
+          "timerRing": true,
+          "qCard": true,
+          "options": true,
+          "qFoot": true,
+          "qTop5": true,
+          "mcStrip": false
+        }
+      },
+      "overlaps": {
+        "frame_logo": false,
+        "frame_topbar": false,
+        "frame_brandTitle": false,
+        "frame_ticker": false,
+        "frame_timerRing": false,
+        "frame_qCard": false,
+        "frame_options": false,
+        "frame_qFoot": false,
+        "frame_qTop5": false,
+        "frame_mcStrip": false,
+        "frame_finalPanel": false,
+        "frame_finalNewBtn": false,
+        "camPip": false,
+        "liveStatusBar": false,
+        "commentsBox": false
+      }
+    }
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:3998/favicon.ico:0"
+  ],
+  "pageErrors": [],
+  "httpErrors": [],
+  "nonGetRequests": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3998/api/auth/login"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3998/api/quiz/action"
+    },
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:3998/api/quiz/action"
+    }
+  ],
+  "baseline": {
+    "frameWs": 1,
+    "pageWs": 1
+  },
+  "pass": true,
+  "finishedAt": "2026-12-26T07:50:14.126Z"
+}

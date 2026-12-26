@@ -335,6 +335,14 @@ test('createQuiz: full lifecycle, hidden correctIndex, 50/50, hint, X2/VIP shiel
   assert.equal(rev.roomX2QuestionsLeft, 4);
   assert.equal(rev.correctSolverCount, 3);
   assert.equal(rev.fastestSolvers[0].id, 'u1');
+  assert.equal(rev.fastestSolvers[0].elapsedMs, 2000, 'elapsedMs kept for compatibility');
+  assert.equal(rev.fastestSolvers[0].timeSec, 2, 'fastest solver exposes timeSec in seconds');
+  for (let i = 1; i < rev.fastestSolvers.length; i += 1) {
+    assert.ok(rev.fastestSolvers[i - 1].elapsedMs <= rev.fastestSolvers[i].elapsedMs, 'fastest solvers sorted by elapsed time');
+    assert.ok(rev.fastestSolvers[i - 1].timeSec <= rev.fastestSolvers[i].timeSec, 'faster timeSec first');
+  }
+  assert.equal(rev.fastestSolvers[1].timeSec, 10, 'slower solver timeSec in seconds');
+  assert.ok(rev.fastestSolvers.every((s) => typeof s.timeSec === 'number'), 'all fastestSolvers expose numeric timeSec');
   assert.ok(rev.leaderboard[0].score > rev.leaderboard[1].score, 'faster answer gets higher speed bonus');
   assert.equal(rev.leaderboard[0].score % 2, 0, 'X2 applied');
   assert.ok(fs.existsSync(weeklyFile), 'weekly file saved atomically');

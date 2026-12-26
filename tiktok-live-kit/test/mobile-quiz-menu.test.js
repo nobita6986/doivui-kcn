@@ -22,12 +22,13 @@ test('mobile game screen exposes Menu open and Back close controls', () => {
   assert.match(html, /id="btnCloseMenu"[^>]*>← Quay lại</);
   assert.match(html, /id="btnOpenMenu"[^>]*>☰ Menu</);
   assert.match(html, /#drawerWrap:not\(\.hidden\)\s*~\s*#btnOpenMenu/);
-  assert.match(html, /#unlockHotspot\.active\s*~\s*#btnOpenMenu/);
+  assert.match(html, /#startGate:not\(\.hidden\)\s*~\s*#btnOpenMenu/);
+  assert.doesNotMatch(html, /#unlockHotspot\.active\s*~\s*#btnOpenMenu/);
   assert.match(inlineScript, /btnOpenMenu\.addEventListener\('click',\s*\(\)\s*=>\s*\{\s*drawerWrap\.classList\.remove\('hidden'\)/);
   assert.match(inlineScript, /btnCloseMenu\.addEventListener\('click',\s*\(\)\s*=>\s*\{\s*drawerWrap\.classList\.add\('hidden'\)/);
 });
 
-test('mobile start gate opens normal game with Menu button; only Lên Sóng Sạch hides Menu', () => {
+test('mobile start gate opens normal game with Menu; Lên Sóng Sạch keeps compact Menu visible', () => {
   assert.match(html, /id="startGate"[^>]*role="dialog"/);
   assert.match(html, /id="btnStartGame"[^>]*>▶ Bắt đầu trò chơi</);
   assert.match(html, /id="btnStartConfig"/);
@@ -38,19 +39,66 @@ test('mobile start gate opens normal game with Menu button; only Lên Sóng Sạ
   const startBlock = inlineScript.match(/function startGameFromGate\(\) \{[\s\S]*?\n  \}/)?.[0] || '';
   assert.ok(startBlock.length > 100);
   assert.match(startBlock, /document\.body\.classList\.remove\('clean-stage', 'start-gate-open'\)/);
-  assert.match(startBlock, /unlockHotspot\.classList\.remove\('active'\)/);
   assert.match(startBlock, /drawerWrap\.classList\.add\('hidden'\)/);
   assert.match(startBlock, /notifyStageFitToFrame\(\)/);
+  assert.match(startBlock, /await appEntryGameInit/);
+  assert.match(startBlock, /postJson\('\/api\/quiz\/action', \{ action: 'startGame' \}, null\)/);
   assert.doesNotMatch(startBlock, /setCleanMode\(true\)/);
-  assert.match(inlineScript, /getElementById\('btnCleanStage'\)\.addEventListener\('click', \(\) => setCleanMode\(true\)\)/);
+  assert.match(inlineScript, /btnCleanStage\.addEventListener\('click', \(\) => setCleanMode\(!isClean\)\)/);
   assert.doesNotMatch(inlineScript, /btnStartGame\.addEventListener\('click',[^\n]*applyStageSrc/);
 });
 
-test('clean stage keeps 2 second top-left hold to reopen menu', () => {
-  assert.match(inlineScript, /const HOLD_MS = 2000;/);
-  assert.match(inlineScript, /unlockHotspot\.addEventListener\('pointerdown'/);
-  assert.match(inlineScript, /setCleanMode\(false\)/);
-  assert.match(inlineScript, /unlockHotspot\.classList\.toggle\('active', clean\)/);
+test('reopening the APP resets the quiz to Trận 1 paused until Start is pressed', () => {
+  assert.match(inlineScript, /let appEntryGameInit = Promise\.resolve\(null\)/);
+  assert.match(inlineScript, /function prepareQuizForStartGate\(\)/);
+  assert.match(inlineScript, /fetch\('\/api\/quiz', \{ cache: 'no-store' \}\)/);
+  assert.match(inlineScript, /postJson\('\/api\/quiz\/action', \{ action: 'resetToStart' \}, null\)/);
+  assert.match(inlineScript, /appEntryGameInit = prepareQuizForStartGate\(\);/);
+  assert.match(inlineScript, /if \(prep\?\.quizEnabled\)/);
+  assert.match(inlineScript, /action: 'startGame'/);
+});
+
+test('clean stage keeps compact Menu top-left clear of logo, Camera MC and game content', () => {
+  assert.match(html, /body\.clean-stage \.game-menu-btn \{[\s\S]*?top: calc\(34\.048vw \+ 4px\);[\s\S]*?left: 0;[\s\S]*?width: calc\(7\.441vw - 2px\);[\s\S]*?height: 34px;/);
+  assert.match(html, /body\.clean-stage \.game-menu-btn::before \{\s*content: '☰';/);
+  assert.doesNotMatch(html, /id="unlockHotspot"|id="holdHint"/);
+  const cleanBlock = inlineScript.match(/function setCleanMode\(clean\) \{[\s\S]*?\n  \}/)?.[0] || '';
+  assert.ok(cleanBlock.length > 100);
+  assert.match(cleanBlock, /document\.body\.classList\.toggle\('clean-stage', clean\)/);
+  assert.match(cleanBlock, /syncCleanStageButton\(\)/);
+  // Chưa bấm Start thì không được ẩn cổng Start (nếu không audio bị khóa vĩnh viễn).
+  assert.match(cleanBlock, /if \(clean && !gameStarted\)/);
+  assert.match(cleanBlock, /startGate\.classList\.remove\('hidden'\)/);
+  assert.match(cleanBlock, /document\.body\.classList\.add\('start-gate-open'\)/);
+  assert.doesNotMatch(cleanBlock, /unlockHotspot|holdHint|holdCircle/);
+  const openBlock = inlineScript.match(/btnOpenMenu\.addEventListener\('click',[\s\S]*?\n  \}\);/)?.[0] || '';
+  assert.ok(openBlock.length > 50);
+  assert.doesNotMatch(openBlock, /setCleanMode|applyStageSrc|connectWs/);
+  const closeBlock = inlineScript.match(/btnCloseMenu\.addEventListener\('click',[\s\S]*?\n  \}\);/)?.[0] || '';
+  assert.ok(closeBlock.length > 50);
+  assert.doesNotMatch(closeBlock, /setCleanMode|applyStageSrc|connectWs/);
+});
+
+test('restart match uses newMatch, clear confirmation, single POST guard and closes menu after success', () => {
+  assert.match(html, /id="btnRestartMatch"[^>]*data-qact="newMatch"[^>]*>↻ Chơi lại từ đầu</);
+  assert.doesNotMatch(html, />[^<]*Trận mới</);
+  assert.match(inlineScript, /Chơi lại từ đầu\?\\nThao tác này sẽ xóa điểm trận hiện tại và quay về Trận 1 · Chặng 1 · Câu 1\./);
+  assert.match(inlineScript, /newMatch: '↻ Đã quay về Trận 1 · Chặng 1 · Câu 1'/);
+  assert.match(inlineScript, /const quizActionBusy = new Set\(\)/);
+  assert.match(inlineScript, /if \(quizActionBusy\.has\(action\)\) return;/);
+  assert.match(inlineScript, /quizActionBusy\.add\(action\)/);
+  assert.match(inlineScript, /postJson\('\/api\/quiz\/action', \{ action \}/);
+  assert.match(inlineScript, /if \(action === 'newMatch'\) \{\s*closeMenuAfterRestart\(\);\s*showToast\(QUIZ_OK_MSGS\.newMatch\);/);
+  assert.match(inlineScript, /function closeMenuAfterRestart\(\) \{\s*drawerWrap\.classList\.add\('hidden'\);/);
+  const restartBlock = inlineScript.match(/function closeMenuAfterRestart\(\) \{[\s\S]*?\n  \}/)?.[0] || '';
+  assert.ok(restartBlock.length > 50);
+  assert.doesNotMatch(restartBlock, /applyStageSrc|connectWs|location\.reload/);
+});
+
+test('normal-mode toast leaves the top-left Menu button unobstructed; clean-mode toast keeps its top placement', () => {
+  assert.match(html, /body:not\(\.clean-stage\):not\(\.start-gate-open\) > #toast \{[\s\S]*?left: 104px;[\s\S]*?right: 8px;[\s\S]*?white-space: normal;/);
+  assert.match(html, /body:not\(\.clean-stage\):not\(\.start-gate-open\) > #toast\.show \{ transform: translateY\(0\); \}/);
+  assert.doesNotMatch(html, /body\.clean-stage[^\{]*#toast/);
 });
 
 test('mobile quiz menu syncs pause state and posts pause/resume/setTopic actions', () => {
@@ -119,15 +167,27 @@ test('mobile comments feed shows viewer name/text newest last and keeps a short 
   assert.doesNotMatch(inlineScript, /applyStageSrc\([^)]*comments/i);
 });
 
-test('mobile game comments toggle is opt-in, persists and only shows when enabled including Clean Stage', () => {
+test('mobile game comments and LIVE join notices default on, persist and only show when enabled including Clean Stage', () => {
   assert.match(html, /id="chkShowGameComments"[^>]*type="checkbox"|type="checkbox"[^>]*id="chkShowGameComments"/);
-  assert.match(html, /Hiện bình luận trên màn game/);
-  assert.match(html, /2–3 bình luận mới nhất ở vùng đáy đang chừa/);
+  assert.match(html, /Hiện bình luận &amp; người mới tham gia LIVE trên màn game/);
+  assert.match(html, /bình luận mới nhất và thông báo người mới tham gia LIVE ở khung dưới trò chơi/);
   assert.match(html, /id="gameComments"[^>]*aria-label="Bình luận mới nhất trên màn game"/);
   assert.match(inlineScript, /const COMMENTS_PREFS_KEY = 'kcn_comments_prefs'/);
-  assert.match(inlineScript, /const commentPrefs = \{ showOnGame: false \}/);
+  assert.match(inlineScript, /const commentPrefs = \{ showOnGame: true \}/);
   assert.match(inlineScript, /localStorage\.setItem\(COMMENTS_PREFS_KEY, JSON\.stringify\(commentPrefs\)\)/);
   assert.match(inlineScript, /document\.body\.classList\.toggle\('show-game-comments', Boolean\(commentPrefs\.showOnGame\)\)/);
+  assert.match(inlineScript, /const JOIN_ALERT_TTL_MS = 12000/);
+  assert.match(inlineScript, /msg\.type === 'join-notice'/);
+  assert.match(inlineScript, /\} else if \(msg\.type === 'join-feed'\) \{\s*applyJoinFeedInit\(msg\);/);
+  assert.match(inlineScript, /msg\.joinFeed/);
+  assert.match(inlineScript, /function applyJoinFeedInit\(feed\)/);
+  assert.match(inlineScript, /function handleJoinNotice\(msg\)/);
+  assert.match(inlineScript, /function normalizeJoinItem\(raw, fallbackSource\)/);
+  assert.match(inlineScript, /function activeJoinItems\(now = Date\.now\(\)\)/);
+  assert.match(inlineScript, /function scheduleJoinExpiry\(\)/);
+  assert.match(html, /\.game-join-row \{/);
+  assert.match(inlineScript, /game-join-row/);
+  assert.match(inlineScript, /vừa tham gia LIVE/);
   assert.match(inlineScript, /function layoutGameComments\(\)/);
   assert.match(inlineScript, /const COMMENT_TOP5_BOTTOM = 1574/);
   assert.match(inlineScript, /const geom = layoutGameComments\(\)/);
@@ -137,6 +197,46 @@ test('mobile game comments toggle is opt-in, persists and only shows when enable
   assert.match(inlineScript, /layoutGameComments\(\);\r?\n    if \(clean\)/);
   assert.match(inlineScript, /function startGameFromGate\(\)[\s\S]*?layoutGameComments\(\);/);
   assert.match(inlineScript, /function setCleanMode\(clean\)[\s\S]*?layoutGameComments\(\);/);
+});
+
+test('mobile resumes Camera MC after Android WebView background/freeze and explains Euler 429 limits', () => {
+  assert.match(inlineScript, /function resumeCameraOnReturn\(\)/);
+  assert.match(inlineScript, /document\.addEventListener\('visibilitychange', handleReturnToForeground\)/);
+  assert.match(inlineScript, /window\.addEventListener\('pageshow', handleReturnToForeground\)/);
+  assert.match(inlineScript, /window\.addEventListener\('focus', handleReturnToForeground\)/);
+  assert.match(inlineScript, /const hasLiveTrack = Boolean\(camStream && camStream\.getVideoTracks\(\)\.some\(\(t\) => t\.readyState === 'live'\)\)/);
+  assert.match(inlineScript, /ensureCameraStream\(camPrefs\.facing\)/);
+  assert.match(inlineScript, /video\.play\?\.\(\)\.catch\(\(\) => \{\}\)/);
+  assert.match(inlineScript, /TikTok\/Euler giới hạn kết nối \(429\)/);
+  assert.match(inlineScript, /EULER_API_KEY miễn phí/);
+  assert.match(inlineScript, /refreshLiveBadges/);
+});
+
+test('mobile LIVE auth settings saves Euler API key and proxy through /api/live/proxy', () => {
+  assert.match(html, /id="liveAuthDetails"/);
+  assert.match(html, /id="eulerKeyInput"[^>]*type="password"|type="password"[^>]*id="eulerKeyInput"/);
+  assert.match(html, /id="proxyInput"/);
+  assert.match(html, /id="btnSaveLiveAuth"/);
+  assert.match(inlineScript, /btnSaveLiveAuth\.addEventListener\('click'/);
+  assert.match(inlineScript, /\/api\/live\/proxy/);
+  assert.match(inlineScript, /payload\.signApiKey = signApiKey/);
+  assert.match(inlineScript, /payload\.tiktokProxyUrl = tiktokProxyUrl/);
+});
+
+test('mobile shows absolute retry clock and locks Connect LIVE during cooldown', () => {
+  assert.match(html, /\.btn:disabled\s*\{[^}]*cursor:\s*not-allowed/);
+  assert.match(inlineScript, /function formatRetryClock\(ts\)/);
+  assert.match(inlineScript, /function updateConnectButton\(\)/);
+  assert.match(inlineScript, /function setConnectCooldown\(until\)/);
+  assert.match(inlineScript, /if \(connectRetryAt > Date\.now\(\)\)/);
+  assert.match(inlineScript, /btnConnect\.disabled = true/);
+  assert.match(inlineScript, /btnConnect\.textContent = `⏳ Chờ \$\{clock\}`/);
+  assert.match(inlineScript, /Hệ thống sẽ tự thử lại lúc \$\{clock\}/);
+  assert.match(inlineScript, /const rawRetryAt = Number\(live\.retryAt\) \|\| 0/);
+  assert.match(inlineScript, /setConnectCooldown\(retryAt\)/);
+  assert.match(inlineScript, /liveText\.textContent = `⏳ Thử lại lúc \$\{retryClock\}`/);
+  assert.match(inlineScript, /startStatusText\.textContent = retryClock\s*\?\s*`LIVE @\$\{live\.username \|\| ''\} sẽ thử lại lúc \$\{retryClock\}`/);
+  assert.match(inlineScript, /bypassRetryAt = Number\(lastStateMsg\?\.live\?\.retryAt\) \|\| 0/);
 });
 
 test('mobile inline script parses', () => {

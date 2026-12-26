@@ -190,59 +190,6 @@
   }
   #liveStatusBar.show { display: inline-flex; }
 
-  /* Vùng nhấn giữ 2 giây góc trên trái để mở lại Menu */
-  #unlockHotspot {
-    position: fixed;
-    top: 0; left: 0;
-    width: 96px; height: 96px;
-    z-index: 90;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-  #unlockHotspot.active { display: flex; }
-  .hold-ring {
-    width: 56px; height: 56px;
-    border-radius: 50%;
-    background: rgba(15, 23, 42, 0.82);
-    display: grid;
-    place-items: center;
-    opacity: 0;
-    transform: scale(0.85);
-    transition: opacity 0.15s ease, transform 0.15s ease;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-  }
-  #unlockHotspot.holding .hold-ring { opacity: 1; transform: scale(1); }
-  .hold-ring svg { width: 48px; height: 48px; transform: rotate(-90deg); }
-  .hold-ring circle.bg { fill: none; stroke: rgba(255,255,255,0.2); stroke-width: 4; }
-  .hold-ring circle.fg {
-    fill: none; stroke: #38bdf8; stroke-width: 4;
-    stroke-linecap: round;
-    stroke-dasharray: 125.66;
-    stroke-dashoffset: 125.66;
-  }
-  .hold-hint {
-    position: fixed;
-    bottom: max(18px, env(safe-area-inset-bottom));
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(15, 23, 42, 0.88);
-    color: #e2e8f0;
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    z-index: 80;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    white-space: nowrap;
-  }
-  .hold-hint.show { opacity: 1; }
-
   /* Bảng điều khiển nổi */
   #drawerWrap {
     position: fixed;
@@ -356,7 +303,12 @@
     gap: 8px;
   }
   .row { display: flex; gap: 8px; align-items: center; }
-  input[type="text"], select {
+  .live-auth > summary { list-style: none; cursor: pointer; }
+  .live-auth > summary::-webkit-details-marker { display: none; }
+  .live-auth-body { display: flex; flex-direction: column; gap: 8px; }
+  .live-auth-hint { font-size: 12px; line-height: 1.45; color: #94a3b8; font-weight: 500; }
+  .live-auth-hint a { color: var(--accent); }
+  input[type="text"], input[type="password"], select {
     width: 100%;
     height: 44px;
     border-radius: 12px;
@@ -369,7 +321,7 @@
     font-weight: 600;
     outline: none;
   }
-  input[type="text"]:focus, select:focus { border-color: var(--accent); }
+  input[type="text"]:focus, input[type="password"]:focus, select:focus { border-color: var(--accent); }
 
   .btn {
     border: 1px solid var(--border);
@@ -390,11 +342,13 @@
     text-decoration: none;
   }
   .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
   .btn-gold {
     background: linear-gradient(135deg, #f59e0b, #ea580c);
     border-color: transparent;
     color: #fff;
     flex: 1;
+    min-width: 0;
   }
   .btn-sky {
     background: linear-gradient(135deg, #0284c7, #0d9488);
@@ -530,8 +484,14 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  body.start-gate-open #btnOpenMenu { display: none; }
+  #startGate:not(.hidden) ~ #btnOpenMenu { display: none; }
   .btn-sm { height: 39px; font-size: 12.5px; padding: 0 9px; flex: 1; }
+  .btn-restart-match {
+    flex: none;
+    width: 100%;
+    height: 42px;
+    font-size: 13.5px;
+  }
   .btn-sm.active { background: #0284c7; border-color: #38bdf8; }
   .btn-danger { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
 
@@ -652,9 +612,30 @@
     font-size: 13.5px;
     font-weight: 800;
     box-shadow: 0 8px 22px rgba(2, 6, 23, 0.55);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
-  #drawerWrap:not(.hidden) ~ #btnOpenMenu,
-  #unlockHotspot.active ~ #btnOpenMenu { display: none; }
+  /* Lên Sóng Sạch: nút Menu gọn (chỉ icon) nằm ở dải trống bên trái đồng hồ,
+     dưới ticker, không chồng logo, Camera MC hay nội dung câu hỏi/đáp án. */
+  body.clean-stage .game-menu-btn {
+    top: calc(34.048vw + 4px);
+    left: 0;
+    width: calc(7.441vw - 2px);
+    height: 34px;
+    padding: 0;
+    gap: 0;
+    border-radius: 10px;
+    font-size: 0;
+    line-height: 1;
+    box-shadow: 0 6px 16px rgba(2, 6, 23, 0.55);
+  }
+  body.clean-stage .game-menu-btn::before {
+    content: '☰';
+    font-size: 15px;
+    line-height: 1;
+  }
+  #drawerWrap:not(.hidden) ~ #btnOpenMenu { display: none; }
   .btn-menu-back {
     width: 100%;
     height: 40px;
@@ -723,6 +704,21 @@
   }
   .sheet > #toast.show { transform: translateY(0); }
   .sheet > #toast:not(.show) { display: none; }
+  /* Màn thường (Menu đóng, không ở cổng Bắt đầu/Lên Sóng Sạch): giữ toast trong dải
+     trên cùng bên phải nút ☰ Menu để nút Menu vẫn nhìn rõ sau khi thao tác. */
+  body:not(.clean-stage):not(.start-gate-open) > #toast {
+    left: 104px;
+    right: 8px;
+    max-width: none;
+    transform: translateY(-10px);
+    padding: 6px 10px;
+    font-size: 12.5px;
+    line-height: 1.3;
+    white-space: normal;
+    text-align: center;
+    border-radius: 14px;
+  }
+  body:not(.clean-stage):not(.start-gate-open) > #toast.show { transform: translateY(0); }
 
   /* Full results review after "Chốt trao quà" (available even after LIVE disconnects) */
   #btnFinalizeReward:not(:disabled) {
@@ -990,7 +986,7 @@
   .comments-reader-card .comment-name,
   .comments-reader-card .comment-text { font-size: 14.5px; }
 
-  /* Khung 2-3 bình luận mới nhất nằm trong vùng đáy đang chừa của khung game.
+  /* Khung bình luận mới nhất + thông báo người mới tham gia LIVE nằm trong vùng đáy đang chừa của khung game.
      JS tự tính left/top/width/max-height theo stage hiện tại (contain hoặc tall). */
   #gameComments {
     position: fixed;
@@ -1026,6 +1022,32 @@
     overflow: hidden;
   }
   .game-comment-row.newest .comment-name { color: #bae6fd; }
+  .game-join-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    height: 22px;
+    line-height: 22px;
+    padding: 0 4px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(56, 189, 248, 0.08));
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .game-join-row .join-icon { flex: none; }
+  .game-join-row .join-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #fef3c7;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  }
+  .game-join-row .join-text b { color: #fbbf24; font-weight: 900; }
   .game-comment-row .comment-name {
     flex: none;
     max-width: 38%;
@@ -1076,16 +1098,6 @@
 
   <div id="liveStatusBar"></div>
 
-  <div id="unlockHotspot" title="Nhấn giữ 2 giây để mở lại Menu">
-    <div class="hold-ring">
-      <svg viewBox="0 0 48 48">
-        <circle class="bg" cx="24" cy="24" r="20"></circle>
-        <circle class="fg" id="holdCircle" cx="24" cy="24" r="20"></circle>
-      </svg>
-    </div>
-  </div>
-  <div class="hold-hint" id="holdHint">💡 Nhấn giữ 2 giây góc trên bên trái để mở lại Menu</div>
-
   <div id="drawerWrap" class="hidden">
     <div class="sheet">
       <div class="sheet-head">
@@ -1115,10 +1127,10 @@
           <span class="comments-meta" id="commentsMenuMeta">0 tin</span>
         </div>
         <label class="comment-toggle" for="chkShowGameComments">
-          <input type="checkbox" id="chkShowGameComments">
+          <input type="checkbox" id="chkShowGameComments" checked>
           <span class="comment-toggle-text">
-            <b>Hiện bình luận trên màn game</b>
-            <small>Bật để hiện 2–3 bình luận mới nhất ở vùng đáy đang chừa, kể cả khi Lên Sóng Sạch.</small>
+            <b>Hiện bình luận &amp; người mới tham gia LIVE trên màn game</b>
+            <small>Bật để hiện bình luận mới nhất và thông báo người mới tham gia LIVE ở khung dưới trò chơi, kể cả khi Lên Sóng Sạch.</small>
           </span>
         </label>
         <div class="comment-list" id="commentsMenuList" role="log" aria-live="polite" aria-label="Bình luận mới nhất"></div>
@@ -1143,6 +1155,16 @@
         </div>
       </div>
 
+      <details class="sec live-auth" id="liveAuthDetails">
+        <summary class="sec-title"><span>⚙️ Euler API Key / Proxy (tùy chọn)</span><span>▾</span></summary>
+        <div class="live-auth-body">
+          <input type="password" id="eulerKeyInput" placeholder="Dán Euler API Key — để trống nếu giữ nguyên" autocomplete="off">
+          <input type="text" id="proxyInput" placeholder="Proxy VN: http://user:pass@host:port" autocomplete="off" autocapitalize="none">
+          <button class="btn btn-sky" id="btnSaveLiveAuth" type="button">💾 Lưu cấu hình LIVE</button>
+          <div class="live-auth-hint">Gặp lỗi 429 do hết hạn mức? Tạo key miễn phí tại <a href="https://www.eulerstream.com/pricing" target="_blank" rel="noopener">eulerstream.com</a> rồi dán vào đây để tăng giới hạn kết nối. Lưu xong bấm <b>Kết nối LIVE</b>.</div>
+        </div>
+      </details>
+
       <!-- Quiz Controls (auto-shown when quiz theme is active) -->
       <div class="sec" id="quizSection" style="display:none;">
         <div class="sec-title">
@@ -1165,11 +1187,11 @@
           <div class="quiz-topic-note">Đang quay hoặc có câu hỏi: chủ đề mới áp dụng từ câu kế tiếp.</div>
           <div class="quiz-topic-pending" id="quizTopicPending" role="status" aria-live="polite"></div>
         </div>
-        <div class="grid-3">
+        <div class="grid-2">
           <button class="btn btn-sm" data-qact="hint">💡 Gợi ý</button>
           <button class="btn btn-sm" data-qact="x2">⚡ X2</button>
-          <button class="btn btn-sm" data-qact="newMatch">🔄 Trận mới</button>
         </div>
+        <button class="btn btn-restart-match" id="btnRestartMatch" type="button" data-qact="newMatch">↻ Chơi lại từ đầu</button>
         <div class="grid-2">
           <button class="btn btn-sm" data-qact="finalizeReward" id="btnFinalizeReward">🏆 Chốt trao quà</button>
           <button class="btn btn-sm" data-qact="newRewardSession" id="btnNewRewardSession">🔄 Phiên trao quà mới</button>
@@ -1227,10 +1249,10 @@
         </div>
       </div>
 
-      <button class="btn btn-clean" id="btnCleanStage">🎬 Lên Sóng Sạch (Ẩn Menu)</button>
+      <button class="btn btn-clean" id="btnCleanStage">🎬 Lên Sóng Sạch</button>
 
       <div class="tip-note">
-        <b>Mẹo:</b> Kết nối kênh rồi bấm <b>Lên Sóng Sạch</b>. Cần chỉnh lại chỉ cần <b>nhấn giữ 2 giây góc trên trái</b> (vòng tròn xanh sẽ chạy đầy).
+        <b>Mẹo:</b> Kết nối kênh rồi bấm <b>Lên Sóng Sạch</b>. Cần chỉnh lại chỉ cần bấm nút <b>☰ gọn ở góc trên trái</b> để mở lại Menu.
       </div>
     </div>
   </div>
@@ -1240,7 +1262,7 @@
       <img class="start-logo" src="/app/icon.png" alt="HR Partner">
       <div class="start-kicker">HR PARTNER · TRÌNH CHIẾU LIVE</div>
       <h2 class="start-title" id="startGateTitle">ĐỐ VUI KCN</h2>
-      <p class="start-sub">Màn game hiện tại được giữ nguyên câu hỏi, điểm số và kết nối LIVE. Bấm bắt đầu để vào game và mở tiếng.</p>
+      <p class="start-sub">Game luôn quay về Trận 1 · Chặng 1 · Câu 1 khi mở APP. Bấm bắt đầu để vào game và mở tiếng.</p>
       <div class="start-status" role="status" aria-live="polite"><span class="dot wait" id="startStatusDot"></span><span id="startStatusText">Đang kết nối máy chủ...</span></div>
       <button class="btn-start-game" id="btnStartGame" type="button">▶ Bắt đầu trò chơi</button>
       <button class="btn-start-config" id="btnStartConfig" type="button">⚙️ Cấu hình LIVE / Camera</button>
@@ -1293,9 +1315,6 @@
 <script>
   if (typeof KitNav !== 'undefined') KitNav.recordPage();
   const drawerWrap = document.getElementById('drawerWrap');
-  const unlockHotspot = document.getElementById('unlockHotspot');
-  const holdCircle = document.getElementById('holdCircle');
-  const holdHint = document.getElementById('holdHint');
   const stageFrame = document.getElementById('stageFrame');
   const liveStatusBar = document.getElementById('liveStatusBar');
   const themeSelect = document.getElementById('themeSelect');
@@ -1303,6 +1322,7 @@
   const liveDot = document.getElementById('liveDot');
   const liveText = document.getElementById('liveText');
   const smartErr = document.getElementById('smartErr');
+  const btnConnect = document.getElementById('btnConnect');
   const btnDemo = document.getElementById('btnDemo');
   const btnTtsToggle = document.getElementById('btnTtsToggle');
   const btnServerSetup = document.getElementById('btnServerSetup');
@@ -1338,6 +1358,9 @@
   const gameComments = document.getElementById('gameComments');
   const workshopSection = document.getElementById('workshopSection');
   const proxyBadge = document.getElementById('proxyBadge');
+  const eulerKeyInput = document.getElementById('eulerKeyInput');
+  const proxyInput = document.getElementById('proxyInput');
+  const btnSaveLiveAuth = document.getElementById('btnSaveLiveAuth');
   const toastEl = document.getElementById('toast');
   const sheetEl = document.querySelector('.sheet');
   const sheetHeadEl = document.querySelector('.sheet-head');
@@ -1349,6 +1372,11 @@
   const startStatusDot = document.getElementById('startStatusDot');
   const startStatusText = document.getElementById('startStatusText');
   let gameStarted = false;
+  let appEntryGameInit = Promise.resolve(null);
+  let lastStateMsg = null;
+  let connectRetryAt = 0;
+  let connectRetryTimer = null;
+  let bypassRetryAt = 0;
 
   if (window.AndroidBridge && typeof window.AndroidBridge.openServerSetup === 'function') {
     btnServerSetup.style.display = 'inline-flex';
@@ -1372,12 +1400,69 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
   }
 
-  function friendlyViError(raw) {
+  function formatRetryClock(ts) {
+    const value = Number(ts) || 0;
+    if (value <= 0) return '';
+    const d = new Date(value);
+    if (!Number.isFinite(d.getTime())) return '';
+    const time = d.toLocaleTimeString('vi-VN', {
+      hour12: false,
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+    });
+    const now = new Date();
+    const sameDay = d.getFullYear() === now.getFullYear()
+      && d.getMonth() === now.getMonth()
+      && d.getDate() === now.getDate();
+    return sameDay ? time : `${time} ${d.toLocaleDateString('vi-VN')}`;
+  }
+
+  function updateConnectButton() {
+    if (!btnConnect) return;
+    if (connectRetryAt > Date.now()) {
+      const clock = formatRetryClock(connectRetryAt);
+      btnConnect.disabled = true;
+      btnConnect.textContent = `⏳ Chờ ${clock}`;
+      btnConnect.title = `Hệ thống sẽ tự thử lại lúc ${clock}`;
+    } else {
+      btnConnect.disabled = false;
+      btnConnect.textContent = '🚀 Kết nối LIVE';
+      btnConnect.title = '';
+    }
+  }
+
+  function setConnectCooldown(until) {
+    const at = Number(until) > Date.now() ? Number(until) : 0;
+    if (at === connectRetryAt) {
+      updateConnectButton();
+      return;
+    }
+    connectRetryAt = at;
+    clearTimeout(connectRetryTimer);
+    connectRetryTimer = null;
+    if (at) {
+      connectRetryTimer = setTimeout(() => {
+        connectRetryTimer = null;
+        connectRetryAt = 0;
+        updateConnectButton();
+        if (lastStateMsg) renderState(lastStateMsg);
+      }, Math.max(0, at - Date.now()) + 100);
+    }
+    updateConnectButton();
+  }
+
+  function friendlyViError(raw, retryAt = 0) {
     const msg = String(raw || '').trim();
     const low = msg.toLowerCase();
     if (!low) return '';
     if (low.includes('429') || low.includes('rate') || low.includes('too many') || low.includes('cooldown')) {
-      return '⏳ TikTok đang giới hạn tần suất (429). Chờ 30–60 giây rồi bấm Kết nối lại nhé!';
+      const wait = msg.match(/thử lại sau\s+([^·|]+)/i)?.[1]?.trim();
+      const clock = Number(retryAt) > Date.now() ? formatRetryClock(retryAt) : '';
+      const retryHint = clock
+        ? `Hệ thống sẽ tự thử lại lúc ${clock}. `
+        : wait ? `Hệ thống sẽ tự thử lại sau ${wait}. ` : 'Chờ vài phút. ';
+      return `⏳ TikTok/Euler giới hạn kết nối (429). ${retryHint}Hoặc mở Menu → “Euler API Key / Proxy” để dán EULER_API_KEY miễn phí (eulerstream.com) rồi bấm Kết nối lại.`;
     }
     if (low.includes('offline') || low.includes('not live') || low.includes('ended') || low.includes("isn't live") || low.includes('chưa live') || low.includes('chưa lên live') || low.includes('chưa bật live')) {
       return '📴 Kênh hiện chưa phát LIVE trên TikTok. Hãy bấm Phát LIVE trước rồi kết nối lại!';
@@ -1391,8 +1476,8 @@
     return '⚠️ ' + msg.split(/\r?\n/)[0].slice(0, 140);
   }
 
-  function showSmartError(raw) {
-    const txt = friendlyViError(raw);
+  function showSmartError(raw, retryAt = 0) {
+    const txt = friendlyViError(raw, retryAt);
     if (!txt) { smartErr.classList.remove('show'); return; }
     smartErr.textContent = txt;
     smartErr.classList.add('show');
@@ -1792,6 +1877,30 @@
   });
   window.addEventListener('pagehide', () => stopCameraStream());
 
+  // Android WebView pauses video/streams while the app is in the background (user checks
+  // TikTok LIVE). Resume playback — and reacquire the camera if the track was stopped —
+  // as soon as the app becomes visible again, so Camera MC never stays frozen.
+  let cameraResumeBusy = false;
+  function resumeCameraOnReturn() {
+    if (camPrefs.mode === 'off' || cameraResumeBusy) return;
+    const video = camPrefs.mode === 'bg' ? camBgVideo : camPipVideo;
+    const hasLiveTrack = Boolean(camStream && camStream.getVideoTracks().some((t) => t.readyState === 'live'));
+    if (!hasLiveTrack) {
+      cameraResumeBusy = true;
+      ensureCameraStream(camPrefs.facing)
+        .then(() => {
+          renderCameraUI();
+          if (camPrefs.mode === 'pip') requestAnimationFrame(applyPipPosition);
+        })
+        .catch(() => {})
+        .finally(() => { cameraResumeBusy = false; });
+      return;
+    }
+    if (video.srcObject !== camStream) video.srcObject = camStream;
+    video.play?.().catch(() => {});
+    if (camPrefs.mode === 'pip') requestAnimationFrame(applyPipPosition);
+  }
+
   syncCamSlotFromOverlay();
 
   // Attempt silent restore if user previously enabled Camera MC
@@ -1813,12 +1922,39 @@
   }
 
   let isClean = false;
+  function handleReturnToForeground() {
+    if (document.visibilityState === 'hidden') return;
+    resumeCameraOnReturn();
+    if (isClean) keepAwake();
+  }
+  document.addEventListener('visibilitychange', handleReturnToForeground);
+  window.addEventListener('pageshow', handleReturnToForeground);
+  window.addEventListener('focus', handleReturnToForeground);
+  const btnCleanStage = document.getElementById('btnCleanStage');
+  function syncCleanStageButton() {
+    if (btnCleanStage) btnCleanStage.textContent = isClean ? '🎬 Thoát Lên Sóng Sạch' : '🎬 Lên Sóng Sạch';
+  }
   function setCleanMode(clean) {
+    // Cổng Start là nơi duy nhất mở khóa audio. Nếu chưa bấm "Bắt đầu trò chơi",
+    // không được ẩn cổng này (vào Lên Sóng Sạch từ Cấu hình trước đây làm mất tiếng).
+    if (clean && !gameStarted) {
+      isClean = false;
+      document.body.classList.remove('clean-stage');
+      document.body.classList.add('start-gate-open');
+      drawerWrap.classList.add('hidden');
+      startGate.classList.remove('hidden');
+      syncToastHost();
+      syncCleanStageButton();
+      notifyStageFitToFrame();
+      layoutGameComments();
+      showToast('▶ Bấm "Bắt đầu trò chơi" để mở tiếng trước khi vào Lên Sóng Sạch');
+      return;
+    }
     isClean = clean;
     document.body.classList.toggle('clean-stage', clean);
     drawerWrap.classList.toggle('hidden', clean);
     syncToastHost();
-    unlockHotspot.classList.toggle('active', clean);
+    syncCleanStageButton();
     liveStatusBar.classList.toggle('show', clean && liveStatusBar.textContent.trim().length > 0);
     notifyStageFitToFrame();
     if (camPrefs.mode === 'pip') {
@@ -1826,14 +1962,11 @@
       setTimeout(applyPipPosition, 80);
     }
     layoutGameComments();
-    if (clean) {
-      keepAwake();
-      holdHint.classList.add('show');
-      setTimeout(() => holdHint.classList.remove('show'), 3200);
-    }
+    if (clean) keepAwake();
   }
-  function startGameFromGate() {
-    if (!gameStarted) {
+  async function startGameFromGate() {
+    const firstStart = !gameStarted;
+    if (firstStart) {
       gameStarted = true;
       startGate.classList.add('hidden');
       document.body.classList.remove('start-gate-open');
@@ -1841,21 +1974,32 @@
       notifyStartGateToFrame();
     }
     // Màn game thường: ẩn bảng điều khiển nhưng vẫn hiện nút ☰ Menu.
-    // Không bật clean-stage ở đây — chỉ nút "Lên Sóng Sạch" mới ẩn Menu.
+    // Không bật clean-stage ở đây — chỉ nút "Lên Sóng Sạch" mới chuyển sang chế độ gọn.
     isClean = false;
     document.body.classList.remove('clean-stage', 'start-gate-open');
     drawerWrap.classList.add('hidden');
     startGate.classList.add('hidden');
     syncToastHost();
-    unlockHotspot.classList.remove('active');
+    syncCleanStageButton();
     liveStatusBar.classList.toggle('show', false);
-    holdHint.classList.remove('show');
     notifyStageFitToFrame();
     if (camPrefs.mode === 'pip') {
       requestAnimationFrame(applyPipPosition);
       setTimeout(applyPipPosition, 80);
     }
     layoutGameComments();
+    if (firstStart) {
+      try {
+        let prep = await appEntryGameInit;
+        if (!prep) prep = await prepareQuizForStartGate();
+        if (prep?.quizEnabled) {
+          // Bắt đầu trò chơi = mở khóa đồng hồ intermission của Trận 1 (đang chờ ở cổng Start).
+          const d = await postJson('/api/quiz/action', { action: 'startGame' }, null);
+          if (!d || d.ok === false) return;
+          if (d.state) applyQuizState(d.state);
+        }
+      } catch {}
+    }
   }
   btnStartGame.addEventListener('click', startGameFromGate);
   btnStartConfig.addEventListener('click', () => {
@@ -1865,9 +2009,11 @@
     syncToastHost();
     scrollCommentsToLatest();
   });
-  // Chỉ chuyển sang chế độ ẩn Menu khi người vận hành chủ động bấm "Lên Sóng Sạch".
+  // Chỉ chuyển sang chế độ Lên Sóng Sạch khi người vận hành chủ động bấm nút.
   // Không mở khóa audio: game vẫn im tiếng nếu chưa bấm "Bắt đầu trò chơi".
-  document.getElementById('btnCleanStage').addEventListener('click', () => setCleanMode(true));
+  btnCleanStage.addEventListener('click', () => setCleanMode(!isClean));
+  // Mở/đóng Menu chỉ ẩn/hiện drawer, giữ nguyên câu đang chạy, iframe và kết nối LIVE.
+  // Ở Lên Sóng Sạch, Menu mở trên nền fill-tall; đóng Menu trở lại đúng chế độ gọn.
   btnOpenMenu.addEventListener('click', () => {
     drawerWrap.classList.remove('hidden');
     sheetEl.scrollTop = 0;
@@ -1879,40 +2025,6 @@
     if (readerOpen) closeCommentsReader({ toGame: false });
     syncToastHost();
     if (!gameStarted && !isClean) startGate.classList.remove('hidden');
-  });
-
-  // Long-press 2s ở góc trên trái để mở lại Menu
-  const CIRC = 125.66;
-  const HOLD_MS = 2000;
-  let holdRaf = null;
-  let holdStart = 0;
-  function cancelHold() {
-    if (holdRaf) cancelAnimationFrame(holdRaf);
-    holdRaf = null;
-    unlockHotspot.classList.remove('holding');
-    holdCircle.style.strokeDashoffset = String(CIRC);
-  }
-  function stepHold(ts) {
-    if (!holdStart) holdStart = ts;
-    const pct = Math.min(1, (ts - holdStart) / HOLD_MS);
-    holdCircle.style.strokeDashoffset = String(CIRC * (1 - pct));
-    if (pct >= 1) {
-      cancelHold();
-      setCleanMode(false);
-      showToast('⚙️ Đã mở lại bảng điều khiển');
-      return;
-    }
-    holdRaf = requestAnimationFrame(stepHold);
-  }
-  unlockHotspot.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    cancelHold();
-    holdStart = 0;
-    unlockHotspot.classList.add('holding');
-    holdRaf = requestAnimationFrame(stepHold);
-  });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach((evt) => {
-    unlockHotspot.addEventListener(evt, cancelHold);
   });
 
   // WebSocket Control connection
@@ -2212,29 +2324,35 @@
     }
   }
 
-  // ===== Bình luận TikTok trên mobile/MC =====
+  // ===== Bình luận + người mới tham gia LIVE trên mobile/MC =====
   // Hợp đồng với T1B (control WS đã đăng nhập):
-  //   init  { chatFeed: { mode: 'live'|'demo'|'idle', items: [{ id, name, text, at }] } }
+  //   init  { chatFeed: { mode: 'live'|'demo'|'idle', items: [{ id, name, text, at }] },
+  //           joinFeed: { mode: 'live'|'demo'|'idle', items: [{ id, name, at }] } }
   //   chat  { type: 'chat', source: 'live'|'demo', item: { id, name, text, at } }
+  //   join-notice { type: 'join-notice', source: 'live'|'demo', item: { id, name, at } }
   // - giữ list ngắn trong RAM phía client; dedupe theo id; sắp xếp cũ -> mới (mới nhất ở cuối).
-  // - tùy chọn "Hiện bình luận trên màn game" lưu localStorage, mặc định tắt; bật lên thì
+  // - "Hiện bình luận & người mới tham gia LIVE trên màn game" lưu localStorage, mặc định bật;
   //   khung hiện ở vùng đáy đang chừa của cả màn game thường và Lên Sóng Sạch.
   const COMMENTS_PREFS_KEY = 'kcn_comments_prefs';
   const COMMENTS_MAX = 80;
+  const JOIN_ALERTS_MAX = 20;
+  const JOIN_ALERT_TTL_MS = 12000;
   const COMMENT_T0_W = 887;
   const COMMENT_TOP5_BOTTOM = 1574;
-  const commentPrefs = { showOnGame: false };
+  const commentPrefs = { showOnGame: true };
   try {
     const saved = JSON.parse(localStorage.getItem(COMMENTS_PREFS_KEY) || 'null');
-    if (saved && typeof saved === 'object') commentPrefs.showOnGame = Boolean(saved.showOnGame);
+    if (saved && typeof saved === 'object' && typeof saved.showOnGame === 'boolean') commentPrefs.showOnGame = saved.showOnGame;
   } catch {}
   function saveCommentPrefs() {
     try { localStorage.setItem(COMMENTS_PREFS_KEY, JSON.stringify(commentPrefs)); } catch {}
   }
 
   let chatItems = [];
+  let joinItems = [];
   let chatFeedMode = 'idle';
   let readerOpen = false;
+  let joinExpiryTimer = null;
 
   const chatModeLabel = () => {
     if (chatFeedMode === 'demo') return 'Demo';
@@ -2323,20 +2441,94 @@
     return { top, left, width, available };
   }
 
+  function normalizeJoinItem(raw, fallbackSource) {
+    if (!raw || typeof raw !== 'object') return null;
+    const user = raw.user && typeof raw.user === 'object' ? raw.user : {};
+    const name = String(raw.name ?? user.name ?? user.nickname ?? '').trim();
+    if (!name) return null;
+    const at = Number(raw.at) || 0;
+    const source = String(raw.source ?? fallbackSource ?? '');
+    const id = String(raw.id ?? raw.eventId ?? `${source}:join:${at}:${name}`);
+    return {
+      id: id.slice(0, 120),
+      name: name.slice(0, 60),
+      at,
+      source,
+      shownAt: Date.now(),
+    };
+  }
+
+  function activeJoinItems(now = Date.now()) {
+    return joinItems.filter((it) => (now - (Number(it.shownAt) || 0)) <= JOIN_ALERT_TTL_MS);
+  }
+
+  function scheduleJoinExpiry() {
+    if (joinExpiryTimer) clearTimeout(joinExpiryTimer);
+    joinExpiryTimer = null;
+    if (!joinItems.length) return;
+    const now = Date.now();
+    const nextExpiry = Math.min(...joinItems.map((it) => (Number(it.shownAt) || now) + JOIN_ALERT_TTL_MS));
+    const wait = Math.min(JOIN_ALERT_TTL_MS, Math.max(200, nextExpiry - now + 40));
+    joinExpiryTimer = setTimeout(() => {
+      joinExpiryTimer = null;
+      if (pruneJoinItems()) renderGameComments();
+    }, wait);
+  }
+
+  function pruneJoinItems() {
+    const active = activeJoinItems();
+    const changed = active.length !== joinItems.length;
+    joinItems = active;
+    scheduleJoinExpiry();
+    return changed;
+  }
+
+  function mergeJoinItems(rawItems, { replace = false } = {}) {
+    const next = replace ? [] : joinItems.slice();
+    const byId = new Map(next.map((it, idx) => [it.id, idx]));
+    for (const raw of Array.isArray(rawItems) ? rawItems : []) {
+      const it = normalizeJoinItem(raw, chatFeedMode === 'demo' ? 'demo' : 'live');
+      if (!it) continue;
+      if (byId.has(it.id)) {
+        next[byId.get(it.id)] = { ...next[byId.get(it.id)], ...it };
+      } else {
+        byId.set(it.id, next.length);
+        next.push(it);
+      }
+    }
+    next.sort((a, b) => (Number(a.at) || 0) - (Number(b.at) || 0));
+    joinItems = next.slice(-JOIN_ALERTS_MAX);
+    pruneJoinItems();
+  }
+
   function renderGameComments() {
     if (!gameComments) return;
     const geom = layoutGameComments();
     const limit = geom.available >= 78 ? 3 : geom.available >= 55 ? 2 : 1;
-    const items = chatItems.slice(-limit);
-    if (!items.length) {
+    const joins = activeJoinItems();
+    const latestComments = chatItems.slice(-limit);
+    let shownJoins = joins;
+    let shownComments = latestComments;
+    if (limit === 1) {
+      shownJoins = joins.slice(-1);
+      shownComments = shownJoins.length ? [] : latestComments;
+    } else if (joins.length) {
+      shownJoins = joins.slice(-Math.min(limit - 1, 2));
+      shownComments = chatItems.slice(-(limit - shownJoins.length));
+    }
+    if (!shownJoins.length && !shownComments.length) {
       gameComments.innerHTML = '<div class="game-comment-empty">💬 Chưa có bình luận — tin mới sẽ hiện tại đây</div>';
     } else {
-      gameComments.innerHTML = items.map((it, idx) => {
-        const newest = idx === items.length - 1 ? ' newest' : '';
+      const joinHtml = shownJoins.map((it) =>
+        `<div class="game-join-row" data-join-id="${escHtml(it.id)}"><span class="join-icon">👋</span><span class="join-text"><b>${escHtml(it.name)}</b> vừa tham gia LIVE</span></div>`).join('');
+      const commentHtml = shownComments.map((it, idx) => {
+        const newest = idx === shownComments.length - 1 ? ' newest' : '';
         return `<div class="game-comment-row${newest}" data-comment-id="${escHtml(it.id)}"><span class="comment-name">${escHtml(it.name)}</span><span class="comment-sep">:</span><span class="comment-text">${escHtml(it.text)}</span></div>`;
       }).join('');
+      gameComments.innerHTML = joinHtml + commentHtml;
     }
-    gameComments.dataset.count = String(items.length);
+    gameComments.dataset.count = String(shownJoins.length + shownComments.length);
+    gameComments.dataset.joinCount = String(shownJoins.length);
   }
 
   function renderComments({ forceScroll = false } = {}) {
@@ -2382,6 +2574,25 @@
     if (!it) return false;
     mergeChatItems([{ ...raw, source }]);
     renderComments();
+    return true;
+  }
+
+  function applyJoinFeedInit(feed) {
+    if (!feed || typeof feed !== 'object') return;
+    mergeJoinItems(Array.isArray(feed.items) ? feed.items : [], { replace: true });
+    renderGameComments();
+  }
+
+  function handleJoinNotice(msg) {
+    if (!msg || msg.type !== 'join-notice') return false;
+    const source = String(msg.source || '');
+    if (source && (chatFeedMode === 'live' || chatFeedMode === 'demo') && source !== chatFeedMode) return false;
+    const raw = msg.item && typeof msg.item === 'object' ? msg.item : null;
+    if (!raw) return false;
+    const it = normalizeJoinItem({ ...raw, source }, source);
+    if (!it) return false;
+    mergeJoinItems([{ ...raw, source }]);
+    renderGameComments();
     return true;
   }
 
@@ -2446,11 +2657,18 @@
 
   function renderState(st) {
     if (!st) return;
+    lastStateMsg = st;
     const live = st.live || {};
     const s = live.state || 'idle';
     liveState = s;
     const viewers = st.viewers ?? live.viewerCount ?? 0;
     const likes = st.totals?.likes ?? live.likeCount ?? 0;
+    const rawRetryAt = Number(live.retryAt) || 0;
+    const bypassed = Boolean(bypassRetryAt && rawRetryAt === bypassRetryAt);
+    if (bypassRetryAt && !bypassed) bypassRetryAt = 0;
+    const retryAt = rawRetryAt > Date.now() && !bypassed ? rawRetryAt : 0;
+    const retryClock = retryAt ? formatRetryClock(retryAt) : '';
+    setConnectCooldown(retryAt);
 
     liveDot.className = 'dot ' + (s === 'connected' ? 'ok' : s === 'connecting' || s === 'reconnecting' ? 'wait' : s === 'error' ? 'err' : '');
     if (s === 'connected') {
@@ -2459,15 +2677,24 @@
       liveStatusBar.textContent = txt;
       showSmartError('');
     } else if (s === 'connecting' || s === 'reconnecting') {
-      liveText.textContent = s === 'reconnecting'
-        ? `Đang thử nối lại @${live.username || ''}...`
-        : `Đang kết nối @${live.username || ''}...`;
-      liveStatusBar.textContent = `🟡 Đang kết nối @${live.username || ''}…`;
-      if (live.message) showSmartError(live.message);
+      if (retryClock) {
+        liveText.textContent = `⏳ Thử lại lúc ${retryClock}`;
+        liveStatusBar.textContent = `🟡 Chờ thử lại @${live.username || ''} lúc ${retryClock}`;
+      } else if (bypassed) {
+        liveText.textContent = `Sẵn sàng thử lại @${live.username || ''} với cấu hình mới`;
+        liveStatusBar.textContent = `🟡 Sẵn sàng kết nối lại @${live.username || ''}`;
+      } else {
+        liveText.textContent = s === 'reconnecting'
+          ? `Đang thử nối lại @${live.username || ''}...`
+          : `Đang kết nối @${live.username || ''}...`;
+        liveStatusBar.textContent = `🟡 Đang kết nối @${live.username || ''}…`;
+      }
+      if (bypassed) showSmartError('');
+      else if (live.message) showSmartError(live.message, retryAt);
     } else if (s === 'error') {
       liveText.textContent = 'Lỗi kết nối TikTok';
       liveStatusBar.textContent = '🔴 Mất kết nối LIVE';
-      if (live.message) showSmartError(live.message);
+      if (live.message) showSmartError(live.message, rawRetryAt);
     } else {
       liveText.textContent = 'Sẵn sàng · Chưa kết nối TikTok';
       liveStatusBar.textContent = demoRunning ? `🎮 Đang chạy thử · 👁️ ${fmt(viewers)}` : '';
@@ -2481,7 +2708,11 @@
         startStatusText.textContent = `LIVE @${live.username || ''} · ${fmt(viewers)} người xem`;
       } else if (s === 'connecting' || s === 'reconnecting') {
         startStatusDot.className = 'dot wait';
-        startStatusText.textContent = `Đang kết nối LIVE @${live.username || ''}...`;
+        startStatusText.textContent = retryClock
+          ? `LIVE @${live.username || ''} sẽ thử lại lúc ${retryClock}`
+          : bypassed
+            ? `Sẵn sàng kết nối LIVE @${live.username || ''}`
+            : `Đang kết nối LIVE @${live.username || ''}...`;
       } else if (s === 'error') {
         startStatusDot.className = 'dot err';
         startStatusText.textContent = 'LIVE gặp lỗi kết nối';
@@ -2536,10 +2767,15 @@
         }
         renderState(msg.state);
         if (msg.chatFeed) applyChatFeedInit(msg.chatFeed);
+        if (msg.joinFeed) applyJoinFeedInit(msg.joinFeed);
       } else if (msg.type === 'state') {
         renderState(msg);
       } else if (msg.type === 'chat-feed') {
         applyChatFeedInit(msg);
+      } else if (msg.type === 'join-feed') {
+        applyJoinFeedInit(msg);
+      } else if (msg.type === 'join-notice') {
+        handleJoinNotice(msg);
       } else if (msg.type === 'chat') {
         handleChatMessage(msg);
       } else if (msg.type === 'error' && msg.message) {
@@ -2559,21 +2795,25 @@
   }
   connectWs();
 
-  fetch('/api/health', { cache: 'no-store' })
-    .then((r) => r.json())
-    .then((h) => {
-      const tags = [];
-      if (h.proxyEnabled) tags.push('Proxy VN');
-      if (h.eulerKeyEnabled) tags.push('Euler Key');
-      proxyBadge.textContent = tags.length ? `(${tags.join(' + ')})` : '';
-    })
-    .catch(() => {});
+  function refreshLiveBadges() {
+    return fetch('/api/health', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((h) => {
+        const tags = [];
+        if (h.proxyEnabled) tags.push('Proxy VN');
+        if (h.eulerKeyEnabled) tags.push('Euler Key');
+        proxyBadge.textContent = tags.length ? `(${tags.join(' + ')})` : '';
+      })
+      .catch(() => {});
+  }
+  refreshLiveBadges();
 
   themeSelect.addEventListener('change', () => {
     const id = themeSelect.value;
     if (sendWs({ type: 'setTheme', id })) {
       showToast('🎮 Đang chuyển game...');
       setTimeout(() => applyStageSrc('&t=' + Date.now()), 450);
+      if (!gameStarted) appEntryGameInit = prepareQuizForStartGate();
     }
   });
 
@@ -2609,12 +2849,14 @@
     });
   }
 
-  document.getElementById('btnConnect').addEventListener('click', async () => {
+  btnConnect.addEventListener('click', async () => {
+    if (connectRetryAt > Date.now()) {
+      return showToast(`⏳ Hệ thống sẽ tự thử lại lúc ${formatRetryClock(connectRetryAt)}`);
+    }
     const username = channelInput.value.trim().replace(/^@/, '');
     if (!username) return showToast('⚠️ Hãy nhập tên kênh TikTok');
     showSmartError('');
-    const btn = document.getElementById('btnConnect');
-    btn.disabled = true;
+    btnConnect.disabled = true;
     try {
       let roomId = '';
       if (window.AndroidBridge && typeof window.AndroidBridge.fetchTikTokRoomIdAsync === 'function') {
@@ -2637,7 +2879,7 @@
         showToast(`🚀 Đang kết nối tới @${username}...`);
       }
     } finally {
-      btn.disabled = false;
+      updateConnectButton();
     }
   });
 
@@ -2679,19 +2921,90 @@
     }
   }
 
-  // Quiz buttons
+  btnSaveLiveAuth.addEventListener('click', async () => {
+    const signApiKey = eulerKeyInput.value.trim();
+    const tiktokProxyUrl = proxyInput.value.trim();
+    if (!signApiKey && !tiktokProxyUrl) return showToast('⚠️ Nhập Euler API Key hoặc Proxy URL');
+    const payload = {};
+    if (signApiKey) payload.signApiKey = signApiKey;
+    if (tiktokProxyUrl) payload.tiktokProxyUrl = tiktokProxyUrl;
+    btnSaveLiveAuth.disabled = true;
+    try {
+      const d = await postJson('/api/live/proxy', payload, null);
+      if (d?.ok) {
+        eulerKeyInput.value = '';
+        proxyInput.value = '';
+        await refreshLiveBadges();
+        // Cấu hình key/proxy mới đổi danh tính hạn mức → backend cho thử lại ngay.
+        bypassRetryAt = Number(lastStateMsg?.live?.retryAt) || 0;
+        setConnectCooldown(0);
+        if (lastStateMsg) renderState(lastStateMsg);
+        showToast('✅ Đã lưu cấu hình LIVE — bấm Kết nối LIVE để dùng');
+      }
+    } finally {
+      btnSaveLiveAuth.disabled = false;
+    }
+  });
+
+  // Mỗi lần mở lại APP: đưa game về Trận 1 · Chặng 1 · Câu 1 và đóng băng ở màn chờ
+  // cho tới khi người vận hành bấm "Bắt đầu trò chơi" (startGame). Không áp dụng cho theme Xưởng.
+  async function prepareQuizForStartGate() {
+    try {
+      const r = await fetch('/api/quiz', { cache: 'no-store' });
+      if (!r.ok) return null;
+      const q = await r.json();
+      if (!q?.enabled) return { quizEnabled: false };
+      const d = await postJson('/api/quiz/action', { action: 'resetToStart' }, null);
+      if (!d || d.ok === false) return null;
+      if (d.state) applyQuizState(d.state);
+      return { quizEnabled: true, state: d.state || q };
+    } catch {
+      return null;
+    }
+  }
+  appEntryGameInit = prepareQuizForStartGate();
+
+  // Quiz buttons: one confirmation sends at most one action; ignore double taps while in flight.
+  const quizActionBusy = new Set();
+  const QUIZ_OK_MSGS = {
+    newMatch: '↻ Đã quay về Trận 1 · Chặng 1 · Câu 1',
+    finalizeReward: '🏆 Đã chốt trao quà',
+    newRewardSession: '🔄 Đã mở phiên trao quà mới',
+  };
+  function closeMenuAfterRestart() {
+    drawerWrap.classList.add('hidden');
+    if (readerOpen) {
+      readerOpen = false;
+      commentsReader.classList.add('hidden');
+    }
+    syncToastHost();
+  }
   document.querySelectorAll('[data-qact]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       const action = btn.dataset.qact;
-      if (action === 'newMatch' && !confirm('Bắt đầu trận mới?')) return;
+      if (quizActionBusy.has(action)) return;
+      if (action === 'newMatch' && !confirm('Chơi lại từ đầu?\nThao tác này sẽ xóa điểm trận hiện tại và quay về Trận 1 · Chặng 1 · Câu 1.')) return;
       if (action === 'finalizeReward' && !confirm('Chốt bảng xếp hạng trao quà hiện tại? Bản chốt sẽ được lưu để xem lại.')) return;
       if (action === 'newRewardSession' && !confirm('Mở phiên trao quà mới? Bảng mới bắt đầu từ 0; bản chốt trước vẫn được giữ.')) return;
-      const okMsgs = {
-        finalizeReward: '🏆 Đã chốt trao quà',
-        newRewardSession: '🔄 Đã mở phiên trao quà mới',
-      };
-      postJson('/api/quiz/action', { action }, okMsgs[action] || '✅ Đã gửi lệnh Game Show')
-        .then((d) => { if (d?.state) applyQuizState(d.state); });
+      quizActionBusy.add(action);
+      const wasDisabled = btn.disabled;
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      try {
+        const d = await postJson('/api/quiz/action', { action }, action === 'newMatch' ? null : (QUIZ_OK_MSGS[action] || '✅ Đã gửi lệnh Game Show'));
+        if (!d || d.ok === false) return;
+        if (d.state) applyQuizState(d.state);
+        if (action === 'newMatch') {
+          closeMenuAfterRestart();
+          showToast(QUIZ_OK_MSGS.newMatch);
+        }
+      } finally {
+        quizActionBusy.delete(action);
+        btn.removeAttribute('aria-busy');
+        btn.disabled = action === 'finalizeReward'
+          ? Boolean(quizState?.rewardSession?.finalized || quizState?.phase === 'question')
+          : wasDisabled;
+      }
     });
   });
   rewardHistorySelect.addEventListener('change', () => {
