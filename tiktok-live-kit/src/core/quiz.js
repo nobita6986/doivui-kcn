@@ -520,6 +520,7 @@ export function createQuiz({
             name: p.name,
             avatar: p.avatar,
             elapsedMs: vote.elapsedMs,
+            timeSec: Number((vote.elapsedMs / 1000).toFixed(2)),
             points,
             streak: p.streak,
           });

@@ -29,6 +29,20 @@ export function buildProxyOptions(proxyUrl) {
   };
 }
 
+export function buildConnectorOptions({ roomId = '', signApiKey = '', proxyUrl = '', enableExtendedGiftInfo = false } = {}) {
+  const cleanRoomId = String(roomId || '').replace(/\D/g, '');
+  const proxyOpts = buildProxyOptions(proxyUrl);
+  return {
+    // Extended gift info fetches Euler signature route on connect and requires a Business plan;
+    // keep it off by default so chat/viewers/events still connect without EULER_API_KEY.
+    enableExtendedGiftInfo: Boolean(enableExtendedGiftInfo),
+    processInitialData: false,
+    fetchRoomInfoOnConnect: !cleanRoomId,
+    ...(signApiKey ? { signApiKey } : {}),
+    ...proxyOpts,
+  };
+}
+
 export function normalizeConnectorError(err, username = '') {
   const msg = String(err?.message || err || '').trim();
   const combined = `${msg} ${err?.name || ''}`;
@@ -37,6 +51,9 @@ export function normalizeConnectorError(err, username = '') {
   }
   if (/SIGI_STATE|fetchRoomIdRoute|Invalid response from API|Failed to retrieve Room ID/i.test(combined)) {
     return 'TikTok chặn tra Room ID từ IP máy chủ — hãy bấm Kết nối từ app Android (4G/WiFi) hoặc cấu hình Proxy VN';
+  }
+  if (/fetchWebcastSignature|SignatureMissingTokens|requires a Business plan|Euler Stream.*Business plan/i.test(combined)) {
+    return 'Euler Stream từ chối ký yêu cầu (cần gói Business plan) — kiểm tra EULER_API_KEY hoặc tắt extended gift info';
   }
   if (/\b429\b|rate[- ]?limit|too many requests/i.test(combined)) {
     return 'TikTok đang giới hạn tốc độ (429), chờ 30–60 giây rồi thử lại';
@@ -55,17 +72,10 @@ export function createConnector({ username, roomId, signApiKey, proxyUrl, onEven
         RoomIdRouteConfig.skipFetchRoomIdFromEulerRoute = !signApiKey;
       }
       const cleanRoomId = String(roomId || '').replace(/\D/g, '');
-      const proxyOpts = buildProxyOptions(proxyUrl);
       if (proxyUrl) {
         console.log(`[connector] using proxy ${sanitizeProxyLabel(proxyUrl)} for @${username}`);
       }
-      const c = new TikTokLiveConnection(username, {
-        enableExtendedGiftInfo: true,
-        processInitialData: false,
-        fetchRoomInfoOnConnect: !cleanRoomId,
-        ...(signApiKey ? { signApiKey } : {}),
-        ...proxyOpts,
-      });
+      const c = new TikTokLiveConnection(username, buildConnectorOptions({ roomId, signApiKey, proxyUrl }));
       conn = c;
       for (const [kind, name] of Object.entries(EVENTS)) {
         c.on(name, (data) => { if (conn === c) { const ev = normalize(kind, data); if (ev) onEvent(ev); } });
