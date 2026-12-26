@@ -818,6 +818,7 @@
   let isPaused = false;
   let rewardUiState = null;
   let rewardSelectedSnapshotId = '';
+  const actionBusy = new Set();
 
   const toastEl = document.getElementById('toast');
   let toastT = null;
@@ -1027,20 +1028,35 @@
   }
 
   async function quizAction(action, extra = {}, okMsg = '✅ Đã gửi lệnh') {
+    if (actionBusy.has(action)) return null;
+    actionBusy.add(action);
     try {
-      await api('/api/quiz/action', { method: 'POST', body: JSON.stringify({ action, ...extra }) });
+      const res = await api('/api/quiz/action', { method: 'POST', body: JSON.stringify({ action, ...extra }) });
       showToast(okMsg);
       pollStatus();
+      return res;
     } catch (e) {
       showToast('❌ ' + e.message);
+      return null;
+    } finally {
+      actionBusy.delete(action);
     }
   }
 
   document.querySelectorAll('[data-qact]').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       const act = btn.dataset.qact;
+      if (actionBusy.has(act)) return;
       if (act === 'newMatch' && !confirm('Quay về Trận 1 và bắt đầu lại game từ đầu? Điểm trận hiện tại sẽ bị xóa.')) return;
-      quizAction(act);
+      const wasDisabled = btn.disabled;
+      btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      try {
+        await quizAction(act);
+      } finally {
+        btn.removeAttribute('aria-busy');
+        btn.disabled = wasDisabled;
+      }
     });
   });
   document.getElementById('btnPauseToggle').addEventListener('click', () => {
