@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildConnectorOptions,
+  isRateLimitError,
   normalizeConnectorError,
   sanitizeProxyLabel,
 } from '../src/providers/connector.js';
@@ -40,4 +41,18 @@ test('normalizeConnectorError explains Euler Business plan failures', () => {
   assert.match(msg, /Business plan/);
   assert.match(msg, /EULER_API_KEY/);
   assert.ok(!msg.includes('fetchWebcastSignatureFromEulerRoute'));
+});
+
+test('normalizeConnectorError explains Euler 429 hourly/free-tier limits and recognizes SignatureRateLimitError', () => {
+  const err = Object.assign(new Error('[Rate Limited] (rate_limit_account_hour) Too many connections started, try again later.'), {
+    name: 'SignatureRateLimitError',
+  });
+  assert.equal(isRateLimitError(err), true);
+  assert.equal(isRateLimitError(new Error('Token expired')), false);
+  const msg = normalizeConnectorError(err, 'hrponline');
+  assert.match(msg, /429/);
+  assert.match(msg, /EULER_API_KEY/);
+  assert.match(msg, /eulerstream\.com/);
+  assert.ok(!msg.includes('rate_limit_account_hour'));
+  assert.ok(msg.length < 160);
 });

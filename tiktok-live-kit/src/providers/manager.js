@@ -1,8 +1,37 @@
-// Live connection manager: picks the source, retries automatically (backoff 2s → 30s), switches sources in "auto" mode,
-// and watches for "abnormal silence" (connected but no events for a long time → reconnect).
+// Live connection manager: picks the source, retries automatically with exponential backoff,
+// switches sources in "auto" mode, and watches for "abnormal silence" (connected but no events
+// for a long time → reconnect).
 
 import { createTikFinity } from './tikfinity.js';
 import { createConnector } from './connector.js';
+
+// Short-lived connections must not reset the failure counter: TikTok/Euler free tiers limit
+// new connections per hour (429), so a connect → drop → connect loop quickly burns the quota.
+export function planRetry({
+  failures = 0,
+  connectedForMs = 0,
+  rateLimited = false,
+  retryAfterMs = 0,
+  stableMs = 120000,
+  baseMs = 2000,
+  maxMs = 300000,
+  rateLimitMs = 60000,
+} = {}) {
+  const stable = Number(connectedForMs) >= Number(stableMs);
+  const prior = stable ? 0 : Math.max(0, Number(failures) || 0);
+  const effective = prior + (rateLimited ? 5 : 0);
+  let delay = Math.min(Number(maxMs) || 300000, (Number(baseMs) || 2000) * 2 ** Math.min(effective, 10));
+  if (rateLimited) delay = Math.max(delay, Number(rateLimitMs) || 60000);
+  if (Number(retryAfterMs) > 0) delay = Math.max(delay, Math.min(Number(retryAfterMs), 30 * 60 * 1000));
+  return {
+    delayMs: Math.max(1000, Math.round(delay)),
+    nextFailures: prior + 1,
+  };
+}
+
+function isRateLimitText(text) {
+  return /\b429\b|rate[_ -]?limit|too many connections|too many requests/i.test(String(text || ''));
+}
 
 export function createManager({ config, onEvent, onStatus, lastEventAt }) {
   let active = null;
@@ -45,6 +74,7 @@ export function createManager({ config, onEvent, onStatus, lastEventAt }) {
       roomId: String(opts?.roomId || '').replace(/\D/g, ''),
     };
     failures = 0;
+    connectedAt = 0;
     return tryConnect();
   }
 
@@ -52,6 +82,8 @@ export function createManager({ config, onEvent, onStatus, lastEventAt }) {
     clearTimeout(retryTimer);
     const my = ++attempt;
     const errors = [];
+    let rateLimited = false;
+    let retryAfterMs = 0;
     for (const name of order(wanted.provider)) {
       if (name === 'connector' && !wanted.username) { errors.push('connector: chưa nhập tên kênh'); continue; }
       set(failures ? 'reconnecting' : 'connecting', '', name);
@@ -60,7 +92,8 @@ export function createManager({ config, onEvent, onStatus, lastEventAt }) {
         const info = await p.start();
         if (my !== attempt) { await p.stop(); return; }
         active = p;
-        failures = 0;
+        // Keep the failure counter until the connection proves stable (see retry()),
+        // otherwise a connect → immediate drop loop resets the 429 backoff every time.
         connectedAt = Date.now();
         set('connected', [wanted.username && '@' + wanted.username, info].filter(Boolean).join(' · '), name);
         return;
@@ -68,22 +101,35 @@ export function createManager({ config, onEvent, onStatus, lastEventAt }) {
         await p.stop();
         if (my !== attempt) return;
         const msg = String(err?.message || err || '');
+        if (isRateLimitText(`${msg} ${err?.name || ''}`) || err?.rateLimited) rateLimited = true;
+        if (Number(err?.retryAfterMs) > 0) retryAfterMs = Math.max(retryAfterMs, Number(err.retryAfterMs));
         if (/chưa bật live|chưa lên live|offline|ended|room id/i.test(msg) && wanted) {
           wanted.roomId = '';
         }
         errors.push(`${name}: ${msg}`);
       }
     }
-    retry(errors.join(' | '));
+    retry(errors.join(' | '), { rateLimited, retryAfterMs });
   }
 
-  function retry(reason) {
+  function retry(reason, meta = {}) {
     if (!wanted) return;
-    const delay = Math.min(30000, 2000 * 2 ** Math.min(failures, 4));
-    failures += 1;
-    set('reconnecting', `${reason} · thử lại sau ${Math.round(delay / 1000)}s`);
+    const connectedForMs = connectedAt ? Date.now() - connectedAt : 0;
+    connectedAt = 0;
+    const plan = planRetry({
+      failures,
+      connectedForMs,
+      rateLimited: Boolean(meta.rateLimited) || isRateLimitText(reason),
+      retryAfterMs: meta.retryAfterMs || 0,
+      stableMs: Number(config.stableConnectionMs) || 120000,
+      baseMs: Number(config.retryBaseMs) || 2000,
+      maxMs: Number(config.retryMaxMs) || 300000,
+      rateLimitMs: Number(config.rateLimitRetryMs) || 60000,
+    });
+    failures = plan.nextFailures;
+    set('reconnecting', `${reason} · thử lại sau ${Math.round(plan.delayMs / 1000)}s`);
     clearTimeout(retryTimer);
-    retryTimer = setTimeout(() => { if (wanted) tryConnect(); }, delay);
+    retryTimer = setTimeout(() => { if (wanted) tryConnect(); }, plan.delayMs);
   }
 
   async function stop(keep = false) {
