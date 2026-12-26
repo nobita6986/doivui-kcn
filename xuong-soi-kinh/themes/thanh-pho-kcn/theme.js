@@ -171,6 +171,10 @@
   let lastTtsEl = null;
   const activeTones = new Set();
   let prewarmedCtx = null;
+  // T1B server/SDK gắn requestSeq cho TTS và trả mốc audio.start; theme lọc bỏ mọi TTS có seq <= mốc.
+  let audioBoundarySeq = null;
+  let audioStartPending = false;
+  const pendingTts = [];
 
   function isMuted() {
     return awardSilent || localMuted || Boolean(window.Live?.muted);
@@ -199,6 +203,23 @@
     updateMuteIcon();
     if (!awardSilent && !isMuted() && latestQuiz?.mcSubtitle && !ttsPlaying) {
       setMcSubtitle(latestQuiz.mcSubtitle, false);
+    }
+    // T1B SDK API: Live.audioStart() -> Promise<boundarySeq>, server chốt mốc và trả seq.
+    // Trong lúc chờ mốc, TTS mới được giữ tạm rồi lọc bỏ seq <= boundary (gồm bản tổng hợp về muộn).
+    if (window.Live && typeof window.Live.audioStart === 'function') {
+      audioStartPending = true;
+      Promise.resolve()
+        .then(() => window.Live.audioStart())
+        .then((seq) => {
+          const n = Number(seq);
+          if (Number.isFinite(n)) audioBoundarySeq = n;
+          audioStartPending = false;
+          for (const item of pendingTts.splice(0)) enqueueTts(item, { fromBuffer: true });
+        })
+        .catch(() => {
+          audioStartPending = false;
+          for (const item of pendingTts.splice(0)) enqueueTts(item, { fromBuffer: true });
+        });
     }
   }
   function updateMuteIcon() {
@@ -320,10 +341,15 @@
     } catch {}
   }
 
-  function enqueueTts(ev) {
+  function enqueueTts(ev, opts = {}) {
     if (!ev || !ev.url) return;
     // Trước khi bấm Bắt đầu trò chơi: bỏ toàn bộ lời thoại (kể cả TTS đến muộn), không xếp hàng.
     if (!startGateOpen) return;
+    if (!opts.fromBuffer && audioStartPending) {
+      if (pendingTts.length < 12) pendingTts.push(ev);
+      return;
+    }
+    if (!opts.fromBuffer && audioBoundarySeq != null && ev.seq != null && Number(ev.seq) <= audioBoundarySeq) return;
     if (awardSilent) return; // Màn trao quà không phát và không đổi dải MC
     if (isMuted()) {
       if (ev.text) setMcSubtitle(ev.text, false);
@@ -380,6 +406,7 @@
 
   function stopTtsPlayback() {
     ttsQueue.length = 0;
+    pendingTts.length = 0;
     if (lastTtsEl) {
       const el = lastTtsEl;
       lastTtsEl = null;
