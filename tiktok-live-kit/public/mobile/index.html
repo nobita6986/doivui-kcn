@@ -984,7 +984,7 @@
   .comments-reader-card .comment-name,
   .comments-reader-card .comment-text { font-size: 14.5px; }
 
-  /* Khung 2-3 bình luận mới nhất nằm trong vùng đáy đang chừa của khung game.
+  /* Khung bình luận mới nhất + thông báo người mới tham gia LIVE nằm trong vùng đáy đang chừa của khung game.
      JS tự tính left/top/width/max-height theo stage hiện tại (contain hoặc tall). */
   #gameComments {
     position: fixed;
@@ -1020,6 +1020,32 @@
     overflow: hidden;
   }
   .game-comment-row.newest .comment-name { color: #bae6fd; }
+  .game-join-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    height: 22px;
+    line-height: 22px;
+    padding: 0 4px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(56, 189, 248, 0.08));
+    font-size: 11.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .game-join-row .join-icon { flex: none; }
+  .game-join-row .join-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #fef3c7;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  }
+  .game-join-row .join-text b { color: #fbbf24; font-weight: 900; }
   .game-comment-row .comment-name {
     flex: none;
     max-width: 38%;
@@ -1099,10 +1125,10 @@
           <span class="comments-meta" id="commentsMenuMeta">0 tin</span>
         </div>
         <label class="comment-toggle" for="chkShowGameComments">
-          <input type="checkbox" id="chkShowGameComments">
+          <input type="checkbox" id="chkShowGameComments" checked>
           <span class="comment-toggle-text">
-            <b>Hiện bình luận trên màn game</b>
-            <small>Bật để hiện 2–3 bình luận mới nhất ở vùng đáy đang chừa, kể cả khi Lên Sóng Sạch.</small>
+            <b>Hiện bình luận &amp; người mới tham gia LIVE trên màn game</b>
+            <small>Bật để hiện bình luận mới nhất và thông báo người mới tham gia LIVE ở khung dưới trò chơi, kể cả khi Lên Sóng Sạch.</small>
           </span>
         </label>
         <div class="comment-list" id="commentsMenuList" role="log" aria-live="polite" aria-label="Bình luận mới nhất"></div>
@@ -2220,29 +2246,35 @@
     }
   }
 
-  // ===== Bình luận TikTok trên mobile/MC =====
+  // ===== Bình luận + người mới tham gia LIVE trên mobile/MC =====
   // Hợp đồng với T1B (control WS đã đăng nhập):
-  //   init  { chatFeed: { mode: 'live'|'demo'|'idle', items: [{ id, name, text, at }] } }
+  //   init  { chatFeed: { mode: 'live'|'demo'|'idle', items: [{ id, name, text, at }] },
+  //           joinFeed: { mode: 'live'|'demo'|'idle', items: [{ id, name, at }] } }
   //   chat  { type: 'chat', source: 'live'|'demo', item: { id, name, text, at } }
+  //   join-notice { type: 'join-notice', source: 'live'|'demo', item: { id, name, at } }
   // - giữ list ngắn trong RAM phía client; dedupe theo id; sắp xếp cũ -> mới (mới nhất ở cuối).
-  // - tùy chọn "Hiện bình luận trên màn game" lưu localStorage, mặc định tắt; bật lên thì
+  // - "Hiện bình luận & người mới tham gia LIVE trên màn game" lưu localStorage, mặc định bật;
   //   khung hiện ở vùng đáy đang chừa của cả màn game thường và Lên Sóng Sạch.
   const COMMENTS_PREFS_KEY = 'kcn_comments_prefs';
   const COMMENTS_MAX = 80;
+  const JOIN_ALERTS_MAX = 20;
+  const JOIN_ALERT_TTL_MS = 12000;
   const COMMENT_T0_W = 887;
   const COMMENT_TOP5_BOTTOM = 1574;
-  const commentPrefs = { showOnGame: false };
+  const commentPrefs = { showOnGame: true };
   try {
     const saved = JSON.parse(localStorage.getItem(COMMENTS_PREFS_KEY) || 'null');
-    if (saved && typeof saved === 'object') commentPrefs.showOnGame = Boolean(saved.showOnGame);
+    if (saved && typeof saved === 'object' && typeof saved.showOnGame === 'boolean') commentPrefs.showOnGame = saved.showOnGame;
   } catch {}
   function saveCommentPrefs() {
     try { localStorage.setItem(COMMENTS_PREFS_KEY, JSON.stringify(commentPrefs)); } catch {}
   }
 
   let chatItems = [];
+  let joinItems = [];
   let chatFeedMode = 'idle';
   let readerOpen = false;
+  let joinExpiryTimer = null;
 
   const chatModeLabel = () => {
     if (chatFeedMode === 'demo') return 'Demo';
@@ -2331,20 +2363,94 @@
     return { top, left, width, available };
   }
 
+  function normalizeJoinItem(raw, fallbackSource) {
+    if (!raw || typeof raw !== 'object') return null;
+    const user = raw.user && typeof raw.user === 'object' ? raw.user : {};
+    const name = String(raw.name ?? user.name ?? user.nickname ?? '').trim();
+    if (!name) return null;
+    const at = Number(raw.at) || 0;
+    const source = String(raw.source ?? fallbackSource ?? '');
+    const id = String(raw.id ?? raw.eventId ?? `${source}:join:${at}:${name}`);
+    return {
+      id: id.slice(0, 120),
+      name: name.slice(0, 60),
+      at,
+      source,
+      shownAt: Date.now(),
+    };
+  }
+
+  function activeJoinItems(now = Date.now()) {
+    return joinItems.filter((it) => (now - (Number(it.shownAt) || 0)) <= JOIN_ALERT_TTL_MS);
+  }
+
+  function scheduleJoinExpiry() {
+    if (joinExpiryTimer) clearTimeout(joinExpiryTimer);
+    joinExpiryTimer = null;
+    if (!joinItems.length) return;
+    const now = Date.now();
+    const nextExpiry = Math.min(...joinItems.map((it) => (Number(it.shownAt) || now) + JOIN_ALERT_TTL_MS));
+    const wait = Math.min(JOIN_ALERT_TTL_MS, Math.max(200, nextExpiry - now + 40));
+    joinExpiryTimer = setTimeout(() => {
+      joinExpiryTimer = null;
+      if (pruneJoinItems()) renderGameComments();
+    }, wait);
+  }
+
+  function pruneJoinItems() {
+    const active = activeJoinItems();
+    const changed = active.length !== joinItems.length;
+    joinItems = active;
+    scheduleJoinExpiry();
+    return changed;
+  }
+
+  function mergeJoinItems(rawItems, { replace = false } = {}) {
+    const next = replace ? [] : joinItems.slice();
+    const byId = new Map(next.map((it, idx) => [it.id, idx]));
+    for (const raw of Array.isArray(rawItems) ? rawItems : []) {
+      const it = normalizeJoinItem(raw, chatFeedMode === 'demo' ? 'demo' : 'live');
+      if (!it) continue;
+      if (byId.has(it.id)) {
+        next[byId.get(it.id)] = { ...next[byId.get(it.id)], ...it };
+      } else {
+        byId.set(it.id, next.length);
+        next.push(it);
+      }
+    }
+    next.sort((a, b) => (Number(a.at) || 0) - (Number(b.at) || 0));
+    joinItems = next.slice(-JOIN_ALERTS_MAX);
+    pruneJoinItems();
+  }
+
   function renderGameComments() {
     if (!gameComments) return;
     const geom = layoutGameComments();
     const limit = geom.available >= 78 ? 3 : geom.available >= 55 ? 2 : 1;
-    const items = chatItems.slice(-limit);
-    if (!items.length) {
+    const joins = activeJoinItems();
+    const latestComments = chatItems.slice(-limit);
+    let shownJoins = joins;
+    let shownComments = latestComments;
+    if (limit === 1) {
+      shownJoins = joins.slice(-1);
+      shownComments = shownJoins.length ? [] : latestComments;
+    } else if (joins.length) {
+      shownJoins = joins.slice(-Math.min(limit - 1, 2));
+      shownComments = chatItems.slice(-(limit - shownJoins.length));
+    }
+    if (!shownJoins.length && !shownComments.length) {
       gameComments.innerHTML = '<div class="game-comment-empty">💬 Chưa có bình luận — tin mới sẽ hiện tại đây</div>';
     } else {
-      gameComments.innerHTML = items.map((it, idx) => {
-        const newest = idx === items.length - 1 ? ' newest' : '';
+      const joinHtml = shownJoins.map((it) =>
+        `<div class="game-join-row" data-join-id="${escHtml(it.id)}"><span class="join-icon">👋</span><span class="join-text"><b>${escHtml(it.name)}</b> vừa tham gia LIVE</span></div>`).join('');
+      const commentHtml = shownComments.map((it, idx) => {
+        const newest = idx === shownComments.length - 1 ? ' newest' : '';
         return `<div class="game-comment-row${newest}" data-comment-id="${escHtml(it.id)}"><span class="comment-name">${escHtml(it.name)}</span><span class="comment-sep">:</span><span class="comment-text">${escHtml(it.text)}</span></div>`;
       }).join('');
+      gameComments.innerHTML = joinHtml + commentHtml;
     }
-    gameComments.dataset.count = String(items.length);
+    gameComments.dataset.count = String(shownJoins.length + shownComments.length);
+    gameComments.dataset.joinCount = String(shownJoins.length);
   }
 
   function renderComments({ forceScroll = false } = {}) {
@@ -2390,6 +2496,25 @@
     if (!it) return false;
     mergeChatItems([{ ...raw, source }]);
     renderComments();
+    return true;
+  }
+
+  function applyJoinFeedInit(feed) {
+    if (!feed || typeof feed !== 'object') return;
+    mergeJoinItems(Array.isArray(feed.items) ? feed.items : [], { replace: true });
+    renderGameComments();
+  }
+
+  function handleJoinNotice(msg) {
+    if (!msg || msg.type !== 'join-notice') return false;
+    const source = String(msg.source || '');
+    if (source && (chatFeedMode === 'live' || chatFeedMode === 'demo') && source !== chatFeedMode) return false;
+    const raw = msg.item && typeof msg.item === 'object' ? msg.item : null;
+    if (!raw) return false;
+    const it = normalizeJoinItem({ ...raw, source }, source);
+    if (!it) return false;
+    mergeJoinItems([{ ...raw, source }]);
+    renderGameComments();
     return true;
   }
 
@@ -2544,10 +2669,15 @@
         }
         renderState(msg.state);
         if (msg.chatFeed) applyChatFeedInit(msg.chatFeed);
+        if (msg.joinFeed) applyJoinFeedInit(msg.joinFeed);
       } else if (msg.type === 'state') {
         renderState(msg);
       } else if (msg.type === 'chat-feed') {
         applyChatFeedInit(msg);
+      } else if (msg.type === 'join-feed') {
+        applyJoinFeedInit(msg);
+      } else if (msg.type === 'join-notice') {
+        handleJoinNotice(msg);
       } else if (msg.type === 'chat') {
         handleChatMessage(msg);
       } else if (msg.type === 'error' && msg.message) {
