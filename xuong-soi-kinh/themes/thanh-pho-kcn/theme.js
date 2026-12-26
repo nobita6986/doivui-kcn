@@ -175,6 +175,22 @@
   let audioBoundarySeq = null;
   let audioStartPending = false;
   const pendingTts = [];
+  // First-sentence playback latency probe for T1C's startup jank capture (read via CDP on the
+  // mobile page or the overlay iframe). Measures request -> TTS ready (server) and event
+  // received -> HTMLAudio playing (client), plus time since the operator pressed Start.
+  const audioMetrics = {
+    gateOpenedAt: startGateOpen ? performance.now() : null,
+    gateOpenedWall: startGateOpen ? Date.now() : null,
+    tts: [],
+    firstPlay: null,
+  };
+  window.__kcnAudioMetrics = audioMetrics;
+  function syncAudioMetrics() {
+    try {
+      if (window.parent && window.parent !== window) window.parent.__kcnAudioMetrics = audioMetrics;
+    } catch {}
+  }
+  syncAudioMetrics();
 
   function isMuted() {
     return awardSilent || localMuted || Boolean(window.Live?.muted);
@@ -185,8 +201,11 @@
   function prewarmAudio() {
     if (prewarmedCtx) return prewarmedCtx;
     try {
-      if (window.Live?.audio && !window.Live.muted) prewarmedCtx = window.Live.audio() || null;
-      if (!prewarmedCtx) {
+      if (window.Live?.muted) return null;
+      // Live.prewarmAudio() creates the shared AudioContext silently without opening the gate.
+      if (window.Live?.prewarmAudio) prewarmedCtx = window.Live.prewarmAudio() || null;
+      else if (window.Live?.audio) prewarmedCtx = window.Live.audio() || null;
+      if (!prewarmedCtx && !window.Live) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) prewarmedCtx = new AC();
       }
@@ -196,6 +215,12 @@
   function openStartGate() {
     if (startGateOpen) return;
     startGateOpen = true;
+    audioMetrics.gateOpenedAt = performance.now();
+    audioMetrics.gateOpenedWall = Date.now();
+    // Tell the SDK/server this is the start boundary: any TTS requested before now (even if it
+    // finishes synthesizing later) must be dropped instead of played.
+    let startResult = null;
+    try { startResult = window.Live?.audioStart?.(); } catch {}
     stopTtsPlayback();
     cancelActiveTones();
     const ctx = prewarmAudio();
@@ -206,10 +231,9 @@
     }
     // T1B SDK API: Live.audioStart() -> Promise<boundarySeq>, server chốt mốc và trả seq.
     // Trong lúc chờ mốc, TTS mới được giữ tạm rồi lọc bỏ seq <= boundary (gồm bản tổng hợp về muộn).
-    if (window.Live && typeof window.Live.audioStart === 'function') {
+    if (startResult && typeof startResult.then === 'function') {
       audioStartPending = true;
-      Promise.resolve()
-        .then(() => window.Live.audioStart())
+      Promise.resolve(startResult)
         .then((seq) => {
           const n = Number(seq);
           if (Number.isFinite(n)) audioBoundarySeq = n;
@@ -349,14 +373,33 @@
       if (pendingTts.length < 12) pendingTts.push(ev);
       return;
     }
-    if (!opts.fromBuffer && audioBoundarySeq != null && ev.seq != null && Number(ev.seq) <= audioBoundarySeq) return;
+    // Lớp bảo vệ thứ hai: bỏ TTS có seq trước mốc bắt đầu (SDK cũng đã lọc).
+    const gateSeq = audioBoundarySeq != null ? audioBoundarySeq : Number(window.Live?.audioGate?.boundarySeq || 0);
+    if (!opts.fromBuffer && gateSeq && Number(ev.seq || 0) > 0 && Number(ev.seq) <= gateSeq) return;
     if (awardSilent) return; // Màn trao quà không phát và không đổi dải MC
     if (isMuted()) {
       if (ev.text) setMcSubtitle(ev.text, false);
       return;
     }
-    if (ttsQueue.length >= 6) ttsQueue.shift();
-    ttsQueue.push({ url: ev.url, text: ev.text || '' });
+    if (ttsQueue.length >= 6) {
+      const dropped = ttsQueue.shift();
+      if (dropped?.metric) dropped.metric.state = 'dropped-queue';
+    }
+    const metric = {
+      seq: Number(ev.seq) || 0,
+      text: ev.text || '',
+      requestedAt: Number(ev.requestedAt) || 0,
+      readyAt: Number(ev.at) || 0,
+      synthMs: Number(ev.synthMs) || 0,
+      receivedAt: performance.now(),
+      receivedWall: Date.now(),
+      url: ev.url,
+      state: 'queued',
+    };
+    audioMetrics.tts.push(metric);
+    if (audioMetrics.tts.length > 30) audioMetrics.tts.shift();
+    ttsQueue.push({ url: ev.url, text: ev.text || '', metric });
+    syncAudioMetrics();
     drainTts();
   }
 
@@ -364,6 +407,10 @@
     if (ttsPlaying || !ttsQueue.length || !audioGateOpen() || isMuted()) return;
     ttsPlaying = true;
     const item = ttsQueue.shift();
+    const metric = item.metric || { state: 'queued' };
+    metric.playRequestedAt = performance.now();
+    metric.playRequestedWall = Date.now();
+    metric.state = 'loading';
     ttsSubtitle = item.text;
     if (ttsSubtitle) setMcSubtitle(ttsSubtitle, true);
     const el = new Audio(item.url);
@@ -381,10 +428,34 @@
       if (latestQuiz?.mcSubtitle) setMcSubtitle(latestQuiz.mcSubtitle, false);
       setTimeout(drainTts, 220);
     };
+    el.addEventListener('playing', () => {
+      const now = performance.now();
+      const playStartLatencyMs = Math.round(now - metric.playRequestedAt);
+      const clientLatencyMs = Math.round(now - metric.receivedAt);
+      Object.assign(metric, {
+        playStartedAt: now,
+        playStartedWall: Date.now(),
+        playStartLatencyMs,
+        clientLatencyMs,
+        sinceGateMs: audioMetrics.gateOpenedAt != null ? Math.round(now - audioMetrics.gateOpenedAt) : null,
+        boundarySeq: Number(window.Live?.audioGate?.boundarySeq || 0),
+        state: 'playing',
+      });
+      if (!audioMetrics.firstPlay) {
+        audioMetrics.firstPlay = {
+          ...metric,
+          approxEndToEndMs: (Number(metric.synthMs) || 0) + clientLatencyMs,
+        };
+      }
+      syncAudioMetrics();
+    });
     el.onended = el.onerror = finish;
     el.play()
       .then(() => { audioUnlockBtn.style.display = 'none'; })
       .catch(() => {
+        metric.state = 'error';
+        metric.errorAt = performance.now();
+        syncAudioMetrics();
         if (!isMuted()) audioUnlockBtn.style.display = 'inline-flex';
         finish();
       });

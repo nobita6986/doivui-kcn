@@ -15,17 +15,32 @@
 //   Live.stage(el)      scale element el (native size per theme) to fit the window, keeping the aspect ratio
 //   Live.sound(url, vol) play a sound (caps the number of simultaneous sounds)
 //   Live.img(url)       cached image, sent without a referrer so TikTok images load
-//   Live.audio()        shared AudioContext (null when muted); Live.muted = true in the preview frame (?mute)
+//   Live.audio()        shared AudioContext (null when muted or before start gate opens); Live.muted = true in the preview frame (?mute)
+//   Live.prewarmAudio() create the shared AudioContext silently (no sources), safe before the start gate opens
+//   Live.audioStart()   operator pressed "Bắt đầu trò chơi": open the gate, tell the server the TTS boundary
 //   Live.settings       the theme's current settings values
 
 (function () {
   const handlers = {};
+  const IS_FRAMED = (() => { try { return window.parent !== window; } catch { return true; } })();
+  const audioGate = {
+    open: !IS_FRAMED,       // top-level OBS overlay plays normally; embedded mobile iframe waits for start
+    startedAt: 0,
+    boundarySeq: 0,
+    pendingStart: false,
+  };
+  let pendingTts = [];
+  let audioStartPromise = null;
+  let resolveAudioStart = null;
+  let audioStartTimer = null;
+  let conn = null;
   const Live = {
     theme: null,
     state: null,
     settings: {},
     muted: new URLSearchParams(location.search).has('mute'),
     connected: false,
+    audioGate,
     on(kind, fn) { (handlers[kind] ||= []).push(fn); return Live; },
     emit(kind, data) {
       for (const fn of handlers[kind] || []) try { fn(data); } catch (e) { console.error(`[Live] lỗi trong handler "${kind}"`, e); }
@@ -33,11 +48,66 @@
     },
   };
 
+  function finishAudioStart() {
+    if (audioStartTimer) {
+      clearTimeout(audioStartTimer);
+      audioStartTimer = null;
+    }
+    if (audioGate.pendingStart) {
+      audioGate.pendingStart = false;
+      const queued = pendingTts;
+      pendingTts = [];
+      for (const ev of queued) {
+        const seq = Number(ev?.seq) || 0;
+        if (!seq || seq > audioGate.boundarySeq) Live.emit('tts', ev);
+      }
+    }
+    if (resolveAudioStart) {
+      const resolve = resolveAudioStart;
+      resolveAudioStart = null;
+      audioStartPromise = null;
+      resolve(Number(audioGate.boundarySeq) || 0);
+    }
+  }
+
+  // Operator start: open locally at once (user gesture), ask the server for the boundary seq so all
+  // speech requested before the press (including late synthesis) is discarded. Resolves with the
+  // server boundary seq so themes can apply the same filter as a second line of defense.
+  Live.audioStart = function () {
+    if (!IS_FRAMED) {
+      audioGate.open = true;
+      if (!audioGate.startedAt) audioGate.startedAt = Date.now();
+      return Promise.resolve(Number(audioGate.boundarySeq) || 0);
+    }
+    if (!audioGate.open) {
+      audioGate.open = true;
+      audioGate.pendingStart = true;
+      pendingTts = [];
+      Live.emit('audio-start', audioGate);
+    }
+    if (!audioStartPromise) {
+      audioStartPromise = new Promise((resolve) => { resolveAudioStart = resolve; });
+      if (audioGate.pendingStart && conn && conn.readyState === 1) {
+        try { conn.send(JSON.stringify({ type: 'audio.start' })); } catch {}
+      }
+      // Older servers never reply audio-state: release buffered speech instead of hanging forever.
+      audioStartTimer = setTimeout(() => { finishAudioStart(); }, 2000);
+    }
+    return audioStartPromise;
+  };
+
   // ---------- Connection ----------
   let retry = 500;
   function connect() {
     const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
-    ws.onopen = () => { retry = 500; ws.send(JSON.stringify({ type: 'hello', role: 'overlay' })); };
+    conn = ws;
+    ws.onopen = () => {
+      retry = 500;
+      ws.send(JSON.stringify({ type: 'hello', role: 'overlay' }));
+      if (audioGate.pendingStart) {
+        try { ws.send(JSON.stringify({ type: 'audio.start' })); } catch {}
+      }
+    };
     ws.onmessage = (m) => {
       let msg;
       try { msg = JSON.parse(m.data); } catch { return; }
@@ -45,11 +115,34 @@
         Live.theme = msg.theme;
         Live.state = msg.state;
         Live.settings = msg.settings || {};
+        if (msg.audioGate) {
+          audioGate.startedAt = Number(msg.audioGate.startedAt) || 0;
+          audioGate.boundarySeq = Number(msg.audioGate.boundarySeq) || 0;
+        }
         Live.connected = true;
         banner(false);
         Live.emit('ready', { theme: msg.theme, players: msg.players || [], state: msg.state, guide: msg.guide });
         Live.emit('state', msg.state);
-      } else if (msg.type === 'event') Live.emit(msg.ev.kind, msg.ev);
+      } else if (msg.type === 'audio-state') {
+        audioGate.startedAt = Number(msg.startedAt) || 0;
+        audioGate.boundarySeq = Number(msg.boundarySeq) || 0;
+        finishAudioStart();
+      } else if (msg.type === 'event') {
+        const ev = msg.ev;
+        if (ev?.kind === 'tts' && IS_FRAMED) {
+          const seq = Number(ev.seq) || 0;
+          // Before the operator presses start: block all speech, even if server already has the line ready.
+          if (!audioGate.open) return;
+          // Between the press and the server boundary reply: hold lines and filter them once boundary is known.
+          if (audioGate.pendingStart) {
+            pendingTts.push(ev);
+            if (pendingTts.length > 30) pendingTts.shift();
+            return;
+          }
+          if (seq && audioGate.boundarySeq && seq <= audioGate.boundarySeq) return;
+        }
+        Live.emit(ev.kind, ev);
+      }
       else if (msg.type === 'state') { Live.state = msg; Live.emit('state', msg); }
       else if (msg.type === 'reset') Live.emit('reset', {});
       else if (msg.type === 'guide') Live.emit('guide', msg);
@@ -57,6 +150,7 @@
       else if (msg.type === 'reload') location.reload();
     };
     ws.onclose = () => {
+      if (conn === ws) conn = null;
       Live.connected = false;
       banner(true);
       setTimeout(connect, retry);
@@ -186,24 +280,39 @@
   };
 
   let ctx = null;
+  function ensureAudioCtx() {
+    if (ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    ctx = new AC();
+    // browsers usually block audio until a user interaction; OBS does not
+    const unlock = () => ctx.state === 'suspended' && ctx.resume();
+    addEventListener('pointerdown', unlock);
+    addEventListener('keydown', unlock);
+    return ctx;
+  }
+  // Create the AudioContext early without any sources/graph so the first operator action does not stutter.
+  Live.prewarmAudio = function () {
+    if (Live.muted) return null;
+    const c = ensureAudioCtx();
+    if (!c) return null;
+    // OBS browser sources are not gesture-gated; embedded mobile waits for Live.audioStart().
+    if (!IS_FRAMED && audioGate.open && c.state === 'suspended') c.resume().catch(() => {});
+    return c;
+  };
   Live.audio = function () {
     if (Live.muted) return null;
-    if (!ctx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      ctx = new AC();
-      // browsers usually block audio until a user interaction; OBS does not
-      const unlock = () => ctx.state === 'suspended' && ctx.resume();
-      addEventListener('pointerdown', unlock);
-      addEventListener('keydown', unlock);
-    }
-    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
-    return ctx;
+    if (IS_FRAMED && !audioGate.open) return null;
+    const c = ensureAudioCtx();
+    if (!c) return null;
+    if (c.state === 'suspended') c.resume().catch(() => {});
+    return c;
   };
 
   let playing = 0;
   Live.sound = function (url, volume = 0.8) {
     if (!url || playing >= 4 || Live.muted) return;
+    if (IS_FRAMED && !audioGate.open) return;
     const a = new Audio(url);
     a.volume = volume;
     playing++;

@@ -63,12 +63,40 @@ let promptTimer = null; let promptIdx = 0; let lastPromptAt = 0; let lastChatAt 
 const catalog = createGiftCatalog(path.join(DATA, 'gifts.json'));
 const voice = createVoice();
 const draws = createDraws();
+// Operator start boundary: every TTS request gets a monotonic seq. Pressing "Bắt đầu trò chơi"
+// (overlay sends audio.start) records the last request seq as the boundary; lines requested at or
+// before it are dropped even if their synthesis finishes after the button press.
+let ttsRequestSeq = 0;
+let audioGate = { startedAt: 0, boundarySeq: 0 };
+const isTtsStale = (meta) => {
+  const seq = Number(meta?.seq) || 0;
+  return seq > 0 && seq <= audioGate.boundarySeq;
+};
+const audioGateMsg = () => ({ type: 'audio-state', startedAt: audioGate.startedAt, boundarySeq: audioGate.boundarySeq });
 const tts = createTTS({
   dir: path.join(DATA, 'tts'),
   cacheDir: path.join(DATA, 'tts-cache'),
-  onReady: (r) => broadcast({ type: 'event', ev: { kind: 'tts', at: Date.now(), url: `/tts/${r.file}`, text: r.text, for: r.for || '', about: r.about || '' } }),
+  isStale: isTtsStale,
+  onReady: (r) => {
+    const readyAt = Date.now();
+    broadcast({
+      type: 'event',
+      ev: {
+        kind: 'tts', at: readyAt, seq: r.seq || 0,
+        requestedAt: r.requestedAt || 0,
+        synthMs: r.requestedAt ? Math.max(0, readyAt - r.requestedAt) : 0,
+        url: `/tts/${r.file}`, text: r.text, for: r.for || '', about: r.about || '',
+      },
+    });
+  },
   onError: (msg) => { console.warn('[giọng đọc]', msg); broadcast({ type: 'error', message: msg }, 'control'); },
 });
+function audioStart() {
+  audioGate = { startedAt: Date.now(), boundarySeq: ttsRequestSeq };
+  tts.dropBefore(audioGate.boundarySeq);
+  broadcast(audioGateMsg());
+  return audioGate;
+}
 
 /** Speak a line in the theme's voice (if enabled). */
 // Draw readings, gifts, titles and goals jump the queue; greetings for joiners and chat read-outs play only when idle
@@ -83,7 +111,12 @@ function speak(text, meta = {}) {
   const now = Date.now();
   if (minGap > 0 && !meta.urgent && now - lastSpokeAt < minGap) return;
   lastSpokeAt = now;
-  const go = () => tts.say(text, { voice: v.voice, meta, fallback: v.fallback, priority: PRIORITY.has(meta.about), low: LOW.has(meta.about), cache: CACHED.has(meta.about) });
+  const seq = ++ttsRequestSeq;
+  const metaWithSeq = { ...meta, seq, requestedAt: now };
+  const go = () => {
+    if (isTtsStale(metaWithSeq)) return;
+    tts.say(text, { voice: v.voice, meta: metaWithSeq, fallback: v.fallback, priority: PRIORITY.has(meta.about), low: LOW.has(meta.about), cache: CACHED.has(meta.about) });
+  };
   // voice.delay: { "draw": 2300 } waits to sync with the visuals (the fortune card opens after the fortune-stick cup is shaken)
   const wait = Number(v.delay?.[meta.about]) || 0;
   if (wait) setTimeout(go, wait); else go();
@@ -737,7 +770,7 @@ const publicTheme = () => ({
 const guideData = () => ({ rules, gifts: catalog.list().map((g) => ({ id: g.id, name: g.name, coins: g.coins, image: g.image })) });
 
 function init(ws) {
-  const base = { type: 'init', theme: publicTheme(), state: stateMsg(), settings: themeSettings };
+  const base = { type: 'init', theme: publicTheme(), state: stateMsg(), settings: themeSettings, audioGate: { ...audioGate } };
   if (ws.role === 'control') send(ws, { ...base, rules, gifts: catalog.list(), presetGifts: demo.gifts.map((g) => ({ id: g.id, name: g.name, coins: g.unitCoins, image: '' })), themes: listThemes(THEME_DIRS).map(({ dir, ...t }) => t), config: { provider: config.provider || 'auto', tiktokUsername: config.tiktokUsername || '', tikfinityUrl: config.tikfinityUrl } });
   else send(ws, { ...base, players: session.active(config.snapshotPlayers || 300), guide: guideData() });
 }
@@ -815,6 +848,10 @@ wss.on('connection', (ws, req) => {
       return init(ws);
     }
     if (m.type === 'ping') return send(ws, { type: 'pong', t: m.t });
+    if (m.type === 'audio.start') {
+      if (ws.role !== 'overlay' && ws.role !== 'control') return;
+      return audioStart();
+    }
     if (ws.role !== 'control') return send(ws, { type: 'error', message: 'Lệnh chỉ dành cho bảng điều khiển' });
     const fn = CONTROL[m.type];
     if (!fn) return;
