@@ -630,6 +630,9 @@
     line-height: 1;
     box-shadow: 0 6px 16px rgba(2, 6, 23, 0.55);
   }
+  body.clean-stage.cam-viewer-safe .game-menu-btn {
+    top: min(calc(73vw + 3px), 50vh);
+  }
   body.clean-stage .game-menu-btn::before {
     content: '☰';
     font-size: 15px;
@@ -1600,24 +1603,12 @@
     return '📷 Không mở được Camera: ' + (err?.message || name || 'Lỗi không xác định');
   }
 
-  function clampPipPosition(x, y) {
-    const pad = 8;
-    const rect = camPipWrap.getBoundingClientRect();
-    const w = rect.width || 136;
-    const h = rect.height || 136;
-    const maxX = Math.max(pad, window.innerWidth - w - pad);
-    const maxY = Math.max(pad, window.innerHeight - h - pad);
-    return {
-      x: Math.round(Math.min(maxX, Math.max(pad, x))),
-      y: Math.round(Math.min(maxY, Math.max(pad, y))),
-    };
-  }
-
   // Camera MC box optionally reserved by the overlay theme in its 1080x1920
-  // stage. Themes opt in with <meta name="cam-slot" content="left,top,width,height">;
-  // themes without the marker keep the legacy default PiP position and sizes.
+  // stage. Themes without cam-slot keep the legacy PiP position and sizes.
+  // cam-safe-top, when declared, keeps the camera below the viewer's top controls.
   const STAGE_W = 1080;
   const STAGE_H = 1920;
+  const PIP_PAD = 8;
   let activeCamSlot = null;
 
   function parseCamSlot(raw) {
@@ -1633,7 +1624,10 @@
       const doc = stageFrame.contentDocument;
       if (!doc) return null;
       const meta = doc.querySelector('meta[name="cam-slot"]');
-      return meta ? parseCamSlot(meta.getAttribute('content')) : null;
+      const slot = parseCamSlot(meta?.content);
+      if (!slot) return null;
+      const safeTop = Number(doc.querySelector('meta[name="cam-safe-top"]')?.content);
+      return { ...slot, safeTop: safeTop > 0 && safeTop < STAGE_H ? safeTop : 0 };
     } catch {
       return null;
     }
@@ -1642,6 +1636,7 @@
   function syncCamSlotFromOverlay() {
     activeCamSlot = readOverlayCamSlot();
     document.body.classList.toggle('cam-slot-mode', Boolean(activeCamSlot));
+    document.body.classList.toggle('cam-viewer-safe', Boolean(activeCamSlot?.safeTop));
     if (camPrefs.mode === 'pip') requestAnimationFrame(applyPipPosition);
   }
 
@@ -1664,20 +1659,36 @@
     };
   }
 
+  function pipMinTop(stage) {
+    const safeTop = activeCamSlot?.safeTop;
+    return safeTop ? Math.max(PIP_PAD, Math.ceil(stage.top + safeTop * stage.scale)) : PIP_PAD;
+  }
+
+  function clampPipPosition(x, y, stage = stageViewportRect()) {
+    const { width, height } = camPipWrap.getBoundingClientRect();
+    const maxX = Math.max(PIP_PAD, window.innerWidth - (width || 136) - PIP_PAD);
+    const maxY = Math.max(PIP_PAD, window.innerHeight - (height || 136) - PIP_PAD);
+    return {
+      x: Math.round(Math.min(maxX, Math.max(PIP_PAD, x))),
+      y: Math.round(Math.min(maxY, Math.max(pipMinTop(stage), y))),
+    };
+  }
+
   function applyPipPosition() {
+    const stage = stageViewportRect();
     if (activeCamSlot) {
       // Kích thước PiP lấy đúng width/height khai báo trong meta cam-slot của theme
       // (nhân cùng tỷ lệ với stage) để khớp đúng ô Camera MC trong ảnh mẫu.
-      const stage = stageViewportRect();
       camPipWrap.style.setProperty('--cam-slot-w', (activeCamSlot.width * stage.scale) + 'px');
       camPipWrap.style.setProperty('--cam-slot-h', (activeCamSlot.height * stage.scale) + 'px');
     } else {
       camPipWrap.style.removeProperty('--cam-slot-w');
       camPipWrap.style.removeProperty('--cam-slot-h');
     }
-    if (typeof camPrefs.x === 'number' && typeof camPrefs.y === 'number') {
-      // User-dragged position always wins; clamp only if it leaves the screen.
-      const pos = clampPipPosition(camPrefs.x, camPrefs.y);
+    const savedPosition = typeof camPrefs.x === 'number' && typeof camPrefs.y === 'number';
+    // An old position in the viewer's top controls falls back to the new default slot.
+    if (savedPosition && (!activeCamSlot?.safeTop || camPrefs.y >= pipMinTop(stage))) {
+      const pos = clampPipPosition(camPrefs.x, camPrefs.y, stage);
       camPrefs.x = pos.x;
       camPrefs.y = pos.y;
       camPipWrap.style.left = pos.x + 'px';
@@ -1693,13 +1704,12 @@
       return;
     }
     // Default for themes with a slot: centre in the reserved top-right box.
-    const stage = stageViewportRect();
     const rect = camPipWrap.getBoundingClientRect();
     const w = rect.width || 136;
     const h = rect.height || 136;
     const centerX = stage.left + (activeCamSlot.left + activeCamSlot.width / 2) * stage.scale;
     const centerY = stage.top + (activeCamSlot.top + activeCamSlot.height / 2) * stage.scale;
-    const pos = clampPipPosition(centerX - w / 2, centerY - h / 2);
+    const pos = clampPipPosition(centerX - w / 2, centerY - h / 2, stage);
     camPipWrap.style.left = pos.x + 'px';
     camPipWrap.style.top = pos.y + 'px';
     camPipWrap.style.right = 'auto';
