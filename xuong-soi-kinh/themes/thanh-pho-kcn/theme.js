@@ -96,7 +96,8 @@
   document.fonts?.ready?.then(() => {
     fitMatchPill();
     fitFinalCopy();
-    if (latestQuiz && (latestQuiz.phase === 'question' || latestQuiz.phase === 'reveal')) fitQuestionCopy();
+    if (latestQuiz?.phase === 'question' || latestQuiz?.phase === 'reveal') fitQuestionCopy();
+    if (latestQuiz?.phase === 'reveal') fitRevealCopy();
   }).catch(() => {});
 
   // Khung thiết kế T0 cố định 887×1774: co giãn đồng đều theo MỘT tỷ lệ duy nhất,
@@ -976,6 +977,14 @@
     fitTextInto(qText, 37, 22, 1);
     optRefs.forEach((ref) => fitTextInto(ref.label, 29.1, 16, 1));
   }
+  function fitRevealCopy() {
+    if (!revealFeature.hidden) {
+      const length = revealAnswer.textContent.length;
+      const answerPx = length > 48 ? 28 : length > 24 ? 34 : 44;
+      fitTextInto(revealAnswer, answerPx, 20, 1);
+    }
+    if (funFactCard.style.display === 'block') fitTextInto(funFactCard, 25.4, 20, 1);
+  }
   function fitLineToBox(el, basePx, minPx, stepPx = 0.5) {
     if (!el) return;
     let size = basePx;
@@ -1311,6 +1320,7 @@
         lastTickSec = -1;
         qText.scrollTop = 0;
         hintBox.scrollTop = 0;
+        revealAnswer.scrollTop = 0;
         funFactCard.scrollTop = 0;
       }
       const topic = q.selectedTopic || (q.topics || []).find((t) => t.id === item.topic) || { icon: '🏭', name: 'KCN Miền Bắc' };
@@ -1356,8 +1366,6 @@
       if (featuredAnswer) {
         setText(revealLetter, LETTERS[correctIdx]);
         setText(revealAnswer, featuredAnswer);
-        const revealCls = 'reveal-answer' + (featuredAnswer.length > 48 ? ' long' : featuredAnswer.length > 24 ? ' compact' : '');
-        if (revealAnswer.className !== revealCls) revealAnswer.className = revealCls;
         if (revealShare.hidden !== (totalVotes === 0)) revealShare.hidden = totalVotes === 0;
         if (totalVotes > 0) {
           const pct = Math.round((Number(counts[correctIdx] || 0) / totalVotes) * 100);
@@ -1404,7 +1412,7 @@
         } else {
           setHtml(fastestRow, `<div style="grid-column:1/-1;text-align:center;font-size:20px;color:#94a3b8;padding:10px;">Chưa có ai chọn đúng câu này — thử lại ở câu sau nhé!</div>`);
         }
-        if (item.funFact) fitTextInto(funFactCard, 20, 16, 1);
+        fitRevealCopy();
       }
     } else if (phase === 'leaderboard') {
       renderMostCorrect(q);

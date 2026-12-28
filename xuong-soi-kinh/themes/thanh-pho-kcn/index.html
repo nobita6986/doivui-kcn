@@ -723,6 +723,8 @@
 
   /* ===== CÂU HỎI & ĐÁP ÁN ===== */
   .q-layout {
+    --reveal-height: calc(225 * var(--phone-px));
+    --reveal-extras-top: calc(var(--content-top) + var(--reveal-height) + 14 * var(--phone-px));
     position: absolute;
     inset: 0;
     display: block;
@@ -1085,16 +1087,18 @@
     left: var(--content-left);
     width: var(--content-width);
     top: var(--content-top);
-    height: calc(225 * var(--phone-px));
-    display: grid;
-    justify-items: center;
-    align-content: center;
+    height: var(--reveal-height);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 12px;
     padding: 8px 20px 10px;
     text-align: center;
     background: radial-gradient(ellipse 48% 42% at 50% 40%, rgba(16, 185, 129, 0.18), transparent 72%);
     animation: cardRevealUp 0.42s ease-out both;
   }
+  .reveal-feature > :not(.reveal-answer) { flex: none; }
   .reveal-kicker {
     padding: 8px 30px;
     border: 2px solid #f6b662;
@@ -1128,15 +1132,14 @@
   }
   .reveal-answer {
     max-width: 100%;
+    min-height: 0;
     color: #fff7e8;
     font-size: 44px;
     font-weight: 900;
-    line-height: 1.15;
+    line-height: 1.25;
     overflow-wrap: anywhere;
     text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
   }
-  .reveal-answer.compact { font-size: 34px; line-height: 1.18; }
-  .reveal-answer.long { font-size: 28px; line-height: 1.2; }
   .reveal-share {
     padding: 8px 24px;
     border: 2px solid #f59e0b;
@@ -1152,8 +1155,8 @@
     position: absolute;
     left: var(--content-left);
     width: var(--content-width);
-    top: calc(550 * var(--phone-px));
-    max-height: calc(var(--chat-top) - 558 * var(--phone-px));
+    top: var(--reveal-extras-top);
+    max-height: calc(var(--chat-top) - var(--reveal-extras-top) - 8 * var(--phone-px));
     flex-direction: column;
     gap: 10px;
     z-index: 12;
@@ -1170,13 +1173,13 @@
     border-radius: 18px;
     background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(245, 158, 11, 0.18));
     border: 2px solid rgba(251, 191, 36, 0.55);
-    font-size: 20px;
+    font-size: 25.4px;
     font-weight: 700;
     line-height: 1.35;
     color: #fef3c7;
   }
   /* Keep the boxes fixed, even when a custom question exceeds the fitted copy. */
-  :is(.q-text, .opt-label, .hint-box, .funfact-card) {
+  :is(.q-text, .opt-label, .hint-box, .reveal-answer, .funfact-card) {
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
