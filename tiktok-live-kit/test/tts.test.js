@@ -106,3 +106,40 @@ test('tts: Google voice uses the existing Google Translate Vietnamese integratio
     globalThis.fetch = origFetch;
   }
 });
+
+test('tts: mixed narration sends complete English segments in English and keeps audio in order', async (t) => {
+  const dir = tmpDir('out-mixed');
+  const cacheDir = tmpDir('cache-mixed');
+  const calls = [];
+  let publish;
+  const audio = new Promise((resolve) => { publish = resolve; });
+  const segments = [
+    { lang: 'vi', text: 'Câu một.' },
+    { lang: 'en', text: 'Which company operates the factory?' },
+    { lang: 'vi', text: 'Phương án A.' },
+    { lang: 'en', text: 'Optron Tech, Sam Young and Vita Link.' },
+  ];
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (rawUrl) => {
+    const url = new URL(rawUrl);
+    const n = calls.length;
+    calls.push({ lang: url.searchParams.get('tl'), text: url.searchParams.get('q') });
+    if (n === 0) await wait(20);
+    const frame = Buffer.alloc(192, n);
+    frame.set([0xff, 0xf3, 0x84]);
+    return new Response(frame);
+  };
+  t.after(() => { globalThis.fetch = originalFetch; });
+
+  const tts = createTTS({ dir, cacheDir, onReady: publish });
+  const text = 'Câu một. Which company operates the factory? Phương án A. OPTRONTEC, Samyoung và VITALINK.';
+  tts.say(text, { voice: 'vi-VN-Google', segments, cache: true, meta: { narrationKey: '1:question' } });
+  const ready = await audio;
+  assert.deepEqual(calls, segments);
+  assert.equal(ready.text, text);
+  assert.equal(ready.durationMs, 96);
+  const clip = fs.readFileSync(path.join(dir, ready.file));
+  assert.deepEqual([clip[3], clip[195], clip[387], clip[579]], [0, 1, 2, 3]);
+  tts.say(text, { voice: 'vi-VN-Google', segments, cache: true });
+  assert.equal(calls.length, segments.length);
+});

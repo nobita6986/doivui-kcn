@@ -76,7 +76,8 @@ let ttsRequestSeq = 0;
 let audioGate = { startedAt: 0, boundarySeq: 0 };
 const isTtsStale = (meta) => {
   const seq = Number(meta?.seq) || 0;
-  return seq > 0 && seq <= audioGate.boundarySeq;
+  return (seq > 0 && seq <= audioGate.boundarySeq)
+    || Boolean(meta?.narrationKey && meta.narrationKey !== quiz?.narrationKey());
 };
 const audioGateMsg = () => ({ type: 'audio-state', startedAt: audioGate.startedAt, boundarySeq: audioGate.boundarySeq });
 const tts = createTTS({
@@ -85,6 +86,7 @@ const tts = createTTS({
   isStale: isTtsStale,
   onReady: (r) => {
     const readyAt = Date.now();
+    if (r.narrationKey && r.urgent) quiz?.allowNarrationToFinish(r.narrationKey, r.durationMs);
     broadcast({
       type: 'event',
       ev: {
@@ -92,6 +94,7 @@ const tts = createTTS({
         requestedAt: r.requestedAt || 0,
         synthMs: r.requestedAt ? Math.max(0, readyAt - r.requestedAt) : 0,
         url: `/tts/${r.file}`, text: r.text, for: r.for || '', about: r.about || '',
+        ...(r.narrationKey ? { narrationKey: r.narrationKey } : {}),
       },
     });
   },
@@ -110,7 +113,7 @@ const PRIORITY = new Set(['draw', 'gift', 'title', 'goal']);
 const LOW = new Set(['join', 'chat', 'like', 'member']);
 const CACHED = new Set(['draw', 'prompt', 'periodic']); // fixed lines: pre-synthesized, played instantly next time
 let lastSpokeAt = 0;
-function speak(text, meta = {}) {
+function speak(text, { segments, ...meta } = {}) {
   if (!text || !themeSettings?.voiceEnabled) return;
   const v = theme.voice || {};
   const minGap = Number(v.minGapMs) || 0;
@@ -121,7 +124,11 @@ function speak(text, meta = {}) {
   const metaWithSeq = { ...meta, seq, requestedAt: now };
   const go = () => {
     if (isTtsStale(metaWithSeq)) return;
-    tts.say(text, { voice: v.voice, meta: metaWithSeq, fallback: v.fallback, priority: PRIORITY.has(meta.about), low: LOW.has(meta.about), cache: CACHED.has(meta.about) });
+    tts.say(text, {
+      voice: v.voice, meta: metaWithSeq, segments, fallback: v.fallback,
+      priority: PRIORITY.has(meta.about) || Boolean(meta.narrationKey && meta.urgent),
+      low: LOW.has(meta.about), cache: CACHED.has(meta.about),
+    });
   };
   // voice.delay: { "draw": 2300 } waits to sync with the visuals (the fortune card opens after the fortune-stick cup is shaken)
   const wait = Number(v.delay?.[meta.about]) || 0;

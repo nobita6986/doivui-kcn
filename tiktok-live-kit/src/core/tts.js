@@ -21,6 +21,17 @@ const escXml = (s) => String(s).replace(/[<>&"']/g, (c) => ({ '<': '&lt;', '>': 
 const psQuote = (s) => `'${String(s).replace(/'/g, "''")}'`;
 const PWSH = process.env.KIT_PWSH || 'pwsh';
 
+function googleSpeechDurationMs(audio) {
+  // Google currently returns MPEG-2 Layer III, 24 kHz / 64 kbps:
+  // each 192-byte frame represents 24 ms, including when multiple clips are joined.
+  const frameBytes = 192;
+  if (audio.length % frameBytes) return 0;
+  for (let offset = 0; offset < audio.length; offset += frameBytes) {
+    if (audio[offset] !== 0xff || audio[offset + 1] !== 0xf3 || audio[offset + 2] !== 0x84) return 0;
+  }
+  return (audio.length / frameBytes) * 24;
+}
+
 export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keepFiles = 40, synthesize, isStale }) {
   fs.mkdirSync(dir, { recursive: true });
   for (const f of fs.readdirSync(dir)) { try { fs.unlinkSync(path.join(dir, f)); } catch {} }
@@ -33,14 +44,22 @@ export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keep
   let edgeFailStreak = 0;
   let edgeCooldownUntil = 0;
   let lastErrorEmitAt = 0;
-  const cacheFile = (text, voice) => cacheDir && path.join(cacheDir, crypto.createHash('sha1').update(`${cacheKeyVoice(voice)}|${text}`).digest('hex').slice(0, 20) + '.mp3');
+  function cacheFile(text, voice, segments) {
+    if (!cacheDir) return null;
+    const suffix = segments ? `|${JSON.stringify(segments)}` : '';
+    const key = crypto.createHash('sha1').update(`${cacheKeyVoice(voice)}|${text}${suffix}`).digest('hex').slice(0, 20);
+    return path.join(cacheDir, `${key}.mp3`);
+  }
   const pickVoice = (v) => (isGoogleVoice(v) ? GOOGLE_VOICE : (VOICES.includes(v) ? v : VOICES[0]));
+  const hasEnglish = (segments) => Boolean(segments?.some(({ lang }) => lang === 'en'));
+  const voiceFor = (opts) => hasEnglish(opts.segments) ? GOOGLE_VOICE : pickVoice(opts.voice);
   function publish(audio, ext, text, meta) {
     // A line requested before the operator pressed "Bắt đầu trò chơi" must not play when it arrives late.
     if (meta && isStale?.(meta)) return;
     const file = `tts-${Date.now()}-${++seq}.${ext}`;
     fs.writeFileSync(path.join(dir, file), audio);
-    onReady?.({ file, text, ...meta });
+    const durationMs = meta?.narrationKey && ext === 'mp3' ? googleSpeechDurationMs(audio) : 0;
+    onReady?.({ file, text, ...meta, ...(durationMs ? { durationMs } : {}) });
     const old = fs.readdirSync(dir).sort();
     while (old.length > keepFiles) { try { fs.unlinkSync(path.join(dir, old.shift())); } catch {} }
   }
@@ -58,9 +77,10 @@ export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keep
   }
 
   function say(text, opts = {}) {
-    const t = String(text || '').trim().slice(0, 400);
+    const clean = String(text || '').trim();
+    const t = opts.segments?.length ? clean : clean.slice(0, 400);
     if (!t) return false;
-    const cf = opts.cache && cacheFile(t, pickVoice(opts.voice));
+    const cf = opts.cache && cacheFile(t, voiceFor(opts), opts.segments);
     if (cf && fs.existsSync(cf)) { publish(fs.readFileSync(cf), 'mp3', t, opts.meta); return true; } // already pre-synthesized: play now
     if (opts.low && (speaking || queue.length)) return false; // minor lines (greetings, chat read-outs) don't cut in while lines are waiting; background pre-synthesis doesn't count
     if (queue.length >= maxQueue) { onError?.('Hàng đợi giọng đọc đầy, bỏ qua 1 câu'); return false; }
@@ -132,20 +152,27 @@ export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keep
     return chunks;
   }
 
-  async function googleTtsSynth(text, timeoutMs = 10000) {
-    const chunks = splitTtsChunks(text, 180);
+  async function googleTtsSynth(text, timeoutMs = 10000, segments) {
+    const chunks = (segments || [{ text, lang: 'vi' }]).flatMap(({ text, lang }) =>
+      splitTtsChunks(text).map((chunk) => ({ chunk, lang: lang === 'en' ? 'en' : 'vi' })));
     if (!chunks.length) throw new Error('văn bản rỗng');
     const bufs = [];
-    for (const chunk of chunks) {
-      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=${encodeURIComponent(chunk)}`;
+    const signal = segments ? AbortSignal.timeout(timeoutMs) : null;
+    const batchSize = segments ? 4 : 1;
+    async function fetchChunk({ chunk, lang }) {
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${lang}&client=tw-ob&q=${encodeURIComponent(chunk)}`;
       const res = await fetch(url, {
         headers: { 'User-Agent': 'Mozilla/5.0' },
-        signal: AbortSignal.timeout(timeoutMs),
+        signal: signal || AbortSignal.timeout(timeoutMs),
       });
       if (!res.ok) throw new Error(`Google TTS HTTP ${res.status}`);
       const buf = Buffer.from(await res.arrayBuffer());
       if (!buf.length) throw new Error('Google TTS trả về rỗng');
-      bufs.push(buf);
+      return buf;
+    }
+    for (let i = 0; i < chunks.length; i += batchSize) {
+      const batch = await Promise.all(chunks.slice(i, i + batchSize).map(fetchChunk));
+      bufs.push(...batch);
     }
     return Buffer.concat(bufs);
   }
@@ -162,20 +189,22 @@ export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keep
       return;
     }
     speaking = !opts.warm;
-    const voice = pickVoice(opts.voice);
+    const voice = voiceFor(opts);
+    const speechText = opts.segments ? opts.segments.map((part) => part.text).join(' ') : text;
     let audio = null, ext = 'mp3', lastErr = null;
     if (synthesize) {
       for (let tryNo = 0; tryNo < 3 && !audio; tryNo++) {
         if (tryNo) await new Promise((r) => setTimeout(r, 800 * tryNo));
-        try { audio = await synthesize(text, voice, 12000); } catch (err) { lastErr = err; }
+        try { audio = await synthesize(speechText, voice, 12000, opts.segments); } catch (err) { lastErr = err; }
       }
     } else if (voice === GOOGLE_VOICE) {
       // Dedicated Google Translate voice: do not fall back to Edge, otherwise an Edge/Female
       // recording could be saved/played under the Google cache key.
       for (let tryNo = 0; tryNo < 2 && !audio; tryNo++) {
         if (tryNo) await new Promise((r) => setTimeout(r, 600));
+        if (opts.meta?.narrationKey && isStale?.(opts.meta)) break;
         try {
-          audio = await googleTtsSynth(text, 12000);
+          audio = await googleTtsSynth(speechText, 12000, opts.segments);
         } catch (err) {
           lastErr = err;
         }
@@ -185,7 +214,7 @@ export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keep
         for (let tryNo = 0; tryNo < 2 && !audio; tryNo++) {
           if (tryNo) await new Promise((r) => setTimeout(r, 500));
           try {
-            audio = await synth(text, voice, 8000);
+            audio = await synth(speechText, voice, 8000);
             edgeFailStreak = 0;
           } catch (err) {
             lastErr = err;
@@ -201,18 +230,18 @@ export function createTTS({ dir, cacheDir, onReady, onError, maxQueue = 12, keep
       }
       if (!audio) {
         try {
-          audio = await googleTtsSynth(text, 10000);
+          audio = await googleTtsSynth(speechText, 10000, opts.segments);
         } catch (err) {
           lastErr = err;
         }
       }
     }
-    if (!audio && opts.fallback === 'local' && process.platform === 'win32') {
-      try { audio = await localSynth(text); ext = 'wav'; } catch (err) { lastErr = err; }
+    if (!audio && !hasEnglish(opts.segments) && opts.fallback === 'local' && process.platform === 'win32') {
+      try { audio = await localSynth(speechText); ext = 'wav'; } catch (err) { lastErr = err; }
     }
-    if (audio && opts.cache && ext === 'mp3') { try { fs.writeFileSync(cacheFile(text, voice), audio); } catch {} }
+    if (audio && opts.cache && ext === 'mp3') { try { fs.writeFileSync(cacheFile(text, voice, opts.segments), audio); } catch {} }
     if (audio && !opts.warm) publish(audio, ext, text, opts.meta);
-    else if (!audio && !opts.warm) {
+    else if (!audio && !opts.warm && !isStale?.(opts.meta)) {
       const now = Date.now();
       if (now - lastErrorEmitAt >= 60000) {
         lastErrorEmitAt = now;

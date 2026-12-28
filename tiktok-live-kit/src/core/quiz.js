@@ -2,6 +2,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { createQuizNarration } from './quiz-narration.js';
 
 const CHOICE_MAP = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
 const IDX_LABELS = ['A', 'B', 'C', 'D'];
@@ -80,6 +81,7 @@ export function createQuiz({
     streakStep: Number(config.streakStep ?? 20),
     maxStreakBonus: Number(config.maxStreakBonus ?? 100),
   };
+  const narration = config.narration ? createQuizNarration(config.narration) : null;
 
   let topics = [];
   let questions = [];
@@ -312,6 +314,7 @@ export function createQuiz({
   let phaseStartedAt = nowFn();
   let phaseEndsAt = phaseStartedAt + cfg.intermissionMs;
   let pausedRemainingMs = 0;
+  let questionDurationMs = cfg.questionMs;
 
   let matchNumber = 1;
   let blockNumber = 1;
@@ -437,6 +440,28 @@ export function createQuiz({
     });
   }
 
+  function narrationKey() {
+    if (!narration || rewardSession.finalized || (phase !== 'question' && phase !== 'reveal')) return '';
+    return `${phaseStartedAt}:${questionSeq}:${phase}`;
+  }
+
+  function speakNarration({ text, segments }, urgent = true) {
+    const key = narrationKey();
+    if (key) speak(text, { about: 'quiz', urgent, narrationKey: key, segments });
+  }
+
+  function allowNarrationToFinish(key, durationMs) {
+    if (!key || key !== narrationKey() || !Number.isFinite(durationMs) || durationMs <= 0) return;
+    const now = nowFn();
+    const remaining = paused ? pausedRemainingMs : phaseEndsAt - now;
+    const needed = durationMs + 1000; // Time to deliver and start playing the audio.
+    if (remaining <= 0 || needed <= remaining) return;
+    if (paused) pausedRemainingMs = needed;
+    else phaseEndsAt = now + needed;
+    if (phase === 'question') questionDurationMs += needed - remaining;
+    onChange();
+  }
+
   function enterQuestion() {
     if (!currentQuestion) {
       pickNextQuestion();
@@ -448,7 +473,8 @@ export function createQuiz({
     }
     resetQuestionState();
     questionSeq += 1;
-    setPhase('question', cfg.questionMs);
+    questionDurationMs = cfg.questionMs;
+    setPhase('question', questionDurationMs);
     mcSubtitle = `Câu ${questionInBlock}/${cfg.questionsPerBlock} (Hiệp ${blockNumber}): Bình luận A, B, C hoặc D để trả lời!`;
     emit({
       kind: 'quiz.question',
@@ -458,6 +484,7 @@ export function createQuiz({
       blockNumber,
       questionInBlock,
     });
+    if (narration) speakNarration(narration.question(currentQuestion, IDX_LABELS, questionInBlock));
   }
 
   function scoreAndEnterReveal() {
@@ -469,7 +496,7 @@ export function createQuiz({
     }
 
     const solvers = [];
-    const durationMs = Math.max(1000, cfg.questionMs);
+    const durationMs = Math.max(1000, questionDurationMs);
     ensureCurrentWeek();
     const rewardRoundKey = q
       ? `${questionSeq}:${matchNumber}:${blockNumber}:${questionInBlock}:${q.id}`
@@ -561,7 +588,9 @@ export function createQuiz({
       correctSolverCount,
       multiplier,
     });
-    if (q) {
+    if (q && narration) {
+      speakNarration(narration.answer(q, letter, correctSolverCount));
+    } else if (q) {
       const spoken = `Đáp án đúng là ${letter}: ${answerText}.${correctSolverCount ? ` Chúc mừng ${correctSolverCount} bạn trả lời đúng.` : ''}`;
       speak(spoken, { about: 'quiz', urgent: false });
     }
@@ -650,7 +679,8 @@ export function createQuiz({
     const hintText = currentQuestion.hint || 'Hãy đọc kỹ câu hỏi để tìm từ khóa nhé!';
     mcSubtitle = `💡 Gợi ý: ${hintText}`;
     emit({ kind: 'quiz.hint', at: nowFn(), hint: hintText, source });
-    speak(`Gợi ý dành cho cả phòng: ${hintText}`, { about: 'quiz', urgent: false });
+    if (narration) speakNarration(narration.hint(hintText, currentQuestion.question), false);
+    else speak(`Gợi ý dành cho cả phòng: ${hintText}`, { about: 'quiz', urgent: false });
     return true;
   }
 
@@ -949,6 +979,7 @@ export function createQuiz({
     return {
       enabled: true,
       phase,
+      ...(narration ? { narrationKey: narrationKey(), questionDurationMs } : {}),
       paused: paused || awaitingStart,
       awaitingStart,
       phaseEndsAt: paused || awaitingStart ? null : phaseEndsAt,
@@ -1007,6 +1038,8 @@ export function createQuiz({
     handleAction,
     resetMatch,
     getState,
+    narrationKey,
+    allowNarrationToFinish,
     dispose() {},
   };
 }
