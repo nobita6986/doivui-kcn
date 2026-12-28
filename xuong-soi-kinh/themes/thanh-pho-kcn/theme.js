@@ -1,7 +1,7 @@
 // Đố vui KCN — 9:16 Game Show Overlay (ESD-safe, zero flash/strobe)
 (function () {
   const LETTERS = ['A', 'B', 'C', 'D'];
-  const TIMER_CIRC = 276.46; // 2 * PI * 44
+  const TIMER_CIRC = 2 * Math.PI * 47;
   const SPIN_DURATION_MS = 4100;
   const SPIN_EASING = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
@@ -37,7 +37,6 @@
   const matchPill = document.getElementById('matchPill');
   const viewerPill = document.getElementById('viewerPill');
   const viewerCount = document.getElementById('viewerCount');
-  const brandSubText = document.getElementById('brandSubText');
   const tickerTrack = document.getElementById('tickerTrack');
   const vipBanner = document.getElementById('vipBanner');
 
@@ -62,17 +61,10 @@
   const timerArc = document.getElementById('timerArc');
   const timerNum = document.getElementById('timerNum');
   const qText = document.getElementById('qText');
-  const likesGoalBar = document.getElementById('likesGoalBar');
   const likesGoalText = document.getElementById('likesGoalText');
-  const likesGoalFill = document.getElementById('likesGoalFill');
-  const sharesGoalBar = document.getElementById('sharesGoalBar');
   const sharesGoalText = document.getElementById('sharesGoalText');
-  const sharesGoalFill = document.getElementById('sharesGoalFill');
   const hintBox = document.getElementById('hintBox');
-  const optionsList = document.getElementById('optionsList');
-  const optCards = Array.from(optionsList.querySelectorAll('.opt-card'));
-  const qFoot = document.getElementById('qFoot');
-  const responderText = document.getElementById('responderText');
+  const optCards = Array.from(document.querySelectorAll('#optionsList .opt-card'));
   const revealFeature = document.getElementById('revealFeature');
   const revealLetter = document.getElementById('revealLetter');
   const revealAnswer = document.getElementById('revealAnswer');
@@ -82,7 +74,6 @@
   const correctCountText = document.getElementById('correctCountText');
   const fastestRow = document.getElementById('fastestRow');
   const qTop5List = document.getElementById('qTop5List');
-  const qtGiftText = document.getElementById('qtGiftText');
 
   const lbRoundList = document.getElementById('lbRoundList');
   const lbWeeklyList = document.getElementById('lbWeeklyList');
@@ -104,9 +95,9 @@
   bgPhoto.addEventListener('error', () => { bgPhoto.style.opacity = '0'; });
   document.fonts?.ready?.then(() => {
     fitMatchPill();
-    fitGiftLine();
     fitFinalCopy();
-    if (latestQuiz && (latestQuiz.phase === 'question' || latestQuiz.phase === 'reveal')) fitQuestionCopy();
+    if (latestQuiz?.phase === 'question' || latestQuiz?.phase === 'reveal') fitQuestionCopy();
+    if (latestQuiz?.phase === 'reveal') fitRevealCopy();
   }).catch(() => {});
 
   // Khung thiết kế T0 cố định 887×1774: co giãn đồng đều theo MỘT tỷ lệ duy nhất,
@@ -124,6 +115,7 @@
     t0Frame.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
   }
   let stageFit = null;
+  let quizFromMobile = false;
   function syncStageMode() {
     layoutT0Frame();
   }
@@ -145,6 +137,14 @@
   // the iframe (keeps audio, quiz state and camera video alive).
   window.addEventListener('message', (e) => {
     if (e.origin !== location.origin || !e.data) return;
+    if (e.data.type === 'kcn-quiz-state') {
+      if (window.parent === window || e.source !== window.parent || !e.data.quiz?.enabled) return;
+      // Khi nhúng trong app, dùng cùng snapshot với Menu để socket iframe
+      // bị treo hoặc có bản tin đến trễ không giữ màn hình ở câu cũ.
+      quizFromMobile = true;
+      renderQuiz(e.data.quiz);
+      return;
+    }
     if (e.data.type === 'kcn-start-game') {
       openStartGate();
       return;
@@ -901,9 +901,6 @@
     card,
     label: card.querySelector('.opt-label'),
     fill: card.querySelector('.opt-fill'),
-    pct: card.querySelector('.opt-pct'),
-    cnt: card.querySelector('.opt-cnt'),
-    voters: card.querySelector('.opt-voters'),
   }));
   let lastShownView = '';
   let latestQuiz = null;
@@ -929,8 +926,6 @@
       const doubled = [...lines, ...lines];
       tickerTrack.innerHTML = doubled.map((l) => `<span>${esc(l)}</span>`).join('');
     }
-    const sub = theme.hud?.title?.sub || theme.subtitle;
-    if (sub) brandSubText.textContent = sub;
   }
 
   function showPhase(name) {
@@ -941,7 +936,6 @@
     // Gate frame + big wheel live outside the phase views so switching intermission -> spinning never repaints them
     document.body.classList.toggle('gate-on', viewKey === 'intermission' || viewKey === 'spinning');
     document.body.classList.toggle('view-question', viewKey === 'question');
-    document.body.classList.toggle('view-final', viewKey === 'final');
   }
 
   // BXH Top 5 trong màn Câu hỏi: lấy đúng rewardTop5 (số câu đúng cả phiên LIVE).
@@ -959,9 +953,9 @@
       const correct = Math.max(0, Number(u?.correctCount || 0));
       return `
         <div class="qt-row ${tier}">
-          <div class="qt-rank">${esc(rank)}</div>
-          <div class="qt-name">${esc(u?.name || u?.username || 'Người chơi')}</div>
-          <div class="qt-count"><strong>${fmt(correct)}</strong> câu</div>
+          <strong>${esc(rank)}</strong>
+          <span class="qt-name">${esc(u?.name || u?.username || 'Người chơi')}</span>
+          <em class="qt-count">${fmt(correct)} câu</em>
         </div>`;
     }).join(''));
   }
@@ -974,13 +968,22 @@
     // Dung sai 2px: scrollHeight/clientHeight được làm tròn về số nguyên nên chữ vừa khít
     // theo tỷ lệ khung vẫn có thể lệch 1px mà không tràn thật.
     while (size > minPx && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2)) {
-      size -= stepPx;
+      size = Math.max(minPx, size - stepPx);
       el.style.fontSize = size + 'px';
     }
   }
   function fitQuestionCopy() {
-    fitTextInto(qText, 43, 22, 1);
-    optRefs.forEach((ref) => fitTextInto(ref.label, 37, 16, 1));
+    fitTextInto(qTopicBadge, 26.56, 19, 1);
+    fitTextInto(qText, 37, 22, 1);
+    optRefs.forEach((ref) => fitTextInto(ref.label, 29.1, 16, 1));
+  }
+  function fitRevealCopy() {
+    if (!revealFeature.hidden) {
+      const length = revealAnswer.textContent.length;
+      const answerPx = length > 48 ? 28 : length > 24 ? 34 : 44;
+      fitTextInto(revealAnswer, answerPx, 20, 1);
+    }
+    if (funFactCard.style.display === 'block') fitTextInto(funFactCard, 25.4, 20, 1);
   }
   function fitLineToBox(el, basePx, minPx, stepPx = 0.5) {
     if (!el) return;
@@ -992,10 +995,7 @@
     }
   }
   function fitMatchPill() {
-    fitLineToBox(matchPill, 27, 18, 0.5);
-  }
-  function fitGiftLine() {
-    fitLineToBox(qtGiftText, 27, 17, 0.5);
+    fitLineToBox(matchPill, 18.5, 15);
   }
 
   let finalNewBusy = false;
@@ -1318,10 +1318,13 @@
       if (item.id && item.id !== lastQuestionId) {
         lastQuestionId = item.id;
         lastTickSec = -1;
+        qText.scrollTop = 0;
+        hintBox.scrollTop = 0;
+        revealAnswer.scrollTop = 0;
+        funFactCard.scrollTop = 0;
       }
-      const topic = q.selectedTopic || (q.topics || []).find((t) => t.id === item.topic) || { icon: '🏭', name: 'KCN Miền Bắc', color: '#38bdf8' };
+      const topic = q.selectedTopic || (q.topics || []).find((t) => t.id === item.topic) || { icon: '🏭', name: 'KCN Miền Bắc' };
       setText(qTopicBadge, `${topic.icon || '🏭'} ${topic.name}`);
-      setStyle(qTopicBadge, 'borderColor', topic.color || '#38bdf8');
 
       if (q.roomX2QuestionsLeft > 0) {
         setText(x2Badge, `⚡ X2 ĐIỂM (${q.roomX2QuestionsLeft} câu)`);
@@ -1332,36 +1335,27 @@
 
       const textStr = item.text || item.question || 'Đang tải câu hỏi…';
       setText(qText, textStr);
-      const qTextCls = 'q-text' + (textStr.length > 140 ? ' long' : textStr.length > 75 ? ' compact' : '');
-      if (qText.className !== qTextCls) qText.className = qTextCls;
 
-      // Dual progress bars
+      // Compact likes / shares progress for 50/50 and the text hint.
       const likesTarget = Math.max(1, Number(q.likesTarget || 50));
       const likesNow = Number(q.questionLikes || 0);
-      setClass(likesGoalBar, 'unlocked', Boolean(q.fiftyFiftyTriggered));
-      setText(likesGoalText, q.fiftyFiftyTriggered ? 'ĐÃ MỞ!' : `${fmt(likesNow)} / ${fmt(likesTarget)}`);
-      const likesPct = q.fiftyFiftyTriggered ? 1 : Math.min(1, likesNow / likesTarget);
-      setStyle(likesGoalFill, 'transform', `scaleX(${likesPct.toFixed(4)})`);
+      setText(likesGoalText, q.fiftyFiftyTriggered ? '❤️ 50/50 ✓' : `❤️ ${fmt(likesNow)}/${fmt(likesTarget)}`);
 
       const sharesTarget = Math.max(1, Number(q.sharesTarget || 3));
       const sharesNow = Number(q.questionShares || 0);
-      setClass(sharesGoalBar, 'unlocked', Boolean(q.shareHintTriggered));
-      setText(sharesGoalText, q.shareHintTriggered ? 'ĐÃ MỞ!' : `${fmt(sharesNow)} / ${fmt(sharesTarget)}`);
-      const sharesPct = q.shareHintTriggered ? 1 : Math.min(1, sharesNow / sharesTarget);
-      setStyle(sharesGoalFill, 'transform', `scaleX(${sharesPct.toFixed(4)})`);
+      setText(sharesGoalText, q.shareHintTriggered ? 'Gợi ý ✓' : `Gợi ý ${fmt(sharesNow)}/${fmt(sharesTarget)}`);
 
       const showHint = Boolean(q.shareHintTriggered && item.hint);
-      if (hintBox.classList.contains('show') !== showHint) flyLayoutCache = null;
       if (showHint) {
         setText(hintBox, `💡 Gợi ý: ${item.hint}`);
         setClass(hintBox, 'show', true);
+        fitTextInto(hintBox, 20, 16, 1);
       } else {
         setClass(hintBox, 'show', false);
       }
 
       // Options
       const counts = Array.isArray(q.optionCounts) ? q.optionCounts : [0, 0, 0, 0];
-      const voters = Array.isArray(q.optionVoters) ? q.optionVoters : [[], [], [], []];
       const totalVotes = counts.reduce((a, b) => a + Number(b || 0), 0);
       const elim = new Set(Array.isArray(item.eliminated) ? item.eliminated : []);
       const correctIdx = typeof item.correctIndex === 'number' ? item.correctIndex : -1;
@@ -1372,8 +1366,6 @@
       if (featuredAnswer) {
         setText(revealLetter, LETTERS[correctIdx]);
         setText(revealAnswer, featuredAnswer);
-        const revealCls = 'reveal-answer' + (featuredAnswer.length > 48 ? ' long' : featuredAnswer.length > 24 ? ' compact' : '');
-        if (revealAnswer.className !== revealCls) revealAnswer.className = revealCls;
         if (revealShare.hidden !== (totalVotes === 0)) revealShare.hidden = totalVotes === 0;
         if (totalVotes > 0) {
           const pct = Math.round((Number(counts[correctIdx] || 0) / totalVotes) * 100);
@@ -1388,29 +1380,15 @@
         const c = Number(counts[i] || 0);
         const pct = totalVotes > 0 ? Math.round((c / totalVotes) * 100) : 0;
         setText(ref.label, String(label));
+        if (questionChanged) ref.label.scrollTop = 0;
         setStyle(ref.fill, 'transform', `scaleX(${(pct / 100).toFixed(4)})`);
-        setText(ref.pct, `${pct}%`);
-        setText(ref.cnt, `${c} phiếu`);
-
-        const vs = Array.isArray(voters[i]) ? voters[i].slice(-6) : [];
-        setHtml(ref.voters, vs.map((u) => avatarMarkup(u, 'voter-av')).join(''));
-
         setClass(ref.card, 'eliminated', !isReveal && elim.has(i));
         setClass(ref.card, 'correct', isReveal && i === correctIdx);
         setClass(ref.card, 'wrong-dim', isReveal && i !== correctIdx);
       });
 
-      const longestOption = (Array.isArray(item.options) ? item.options : [])
-        .reduce((max, opt) => Math.max(max, String(opt ?? '').length), 0);
-      const longAnswers = longestOption > 22;
-      if (optionsList.classList.contains('long-answers') !== longAnswers) flyLayoutCache = null;
-      setClass(optionsList, 'long-answers', longAnswers);
-
-      setText(responderText, `👥 ${fmt(q.responderCount ?? totalVotes)} người đã chọn`);
-      setStyle(qFoot, 'display', isReveal ? 'none' : 'flex');
       setClass(revealExtras, 'show', isReveal);
       renderQuestionTop5(q);
-      fitGiftLine();
       fitQuestionCopy();
 
       if (isReveal) {
@@ -1434,6 +1412,7 @@
         } else {
           setHtml(fastestRow, `<div style="grid-column:1/-1;text-align:center;font-size:20px;color:#94a3b8;padding:10px;">Chưa có ai chọn đúng câu này — thử lại ở câu sau nhé!</div>`);
         }
+        fitRevealCopy();
       }
     } else if (phase === 'leaderboard') {
       renderMostCorrect(q);
@@ -1464,7 +1443,7 @@
       const pct = Math.max(0, Math.min(1, leftMs / total));
       setText(timerNum, String(leftSec));
       setStyle(timerArc, 'strokeDashoffset', String(TIMER_CIRC * (1 - pct)));
-      setStyle(timerArc, 'stroke', leftSec <= 5 ? '#fb7185' : leftSec <= 10 ? '#fbbf24' : '#f97316');
+      setStyle(timerArc, 'stroke', leftSec <= 5 ? '#fb7185' : leftSec <= 10 ? '#fbbf24' : '#e5a54c');
       if (leftSec > 0 && leftSec <= 5 && leftSec !== lastTickSec) {
         lastTickSec = leftSec;
         playSfx('tick');
@@ -1485,11 +1464,11 @@
     Live.on('ready', ({ theme, state }) => {
       applyThemeMeta(theme);
       if (state?.viewers != null) setText(viewerCount || viewerPill, fmt(state.viewers));
-      if (state?.quiz) renderQuiz(state.quiz);
+      if (!quizFromMobile && state?.quiz) renderQuiz(state.quiz);
     });
     Live.on('state', (s) => {
       if (s?.viewers != null) setText(viewerCount || viewerPill, fmt(s.viewers));
-      if (s?.quiz) renderQuiz(s.quiz);
+      if (!quizFromMobile && s?.quiz) renderQuiz(s.quiz);
     });
     Live.on('tts', (ev) => enqueueTts(ev));
     Live.on('quiz.rewardFinalized', () => enterAwardSilence());
