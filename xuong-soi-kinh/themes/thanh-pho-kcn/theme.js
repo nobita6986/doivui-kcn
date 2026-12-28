@@ -113,15 +113,24 @@
   // căn giữa theo chiều ngang; phần màn hình dư (Galaxy A56 19.5:9) để nền sân khấu phủ kín.
   const T0_W = 887;
   const T0_H = 1774;
+  // Tọa độ theo sân khấu 1080px: dưới các nút TikTok, rồi dưới đáy Camera MC cỡ L.
+  const BRAND_STAGE_Y = 360;
+  const MAX_BRAND_LIFT = 90;
+  const MAIN_PANELS_STAGE_Y = 950;
   function layoutT0Frame() {
     if (!t0Frame) return;
     const sw = stage.offsetWidth || 1080;
     const sh = stage.offsetHeight || 1920;
     const s = Math.min(sw / T0_W, sh / T0_H);
     const ox = (sw - T0_W * s) / 2;
+    const viewportScale = stage.getBoundingClientRect().width / sw || 1;
+    // Bù một phần khoảng trống phía trên khi app hiển thị sân khấu 9:16 trên màn dài.
+    const brandLift = Math.min(MAX_BRAND_LIFT, Math.max(0, stage.offsetTop) / viewportScale);
     // Neo mép trên: phần màn hình dư (A56 19.5:9) nằm dưới khung và để nền sân khấu phủ kín.
     const oy = 0;
     t0Frame.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
+    t0Frame.style.setProperty('--brand-top', `${(BRAND_STAGE_Y - brandLift) / s}px`);
+    t0Frame.style.setProperty('--main-panels-top', `${MAIN_PANELS_STAGE_Y / s}px`);
   }
   let stageFit = null;
   function syncStageMode() {
@@ -597,6 +606,7 @@
   // ===== FLYING VOTER AVATAR BUBBLES =====
   let flyLayoutCache = null;
   addEventListener('resize', () => { flyLayoutCache = null; });
+  stage.addEventListener('live-stage-fit', () => { flyLayoutCache = null; });
   document.fonts?.ready?.then(() => { flyLayoutCache = null; }).catch(() => {});
   function getFlyLayout() {
     if (flyLayoutCache) return flyLayoutCache;
