@@ -114,6 +114,7 @@
     t0Frame.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
   }
   let stageFit = null;
+  let quizFromMobile = false;
   function syncStageMode() {
     layoutT0Frame();
   }
@@ -135,6 +136,14 @@
   // the iframe (keeps audio, quiz state and camera video alive).
   window.addEventListener('message', (e) => {
     if (e.origin !== location.origin || !e.data) return;
+    if (e.data.type === 'kcn-quiz-state') {
+      if (window.parent === window || e.source !== window.parent || !e.data.quiz?.enabled) return;
+      // Khi nhúng trong app, dùng cùng snapshot với Menu để socket iframe
+      // bị treo hoặc có bản tin đến trễ không giữ màn hình ở câu cũ.
+      quizFromMobile = true;
+      renderQuiz(e.data.quiz);
+      return;
+    }
     if (e.data.type === 'kcn-start-game') {
       openStartGate();
       return;
@@ -1447,11 +1456,11 @@
     Live.on('ready', ({ theme, state }) => {
       applyThemeMeta(theme);
       if (state?.viewers != null) setText(viewerCount || viewerPill, fmt(state.viewers));
-      if (state?.quiz) renderQuiz(state.quiz);
+      if (!quizFromMobile && state?.quiz) renderQuiz(state.quiz);
     });
     Live.on('state', (s) => {
       if (s?.viewers != null) setText(viewerCount || viewerPill, fmt(s.viewers));
-      if (s?.quiz) renderQuiz(s.quiz);
+      if (!quizFromMobile && s?.quiz) renderQuiz(s.quiz);
     });
     Live.on('tts', (ev) => enqueueTts(ev));
     Live.on('quiz.rewardFinalized', () => enterAwardSilence());

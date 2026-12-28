@@ -237,6 +237,119 @@ test('mobile shows absolute retry clock and locks Connect LIVE during cooldown',
   assert.match(inlineScript, /bypassRetryAt = Number\(lastStateMsg\?\.live\?\.retryAt\) \|\| 0/);
 });
 
+test('mobile recovers an open but silent control socket using a read-only quiz snapshot', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
+  const sockets = [];
+  class Socket {
+    static OPEN = 1;
+    static CLOSING = 2;
+    readyState = 0;
+    sent = [];
+    constructor() { sockets.push(this); }
+    open() { this.readyState = Socket.OPEN; this.onopen(); }
+    send(data) { this.sent.push(JSON.parse(data)); }
+    message(msg) { this.onmessage({ data: JSON.stringify(msg) }); }
+    close() { this.readyState = 3; this.onclose(); }
+  }
+
+  let respondToSnapshot;
+  const requests = [];
+  const published = [];
+  const oldQuiz = { enabled: true, matchNumber: 9, questionInBlock: 1 };
+  const currentQuiz = { ...oldQuiz, matchNumber: 10, questionInBlock: 2 };
+  const nextQuiz = { ...currentQuiz, questionInBlock: 3 };
+  const page = {
+    ws: null, wsReplyTimer: null, wsRetryTimer: null, expectedWsReply: '',
+    WebSocket: Socket, window: new EventTarget(), document: { visibilityState: 'visible' },
+    navigator: { onLine: true }, location: { protocol: 'https:', host: 'localhost' },
+    setTimeout, clearTimeout, setInterval, AbortController,
+    quizState: oldQuiz, templateBFrame: null, channelInput: {},
+    liveDot: {}, liveText: {}, liveStatusBar: { dataset: {} },
+    syncLiveStatusBar() {},
+    applyQuizState(quiz) { page.quizState = quiz; },
+    notifyQuizStateToFrame() { published.push(page.quizState.questionInBlock); },
+    renderState({ quiz }, { syncFrame }) {
+      page.applyQuizState(quiz);
+      if (syncFrame) page.notifyQuizStateToFrame();
+    },
+    fetch(url, options) {
+      requests.push({ url, method: options.method || 'GET', cache: options.cache });
+      return new Promise((resolve) => { respondToSnapshot = resolve; });
+    },
+  };
+  const controlScript = inlineScript.slice(
+    inlineScript.indexOf('  function expectWsReply('),
+    inlineScript.indexOf('  function refreshLiveBadges('),
+  );
+  vm.runInNewContext(controlScript, page);
+  const [stalled] = sockets;
+  stalled.open();
+  stalled.message({ type: 'init', state: { quiz: oldQuiz } });
+
+  page.document.visibilityState = 'hidden';
+  page.refreshControlState();
+  assert.equal(stalled.sent.length, 1);
+  page.document.visibilityState = 'visible';
+  page.refreshControlState();
+  page.refreshControlState();
+  assert.deepEqual(stalled.sent.map((m) => m.type), ['hello', 'hello']);
+  t.mock.timers.tick(3000);
+  assert.equal(stalled.readyState, 3);
+  assert.deepEqual(requests, [{ url: '/api/quiz', method: 'GET', cache: 'no-store' }]);
+  respondToSnapshot({ ok: true, json: async () => currentQuiz });
+  await new Promise(setImmediate);
+
+  stalled.message({ type: 'state', quiz: oldQuiz });
+  assert.deepEqual(published, [1, 2]);
+  t.mock.timers.tick(2000);
+  await new Promise(setImmediate);
+  assert.equal(sockets.length, 2);
+  const fresh = sockets[1];
+  fresh.open();
+  fresh.message({ type: 'init', state: { quiz: nextQuiz } });
+  assert.deepEqual(published, [1, 2, 3]);
+
+  page.navigator.onLine = false;
+  page.window.dispatchEvent(new Event('offline'));
+  t.mock.timers.tick(2000);
+  assert.equal(sockets.length, 2);
+  page.navigator.onLine = true;
+  page.window.dispatchEvent(new Event('online'));
+  assert.equal(sockets.length, 3);
+  assert.equal(requests.length, 1);
+});
+
+test('embedded KCN renders the parent snapshot and ignores late independent WS quiz frames', () => {
+  const theme = fs.readFileSync(path.join(ROOT, '../xuong-soi-kinh/themes/thanh-pho-kcn/theme.js'), 'utf8');
+  const messageHandler = theme.slice(theme.indexOf("  window.addEventListener('message',"), theme.indexOf('  // ===== AUDIO & TTS'));
+  const liveHooks = theme.slice(theme.indexOf('  // ===== LIVE SDK HOOKS'), theme.lastIndexOf('})();'));
+  const parent = {};
+  const location = { origin: 'https://localhost' };
+  const handlers = {};
+  const rendered = [];
+  let message;
+  const oldQuiz = { enabled: true, matchNumber: 9 };
+  const Live = { on(kind, fn) { handlers[kind] = fn; } };
+  vm.runInNewContext(`let quizFromMobile = false;\n${messageHandler}\n${liveHooks}`, {
+    window: { parent, Live, addEventListener(type, fn) { message = fn; } },
+    Live, location, renderQuiz(q) { rendered.push(q.matchNumber); },
+    applyThemeMeta() {},
+  });
+  const update = { type: 'kcn-quiz-state', quiz: { enabled: true, matchNumber: 10 } };
+  const event = { origin: location.origin, source: parent, data: update };
+  handlers.state({ quiz: oldQuiz });
+  message({ ...event, source: {} });
+  message({ ...event, origin: 'https://other.example' });
+  assert.deepEqual(rendered, [9]);
+
+  message(event);
+  handlers.ready({ state: { quiz: oldQuiz } });
+  handlers.state({ quiz: oldQuiz });
+  // An intentional restart from the server is still valid after changing matches.
+  message({ ...event, data: { ...update, quiz: { enabled: true, matchNumber: 1 } } });
+  assert.deepEqual(rendered, [9, 10, 1]);
+});
+
 test('mobile inline script parses', () => {
   assert.ok(inlineScript.length > 1000);
   assert.doesNotThrow(() => new vm.Script(inlineScript, { filename: 'mobile/index.html' }));

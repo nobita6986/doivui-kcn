@@ -1609,11 +1609,16 @@
       stageFrame.contentWindow?.postMessage({ type: 'kcn-start-game' }, location.origin);
     } catch {}
   }
+  function notifyQuizStateToFrame() {
+    if (!templateBFrame || !quizState?.enabled) return;
+    stageFrame.contentWindow?.postMessage({ type: 'kcn-quiz-state', quiz: quizState }, location.origin);
+  }
   stageFrame.addEventListener('load', () => {
     syncCamSlotFromOverlay();
     notifyCamBgToFrame();
     notifyStageFitToFrame();
     notifyStartGateToFrame();
+    if (ws?.readyState === WebSocket.OPEN && expectedWsReply !== 'init') notifyQuizStateToFrame();
     if (camPrefs.mode === 'pip') {
       requestAnimationFrame(applyPipPosition);
       setTimeout(applyPipPosition, 80);
@@ -2064,6 +2069,7 @@
     if (document.visibilityState === 'hidden') return;
     resumeCameraOnReturn();
     if (isClean) keepAwake();
+    refreshControlState();
   }
   document.addEventListener('visibilitychange', handleReturnToForeground);
   window.addEventListener('pageshow', handleReturnToForeground);
@@ -2167,6 +2173,9 @@
 
   // WebSocket Control connection
   let ws = null;
+  let wsRetryTimer = null;
+  let wsReplyTimer = null;
+  let expectedWsReply = '';
   let demoRunning = false;
   let quizPaused = false;
   let quizState = null;
@@ -2184,6 +2193,7 @@
   function applyQuizState(q) {
     if (!q) return;
     quizState = q;
+    if (lastStateMsg?.quiz) lastStateMsg.quiz = q;
     quizPaused = Boolean(q.paused);
     btnQuizPause.textContent = quizPaused ? '▶️ Tiếp tục' : '⏸ Tạm dừng';
     btnQuizPause.classList.toggle('active', quizPaused);
@@ -2792,7 +2802,7 @@
     return false;
   }
 
-  function renderState(st) {
+  function renderState(st, { syncFrame = false } = {}) {
     if (!st) return;
     lastStateMsg = st;
     const live = st.live || {};
@@ -2867,6 +2877,7 @@
       quizSection.style.display = 'flex';
       workshopSection.style.display = 'none';
       applyQuizState(st.quiz);
+      if (syncFrame) notifyQuizStateToFrame();
     } else if (st.workshop) {
       workshopSection.style.display = 'flex';
       quizSection.style.display = 'none';
@@ -2879,13 +2890,82 @@
     if (quizState) updateReviewUi(quizState);
   }
 
+  function expectWsReply(socket, type) {
+    clearTimeout(wsReplyTimer);
+    expectedWsReply = type;
+    wsReplyTimer = setTimeout(() => recoverControlSocket(socket), 3000);
+  }
+
+  function requestControlInit(socket) {
+    expectWsReply(socket, 'init');
+    socket.send(JSON.stringify({ type: 'hello', role: 'control' }));
+  }
+
+  function refreshControlState() {
+    if (document.visibilityState === 'hidden' || !navigator.onLine) return;
+    if (!ws) connectWs();
+    else if (ws.readyState === WebSocket.OPEN && expectedWsReply !== 'init') requestControlInit(ws);
+  }
+
+  async function refreshQuizSnapshot() {
+    const previousQuiz = quizState;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2000);
+    try {
+      const response = await fetch('/api/quiz', { cache: 'no-store', signal: controller.signal });
+      if (!response.ok) return;
+      const q = await response.json();
+      if (!q?.enabled || quizState !== previousQuiz) return;
+      applyQuizState(q);
+      notifyQuizStateToFrame();
+    } catch {
+      // Mạng chưa hồi phục: chờ snapshot init khi WebSocket nối lại.
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  function recoverControlSocket(socket) {
+    if (socket !== ws) return;
+    ws = null;
+    clearTimeout(wsReplyTimer);
+    expectedWsReply = '';
+    if (socket.readyState < WebSocket.CLOSING) socket.close();
+    liveDot.className = 'dot err';
+    liveText.textContent = 'Mất kết nối server, đang nối lại...';
+    liveStatusBar.dataset.state = 'reconnecting';
+    liveStatusBar.textContent = '🟡 Đang nối lại máy chủ…';
+    syncLiveStatusBar();
+    if (!navigator.onLine) return;
+
+    // Chỉ đọc API trong khi socket cũ đã bị loại và trước khi nhận init mới.
+    const snapshot = document.visibilityState !== 'hidden' && (quizState || templateBFrame)
+      ? refreshQuizSnapshot()
+      : null;
+    wsRetryTimer = setTimeout(async () => {
+      await snapshot;
+      wsRetryTimer = null;
+      connectWs();
+    }, 2000);
+  }
+
   function connectWs() {
+    if (ws || wsRetryTimer !== null || !navigator.onLine) return;
     const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-    ws = new WebSocket(`${proto}://${location.host}/ws`);
-    ws.onopen = () => ws.send(JSON.stringify({ type: 'hello', role: 'control' }));
-    ws.onmessage = (e) => {
+    const socket = new WebSocket(`${proto}://${location.host}/ws`);
+    ws = socket;
+    expectWsReply(socket, 'init');
+    socket.onopen = () => {
+      if (socket === ws) requestControlInit(socket);
+    };
+    socket.onmessage = (e) => {
+      if (socket !== ws) return;
       let msg;
       try { msg = JSON.parse(e.data); } catch { return; }
+      if (msg.type === expectedWsReply) {
+        clearTimeout(wsReplyTimer);
+        expectedWsReply = '';
+      }
       if (msg.type === 'init') {
         if (msg.config?.tiktokUsername && !channelInput.value) {
           channelInput.value = msg.config.tiktokUsername;
@@ -2902,11 +2982,11 @@
           quizSection.style.display = isQuiz ? 'flex' : 'none';
           workshopSection.style.display = !isQuiz && isWk ? 'flex' : 'none';
         }
-        renderState(msg.state);
+        renderState(msg.state, { syncFrame: true });
         if (msg.chatFeed) applyChatFeedInit(msg.chatFeed);
         if (msg.joinFeed) applyJoinFeedInit(msg.joinFeed);
       } else if (msg.type === 'state') {
-        renderState(msg);
+        renderState(msg, { syncFrame: true });
       } else if (msg.type === 'chat-feed') {
         applyChatFeedInit(msg);
       } else if (msg.type === 'join-feed') {
@@ -2924,16 +3004,17 @@
         if (!isClean) showToast(friendlyViError(msg.message));
       }
     };
-    ws.onclose = () => {
-      liveDot.className = 'dot err';
-      liveText.textContent = 'Mất kết nối server, đang nối lại...';
-      liveStatusBar.dataset.state = 'reconnecting';
-      liveStatusBar.textContent = '🟡 Đang nối lại máy chủ…';
-      syncLiveStatusBar();
-      setTimeout(connectWs, 2000);
-    };
+    socket.onclose = () => recoverControlSocket(socket);
   }
   connectWs();
+  window.addEventListener('online', refreshControlState);
+  window.addEventListener('offline', () => { if (ws) recoverControlSocket(ws); });
+  // WebView có thể giữ socket ở OPEN dù không còn nhận được bản tin.
+  setInterval(() => {
+    if (document.visibilityState === 'hidden' || ws?.readyState !== WebSocket.OPEN || expectedWsReply) return;
+    expectWsReply(ws, 'pong');
+    ws.send(JSON.stringify({ type: 'ping' }));
+  }, 15000);
 
   function refreshLiveBadges() {
     return fetch('/api/health', { cache: 'no-store' })
