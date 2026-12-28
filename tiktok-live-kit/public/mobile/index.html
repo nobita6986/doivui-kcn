@@ -130,6 +130,17 @@
   body.cam-slot-mode #camPipWrap.shape-card.size-md { width: var(--cam-slot-w); height: var(--cam-slot-h); }
   body.cam-slot-mode #camPipWrap.shape-circle.size-lg,
   body.cam-slot-mode #camPipWrap.shape-card.size-lg { width: calc(var(--cam-slot-w) * 1.11); height: calc(var(--cam-slot-h) * 1.11); }
+  body.template-b #camPipWrap:is(.shape-circle, .shape-card) {
+    width: var(--cam-slot-w);
+    height: var(--cam-slot-h);
+    background: #0f303e;
+    border: 2px solid #f4c669;
+    border-radius: calc(16 * var(--template-px));
+    box-shadow: 0 0 0 1px #ffe4a557, 0 10px 28px #0009;
+    cursor: default;
+    touch-action: auto;
+    pointer-events: none;
+  }
   #camPipVideo {
     width: 100%;
     height: 100%;
@@ -163,6 +174,22 @@
     margin-right: 4px;
     vertical-align: middle;
   }
+  body.template-b .cam-pip-badge {
+    top: calc(7 * var(--template-px));
+    right: calc(7 * var(--template-px));
+    bottom: auto;
+    left: auto;
+    transform: none;
+    background: #1466ab;
+    border: 1px solid #b1e8ff;
+    border-radius: calc(7 * var(--template-px));
+    padding: calc(3 * var(--template-px)) calc(7 * var(--template-px));
+    font-size: calc(10 * var(--template-px));
+    font-weight: 900;
+    letter-spacing: 0;
+  }
+  body.template-b .cam-pip-dot { display: none; }
+  body.template-b :is(#btnCamShape, #btnCamSize) { display: none !important; }
 
   /* Thanh trạng thái LIVE gọn nhẹ dưới cùng khi đã ẩn menu (không che logo & MC) */
   #liveStatusBar {
@@ -189,6 +216,37 @@
     pointer-events: none;
   }
   #liveStatusBar.show { display: inline-flex; }
+  body.template-b {
+    --template-px: 1px;
+    --template-left: 0px;
+    --template-right: 0px;
+    --template-top: 0px;
+  }
+  body.template-b #liveStatusBar {
+    top: max(calc(var(--template-top) + 21 * var(--template-px)), env(safe-area-inset-top));
+    right: calc(var(--template-right) + 14 * var(--template-px));
+    bottom: auto;
+    left: auto;
+    transform: none;
+    gap: 5px;
+    background: none;
+    border: 0;
+    padding: 0;
+    backdrop-filter: none;
+    font-size: calc(10 * var(--template-px));
+    font-weight: 650;
+    color: #cdf5de;
+    max-width: min(55vw, calc(210 * var(--template-px)));
+  }
+  body.template-b #liveStatusBar[data-state="connected"]::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #62e6a2;
+  }
+  body.template-b.start-gate-open #liveStatusBar { display: none; }
 
   /* Bảng điều khiển nổi */
   #drawerWrap {
@@ -618,7 +676,7 @@
   }
   /* Lên Sóng Sạch: nút Menu gọn (chỉ icon) nằm ở dải trống bên trái đồng hồ,
      dưới ticker, không chồng logo, Camera MC hay nội dung câu hỏi/đáp án. */
-  body.clean-stage .game-menu-btn {
+  body.clean-stage:not(.template-b) .game-menu-btn {
     top: calc(34.048vw + 4px);
     left: 0;
     width: calc(7.441vw - 2px);
@@ -630,10 +688,21 @@
     line-height: 1;
     box-shadow: 0 6px 16px rgba(2, 6, 23, 0.55);
   }
-  body.clean-stage .game-menu-btn::before {
+  body.clean-stage:not(.template-b) .game-menu-btn::before {
     content: '☰';
     font-size: 15px;
     line-height: 1;
+  }
+  body.template-b .game-menu-btn {
+    top: max(calc(var(--template-top) + 12 * var(--template-px)), env(safe-area-inset-top));
+    left: calc(var(--template-left) + 14 * var(--template-px));
+    height: calc(29 * var(--template-px));
+    padding: 0 calc(11 * var(--template-px));
+    border: 1px solid #57b5e495;
+    background: #0b1a2bed;
+    color: #f3faff;
+    font-size: calc(11 * var(--template-px));
+    box-shadow: none;
   }
   #drawerWrap:not(.hidden) ~ #btnOpenMenu { display: none; }
   .btn-menu-back {
@@ -706,7 +775,8 @@
   .sheet > #toast:not(.show) { display: none; }
   /* Màn thường (Menu đóng, không ở cổng Bắt đầu/Lên Sóng Sạch): giữ toast trong dải
      trên cùng bên phải nút ☰ Menu để nút Menu vẫn nhìn rõ sau khi thao tác. */
-  body:not(.clean-stage):not(.start-gate-open) > #toast {
+  body:not(.clean-stage):not(.start-gate-open) > #toast,
+  body.template-b:not(.start-gate-open) > #toast {
     left: 104px;
     right: 8px;
     max-width: none;
@@ -718,7 +788,8 @@
     text-align: center;
     border-radius: 14px;
   }
-  body:not(.clean-stage):not(.start-gate-open) > #toast.show { transform: translateY(0); }
+  body:not(.clean-stage):not(.start-gate-open) > #toast.show,
+  body.template-b:not(.start-gate-open) > #toast.show { transform: translateY(0); }
 
   /* Full results review after "Chốt trao quà" (available even after LIVE disconnects) */
   #btnFinalizeReward:not(:disabled) {
@@ -1080,6 +1151,31 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+  body.template-b #gameComments {
+    gap: 0;
+    padding: calc(3 * var(--template-px)) calc(8 * var(--template-px));
+    border-radius: calc(8 * var(--template-px));
+    border: 1px solid #447881aa;
+    background: #071b26ed;
+    box-shadow: none;
+    backdrop-filter: none;
+    font-weight: 650;
+  }
+  body.template-b #gameComments :is(.game-comment-row, .game-join-row, .game-comment-empty) {
+    height: auto;
+    line-height: 1.35;
+    font-size: calc(9.5 * var(--template-px));
+  }
+  body.template-b .game-comment-row { gap: 0; }
+  body.template-b .game-join-row { background: none; padding: 0; font-weight: inherit; }
+  body.template-b .game-join-row :is(.join-text, b) { color: #f9d58e; font-weight: inherit; }
+  body.template-b .game-comment-row :is(.comment-name, .comment-sep, .comment-text) {
+    font-size: inherit;
+    text-shadow: none;
+  }
+  body.template-b .game-comment-row :is(.comment-name, .comment-sep) { color: #97dffc; }
+  body.template-b .game-comment-row .comment-text { padding-left: .28em; color: #f6fbff; }
 </style>
 </head>
 <body class="start-gate-open">
@@ -1500,8 +1596,9 @@
   }
   function notifyStageFitToFrame() {
     try {
+      const tall = templateBFrame || document.body.classList.contains('clean-stage');
       stageFrame.contentWindow?.postMessage(
-        { type: 'kcn-stage-fit', mode: document.body.classList.contains('clean-stage') ? 'tall' : 'contain' },
+        { type: 'kcn-stage-fit', mode: tall ? 'tall' : 'contain' },
         location.origin
       );
     } catch {}
@@ -1619,6 +1716,9 @@
   const STAGE_W = 1080;
   const STAGE_H = 1920;
   let activeCamSlot = null;
+  let templateBFrame = null;
+  let templateBCamera = null;
+  let templateBComments = null;
 
   function parseCamSlot(raw) {
     const nums = String(raw || '').split(',').map((v) => Number(v.trim()));
@@ -1628,21 +1728,42 @@
     return { left, top, width, height };
   }
 
-  function readOverlayCamSlot() {
-    try {
-      const doc = stageFrame.contentDocument;
-      if (!doc) return null;
-      const meta = doc.querySelector('meta[name="cam-slot"]');
-      return meta ? parseCamSlot(meta.getAttribute('content')) : null;
-    } catch {
-      return null;
-    }
+  function syncCamSlotFromOverlay() {
+    const doc = stageFrame.contentDocument;
+    templateBCamera = doc?.getElementById('templateBCameraSlot');
+    templateBComments = doc?.getElementById('templateBCommentsSlot');
+    templateBFrame = templateBCamera && templateBComments ? templateBCamera.closest('.t0-frame') : null;
+    activeCamSlot = templateBFrame ? null : parseCamSlot(doc?.querySelector('meta[name="cam-slot"]')?.content);
+    document.body.classList.toggle('template-b', Boolean(templateBFrame));
+    document.body.classList.toggle('cam-slot-mode', Boolean(activeCamSlot));
+    camPipWrap.title = templateBFrame ? 'Camera MC' : 'Kéo thả để di chuyển khung Camera MC';
+    if (templateBFrame) doc.getElementById('stage')?.addEventListener('live-stage-fit', layoutTemplateB);
+    requestAnimationFrame(() => {
+      layoutTemplateB();
+      syncLiveStatusBar();
+      renderGameComments();
+      if (!templateBFrame && camPrefs.mode === 'pip') applyPipPosition();
+    });
   }
 
-  function syncCamSlotFromOverlay() {
-    activeCamSlot = readOverlayCamSlot();
-    document.body.classList.toggle('cam-slot-mode', Boolean(activeCamSlot));
-    if (camPrefs.mode === 'pip') requestAnimationFrame(applyPipPosition);
+  function layoutTemplateB() {
+    if (!templateBFrame) return;
+    const rect = templateBFrame.getBoundingClientRect();
+    const style = document.body.style;
+    style.setProperty('--template-px', `${Math.round(rect.width / 384 * 10000) / 10000}px`);
+    style.setProperty('--template-left', `${rect.left}px`);
+    style.setProperty('--template-right', `${innerWidth - rect.right}px`);
+    style.setProperty('--template-top', `${rect.top}px`);
+    if (camPrefs.mode === 'pip') applyPipPosition();
+    const comments = templateBComments.getBoundingClientRect();
+    Object.assign(gameComments.style, {
+      left: `${comments.left}px`,
+      top: `${comments.top}px`,
+      width: `${comments.width}px`,
+      height: `${comments.height}px`,
+      right: 'auto',
+      maxHeight: 'none',
+    });
   }
 
   function stageViewportRect() {
@@ -1665,6 +1786,15 @@
   }
 
   function applyPipPosition() {
+    if (templateBFrame) {
+      const rect = templateBCamera.getBoundingClientRect();
+      camPipWrap.style.setProperty('--cam-slot-w', `${rect.width}px`);
+      camPipWrap.style.setProperty('--cam-slot-h', `${rect.height}px`);
+      camPipWrap.style.left = `${rect.left}px`;
+      camPipWrap.style.top = `${rect.top}px`;
+      camPipWrap.style.right = 'auto';
+      return;
+    }
     if (activeCamSlot) {
       // Kích thước PiP lấy đúng width/height khai báo trong meta cam-slot của theme
       // (nhân cùng tỷ lệ với stage) để khớp đúng ô Camera MC trong ảnh mẫu.
@@ -1788,7 +1918,8 @@
       saveCamPrefs();
       renderCameraUI();
       if (!silent) {
-        showToast(mode === 'bg' ? '🖼️ Đã bật Nền Camera toàn màn' : '🟢 Đã bật Khung MC — kéo thả để đổi chỗ');
+        const pipMessage = templateBFrame ? '🟢 Đã bật Khung MC' : '🟢 Đã bật Khung MC — kéo thả để đổi chỗ';
+        showToast(mode === 'bg' ? '🖼️ Đã bật Nền Camera toàn màn' : pipMessage);
       }
     } catch (err) {
       camPrefs.mode = 'off';
@@ -1847,7 +1978,7 @@
   // Drag handler for floating MC PiP bubble/card (works even in Clean Stage mode)
   let pipDrag = null;
   camPipWrap.addEventListener('pointerdown', (e) => {
-    if (camPrefs.mode !== 'pip') return;
+    if (camPrefs.mode !== 'pip' || templateBFrame) return;
     const rect = camPipWrap.getBoundingClientRect();
     pipDrag = { id: e.pointerId, dx: e.clientX - rect.left, dy: e.clientY - rect.top };
     camPipWrap.classList.add('dragging');
@@ -1872,6 +2003,7 @@
   camPipWrap.addEventListener('pointerup', endPipDrag);
   camPipWrap.addEventListener('pointercancel', endPipDrag);
   window.addEventListener('resize', () => {
+    if (templateBFrame) return; // live-stage-fit báo sau khi iframe đã co giãn.
     if (camPrefs.mode === 'pip') applyPipPosition();
     layoutGameComments();
   });
@@ -1922,6 +2054,12 @@
   }
 
   let isClean = false;
+  function syncLiveStatusBar() {
+    if (liveStatusBar.dataset.state === 'connected') {
+      liveStatusBar.textContent = templateBFrame ? 'Đã kết nối' : liveText.textContent;
+    }
+    liveStatusBar.classList.toggle('show', Boolean((isClean || templateBFrame) && liveStatusBar.textContent));
+  }
   function handleReturnToForeground() {
     if (document.visibilityState === 'hidden') return;
     resumeCameraOnReturn();
@@ -1955,7 +2093,7 @@
     drawerWrap.classList.toggle('hidden', clean);
     syncToastHost();
     syncCleanStageButton();
-    liveStatusBar.classList.toggle('show', clean && liveStatusBar.textContent.trim().length > 0);
+    syncLiveStatusBar();
     notifyStageFitToFrame();
     if (camPrefs.mode === 'pip') {
       requestAnimationFrame(applyPipPosition);
@@ -1981,7 +2119,7 @@
     startGate.classList.add('hidden');
     syncToastHost();
     syncCleanStageButton();
-    liveStatusBar.classList.toggle('show', false);
+    syncLiveStatusBar();
     notifyStageFitToFrame();
     if (camPrefs.mode === 'pip') {
       requestAnimationFrame(applyPipPosition);
@@ -2416,10 +2554,9 @@
     if (commentsReaderMeta) commentsReaderMeta.textContent = `${label} · ${chatItems.length} tin · mới nhất ở cuối`;
   }
 
-  // Tọa độ vùng đáy đang chừa (dưới Top 5 / MC strip, trên dải an toàn) theo đúng khung T0
-  // đang scale trong iframe: contain khi màn thường, fill-tall khi Lên Sóng Sạch.
   function layoutGameComments() {
-    if (!gameComments) return { available: 90 };
+    if (templateBFrame) return 3;
+    // Các theme cũ không khai báo ô bình luận: giữ cách canh theo đáy khung T0.
     const stage = stageViewportRect();
     const scaleInStage = stage.width / STAGE_W;
     const designH = stage.height / Math.max(0.0001, scaleInStage);
@@ -2437,8 +2574,9 @@
     gameComments.style.width = width + 'px';
     gameComments.style.top = top + 'px';
     gameComments.style.right = 'auto';
+    gameComments.style.height = '';
     gameComments.style.maxHeight = available + 'px';
-    return { top, left, width, available };
+    return available >= 78 ? 3 : available >= 55 ? 2 : 1;
   }
 
   function normalizeJoinItem(raw, fallbackSource) {
@@ -2503,8 +2641,7 @@
 
   function renderGameComments() {
     if (!gameComments) return;
-    const geom = layoutGameComments();
-    const limit = geom.available >= 78 ? 3 : geom.available >= 55 ? 2 : 1;
+    const limit = layoutGameComments();
     const joins = activeJoinItems();
     const latestComments = chatItems.slice(-limit);
     let shownJoins = joins;
@@ -2671,10 +2808,10 @@
     setConnectCooldown(retryAt);
 
     liveDot.className = 'dot ' + (s === 'connected' ? 'ok' : s === 'connecting' || s === 'reconnecting' ? 'wait' : s === 'error' ? 'err' : '');
+    liveStatusBar.dataset.state = s;
     if (s === 'connected') {
       const txt = `🟢 Đang LIVE @${live.username || ''} · 👁️ ${fmt(viewers)} · ❤️ ${fmt(likes)}`;
       liveText.textContent = txt;
-      liveStatusBar.textContent = txt;
       showSmartError('');
     } else if (s === 'connecting' || s === 'reconnecting') {
       if (retryClock) {
@@ -2697,9 +2834,9 @@
       if (live.message) showSmartError(live.message, rawRetryAt);
     } else {
       liveText.textContent = 'Sẵn sàng · Chưa kết nối TikTok';
-      liveStatusBar.textContent = demoRunning ? `🎮 Đang chạy thử · 👁️ ${fmt(viewers)}` : '';
+      liveStatusBar.textContent = st.demo ? `🎮 Đang chạy thử · 👁️ ${fmt(viewers)}` : '';
     }
-    liveStatusBar.classList.toggle('show', isClean && liveStatusBar.textContent.trim().length > 0);
+    syncLiveStatusBar();
     updateCommentsMeta();
 
     if (startStatusText && startStatusDot) {
@@ -2790,6 +2927,9 @@
     ws.onclose = () => {
       liveDot.className = 'dot err';
       liveText.textContent = 'Mất kết nối server, đang nối lại...';
+      liveStatusBar.dataset.state = 'reconnecting';
+      liveStatusBar.textContent = '🟡 Đang nối lại máy chủ…';
+      syncLiveStatusBar();
       setTimeout(connectWs, 2000);
     };
   }

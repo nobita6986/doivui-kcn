@@ -59,8 +59,8 @@ test('reopening the APP resets the quiz to Trận 1 paused until Start is presse
 });
 
 test('clean stage keeps compact Menu top-left clear of logo, Camera MC and game content', () => {
-  assert.match(html, /body\.clean-stage \.game-menu-btn \{[\s\S]*?top: calc\(34\.048vw \+ 4px\);[\s\S]*?left: 0;[\s\S]*?width: calc\(7\.441vw - 2px\);[\s\S]*?height: 34px;/);
-  assert.match(html, /body\.clean-stage \.game-menu-btn::before \{\s*content: '☰';/);
+  assert.match(html, /body\.template-b \.game-menu-btn \{[^}]*top: max\(calc\(var\(--template-top\) \+ 12 \* var\(--template-px\)\)[^}]*left: calc\(var\(--template-left\) \+ 14 \* var\(--template-px\)\);[^}]*height: calc\(29 \* var\(--template-px\)\);/);
+  assert.match(html, /body\.clean-stage:not\(\.template-b\) \.game-menu-btn::before \{\s*content: '☰';/);
   assert.doesNotMatch(html, /id="unlockHotspot"|id="holdHint"/);
   const cleanBlock = inlineScript.match(/function setCleanMode\(clean\) \{[\s\S]*?\n  \}/)?.[0] || '';
   assert.ok(cleanBlock.length > 100);
@@ -95,10 +95,9 @@ test('restart match uses newMatch, clear confirmation, single POST guard and clo
   assert.doesNotMatch(restartBlock, /applyStageSrc|connectWs|location\.reload/);
 });
 
-test('normal-mode toast leaves the top-left Menu button unobstructed; clean-mode toast keeps its top placement', () => {
-  assert.match(html, /body:not\(\.clean-stage\):not\(\.start-gate-open\) > #toast \{[\s\S]*?left: 104px;[\s\S]*?right: 8px;[\s\S]*?white-space: normal;/);
-  assert.match(html, /body:not\(\.clean-stage\):not\(\.start-gate-open\) > #toast\.show \{ transform: translateY\(0\); \}/);
-  assert.doesNotMatch(html, /body\.clean-stage[^\{]*#toast/);
+test('toast leaves the full Menu button unobstructed in normal mode and both Template B modes', () => {
+  assert.match(html, /body:not\(\.clean-stage\):not\(\.start-gate-open\) > #toast,\s*body\.template-b:not\(\.start-gate-open\) > #toast \{[^}]*left: 104px;[^}]*right: 8px;[^}]*white-space: normal;/);
+  assert.match(html, /body\.template-b:not\(\.start-gate-open\) > #toast\.show \{ transform: translateY\(0\); \}/);
 });
 
 test('mobile quiz menu syncs pause state and posts pause/resume/setTopic actions', () => {
@@ -189,9 +188,8 @@ test('mobile game comments and LIVE join notices default on, persist and only sh
   assert.match(inlineScript, /game-join-row/);
   assert.match(inlineScript, /vừa tham gia LIVE/);
   assert.match(inlineScript, /function layoutGameComments\(\)/);
-  assert.match(inlineScript, /const COMMENT_TOP5_BOTTOM = 1574/);
-  assert.match(inlineScript, /const geom = layoutGameComments\(\)/);
-  assert.match(inlineScript, /const limit = geom\.available >= 78 \? 3 : geom\.available >= 55 \? 2 : 1/);
+  assert.match(inlineScript, /function layoutTemplateB\(\) \{[\s\S]*?const comments = templateBComments\.getBoundingClientRect\(\)/);
+  assert.match(inlineScript, /const limit = layoutGameComments\(\)/);
   assert.match(html, /body\.show-game-comments #gameComments \{ display: flex; \}/);
   assert.match(html, /body\.start-gate-open #gameComments \{ display: none !important; \}/);
   assert.match(inlineScript, /layoutGameComments\(\);\r?\n    if \(clean\)/);
