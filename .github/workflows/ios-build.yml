@@ -1,0 +1,30 @@
+name: iOS 16 build
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'mobile-ios/**'
+      - '.github/workflows/ios-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ipa:
+    name: Build iPhone IPA (iOS 16+)
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Xcode and build iPhone package
+        run: |
+          xcodebuild -version
+          bash mobile-ios/build-ipa.sh "$RUNNER_TEMP/kcn-ios"
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: DoVuiKCN-iPhone-iOS16-unsigned
+          path: ${{ runner.temp }}/kcn-ios/DoVuiKCN-iPhone-iOS16-unsigned.ipa
+          if-no-files-found: error
