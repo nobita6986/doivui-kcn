@@ -31,9 +31,11 @@ function append(segments, text, lang) {
 const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const englishCase = (text) => text.replace(/\b[A-Z]{4,}\b/g, (word) => word.toLowerCase());
 
-export function createQuizNarration({ english = {}, vietnamese = {} } = {}) {
+export function createQuizNarration({ language, english = {}, vietnamese = {} } = {}) {
+  const vietnameseOnly = language === 'vi';
+  const speechLanguage = vietnameseOnly ? () => 'vi' : languageOf;
   const pronunciations = new Map([
-    ...Object.entries(english).map(([term, text]) => [term.toLowerCase(), { text, lang: 'en' }]),
+    ...Object.entries(vietnameseOnly ? {} : english).map(([term, text]) => [term.toLowerCase(), { text, lang: 'en' }]),
     ...Object.entries(vietnamese).map(([term, text]) => [term.toLowerCase(), { text, lang: 'vi' }]),
   ]);
   const names = [...pronunciations.keys()].sort((a, b) => b.length - a.length).map(escapeRegExp);
@@ -81,13 +83,13 @@ export function createQuizNarration({ english = {}, vietnamese = {} } = {}) {
 
   function question(q, labels, number) {
     const text = questionForSpeech(q.question);
-    const lang = languageOf(text);
+    const lang = speechLanguage(text);
     return line([
       { text: `Câu ${number}.`, lang: 'vi' },
       { text: asSentence(text), lang },
       ...q.options.map((option, i) => ({
         text: asSentence(option),
-        lang: languageOf(option, lang),
+        lang: speechLanguage(option, lang),
         label: labels[i],
       })),
     ]);
@@ -97,7 +99,7 @@ export function createQuizNarration({ english = {}, vietnamese = {} } = {}) {
     const text = q.options[q.correctIndex];
     return line([
       { text: `Đáp án đúng là ${label}:`, lang: 'vi' },
-      { text: asSentence(text), lang: languageOf(text, languageOf(q.question)) },
+      { text: asSentence(text), lang: speechLanguage(text, speechLanguage(q.question)) },
       ...(correctCount ? [{ text: `Chúc mừng ${correctCount} bạn trả lời đúng.`, lang: 'vi' }] : []),
     ]);
   }
@@ -105,7 +107,7 @@ export function createQuizNarration({ english = {}, vietnamese = {} } = {}) {
   function hint(text, question) {
     return line([
       { text: 'Gợi ý dành cho cả phòng:', lang: 'vi' },
-      { text: asSentence(text), lang: languageOf(text, languageOf(question)) },
+      { text: asSentence(text), lang: speechLanguage(text, speechLanguage(question)) },
     ]);
   }
 

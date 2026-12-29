@@ -84,6 +84,46 @@ test('quiz narration reads full English sentences and company names without chan
   assert.equal(quiz.getState().question.correctIndex, 0);
 });
 
+test('KCN narration stays in one Vietnamese voice and localizes only the spoken text', () => {
+  const { quiz: config } = JSON.parse(fs.readFileSync(path.join(path.dirname(SEED_PATH), 'theme.json'), 'utf8'));
+  const q = {
+    id: 'vi-voice',
+    topic: 't1',
+    question: 'Nhóm nào gồm ba công ty có môi trường phòng sạch?',
+    options: ['LG (Display / Innotek)', 'Day shift', 'Night shift', 'OPTRONTEC, Samyoung và VITALINK'],
+    correctIndex: 3,
+    hint: 'Dùng để đối chiếu thông tin cá nhân và check-in tại cổng bảo vệ.',
+  };
+  const spoken = [];
+  const quiz = createQuiz({
+    config,
+    bank: { getSnapshot: () => ({ questions: [q] }) },
+    speak: (text, meta) => spoken.push({ text, ...meta }),
+  });
+  quiz.handleAction({ action: 'skip' });
+  quiz.handleAction({ action: 'skip' });
+  assert.deepEqual(quiz.getState().question.options, q.options);
+  assert.equal(quiz.getState().question.text, q.question);
+  assert.equal(quiz.getState().question.correctIndex, null);
+  assert.deepEqual(spoken[0].segments, [{
+    lang: 'vi',
+    text: `Câu 1. ${q.question} A: Eo Gi, mảng màn hình và In Nô Téc. B: ca ngày. C: ca đêm. D: Ốp trôn téc, Sam Yâng và Vi ta linh.`,
+  }]);
+
+  quiz.handleAction({ action: 'hint' });
+  assert.equal(quiz.getState().question.hint, q.hint);
+  assert.deepEqual(spoken[1].segments, [{
+    lang: 'vi',
+    text: 'Gợi ý dành cho cả phòng: Dùng để đối chiếu thông tin cá nhân và làm thủ tục qua cổng bảo vệ.',
+  }]);
+  quiz.handleAction({ action: 'skip' });
+  assert.equal(quiz.getState().question.correctIndex, 3);
+  assert.deepEqual(spoken[2].segments, [{
+    lang: 'vi',
+    text: 'Đáp án đúng là D: Ốp trôn téc, Sam Yâng và Vi ta linh.',
+  }]);
+});
+
 test('quiz narration points to displayed letter puzzles instead of spelling the clues', () => {
   let now = 0;
   const spoken = [];
