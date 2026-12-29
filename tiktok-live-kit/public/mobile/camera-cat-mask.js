@@ -7,9 +7,19 @@
   const DETECTION_TIMEOUT = 2500;
   const MAX_SAMPLE_SIDE = 256;
   const ASSETS = '/mobile/face-mask/';
-  const EFFECT_FILES = { cat: 'cat.svg', bunny: 'bunny.svg', bear: 'bear.svg', hearts: 'hearts.svg' };
+  const EFFECT_FILES = {
+    cat: 'cat.svg',
+    bunny: 'bunny.svg',
+    bear: 'bear.svg',
+    hearts: 'hearts.svg',
+    blush: 'blush.svg',
+    'heart-glasses': 'heart-glasses.svg',
+    stars: 'stars.svg',
+    crown: 'crown.svg',
+    panda: 'panda.svg',
+  };
 
-  function maskPose(landmarks, sourceWidth, sourceHeight, width, height) {
+  function maskPose(landmarks, sourceWidth, sourceHeight, width, height, useEyeAnchor) {
     if (!landmarks) return null;
     // The raw video uses object-fit: cover. Mirroring is applied to both layers in CSS.
     const scale = Math.max(width / sourceWidth, height / sourceHeight);
@@ -23,7 +33,8 @@
     const dy = rightEye.y - leftEye.y;
     const eyes = Math.hypot(dx, dy);
     if (eyes < width * 0.055 || nose.x < 0 || nose.x > width || nose.y < 0 || nose.y > height) return null;
-    return { x: nose.x, y: nose.y, eyes, angle: Math.atan2(dy, dx) };
+    const anchor = useEyeAnchor ? { x: (leftEye.x + rightEye.x) / 2, y: (leftEye.y + rightEye.y) / 2 } : nose;
+    return { x: anchor.x, y: anchor.y, eyes, angle: Math.atan2(dy, dx) };
   }
 
   window.createCameraFaceEffects = function (video, canvas, onState) {
@@ -112,7 +123,7 @@
 
       const fresh = face && face.stream === video.srcObject && now - face.at < FACE_LIFETIME
         && face.sourceWidth === sourceWidth && face.sourceHeight === sourceHeight;
-      const next = fresh ? maskPose(face.landmarks, sourceWidth, sourceHeight, pixelWidth, pixelHeight) : null;
+      const next = fresh ? maskPose(face.landmarks, sourceWidth, sourceHeight, pixelWidth, pixelHeight, effect === 'heart-glasses') : null;
       opacity = next ? Math.min(1, opacity + 0.24) : Math.max(0, opacity - 0.24);
       if (!opacity) {
         pose = null;
@@ -134,10 +145,11 @@
       output.globalAlpha = opacity;
       output.translate(pose.x, pose.y);
       output.rotate(pose.angle);
-      const pulse = effect === 'hearts' && !reducedMotion.matches ? 1 + Math.sin(now / 160) * 0.035 : 1;
+      const animated = effect === 'hearts' || effect === 'stars';
+      const pulse = animated && !reducedMotion.matches ? 1 + Math.sin(now / 160) * 0.035 : 1;
       const maskScale = pose.eyes / 100 * pulse;
       output.scale(maskScale, maskScale);
-      // The nose anchor in every sprite is centered and 66 pixels above the bottom edge.
+      // The nose (or midpoint between the lenses) is centered 66 pixels above the bottom edge.
       output.drawImage(artwork, -artwork.naturalWidth / 2, 66 - artwork.naturalHeight);
       output.restore();
       canvas.hidden = false;
@@ -236,6 +248,7 @@
       }
       effect = next;
       loadingImage = null;
+      pose = null;
       opacity = 0;
       canvas.hidden = true;
       onState('loading');

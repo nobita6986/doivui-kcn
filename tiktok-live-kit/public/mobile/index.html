@@ -156,19 +156,19 @@
     height: 100%;
     pointer-events: none;
   }
-  :is(#camPipBeauty, #camPipFaceEffect, #btnCamBeauty, #camFaceEffectControl, #camFaceEffectStatus)[hidden] { display: none; }
-  #btnCamBeauty, #camFaceEffectControl, #camFaceEffectStatus { grid-column: 1 / -1; }
-  #camFaceEffectControl {
+  :is(#camPipBeauty, #camPipFaceEffect, .cam-filter-control, #camFaceEffectStatus)[hidden] { display: none; }
+  .cam-filter-control {
+    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: 68px minmax(0, 1fr);
     align-items: center;
     gap: 6px 10px;
     color: #cbd5e1;
     font-size: 13px;
     font-weight: 700;
   }
-  #camFaceEffect { height: 38px; font-size: 14px; }
-  #camFaceEffectStatus { color: #94a3b8; font-size: 12px; }
+  .cam-filter-control select { height: 38px; font-size: 14px; }
+  #camFaceEffectStatus { grid-column: 1 / -1; color: #94a3b8; font-size: 12px; }
   .cam-pip-badge {
     position: absolute;
     bottom: 6px;
@@ -1474,8 +1474,16 @@
           <button class="btn btn-sm" id="btnCamSize">📐 Cỡ: M</button>
           <button class="btn btn-sm active" id="btnCamMirror">🪞 Gương: Bật</button>
           <button class="btn btn-sm" id="btnCamFacing">🔄 Cam Trước</button>
-          <button class="btn btn-sm" id="btnCamBeauty" type="button" aria-pressed="false" hidden>Làm mịn da: Tắt</button>
-          <div id="camFaceEffectControl" hidden>
+          <div class="cam-filter-control" id="camBeautyControl" hidden>
+            <label for="camBeautyLevel">Làm đẹp</label>
+            <select id="camBeautyLevel">
+              <option value="off">Tắt</option>
+              <option value="light">Nhẹ</option>
+              <option value="natural">Tự nhiên</option>
+              <option value="strong">Mịn hơn</option>
+            </select>
+          </div>
+          <div class="cam-filter-control" id="camFaceEffectControl" hidden>
             <label for="camFaceEffect">Biến hình</label>
             <select id="camFaceEffect">
               <option value="off">Tắt hiệu ứng</option>
@@ -1483,6 +1491,11 @@
               <option value="bunny">🐰 Thỏ hồng</option>
               <option value="bear">🐻 Gấu kem</option>
               <option value="hearts">💗 Má tim</option>
+              <option value="blush">🌸 Má hồng nhẹ</option>
+              <option value="heart-glasses">💖 Kính trái tim</option>
+              <option value="stars">✨ Sao lấp lánh</option>
+              <option value="crown">👑 Vương miện vàng</option>
+              <option value="panda">🐼 Gấu trúc</option>
             </select>
             <span id="camFaceEffectStatus" role="status" hidden>Đang tải hiệu ứng…</span>
           </div>
@@ -1817,11 +1830,19 @@
   const btnCamSize = document.getElementById('btnCamSize');
   const btnCamMirror = document.getElementById('btnCamMirror');
   const btnCamFacing = document.getElementById('btnCamFacing');
-  const btnCamBeauty = document.getElementById('btnCamBeauty');
+  const camBeautyControl = document.getElementById('camBeautyControl');
+  const camBeautyLevel = document.getElementById('camBeautyLevel');
   const camFaceEffectControl = document.getElementById('camFaceEffectControl');
   const camFaceEffect = document.getElementById('camFaceEffect');
   const camFaceEffectStatus = document.getElementById('camFaceEffectStatus');
+  const beautyLevels = new Set(Array.from(camBeautyLevel.options, (option) => option.value));
   const faceEffectOptions = new Set(Array.from(camFaceEffect.options, (option) => option.value));
+
+  function getBeautyLevel(prefs) {
+    if (prefs.beauty === false) return 'off';
+    if (prefs.beautyLevel !== 'off' && beautyLevels.has(prefs.beautyLevel)) return prefs.beautyLevel;
+    return prefs.beauty === true ? 'natural' : 'off';
+  }
 
   const defaultCamPrefs = {
     mode: 'off',       // 'off' | 'pip' | 'bg'
@@ -1829,7 +1850,7 @@
     size: 'md',        // 'sm' | 'md' | 'lg'
     mirror: true,
     facing: 'user',    // 'user' | 'environment'
-    beauty: false,
+    beautyLevel: 'off',
     faceEffect: 'off',
     x: null,
     y: null,
@@ -1840,30 +1861,35 @@
     if (saved && typeof saved === 'object') {
       const legacyEffect = saved.catMask === true ? 'cat' : 'off';
       camPrefs = {
-        ...defaultCamPrefs,
-        ...saved,
         mode: ['off', 'pip', 'bg'].includes(saved.mode) ? saved.mode : 'off',
         shape: ['circle', 'card'].includes(saved.shape) ? saved.shape : 'circle',
         size: ['sm', 'md', 'lg'].includes(saved.size) ? saved.size : 'md',
         mirror: typeof saved.mirror === 'boolean' ? saved.mirror : true,
         facing: ['user', 'environment'].includes(saved.facing) ? saved.facing : 'user',
-        beauty: saved.beauty === true,
+        beautyLevel: getBeautyLevel(saved),
         faceEffect: faceEffectOptions.has(saved.faceEffect) ? saved.faceEffect : legacyEffect,
+        x: Number.isFinite(saved.x) ? saved.x : null,
+        y: Number.isFinite(saved.y) ? saved.y : null,
       };
     }
   } catch {}
   function saveCamPrefs() {
     if (studioOutput) return;
     try {
-      localStorage.setItem(CAM_PREFS_KEY, JSON.stringify({ ...camPrefs, catMask: camPrefs.faceEffect === 'cat' }));
+      localStorage.setItem(CAM_PREFS_KEY, JSON.stringify({
+        ...camPrefs,
+        beauty: camPrefs.beautyLevel !== 'off',
+        catMask: camPrefs.faceEffect === 'cat',
+      }));
     } catch {}
     notifyStudioPreview();
   }
 
   let camStream = null;
   let camStreamFacing = null;
+  let pendingCamera = null;
   const setCameraBeauty = window.createCameraBeautyFilter?.(camPipVideo, camPipBeauty, () => {
-    camPrefs.beauty = false;
+    camPrefs.beautyLevel = 'off';
     saveCamPrefs();
     syncCameraEffects();
     showToast('Thiết bị chưa bật được làm mịn da. Khung MC vẫn hoạt động.');
@@ -1880,18 +1906,17 @@
 
   function syncCameraEffects() {
     const pipActive = Boolean(camStream && camPrefs.mode === 'pip');
-    btnCamBeauty.hidden = !(pipActive && setCameraBeauty);
-    setCameraBeauty?.(pipActive && camPrefs.beauty);
-    btnCamBeauty.textContent = `Làm mịn da: ${camPrefs.beauty ? 'Bật' : 'Tắt'}`;
-    btnCamBeauty.setAttribute('aria-pressed', String(camPrefs.beauty));
-    btnCamBeauty.classList.toggle('active', camPrefs.beauty);
+    camBeautyControl.hidden = !(pipActive && setCameraBeauty);
+    camBeautyLevel.value = camPrefs.beautyLevel;
+    setCameraBeauty?.(pipActive ? camPrefs.beautyLevel : 'off');
     camFaceEffectControl.hidden = !(pipActive && setCameraFaceEffect);
     camFaceEffect.value = camPrefs.faceEffect;
     setCameraFaceEffect?.(pipActive ? camPrefs.faceEffect : 'off');
   }
 
   function stopCameraStream() {
-    setCameraBeauty?.(false);
+    pendingCamera = null;
+    setCameraBeauty?.('off');
     setCameraFaceEffect?.('off');
     if (camStream && !studioOutput) {
       camStream.getTracks().forEach((t) => { try { t.stop(); } catch {} });
@@ -2112,25 +2137,42 @@
     if (camStream && camStreamFacing === facing && camStream.getVideoTracks().some((t) => t.readyState === 'live')) {
       return camStream;
     }
+    if (pendingCamera?.facing === facing) return pendingCamera.ready;
     stopCameraStream();
     if (!navigator.mediaDevices?.getUserMedia) {
       throw new Error('Thiết bị không hỗ trợ getUserMedia');
     }
-    // Strictly audio: false so TikTok LIVE keeps exclusive microphone access
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        facingMode: { ideal: facing },
-        width: { ideal: 720 },
-        height: { ideal: 1280 },
-      },
-      audio: false,
-    });
-    camStream = stream;
-    camStreamFacing = facing;
-    if (studioMode) {
-      stream.getVideoTracks().forEach((track) => track.addEventListener('ended', notifyStudioPreview, { once: true }));
-    }
-    return stream;
+    // The initial restore and a focus event may both request the same camera.
+    const request = { facing, ready: null };
+    pendingCamera = request;
+    request.ready = (async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: { ideal: facing },
+            width: { ideal: 720 },
+            height: { ideal: 1280 },
+          },
+          audio: false,
+        });
+        if (pendingCamera !== request) {
+          stream.getTracks().forEach((track) => track.stop());
+          return null;
+        }
+        camStream = stream;
+        camStreamFacing = facing;
+        if (studioMode) {
+          stream.getVideoTracks().forEach((track) => track.addEventListener('ended', notifyStudioPreview, { once: true }));
+        }
+        return stream;
+      } catch (error) {
+        if (pendingCamera === request) throw error;
+        return null;
+      } finally {
+        if (pendingCamera === request) pendingCamera = null;
+      }
+    })();
+    return request.ready;
   }
 
   async function setCameraMode(mode, { silent = false } = {}) {
@@ -2143,7 +2185,7 @@
       return;
     }
     try {
-      await ensureCameraStream(camPrefs.facing);
+      if (!await ensureCameraStream(camPrefs.facing)) return;
       camPrefs.mode = mode;
       saveCamPrefs();
       renderCameraUI();
@@ -2183,8 +2225,8 @@
     saveCamPrefs();
     renderCameraUI();
   });
-  btnCamBeauty.addEventListener('click', () => {
-    camPrefs.beauty = !camPrefs.beauty;
+  camBeautyLevel.addEventListener('change', () => {
+    camPrefs.beautyLevel = camBeautyLevel.value;
     saveCamPrefs();
     syncCameraEffects();
   });
@@ -2201,7 +2243,7 @@
     saveCamPrefs();
     if (camPrefs.mode !== 'off') {
       try {
-        await ensureCameraStream(nextFacing);
+        if (!await ensureCameraStream(nextFacing)) return;
         renderCameraUI();
         showToast(nextFacing === 'user' ? '🤳 Đã chuyển Camera trước' : '📷 Đã chuyển Camera sau');
       } catch (err) {
@@ -2260,7 +2302,8 @@
     if (!hasLiveTrack) {
       cameraResumeBusy = true;
       ensureCameraStream(camPrefs.facing)
-        .then(() => {
+        .then((stream) => {
+          if (!stream) return;
           renderCameraUI();
           if (camPrefs.mode === 'pip') requestAnimationFrame(applyPipPosition);
         })
@@ -3066,7 +3109,7 @@
       if (stream !== camStream || nextKey !== cameraKey) {
         if (!stream) stopCameraStream();
         camStream = stream;
-        if (preview && nextKey !== cameraKey) camPrefs = { ...preview.camera };
+        if (preview && nextKey !== cameraKey) camPrefs = { ...preview.camera, beautyLevel: getBeautyLevel(preview.camera) };
         cameraKey = nextKey;
         renderCameraUI();
       }
