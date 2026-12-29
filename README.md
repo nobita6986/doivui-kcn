@@ -23,6 +23,7 @@ Game show trắc nghiệm tương tác **9:16** cho TikTok LIVE, thiết kế ri
 - `tiktok-live-kit/` — Backend Node.js (Express-free HTTP + WebSocket), Quiz Engine, Question Bank, TTS, `/mobile/`, `/app/`, `/quiz-admin/`
 - `xuong-soi-kinh/themes/thanh-pho-kcn/` — Theme **Đố vui KCN** (9:16 overlay, vòng quay, câu hỏi seed, assets)
 - `mobile-android/` — Dự án Android WebView native (trỏ mặc định về `https://live.hrpartner.vn`, cấp quyền Camera & cookie bền vững)
+- `desktop-windows/` — App Windows x64 mở sân khấu Đố vui KCN bằng WebView2
 - `deploy/ubuntu/` — Mẫu triển khai Ubuntu VPS 24/7 + Nginx + `.env.example`
 
 ## Chạy cục bộ (Development)
@@ -39,6 +40,9 @@ Sao chép `mobile-android/keystore.properties.example` thành `mobile-android/ke
 .\mobile-android\build-apk.ps1 -ServerUrl "https://live.hrpartner.vn"
 ```
 File xuất ra: `dist/DoVuiKCN-Mobile-Android.apk`.
+
+## Đóng gói Windows EXE
+Chạy `.\desktop-windows\build-exe.ps1` với .NET 10 SDK. File xuất ra: `dist/DoVuiKCN-LIVEStudio-Windows-x64-unsigned.exe`. Xem [hướng dẫn TikTok LIVE Studio](desktop-windows/README.vi.md).
 
 ## Biến môi trường triển khai VPS
 Xem `deploy/ubuntu/.env.example`. Các biến chính:

@@ -18,6 +18,8 @@ local.properties
 dist/
 build/
 **/build/
+desktop-windows/bin/
+desktop-windows/obj/
 .gradle/
 **/.gradle/
 *.apk
