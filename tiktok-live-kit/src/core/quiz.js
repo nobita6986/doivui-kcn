@@ -309,11 +309,12 @@ export function createQuiz({
 
   // Live match state
   let phase = 'intermission';
-  let paused = false;
+  let pausedAt = null;
   let awaitingStart = false;
   let phaseStartedAt = nowFn();
   let phaseEndsAt = phaseStartedAt + cfg.intermissionMs;
-  let pausedRemainingMs = 0;
+  let phasePausedMs = 0;
+  let pausedNarrationMinMs = 0;
   let questionDurationMs = cfg.questionMs;
 
   let matchNumber = 1;
@@ -377,10 +378,11 @@ export function createQuiz({
 
   function setPhase(nextPhase, durationMs) {
     phase = nextPhase;
-    paused = false;
+    pausedAt = null;
     phaseStartedAt = nowFn();
     phaseEndsAt = phaseStartedAt + Math.max(0, durationMs);
-    pausedRemainingMs = 0;
+    phasePausedMs = 0;
+    pausedNarrationMinMs = 0;
   }
 
   function pickNextQuestion() {
@@ -453,11 +455,15 @@ export function createQuiz({
   function allowNarrationToFinish(key, durationMs) {
     if (!key || key !== narrationKey() || !Number.isFinite(durationMs) || durationMs <= 0) return;
     const now = nowFn();
-    const remaining = paused ? pausedRemainingMs : phaseEndsAt - now;
+    const remaining = phaseEndsAt - (pausedAt ?? now);
     const needed = durationMs + 1000; // Time to deliver and start playing the audio.
     if (remaining <= 0 || needed <= remaining) return;
-    if (paused) pausedRemainingMs = needed;
-    else phaseEndsAt = now + needed;
+    if (pausedAt !== null) {
+      // Audio may finish synthesizing during the break. Keep the displayed clock frozen.
+      pausedNarrationMinMs = Math.max(pausedNarrationMinMs, needed);
+      return;
+    }
+    phaseEndsAt = now + needed;
     if (phase === 'question') questionDurationMs += needed - remaining;
     onChange();
   }
@@ -759,7 +765,7 @@ export function createQuiz({
       vipBanner = null;
       onChange();
     }
-    if (awaitingStart || paused) return;
+    if (awaitingStart || pausedAt !== null) return;
     if (now >= phaseEndsAt) advancePhase();
   }
 
@@ -769,7 +775,7 @@ export function createQuiz({
   }
 
   function handleChat(user, text, { simulated = false } = {}) {
-    if (phase !== 'question' || !currentQuestion) return null;
+    if (phase !== 'question' || pausedAt !== null || !currentQuestion) return null;
     const choice = parseAnswerChoice(text);
     if (choice === null) return null;
     if (eliminated.includes(choice)) return null;
@@ -778,15 +784,16 @@ export function createQuiz({
 
     ensurePlayer(lite);
     if (!rewardSession.finalized && !simulated && syncRewardPlayerMeta(lite)) saveRewardState();
-    const elapsedMs = Math.max(0, nowFn() - phaseStartedAt);
-    votes.set(lite.id, { user: lite, choice, at: nowFn(), elapsedMs, simulated: Boolean(simulated) });
+    const at = nowFn();
+    const elapsedMs = Math.max(0, at - phaseStartedAt - phasePausedMs);
+    votes.set(lite.id, { user: lite, choice, at, elapsedMs, simulated: Boolean(simulated) });
     optionCounts[choice] += 1;
     optionVoters[choice].push(lite);
     if (optionVoters[choice].length > 12) optionVoters[choice].shift();
 
     const payload = {
       kind: 'quiz.vote',
-      at: nowFn(),
+      at,
       user: lite,
       optionIndex: choice,
       optionCounts: [...optionCounts],
@@ -861,17 +868,21 @@ export function createQuiz({
         advancePhase();
         return { ok: true, action, state: getState() };
       case 'pause':
-        if (!awaitingStart && !paused) {
-          pausedRemainingMs = Math.max(0, phaseEndsAt - nowFn());
-          paused = true;
+        if (!awaitingStart && pausedAt === null) {
+          pausedAt = nowFn();
           onChange();
         }
         return { ok: true, action, state: getState() };
       case 'resume':
-        if (!awaitingStart && paused) {
-          paused = false;
-          phaseEndsAt = nowFn() + pausedRemainingMs;
-          pausedRemainingMs = 0;
+        if (!awaitingStart && pausedAt !== null) {
+          const now = nowFn();
+          const remaining = Math.max(0, phaseEndsAt - pausedAt);
+          const resumedRemaining = Math.max(remaining, pausedNarrationMinMs);
+          if (phase === 'question') questionDurationMs += resumedRemaining - remaining;
+          phaseEndsAt = now + resumedRemaining;
+          phasePausedMs += now - pausedAt;
+          pausedAt = null;
+          pausedNarrationMinMs = 0;
           onChange();
         }
         return { ok: true, action, state: getState() };
@@ -968,9 +979,10 @@ export function createQuiz({
   function getState() {
     const now = nowFn();
     const isReveal = phase === 'reveal';
+    const paused = pausedAt !== null;
     const timeLeftMs = awaitingStart
       ? cfg.intermissionMs
-      : (paused ? pausedRemainingMs : Math.max(0, phaseEndsAt - now));
+      : Math.max(0, phaseEndsAt - (pausedAt ?? now));
     const activeVip = vipBanner && now < vipBannerUntil ? vipBanner : null;
     const pendingTopic = forcedTopicId ? (topics.find((t) => t.id === forcedTopicId) || null) : null;
     const rewardEntries = getRewardEntries();

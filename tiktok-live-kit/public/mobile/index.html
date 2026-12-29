@@ -246,6 +246,14 @@
     border-radius: 50%;
     background: #62e6a2;
   }
+  body.template-b:has(.game-pause-btn:not([hidden])) #liveStatusBar {
+    top: max(calc(var(--template-top) + 12 * var(--template-px)), env(safe-area-inset-top));
+    min-height: calc(29 * var(--template-px));
+    max-width: calc(174 * var(--template-px));
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
   body.template-b.start-gate-open #liveStatusBar { display: none; }
 
   /* Bảng điều khiển nổi */
@@ -704,6 +712,39 @@
     font-size: calc(11 * var(--template-px));
     box-shadow: none;
   }
+  .game-pause-btn { display: none; }
+  body.template-b .game-pause-btn:not([hidden]) {
+    position: fixed;
+    top: max(calc(var(--template-top) + 12 * var(--template-px)), env(safe-area-inset-top));
+    left: calc(var(--template-left) + 89 * var(--template-px));
+    z-index: 45;
+    display: inline-flex;
+    width: calc(96 * var(--template-px));
+    height: calc(29 * var(--template-px));
+    gap: calc(6 * var(--template-px));
+    padding: 0;
+    border: 1px solid #d9b369;
+    border-radius: 999px;
+    background: #24221e;
+    color: #ffe3a8;
+    font-size: calc(12 * var(--template-px));
+    touch-action: manipulation;
+  }
+  .game-pause-btn::after {
+    content: '';
+    position: absolute;
+    inset: calc(-7 * var(--template-px)) 0;
+  }
+  .game-pause-btn svg { width: calc(12 * var(--template-px)); height: calc(12 * var(--template-px)); }
+  body.template-b .game-pause-btn[data-paused="true"] {
+    border-color: #63dca5;
+    background: #103b30;
+    color: #c6fbe3;
+  }
+  .game-pause-btn:not([data-paused="true"]) .play-icon,
+  .game-pause-btn[data-paused="true"] .pause-icon { display: none; }
+  #startGate:not(.hidden) ~ #btnStageQuizPause,
+  #drawerWrap:not(.hidden) ~ #btnStageQuizPause { display: none; }
   #drawerWrap:not(.hidden) ~ #btnOpenMenu { display: none; }
   .btn-menu-back {
     width: 100%;
@@ -790,6 +831,10 @@
   }
   body:not(.clean-stage):not(.start-gate-open) > #toast.show,
   body.template-b:not(.start-gate-open) > #toast.show { transform: translateY(0); }
+  body.template-b:not(.start-gate-open):has(.game-pause-btn:not([hidden])) > #toast {
+    left: calc(var(--template-left) + 193 * var(--template-px));
+    right: calc(var(--template-right) + 8 * var(--template-px));
+  }
 
   /* Full results review after "Chốt trao quà" (available even after LIVE disconnects) */
   #btnFinalizeReward:not(:disabled) {
@@ -1404,6 +1449,13 @@
   </div>
 
   <button class="btn game-menu-btn" id="btnOpenMenu" type="button" title="Mở menu điều khiển" aria-label="Mở menu điều khiển">☰ Menu</button>
+  <button class="btn game-pause-btn" id="btnStageQuizPause" type="button" hidden>
+    <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+      <path class="pause-icon" d="M4 2h3v12H4zm5 0h3v12H9z"/>
+      <path class="play-icon" d="M4 2v12l10-6z"/>
+    </svg>
+    <span id="stageQuizPauseLabel">Tạm dừng</span>
+  </button>
 
   <div id="toast"></div>
 
@@ -1461,6 +1513,8 @@
   const sheetEl = document.querySelector('.sheet');
   const sheetHeadEl = document.querySelector('.sheet-head');
   const btnOpenMenu = document.getElementById('btnOpenMenu');
+  const btnStageQuizPause = document.getElementById('btnStageQuizPause');
+  const stageQuizPauseLabel = document.getElementById('stageQuizPauseLabel');
   const btnCloseMenu = document.getElementById('btnCloseMenu');
   const startGate = document.getElementById('startGate');
   const btnStartGame = document.getElementById('btnStartGame');
@@ -2124,6 +2178,7 @@
     drawerWrap.classList.add('hidden');
     startGate.classList.add('hidden');
     syncToastHost();
+    syncQuizPauseControls();
     syncCleanStageButton();
     syncLiveStatusBar();
     notifyStageFitToFrame();
@@ -2178,6 +2233,7 @@
   let expectedWsReply = '';
   let demoRunning = false;
   let quizPaused = false;
+  let quizPauseBusy = false;
   let quizState = null;
   let quizTopicsKey = '';
   let rewardUiKey = '';
@@ -2190,13 +2246,23 @@
   const topicLabel = (t) => (t ? `${t.icon || '🎯'} ${t.name || t.id || ''}`.trim() : 'Chưa chọn');
   const isDeferredTopicPhase = (phase) => ['spinning', 'question', 'reveal', 'podium'].includes(phase);
 
+  function syncQuizPauseControls() {
+    const canPause = Boolean(quizState?.enabled && !quizState.awaitingStart && !quizState.rewardSession?.finalized);
+    btnStageQuizPause.hidden = !gameStarted || !canPause;
+    btnStageQuizPause.disabled = quizPauseBusy;
+    btnStageQuizPause.dataset.paused = String(quizPaused);
+    stageQuizPauseLabel.textContent = quizPaused ? 'Tiếp tục' : 'Tạm dừng';
+    btnQuizPause.disabled = !canPause || quizPauseBusy;
+    btnQuizPause.textContent = quizPaused ? '▶️ Tiếp tục' : '⏸ Tạm dừng';
+    btnQuizPause.classList.toggle('active', quizPaused);
+  }
+
   function applyQuizState(q) {
     if (!q) return;
     quizState = q;
     if (lastStateMsg?.quiz) lastStateMsg.quiz = q;
     quizPaused = Boolean(q.paused);
-    btnQuizPause.textContent = quizPaused ? '▶️ Tiếp tục' : '⏸ Tạm dừng';
-    btnQuizPause.classList.toggle('active', quizPaused);
+    syncQuizPauseControls();
 
     const topics = Array.isArray(q.topics) ? q.topics : [];
     const topicsKey = JSON.stringify(topics.map((t) => [t.id, t.name || '', t.icon || '']));
@@ -2878,13 +2944,20 @@
       workshopSection.style.display = 'none';
       applyQuizState(st.quiz);
       if (syncFrame) notifyQuizStateToFrame();
-    } else if (st.workshop) {
-      workshopSection.style.display = 'flex';
-      quizSection.style.display = 'none';
-      const mode = st.workshop?.layoutMode;
-      document.querySelectorAll('[data-layout]').forEach((b) => {
-        b.classList.toggle('active', b.dataset.layout === mode);
-      });
+    } else {
+      if (quizState) {
+        quizState = null;
+        quizPaused = false;
+        syncQuizPauseControls();
+      }
+      if (st.workshop) {
+        workshopSection.style.display = 'flex';
+        quizSection.style.display = 'none';
+        const mode = st.workshop.layoutMode;
+        document.querySelectorAll('[data-layout]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.layout === mode);
+        });
+      }
     }
     if (reviewOpen) updateReviewStatus();
     if (quizState) updateReviewUi(quizState);
@@ -3121,12 +3194,13 @@
     }
   });
 
-  async function postJson(url, body, okMsg) {
+  async function postJson(url, body, okMsg, signal) {
     try {
       const r = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
+        signal,
       });
       if (r.status === 401) {
         location.href = '/login?next=/mobile/';
@@ -3245,14 +3319,26 @@
     if (readerOpen) closeCommentsReader({ toGame: true });
     else if (reviewOpen) closeResultsReview();
   });
-  btnQuizPause.addEventListener('click', async () => {
+  async function toggleQuizPause(event) {
+    if (quizPauseBusy || event.currentTarget.disabled) return;
     const action = quizPaused ? 'resume' : 'pause';
-    const d = await postJson('/api/quiz/action', { action }, null);
-    if (!d || d.ok === false) return;
-    if (d.state) applyQuizState(d.state);
-    const pausedNow = d.state ? Boolean(d.state.paused) : action === 'pause';
-    showToast(pausedNow ? '⏸ Đã tạm dừng' : '▶️ Đã tiếp tục');
-  });
+    quizPauseBusy = true;
+    syncQuizPauseControls();
+    try {
+      const d = await postJson('/api/quiz/action', { action }, null, AbortSignal.timeout(6000));
+      if (!d?.ok || !d.state) {
+        await refreshQuizSnapshot();
+        return;
+      }
+      applyQuizState(d.state);
+      notifyQuizStateToFrame();
+    } finally {
+      quizPauseBusy = false;
+      syncQuizPauseControls();
+    }
+  }
+  btnQuizPause.addEventListener('click', toggleQuizPause);
+  btnStageQuizPause.addEventListener('click', toggleQuizPause);
   quizTopicSelect.addEventListener('change', async () => {
     const topicId = quizTopicSelect.value;
     if (!topicId) return;

@@ -175,6 +175,68 @@ test('quiz gives long narration time to finish only in the matching phase', () =
   assert.equal(quiz.getState().timeLeftMs, 8900);
 });
 
+test('a break holds the same round, rejects votes and does not count toward response speed', () => {
+  const q = { id: 'break', topic: 't1', question: 'Chọn A?', options: ['A1', 'B1', 'C1', 'D1'], correctIndex: 0 };
+  let now = 0;
+  const quiz = createQuiz({
+    config: { narration: {} },
+    bank: { getSnapshot: () => ({ questions: [q] }) },
+    nowFn: () => now,
+  });
+  quiz.handleAction({ action: 'skip' });
+  quiz.handleAction({ action: 'skip' });
+  const key = quiz.narrationKey();
+  now = 1000;
+  assert.equal(quiz.handleChat({ id: 'before' }, 'A'), 0);
+  now = 4000;
+  assert.equal(quiz.handleAction({ action: 'pause' }).state.timeLeftMs, 16000);
+
+  now = 64000;
+  quiz.tick();
+  quiz.handleAction({ action: 'pause' });
+  assert.equal(quiz.handleChat({ id: 'after' }, 'D'), null);
+  assert.equal(quiz.getState().phase, 'question');
+  assert.deepEqual(quiz.getState().optionCounts, [1, 0, 0, 0]);
+  assert.equal(quiz.getState().timeLeftMs, 16000);
+  assert.equal(quiz.narrationKey(), key);
+
+  assert.equal(quiz.handleAction({ action: 'resume' }).state.timeLeftMs, 16000);
+  now = 65500;
+  quiz.handleAction({ action: 'resume' });
+  assert.equal(quiz.handleChat({ id: 'after' }, 'A'), 0);
+  assert.equal(quiz.narrationKey(), key);
+  now = 80000;
+  quiz.tick();
+  const reveal = quiz.getState();
+  assert.equal(reveal.phase, 'reveal');
+  assert.equal(reveal.correctSolverCount, 2);
+  assert.deepEqual(reveal.fastestSolvers.map(({ id, elapsedMs }) => [id, elapsedMs]), [['before', 1000], ['after', 5500]]);
+});
+
+test('narration synthesized during a break extends the clock only after resume', () => {
+  const q = { id: 'long', topic: 't1', question: 'Câu hỏi dài?', options: ['A1', 'B1', 'C1', 'D1'], correctIndex: 0 };
+  let now = 0;
+  const quiz = createQuiz({
+    config: { narration: {} },
+    bank: { getSnapshot: () => ({ questions: [q] }) },
+    nowFn: () => now,
+  });
+  quiz.handleAction({ action: 'skip' });
+  quiz.handleAction({ action: 'skip' });
+  const key = quiz.narrationKey();
+  now = 2000;
+  quiz.handleAction({ action: 'pause' });
+  now = 4000;
+  quiz.allowNarrationToFinish(key, 24000);
+  assert.equal(quiz.getState().timeLeftMs, 18000);
+  assert.equal(quiz.getState().questionDurationMs, 20000);
+  now = 8000;
+  const resumed = quiz.handleAction({ action: 'resume' }).state;
+  assert.equal(resumed.narrationKey, key);
+  assert.equal(resumed.timeLeftMs, 25000);
+  assert.equal(resumed.questionDurationMs, 27000);
+});
+
 test('seed questions.json exists with 6 topics and 10 valid KCN questions', () => {
   const dir = tmpDir();
   const file = path.join(dir, 'quiz-bank.json');
