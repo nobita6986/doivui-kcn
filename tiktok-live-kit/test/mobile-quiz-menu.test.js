@@ -197,6 +197,30 @@ test('mobile game comments and LIVE join notices default on, persist and only sh
   assert.match(inlineScript, /function setCleanMode\(clean\)[\s\S]*?layoutGameComments\(\);/);
 });
 
+test('the latest LIVE comment stays visible when join notifications compete for space', () => {
+  const render = inlineScript.match(/  function renderGameComments\(\) \{[\s\S]*?\n  \}/)?.[0];
+  assert.ok(render);
+  const gameComments = { dataset: {} };
+  const scope = vm.createContext({
+    gameComments,
+    layoutGameComments: () => 1,
+    studioMode: false,
+    chatItems: [{ id: 'chat-1', name: 'Lan', text: 'Chào MC' }],
+    activeJoinItems: () => [{ id: 'join-1', name: 'Minh' }, { id: 'join-2', name: 'An' }],
+    escHtml: (value) => value,
+  });
+  vm.runInContext(`${render}\nrenderGameComments()`, scope);
+  assert.match(gameComments.innerHTML, /Chào MC/);
+  assert.equal(gameComments.dataset.joinCount, '0');
+
+  scope.studioMode = true;
+  scope.layoutGameComments = () => 2;
+  scope.chatItems.push({ id: 'chat-2', name: 'Hà', text: 'Đáp án B' });
+  vm.runInContext('renderGameComments()', scope);
+  assert.match(gameComments.innerHTML, /Chào MC.*Đáp án B/);
+  assert.equal(gameComments.dataset.joinCount, '0');
+});
+
 test('mobile resumes Camera MC after Android WebView background/freeze and explains Euler 429 limits', () => {
   assert.match(inlineScript, /function resumeCameraOnReturn\(\)/);
   assert.match(inlineScript, /document\.addEventListener\('visibilitychange', handleReturnToForeground\)/);
