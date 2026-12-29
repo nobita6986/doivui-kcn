@@ -148,16 +148,27 @@
     display: block;
     pointer-events: none;
   }
-  :is(#camPipVideo, #camPipBeauty, #camPipCatMask).mirrored { transform: scaleX(-1); }
-  #camPipBeauty, #camPipCatMask {
+  :is(#camPipVideo, #camPipBeauty, #camPipFaceEffect).mirrored { transform: scaleX(-1); }
+  #camPipBeauty, #camPipFaceEffect {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
   }
-  :is(#camPipBeauty, #camPipCatMask, #btnCamBeauty, #btnCamCatMask)[hidden] { display: none; }
-  #btnCamBeauty, #btnCamCatMask { grid-column: 1 / -1; }
+  :is(#camPipBeauty, #camPipFaceEffect, #btnCamBeauty, #camFaceEffectControl, #camFaceEffectStatus)[hidden] { display: none; }
+  #btnCamBeauty, #camFaceEffectControl, #camFaceEffectStatus { grid-column: 1 / -1; }
+  #camFaceEffectControl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px 10px;
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  #camFaceEffect { height: 38px; font-size: 14px; }
+  #camFaceEffectStatus { color: #94a3b8; font-size: 12px; }
   .cam-pip-badge {
     position: absolute;
     bottom: 6px;
@@ -1244,7 +1255,7 @@
   <div id="camPipWrap" class="shape-circle size-md" title="Kéo thả để di chuyển khung Camera MC">
     <video id="camPipVideo" autoplay playsinline muted></video>
     <canvas id="camPipBeauty" aria-hidden="true" hidden></canvas>
-    <canvas id="camPipCatMask" aria-hidden="true" hidden></canvas>
+    <canvas id="camPipFaceEffect" aria-hidden="true" hidden></canvas>
     <div class="cam-pip-badge"><span class="cam-pip-dot"></span>MC</div>
   </div>
 
@@ -1396,7 +1407,17 @@
           <button class="btn btn-sm active" id="btnCamMirror">🪞 Gương: Bật</button>
           <button class="btn btn-sm" id="btnCamFacing">🔄 Cam Trước</button>
           <button class="btn btn-sm" id="btnCamBeauty" type="button" aria-pressed="false" hidden>Làm mịn da: Tắt</button>
-          <button class="btn btn-sm" id="btnCamCatMask" type="button" aria-pressed="false" hidden>🐱 Biến hình Mèo AR: Tắt</button>
+          <div id="camFaceEffectControl" hidden>
+            <label for="camFaceEffect">Biến hình</label>
+            <select id="camFaceEffect">
+              <option value="off">Tắt hiệu ứng</option>
+              <option value="cat">🐱 Mèo AR</option>
+              <option value="bunny">🐰 Thỏ hồng</option>
+              <option value="bear">🐻 Gấu kem</option>
+              <option value="hearts">💗 Má tim</option>
+            </select>
+            <span id="camFaceEffectStatus" role="status" hidden>Đang tải hiệu ứng…</span>
+          </div>
         </div>
         <div class="tip-note" style="font-size:11.5px;">
           <b>Lưu ý:</b> Camera chỉ lấy hình (không lấy mic) để giữ mic cho TikTok LIVE. Khi bật Camera ở đây, hãy <b>tắt Camera phụ của TikTok</b> để tránh 2 app tranh quyền. Ở chế độ <b>Khung MC</b> có thể kéo thả tự do.
@@ -1707,7 +1728,7 @@
   const camPipWrap = document.getElementById('camPipWrap');
   const camPipVideo = document.getElementById('camPipVideo');
   const camPipBeauty = document.getElementById('camPipBeauty');
-  const camPipCatMask = document.getElementById('camPipCatMask');
+  const camPipFaceEffect = document.getElementById('camPipFaceEffect');
   const camSubControls = document.getElementById('camSubControls');
   const camStateBadge = document.getElementById('camStateBadge');
   const btnCamShape = document.getElementById('btnCamShape');
@@ -1715,7 +1736,10 @@
   const btnCamMirror = document.getElementById('btnCamMirror');
   const btnCamFacing = document.getElementById('btnCamFacing');
   const btnCamBeauty = document.getElementById('btnCamBeauty');
-  const btnCamCatMask = document.getElementById('btnCamCatMask');
+  const camFaceEffectControl = document.getElementById('camFaceEffectControl');
+  const camFaceEffect = document.getElementById('camFaceEffect');
+  const camFaceEffectStatus = document.getElementById('camFaceEffectStatus');
+  const faceEffectOptions = new Set(Array.from(camFaceEffect.options, (option) => option.value));
 
   const defaultCamPrefs = {
     mode: 'off',       // 'off' | 'pip' | 'bg'
@@ -1724,7 +1748,7 @@
     mirror: true,
     facing: 'user',    // 'user' | 'environment'
     beauty: false,
-    catMask: false,
+    faceEffect: 'off',
     x: null,
     y: null,
   };
@@ -1732,6 +1756,7 @@
   try {
     const saved = JSON.parse(localStorage.getItem(CAM_PREFS_KEY) || 'null');
     if (saved && typeof saved === 'object') {
+      const legacyEffect = saved.catMask === true ? 'cat' : 'off';
       camPrefs = {
         ...defaultCamPrefs,
         ...saved,
@@ -1741,12 +1766,14 @@
         mirror: typeof saved.mirror === 'boolean' ? saved.mirror : true,
         facing: ['user', 'environment'].includes(saved.facing) ? saved.facing : 'user',
         beauty: saved.beauty === true,
-        catMask: saved.catMask === true,
+        faceEffect: faceEffectOptions.has(saved.faceEffect) ? saved.faceEffect : legacyEffect,
       };
     }
   } catch {}
   function saveCamPrefs() {
-    try { localStorage.setItem(CAM_PREFS_KEY, JSON.stringify(camPrefs)); } catch {}
+    try {
+      localStorage.setItem(CAM_PREFS_KEY, JSON.stringify({ ...camPrefs, catMask: camPrefs.faceEffect === 'cat' }));
+    } catch {}
   }
 
   let camStream = null;
@@ -1757,23 +1784,15 @@
     syncCameraEffects();
     showToast('Thiết bị chưa bật được làm mịn da. Khung MC vẫn hoạt động.');
   });
-  let catMaskLoading = false;
-  const setCameraCatMask = window.createCameraCatMask?.(camPipVideo, camPipCatMask, (state) => {
-    catMaskLoading = state === 'loading';
+  const setCameraFaceEffect = window.createCameraFaceEffects?.(camPipVideo, camPipFaceEffect, (state) => {
+    camFaceEffectStatus.hidden = state !== 'loading';
     if (state === 'failed') {
-      camPrefs.catMask = false;
+      camPrefs.faceEffect = 'off';
+      camFaceEffect.value = 'off';
       saveCamPrefs();
-      showToast('Chưa mở được hiệu ứng Mèo AR. Khung MC vẫn hoạt động.');
+      showToast('Chưa mở được hiệu ứng. Khung MC vẫn hoạt động.');
     }
-    updateCatMaskButton();
   });
-
-  function updateCatMaskButton() {
-    btnCamCatMask.textContent = catMaskLoading ? '🐱 Đang tải hiệu ứng Mèo AR…'
-      : `🐱 Biến hình Mèo AR: ${camPrefs.catMask ? 'Bật' : 'Tắt'}`;
-    btnCamCatMask.setAttribute('aria-pressed', String(camPrefs.catMask));
-    btnCamCatMask.classList.toggle('active', camPrefs.catMask);
-  }
 
   function syncCameraEffects() {
     const pipActive = Boolean(camStream && camPrefs.mode === 'pip');
@@ -1782,14 +1801,14 @@
     btnCamBeauty.textContent = `Làm mịn da: ${camPrefs.beauty ? 'Bật' : 'Tắt'}`;
     btnCamBeauty.setAttribute('aria-pressed', String(camPrefs.beauty));
     btnCamBeauty.classList.toggle('active', camPrefs.beauty);
-    btnCamCatMask.hidden = !(pipActive && setCameraCatMask);
-    setCameraCatMask?.(pipActive && camPrefs.catMask);
-    updateCatMaskButton();
+    camFaceEffectControl.hidden = !(pipActive && setCameraFaceEffect);
+    camFaceEffect.value = camPrefs.faceEffect;
+    setCameraFaceEffect?.(pipActive ? camPrefs.faceEffect : 'off');
   }
 
   function stopCameraStream() {
     setCameraBeauty?.(false);
-    setCameraCatMask?.(false);
+    setCameraFaceEffect?.('off');
     if (camStream) {
       camStream.getTracks().forEach((t) => { try { t.stop(); } catch {} });
       camStream = null;
@@ -1972,7 +1991,7 @@
     camBgVideo.classList.toggle('mirrored', camPrefs.mirror);
     camPipVideo.classList.toggle('mirrored', camPrefs.mirror);
     camPipBeauty.classList.toggle('mirrored', camPrefs.mirror);
-    camPipCatMask.classList.toggle('mirrored', camPrefs.mirror);
+    camPipFaceEffect.classList.toggle('mirrored', camPrefs.mirror);
     camPipWrap.classList.remove('shape-circle', 'shape-card', 'size-sm', 'size-md', 'size-lg');
     camPipWrap.classList.add('shape-' + camPrefs.shape, 'size-' + camPrefs.size);
 
@@ -2080,8 +2099,8 @@
     saveCamPrefs();
     syncCameraEffects();
   });
-  btnCamCatMask.addEventListener('click', () => {
-    camPrefs.catMask = !camPrefs.catMask;
+  camFaceEffect.addEventListener('change', () => {
+    camPrefs.faceEffect = camFaceEffect.value;
     saveCamPrefs();
     syncCameraEffects();
   });

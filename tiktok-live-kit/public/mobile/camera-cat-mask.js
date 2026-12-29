@@ -7,6 +7,7 @@
   const DETECTION_TIMEOUT = 2500;
   const MAX_SAMPLE_SIDE = 256;
   const ASSETS = '/mobile/face-mask/';
+  const EFFECT_FILES = { cat: 'cat.svg', bunny: 'bunny.svg', bear: 'bear.svg', hearts: 'hearts.svg' };
 
   function maskPose(landmarks, sourceWidth, sourceHeight, width, height) {
     if (!landmarks) return null;
@@ -25,11 +26,14 @@
     return { x: nose.x, y: nose.y, eyes, angle: Math.atan2(dy, dx) };
   }
 
-  window.createCameraCatMask = function (video, canvas, onState) {
+  window.createCameraFaceEffects = function (video, canvas, onState) {
     if (typeof Worker !== 'function' || typeof WebAssembly !== 'object') return null;
     const useVideoFrames = Boolean(video.requestVideoFrameCallback && video.cancelVideoFrameCallback);
     const requestFrame = useVideoFrames ? video.requestVideoFrameCallback.bind(video) : window.requestAnimationFrame.bind(window);
     const cancelFrame = useVideoFrames ? video.cancelVideoFrameCallback.bind(video) : window.cancelAnimationFrame.bind(window);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const loadedArtwork = new Map();
+    let effect = 'off';
     let worker = null;
     let loadTimer = null;
     let frameId = null;
@@ -37,6 +41,7 @@
     let sample = null;
     let input = null;
     let artwork = null;
+    let loadingImage = null;
     let ready = false;
     let pending = null;
     let face = null;
@@ -57,11 +62,19 @@
     function stop(state) {
       clearTimeout(loadTimer);
       worker?.terminate();
+      effect = 'off';
       worker = null;
+      artwork = null;
+      loadingImage = null;
       pending = null;
       ready = false;
       hide();
       onState(state);
+    }
+
+    function fail(detail) {
+      if (detail) console.warn('Hiệu ứng Camera MC:', detail);
+      stop('failed');
     }
 
     function schedule() {
@@ -121,9 +134,11 @@
       output.globalAlpha = opacity;
       output.translate(pose.x, pose.y);
       output.rotate(pose.angle);
-      const maskScale = pose.eyes / 100;
+      const pulse = effect === 'hearts' && !reducedMotion.matches ? 1 + Math.sin(now / 160) * 0.035 : 1;
+      const maskScale = pose.eyes / 100 * pulse;
       output.scale(maskScale, maskScale);
-      output.drawImage(artwork, -160, -214);
+      // The nose anchor in every sprite is centered and 66 pixels above the bottom edge.
+      output.drawImage(artwork, -artwork.naturalWidth / 2, 66 - artwork.naturalHeight);
       output.restore();
       canvas.hidden = false;
     }
@@ -141,7 +156,7 @@
         nextDrawAt = Math.max(nextDrawAt, now - FRAME_INTERVAL) + FRAME_INTERVAL;
         try {
           if (!pending && now >= nextDetectionAt) sampleFrame(now, sourceWidth, sourceHeight);
-          drawMask(now, sourceWidth, sourceHeight);
+          if (artwork) drawMask(now, sourceWidth, sourceHeight);
         } catch {
           stop('failed');
           return;
@@ -150,50 +165,56 @@
       schedule();
     }
 
-    function start() {
-      onState('loading');
-      try {
-        output ||= canvas.getContext('2d');
-        sample ||= document.createElement('canvas');
-        input ||= sample.getContext('2d', { willReadFrequently: true });
-        if (!output || !input) throw new Error('Camera mask canvas unavailable');
-        const tracker = worker = new Worker(`${ASSETS}tracker.js`);
-        const image = artwork = new Image();
-        let trackerReady = false;
-        const fail = (detail) => {
-          if (worker !== tracker) return;
-          if (detail) console.warn('Mèo AR:', detail);
-          stop('failed');
-        };
-        const finishLoading = () => {
-          if (worker !== tracker || ready || !trackerReady || !image.naturalWidth) return;
-          clearTimeout(loadTimer);
+    function finishLoading() {
+      if (!ready || !artwork) return;
+      clearTimeout(loadTimer);
+      onState('ready');
+      schedule();
+    }
+
+    function startTracker() {
+      output ||= canvas.getContext('2d');
+      sample ||= document.createElement('canvas');
+      input ||= sample.getContext('2d', { willReadFrequently: true });
+      if (!output || !input) throw new Error('Camera effect canvas unavailable');
+      const tracker = worker = new Worker(`${ASSETS}tracker.js`);
+      tracker.onerror = (event) => {
+        if (worker === tracker) fail(event.message || 'Face tracker did not load');
+      };
+      tracker.onmessage = ({ data }) => {
+        if (worker !== tracker) return;
+        if (data.type === 'ready') {
           ready = true;
           nextDrawAt = nextDetectionAt = 0;
-          onState('ready');
-          schedule();
-        };
-        image.onload = finishLoading;
-        image.onerror = () => fail('Mask artwork did not load');
-        image.src = `${ASSETS}cat.svg`;
-        loadTimer = setTimeout(() => fail('Face tracker did not load in time'), LOAD_TIMEOUT);
-        tracker.onerror = (event) => fail(event.message || 'Face tracker did not load');
-        tracker.onmessage = ({ data }) => {
-          if (worker !== tracker) return;
-          if (data.type === 'ready') {
-            trackerReady = true;
-            finishLoading();
-          } else if (data.type === 'face') {
-            const frame = pending;
-            pending = null;
-            if (data.landmarks && frame && !frame.discard && !document.hidden && frame.stream === video.srcObject) {
-              face = { ...frame, landmarks: data.landmarks };
-            }
-          } else if (data.type === 'error') fail(data.message);
-        };
-      } catch {
-        stop('failed');
+          finishLoading();
+        } else if (data.type === 'face') {
+          const frame = pending;
+          pending = null;
+          if (data.landmarks && frame && !frame.discard && !document.hidden && frame.stream === video.srcObject) {
+            face = { ...frame, landmarks: data.landmarks };
+          }
+        } else if (data.type === 'error') fail(data.message);
+      };
+    }
+
+    function loadArtwork(name) {
+      artwork = loadedArtwork.get(name) || null;
+      if (artwork) {
+        finishLoading();
+        return;
       }
+      const image = loadingImage = new Image();
+      image.onload = () => {
+        if (loadingImage !== image) return;
+        loadingImage = null;
+        loadedArtwork.set(name, image);
+        artwork = image;
+        finishLoading();
+      };
+      image.onerror = () => {
+        if (loadingImage === image) fail('Effect artwork did not load');
+      };
+      image.src = ASSETS + EFFECT_FILES[name];
     }
 
     document.addEventListener('visibilitychange', () => {
@@ -206,9 +227,32 @@
       }
     });
 
-    return function setEnabled(enabled) {
-      if (enabled && !worker) start();
-      if (!enabled && worker) stop('off');
+    return function setEffect(name) {
+      const next = Object.hasOwn(EFFECT_FILES, name) ? name : 'off';
+      if (next === effect) return;
+      if (next === 'off') {
+        stop('off');
+        return;
+      }
+      effect = next;
+      loadingImage = null;
+      opacity = 0;
+      canvas.hidden = true;
+      onState('loading');
+      clearTimeout(loadTimer);
+      loadTimer = setTimeout(() => fail('Camera effect did not load in time'), LOAD_TIMEOUT);
+      try {
+        if (!worker) startTracker();
+        loadArtwork(next);
+      } catch (error) {
+        fail(error.message);
+      }
     };
+  };
+
+  // A page served just before the update may still use the old Mèo AR toggle.
+  window.createCameraCatMask = function (video, canvas, onState) {
+    const setEffect = window.createCameraFaceEffects(video, canvas, onState);
+    return setEffect && ((enabled) => setEffect(enabled ? 'cat' : 'off'));
   };
 })();
