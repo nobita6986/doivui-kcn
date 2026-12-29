@@ -238,10 +238,11 @@
     --phone-px: calc(887px / 384);
     --content-left: calc(14 * var(--phone-px));
     --content-width: calc(320 * var(--phone-px));
-    --content-top: calc(311 * var(--phone-px));
-    --round-left: calc(198 * var(--phone-px));
-    --round-width: calc(172 * var(--phone-px));
-    --round-top: calc(130 * var(--phone-px));
+    --round-left: calc(171 * var(--phone-px));
+    --round-width: calc(199 * var(--phone-px));
+    --round-top: calc(127 * var(--phone-px));
+    --mc-slot-height: calc(192 * var(--phone-px));
+    --content-top: calc(var(--round-top) + var(--mc-slot-height) + 12 * var(--phone-px));
     --chat-top: calc(679 * var(--phone-px));
     position: absolute;
     left: 0;
@@ -257,9 +258,9 @@
   .mobile-slot { position: absolute; }
   #templateBCameraSlot {
     left: var(--content-left);
-    top: calc(127 * var(--phone-px));
-    width: calc(171 * var(--phone-px));
-    height: calc(171 * var(--phone-px));
+    top: var(--round-top);
+    width: calc(144 * var(--phone-px));
+    height: var(--mc-slot-height);
   }
   #templateBCommentsSlot {
     left: var(--content-left);
@@ -500,12 +501,13 @@
     text-align: center;
   }
   .kcn-gate .wheel-shell {
+    --wheel-size: calc(285 * var(--phone-px));
     position: absolute;
     left: calc(var(--content-left) + var(--content-width) / 2);
-    top: calc(315 * var(--phone-px));
-    width: 700px;
-    height: 700px;
-    margin-left: -350px;
+    top: calc(var(--content-top) + 8 * var(--phone-px));
+    width: var(--wheel-size);
+    height: var(--wheel-size);
+    margin-left: calc(var(--wheel-size) / -2);
     z-index: 2;
   }
   .kcn-gate .wheel-outer-ring {
@@ -519,8 +521,8 @@
     box-shadow: 0 0 90px rgba(249, 115, 22, 0.26);
   }
   .kcn-gate #wheelSvg {
-    width: 700px;
-    height: 700px;
+    width: 100%;
+    height: 100%;
     border-radius: 50%;
     box-shadow: 0 26px 60px rgba(0, 0, 0, 0.68);
   }
@@ -723,7 +725,7 @@
 
   /* ===== CÂU HỎI & ĐÁP ÁN ===== */
   .q-layout {
-    --reveal-height: calc(225 * var(--phone-px));
+    --reveal-height: calc(205 * var(--phone-px));
     --reveal-extras-top: calc(var(--content-top) + var(--reveal-height) + 14 * var(--phone-px));
     position: absolute;
     inset: 0;
@@ -734,30 +736,35 @@
     top: var(--round-top);
     left: var(--round-left);
     width: var(--round-width);
-    height: calc(126 * var(--phone-px));
+    height: var(--mc-slot-height);
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: calc(58 * var(--phone-px)) minmax(0, 1fr);
+    grid-template-rows: calc(58 * var(--phone-px)) calc(30 * var(--phone-px)) minmax(0, 1fr);
     align-content: start;
     align-items: center;
-    gap: calc(7 * var(--phone-px));
-    padding: calc(8 * var(--phone-px));
+    gap: calc(6 * var(--phone-px)) calc(11 * var(--phone-px));
+    padding: calc(9 * var(--phone-px));
     background: #0a2230c9;
     border: var(--phone-px) solid #58819761;
     border-radius: calc(12 * var(--phone-px));
   }
-  .q-header::after {
-    content: 'Bình luận A · B · C · D';
-    grid-column: 1 / -1;
-    font-size: calc(9 * var(--phone-px));
-    font-weight: 650;
+  .q-header::before {
+    content: 'THỜI GIAN';
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    margin-top: calc(17 * var(--phone-px));
     color: #f4d68f;
+    font-size: calc(9.5 * var(--phone-px));
+    font-weight: 800;
+    letter-spacing: 1px;
   }
   .timer-ring {
     position: relative;
     grid-row: 1;
     grid-column: 1;
-    width: calc(49 * var(--phone-px));
-    height: calc(49 * var(--phone-px));
+    width: 100%;
+    height: 100%;
     display: grid;
     place-items: center;
     border-radius: 50%;
@@ -784,7 +791,7 @@
   }
   .timer-num {
     position: relative;
-    font-size: calc(21 * var(--phone-px));
+    font-size: calc(24 * var(--phone-px));
     font-weight: 900;
     line-height: 1;
     color: #fff3db;
@@ -797,7 +804,7 @@
     align-items: center;
     justify-content: center;
     min-width: 0;
-    height: calc(27 * var(--phone-px));
+    height: 100%;
     padding: 0 16px;
     border-radius: 21px;
     background: #092537eb;
@@ -813,11 +820,13 @@
   .x2-badge {
     grid-column: 2;
     grid-row: 1;
-    justify-self: end;
+    align-self: end;
+    justify-self: start;
     display: none;
     align-items: center;
     min-width: 0;
     height: 38px;
+    margin-bottom: calc(3 * var(--phone-px));
     padding: 0 9px;
     border-radius: 999px;
     background: linear-gradient(135deg, #f59e0b, #ea580c);
@@ -832,13 +841,70 @@
   }
   .x2-badge.show { display: inline-flex; }
 
-  /* Ô câu hỏi: (14, 311), 320 × 95 trong Mẫu B. */
+  .q-round-tools {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    gap: calc(5 * var(--phone-px));
+  }
+  .q-round-tools::before {
+    content: 'TRỢ GIÚP';
+    padding-top: calc(2 * var(--phone-px));
+    color: #b5d4dc;
+    font-size: calc(8.5 * var(--phone-px));
+    font-weight: 800;
+    letter-spacing: .08em;
+    line-height: 1.15;
+  }
+  .q-goals {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(6 * var(--phone-px));
+    min-height: 0;
+  }
+  .q-goal {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: calc(4 * var(--phone-px));
+    gap: calc(4 * var(--phone-px));
+    min-width: 0;
+    border: var(--phone-px) solid #427180;
+    border-radius: calc(8 * var(--phone-px));
+    background: #0a2735;
+    color: #eff8ff;
+    font-size: calc(11 * var(--phone-px));
+    line-height: 1.2;
+    font-weight: 800;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .q-goal b { color: #ffd07b; }
+  .q-goal-label {
+    color: #b5d4dc;
+    font-size: calc(9 * var(--phone-px));
+    font-weight: 650;
+  }
+  .q-layout:not(.reveal-focused) .q-round-tools:has(.hint-box.show)::before,
+  .q-layout:not(.reveal-focused) .q-round-tools:has(.hint-box.show) .q-goal-label {
+    display: none;
+  }
+  .q-layout:not(.reveal-focused) .q-round-tools:has(.hint-box.show) .q-goals {
+    flex: 0 0 calc(24 * var(--phone-px));
+  }
+
+  /* Ô câu hỏi nằm ngay dưới khung MC. */
   .q-card {
     position: absolute;
     left: var(--content-left);
     top: var(--content-top);
     width: var(--content-width);
-    height: calc(95 * var(--phone-px));
+    height: calc(85 * var(--phone-px));
     padding: calc(7 * var(--phone-px)) calc(12 * var(--phone-px));
     border: var(--phone-px) solid #c9984e;
     border-radius: calc(12 * var(--phone-px));
@@ -867,7 +933,7 @@
     line-height: 1.31;
   }
 
-  .q-stats {
+  .q-vote-guide {
     position: absolute;
     left: var(--content-left);
     top: calc(526 * var(--phone-px));
@@ -875,8 +941,7 @@
     min-height: calc(25 * var(--phone-px));
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: center;
     padding: 9px 18px;
     border: var(--phone-px) solid #4182a0;
     border-radius: 18px;
@@ -886,9 +951,7 @@
     font-weight: 800;
     white-space: nowrap;
   }
-  .q-stats b { color: #ffd07b; }
-
-  /* Chỗ trống ngay dưới đồng hồ dành cho gợi ý sau khi mở. */
+  /* Giữ banner x2 phía trên thanh tiêu đề trong màn câu hỏi. */
   body.view-question .vip-banner {
     top: calc(42 * var(--phone-px));
     left: var(--content-left);
@@ -899,15 +962,11 @@
   }
   .hint-box {
     display: none;
-    position: absolute;
-    left: var(--round-left);
-    top: calc(263 * var(--phone-px));
-    width: var(--round-width);
-    max-height: calc(44 * var(--phone-px));
+    flex: 1;
+    min-height: 0;
     overflow: hidden;
-    z-index: 22;
-    padding: 8px 12px;
-    border-radius: 16px;
+    padding: calc(4 * var(--phone-px)) calc(6 * var(--phone-px));
+    border-radius: calc(7 * var(--phone-px));
     background: linear-gradient(90deg, rgba(6, 78, 59, 0.96), rgba(12, 74, 110, 0.96));
     border: 1.5px solid rgba(52, 211, 153, 0.7);
     font-size: 20px;
@@ -915,7 +974,6 @@
     overflow-wrap: anywhere;
     font-weight: 700;
     color: #d1fae5;
-    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.6);
     animation: popInBounce 0.38s ease both;
   }
   .hint-box.show { display: block; }
@@ -923,9 +981,9 @@
   .options-list {
     position: absolute;
     left: var(--content-left);
-    top: calc(417 * var(--phone-px));
+    top: calc(425 * var(--phone-px));
     width: var(--content-width);
-    height: calc(100 * var(--phone-px));
+    height: calc(92 * var(--phone-px));
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
@@ -934,7 +992,7 @@
   .opt-card {
     position: relative;
     overflow: hidden;
-    padding: 12px 18px 12px 14px;
+    padding: 9px 18px 9px 14px;
     border-radius: calc(9 * var(--phone-px));
     background: linear-gradient(135deg, #142f31fa, #0a202af5);
     border: var(--phone-px) solid #91743e;
@@ -1079,8 +1137,16 @@
   }
 
   /* Màn đáp án giữ cùng vùng Camera MC và lề an toàn. */
-  .q-layout.reveal-focused > :is(.q-card, .q-stats, .hint-box, .options-list, .q-top5) {
+  .q-layout.reveal-focused > :is(.q-card, .q-vote-guide, .options-list, .q-top5),
+  .q-layout.reveal-focused .hint-box {
     display: none;
+  }
+  .q-layout.reveal-focused .q-header::before {
+    content: 'HẾT GIỜ';
+    color: #98ebcf;
+  }
+  .q-layout.reveal-focused .q-round-tools::before {
+    content: 'TRỢ GIÚP Ở CÂU VỪA RỒI';
   }
   .reveal-feature:not([hidden]) {
     position: absolute;
@@ -1092,7 +1158,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 9px;
     padding: 8px 20px 10px;
     text-align: center;
     background: radial-gradient(ellipse 48% 42% at 50% 40%, rgba(16, 185, 129, 0.18), transparent 72%);
@@ -1113,9 +1179,9 @@
   }
   .reveal-letter {
     width: min(430px, 100%);
-    padding: 0 0 16px;
+    padding: 0 0 12px;
     font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
-    font-size: 250px;
+    font-size: 222px;
     font-weight: 700;
     line-height: 0.82;
     color: #6bf5ae;
@@ -2081,14 +2147,25 @@
             </div>
             <div class="q-topic-badge"><span id="qTopicBadge">🏭 Chủ đề</span></div>
             <div class="x2-badge shimmer-host" id="x2Badge">⚡ X2 ĐIỂM</div>
+            <div class="q-round-tools">
+              <div class="q-goals">
+                <div class="q-goal">
+                  <span class="q-goal-label">Mở 50/50</span>
+                  <b id="likesGoalText">❤️ 0/50</b>
+                </div>
+                <div class="q-goal">
+                  <span class="q-goal-label">Chia sẻ</span>
+                  <span id="sharesGoalText">Gợi ý 0/3</span>
+                </div>
+              </div>
+              <div class="hint-box" id="hintBox"></div>
+            </div>
           </div>
 
           <article class="q-card">
             <b>CÂU HỎI</b>
             <p class="q-text" id="qText">Đang tải câu hỏi…</p>
           </article>
-
-          <div class="hint-box" id="hintBox"></div>
 
           <div class="reveal-feature" id="revealFeature" hidden>
             <div class="reveal-kicker">ĐÁP ÁN ĐÚNG</div>
@@ -2104,11 +2181,7 @@
             <div class="opt-card" data-idx="3"><div class="opt-fill"></div><strong class="opt-letter">D</strong><span class="opt-label">—</span></div>
           </div>
 
-          <div class="q-stats">
-            <span>Bình luận A · B · C · D</span>
-            <b id="likesGoalText">❤️ 0/50</b>
-            <span id="sharesGoalText">Gợi ý 0/3</span>
-          </div>
+          <div class="q-vote-guide">Bình luận A · B · C · D</div>
 
           <div class="q-top5" id="qTop5">
             <div class="qt-title">TOP 5 TRẢ LỜI ĐÚNG <span>Phiên LIVE</span></div>

@@ -984,6 +984,7 @@
     fitTextInto(qTopicBadge, 26.56, 19, 1);
     fitTextInto(qText, 37, 22, 1);
     optRefs.forEach((ref) => fitTextInto(ref.label, 29.1, 16, 1));
+    if (hintBox.clientHeight > 0) fitTextInto(hintBox, 20, 16, 1);
   }
   function fitRevealCopy() {
     if (!revealFeature.hidden) {
@@ -1363,7 +1364,6 @@
       if (showHint) {
         setText(hintBox, `💡 Gợi ý: ${item.hint}`);
         setClass(hintBox, 'show', true);
-        fitTextInto(hintBox, 20, 16, 1);
       } else {
         setClass(hintBox, 'show', false);
       }
