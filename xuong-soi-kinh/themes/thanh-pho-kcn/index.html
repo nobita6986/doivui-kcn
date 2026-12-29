@@ -1145,6 +1145,17 @@
     content: 'HẾT GIỜ';
     color: #98ebcf;
   }
+  body.quiz-paused .q-header::before {
+    content: 'ĐANG TẠM DỪNG';
+    justify-self: start;
+    margin-top: calc(14 * var(--phone-px));
+    margin-left: calc(-3 * var(--phone-px));
+    padding: calc(3 * var(--phone-px));
+    border-radius: calc(4 * var(--phone-px));
+    background: #48351d;
+    color: #ffe3a8;
+    white-space: nowrap;
+  }
   .q-layout.reveal-focused .q-round-tools::before {
     content: 'TRỢ GIÚP Ở CÂU VỪA RỒI';
   }
@@ -2181,7 +2192,7 @@
             <div class="opt-card" data-idx="3"><div class="opt-fill"></div><strong class="opt-letter">D</strong><span class="opt-label">—</span></div>
           </div>
 
-          <div class="q-vote-guide">Bình luận A · B · C · D</div>
+          <div class="q-vote-guide" id="qVoteGuide">Bình luận A · B · C · D</div>
 
           <div class="q-top5" id="qTop5">
             <div class="qt-title">TOP 5 TRẢ LỜI ĐÚNG <span>Phiên LIVE</span></div>

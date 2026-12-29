@@ -61,6 +61,7 @@
   const timerArc = document.getElementById('timerArc');
   const timerNum = document.getElementById('timerNum');
   const qText = document.getElementById('qText');
+  const qVoteGuide = document.getElementById('qVoteGuide');
   const likesGoalText = document.getElementById('likesGoalText');
   const sharesGoalText = document.getElementById('sharesGoalText');
   const hintBox = document.getElementById('hintBox');
@@ -164,12 +165,14 @@
   let startGateOpen = window.parent === window;
   // Màn trao quà luôn im tiếng game (TTS/SFX/confetti) nhưng KHÔNG ghi đè thiết lập tiếng của người dùng.
   let awardSilent = false;
+  let quizPaused = false;
   let lastTickSec = -1;
   const ttsQueue = [];
   let pendingNarration = null;
   let ttsPlaying = false;
   let ttsSubtitle = '';
   let lastTtsEl = null;
+  let playCurrentTts = null;
   const activeTones = new Set();
   let prewarmedCtx = null;
   // T1B server/SDK gắn requestSeq cho TTS và trả mốc audio.start; theme lọc bỏ mọi TTS có seq <= mốc.
@@ -197,7 +200,7 @@
     return awardSilent || localMuted || Boolean(window.Live?.muted);
   }
   function audioGateOpen() {
-    return startGateOpen && !awardSilent;
+    return startGateOpen && !awardSilent && !quizPaused;
   }
   function prewarmAudio() {
     if (prewarmedCtx) return prewarmedCtx;
@@ -270,6 +273,7 @@
       try { lastTtsEl.pause(); } catch {}
     } else if (!localMuted) {
       playSfx('tick');
+      drainTts();
     }
   });
 
@@ -370,6 +374,8 @@
     if (!ev || !ev.url) return;
     // Trước khi bấm Bắt đầu trò chơi: bỏ toàn bộ lời thoại (kể cả TTS đến muộn), không xếp hàng.
     if (!startGateOpen) return;
+    // Hold only phase-bound narration that may still be needed when the MC resumes.
+    if (quizPaused && !ev.narrationKey) return;
     if (!opts.fromBuffer && audioStartPending) {
       if (pendingTts.length < 12) pendingTts.push(ev);
       return;
@@ -404,13 +410,18 @@
     };
     audioMetrics.tts.push(metric);
     if (audioMetrics.tts.length > 30) audioMetrics.tts.shift();
-    ttsQueue.push({ url: ev.url, text: ev.text || '', metric });
+    ttsQueue.push({ url: ev.url, text: ev.text || '', narrationKey: ev.narrationKey, metric });
     syncAudioMetrics();
     drainTts();
   }
 
   function drainTts() {
-    if (ttsPlaying || !ttsQueue.length || !audioGateOpen() || isMuted()) return;
+    if (!audioGateOpen() || isMuted()) return;
+    if (ttsPlaying) {
+      if (lastTtsEl?.paused) playCurrentTts?.();
+      return;
+    }
+    if (!ttsQueue.length) return;
     ttsPlaying = true;
     const item = ttsQueue.shift();
     const metric = item.metric || { state: 'queued' };
@@ -428,6 +439,7 @@
       if (done || lastTtsEl !== el) return;
       done = true;
       lastTtsEl = null;
+      playCurrentTts = null;
       ttsPlaying = false;
       ttsSubtitle = '';
       mcStrip.classList.remove('speaking');
@@ -435,6 +447,13 @@
       setTimeout(drainTts, 220);
     };
     el.addEventListener('playing', () => {
+      if (lastTtsEl !== el) return;
+      if (!audioGateOpen() || isMuted()) {
+        el.pause();
+        return;
+      }
+      if (ttsSubtitle) setMcSubtitle(ttsSubtitle, true);
+      if (metric.playStartedAt != null) return;
       const now = performance.now();
       const playStartLatencyMs = Math.round(now - metric.playRequestedAt);
       const clientLatencyMs = Math.round(now - metric.receivedAt);
@@ -456,16 +475,20 @@
       syncAudioMetrics();
     });
     el.onended = el.onerror = finish;
-    el.play()
-      .then(() => { if (lastTtsEl === el) audioUnlockBtn.style.display = 'none'; })
-      .catch(() => {
-        if (lastTtsEl !== el) return;
-        metric.state = 'error';
-        metric.errorAt = performance.now();
-        syncAudioMetrics();
-        if (!isMuted()) audioUnlockBtn.style.display = 'inline-flex';
-        finish();
-      });
+    playCurrentTts = () => {
+      el.play()
+        .then(() => { if (lastTtsEl === el) audioUnlockBtn.style.display = 'none'; })
+        .catch((error) => {
+          // Pausing while the browser is loading aborts play(), but the clip is still resumable.
+          if (lastTtsEl !== el || error?.name === 'AbortError') return;
+          metric.state = 'error';
+          metric.errorAt = performance.now();
+          syncAudioMetrics();
+          if (audioGateOpen() && !isMuted()) audioUnlockBtn.style.display = 'inline-flex';
+          finish();
+        });
+    };
+    playCurrentTts();
   }
 
   function setMcSubtitle(text, speaking = false) {
@@ -486,6 +509,10 @@
     ttsQueue.length = 0;
     pendingTts.length = 0;
     pendingNarration = null;
+    stopCurrentTts();
+  }
+
+  function stopCurrentTts() {
     if (lastTtsEl) {
       const el = lastTtsEl;
       lastTtsEl = null;
@@ -496,6 +523,7 @@
         el.currentTime = 0;
       } catch {}
     }
+    playCurrentTts = null;
     ttsPlaying = false;
     ttsSubtitle = '';
     mcStrip.classList.remove('speaking');
@@ -661,6 +689,7 @@
   let wheelAngle = 0;
   let spinRaf = null;
   let spinAnims = [];
+  let spinStep = null;
   let lastSpinKey = '';
   let wheelItems = [];
 
@@ -743,6 +772,19 @@
     if (spinRaf) { cancelAnimationFrame(spinRaf); spinRaf = null; }
     spinAnims.forEach((a) => { try { a.cancel(); } catch {} });
     spinAnims = [];
+    spinStep = null;
+  }
+
+  function syncWheelPause() {
+    if (!spinStep) return;
+    if (quizPaused) {
+      if (spinRaf !== null) cancelAnimationFrame(spinRaf);
+      spinRaf = null;
+      spinAnims.forEach((animation) => animation.pause());
+    } else {
+      spinAnims.forEach((animation) => { if (animation.playState === 'paused') animation.play(); });
+      if (spinRaf === null) spinRaf = requestAnimationFrame(spinStep);
+    }
   }
 
   function buildWheel(topics) {
@@ -841,7 +883,6 @@
     const startAngle = wheelAngle;
     const totalDelta = 360 * 5 + deltaToTarget;
     const endAngle = startAngle + totalDelta;
-    const t0 = performance.now();
     let lastWedge = Math.floor(((wheelAngle % 360) + 360) % 360 / stepDeg);
 
     spinResultPill.textContent = 'Đang quay chọn chủ đề…';
@@ -864,8 +905,8 @@
     });
     spinAnims = [outerAnim, ...labelAnims];
 
-    const frame = (now) => {
-      const t = Math.min(1, (now - t0) / SPIN_DURATION_MS);
+    spinStep = () => {
+      const t = Math.min(1, Number(outerAnim.currentTime || 0) / SPIN_DURATION_MS);
       const eased = 1 - Math.pow(1 - t, 3.85);
       wheelAngle = t < 1 ? startAngle + totalDelta * eased : endAngle;
 
@@ -876,12 +917,9 @@
       }
 
       if (t < 1) {
-        spinRaf = requestAnimationFrame(frame);
+        spinRaf = requestAnimationFrame(spinStep);
       } else {
-        spinRaf = null;
-        outerAnim.cancel();
-        labelAnims.forEach((a) => { try { a.cancel(); } catch {} });
-        spinAnims = [];
+        stopWheelSpin();
         wheelAngle = endAngle;
         wheelRotor.style.transform = `rotate(${wheelAngle.toFixed(2)}deg)`;
         syncWheelContent();
@@ -890,7 +928,7 @@
         playSfx('hint');
       }
     };
-    spinRaf = requestAnimationFrame(frame);
+    syncWheelPause();
   }
 
   // ===== RENDER HELPERS =====
@@ -1251,9 +1289,20 @@
     // Operator "Chốt trao quà": a finalized reward session wins over the live phase
     // and stays on screen until a new reward session is opened.
     const finalSnap = getFinalRewardSnapshot(q);
+    const wasPaused = quizPaused;
+    quizPaused = Boolean(q.paused && !q.awaitingStart && !finalSnap);
+    setClass(document.body, 'quiz-paused', quizPaused);
+    if (quizPaused && !wasPaused) {
+      lastTtsEl?.pause();
+      mcStrip.classList.remove('speaking');
+      cancelActiveTones();
+      for (let i = ttsQueue.length - 1; i >= 0; i--) {
+        if (!ttsQueue[i].narrationKey) ttsQueue.splice(i, 1);
+      }
+    }
     if (finalSnap) enterAwardSilence();
     else if (awardSilent) exitAwardSilence();
-    if (q.timeLeftMs > 0) localEndsAt = Date.now() + Number(q.timeLeftMs);
+    if (q.timeLeftMs != null) localEndsAt = Date.now() + Math.max(0, Number(q.timeLeftMs) || 0);
     else if (q.phaseEndsAt) localEndsAt = Number(q.phaseEndsAt);
 
     setText(matchPill, `TRẬN #${q.matchNumber || 1} · CHẶNG ${q.blockNumber || 1}/${q.totalBlocks || 3}${q.questionInBlock ? ` · CÂU ${q.questionInBlock}/${q.questionsPerBlock || 5}` : ''}`);
@@ -1279,13 +1328,7 @@
     if (phaseChanged || questionChanged || narrationChanged) {
       flyLayoutCache = null;
       ttsQueue.length = 0;
-      if (lastTtsEl) {
-        try { lastTtsEl.pause(); } catch {}
-        lastTtsEl = null;
-      }
-      ttsPlaying = false;
-      ttsSubtitle = '';
-      mcStrip.classList.remove('speaking');
+      stopCurrentTts();
     }
 
     // MC Subtitle (don't clobber active TTS sentence; màn trao quà giữ câu thông báo riêng)
@@ -1300,6 +1343,10 @@
 
     // SFX on phase/milestone transitions (suppressed while the final screen overrides the view)
     if (phaseChanged) {
+      if (lastPhase === 'spinning') {
+        stopWheelSpin();
+        lastSpinKey = '';
+      }
       if (!finalSnap && !awardSilent) {
         if (phase === 'reveal') { playSfx('correct'); spawnConfetti(42); }
       }
@@ -1350,6 +1397,7 @@
 
       const textStr = item.text || item.question || 'Đang tải câu hỏi…';
       setText(qText, textStr);
+      setText(qVoteGuide, quizPaused ? 'MC đang giao lưu · Chờ tiếp tục để trả lời' : 'Bình luận A · B · C · D');
 
       // Compact likes / shares progress for 50/50 and the text hint.
       const likesTarget = Math.max(1, Number(q.likesTarget || 50));
@@ -1435,6 +1483,8 @@
     } else if (phase === 'podium') {
       renderPodium(q.leaderboard);
     }
+    if (wasPaused !== quizPaused) syncWheelPause();
+    if (wasPaused && !quizPaused) drainTts();
   }
 
   // Smooth local countdown clock
@@ -1442,30 +1492,35 @@
     const q = latestQuiz;
     if (!q) return;
     if (q.rewardSession?.finalized) return;
+    if (q.phase === 'question') {
+      const leftMs = Math.max(0, q.paused ? Number(q.timeLeftMs) || 0 : localEndsAt - Date.now());
+      const leftSec = Math.ceil(leftMs / 1000);
+      const total = Math.max(1000, Number(q.questionDurationMs || window.Live?.theme?.quiz?.questionMs || 20000));
+      const pct = Math.max(0, Math.min(1, leftMs / total));
+      setText(timerNum, String(leftSec));
+      setStyle(timerArc, 'strokeDashoffset', String(TIMER_CIRC * (1 - pct)));
+      setStyle(timerArc, 'stroke', q.paused ? '#f4ce7e' : leftSec <= 5 ? '#fb7185' : leftSec <= 10 ? '#fbbf24' : '#e5a54c');
+      if (!q.paused && leftSec > 0 && leftSec <= 5 && leftSec !== lastTickSec) {
+        lastTickSec = leftSec;
+        playSfx('tick');
+      }
+      return;
+    }
+    if (q.phase === 'reveal') {
+      setText(timerNum, '✓');
+      setStyle(timerArc, 'strokeDashoffset', '0');
+      setStyle(timerArc, 'stroke', '#34d399');
+      return;
+    }
     if (q.paused) {
       setText(interCountdown, '⏸ ĐANG TẠM DỪNG');
       setText(lbCountdown, '⏸ ĐANG TẠM DỪNG');
       setText(podiumCountdown, '⏸ ĐANG TẠM DỪNG');
       return;
     }
-    const leftMs = Math.max(0, localEndsAt - Date.now());
-    const leftSec = Math.ceil(leftMs / 1000);
+    const leftSec = Math.ceil(Math.max(0, localEndsAt - Date.now()) / 1000);
     if (q.phase === 'intermission') {
       setText(interCountdown, leftSec > 0 ? `Bắt đầu vòng quay sau ${leftSec}s…` : 'Đang mở vòng quay…');
-    } else if (q.phase === 'question') {
-      const total = Math.max(1000, Number(q.questionDurationMs || window.Live?.theme?.quiz?.questionMs || 20000));
-      const pct = Math.max(0, Math.min(1, leftMs / total));
-      setText(timerNum, String(leftSec));
-      setStyle(timerArc, 'strokeDashoffset', String(TIMER_CIRC * (1 - pct)));
-      setStyle(timerArc, 'stroke', leftSec <= 5 ? '#fb7185' : leftSec <= 10 ? '#fbbf24' : '#e5a54c');
-      if (leftSec > 0 && leftSec <= 5 && leftSec !== lastTickSec) {
-        lastTickSec = leftSec;
-        playSfx('tick');
-      }
-    } else if (q.phase === 'reveal') {
-      setText(timerNum, '✓');
-      setStyle(timerArc, 'strokeDashoffset', '0');
-      setStyle(timerArc, 'stroke', '#34d399');
     } else if (q.phase === 'leaderboard') {
       setText(lbCountdown, leftSec > 0 ? `Chặng tiếp theo sau ${leftSec}s…` : 'Sắp bắt đầu…');
     } else if (q.phase === 'podium') {
