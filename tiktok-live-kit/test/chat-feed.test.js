@@ -318,7 +318,9 @@ test('control WS chat handoff: auth, A/B/C/D votes, duplicate/burst, reconnect s
     }
     assert.equal(phase, 'question', 'quiz reached question phase');
 
-    const ttsStart = overlay.messages.filter((m) => m.type === 'event' && m.ev?.kind === 'tts').length;
+    const chatTtsCount = () => overlay.messages.filter((m) =>
+      m.type === 'event' && m.ev?.kind === 'tts' && !m.ev.narrationKey).length;
+    const ttsStart = chatTtsCount();
 
     // A/B/C/D comments are handed to the MC feed and still count as quiz votes.
     const choices = [['live-a', 'Alice', 'A'], ['live-b', 'Binh', 'B'], ['live-c', 'Chi', 'C'], ['live-d', 'Dung', 'D']];
@@ -420,8 +422,7 @@ test('control WS chat handoff: auth, A/B/C/D votes, duplicate/burst, reconnect s
     assert.deepEqual(resetInit.joinFeed, { mode: 'idle', limit: 30, items: [] });
 
     // New comments never created extra game speech.
-    const ttsAfter = overlay.messages.filter((m) => m.type === 'event' && m.ev?.kind === 'tts').length;
-    assert.equal(ttsAfter, ttsStart, 'chat comments did not trigger game TTS');
+    assert.equal(chatTtsCount(), ttsStart, 'chat comments did not trigger game TTS');
   } finally {
     control?.close();
     overlay?.close();

@@ -39,6 +39,102 @@ test('parseAnswerChoice: accepts valid A-D/1-4 variants and rejects normal Vietn
   assert.equal(parseAnswerChoice(null), null);
 });
 
+test('quiz narration reads full English sentences and company names without changing the question bank', () => {
+  const q = {
+    id: 'english', topic: 't1', question: 'Which company operates the factory?',
+    options: ['OPTRONTEC, Samyoung và VITALINK', 'Day shift', 'Night shift', 'Wear protective clothing.'],
+    correctIndex: 0,
+  };
+  const spoken = [];
+  let now = 0;
+  const quiz = createQuiz({
+    config: {
+      intermissionMs: 10, spinningMs: 10, questionMs: 10, revealMs: 10,
+      narration: { english: { Optrontec: 'Optron Tech', Samyoung: 'Sam Young', Vitalink: 'Vita Link' } },
+    },
+    bank: { getSnapshot: () => ({ questions: [q] }) },
+    nowFn: () => now,
+    speak: (text, meta) => spoken.push({ text, ...meta }),
+  });
+  function advance() {
+    now += 10;
+    quiz.tick();
+  }
+
+  advance();
+  assert.equal(spoken.length, 0, 'the wheel does not read the question early');
+  advance();
+  const state = quiz.getState();
+  assert.equal(state.question.text, q.question);
+  assert.deepEqual(state.question.options, q.options);
+  assert.equal(state.question.correctIndex, null);
+  assert.equal(spoken[0].narrationKey, state.narrationKey);
+  assert.deepEqual(spoken[0].segments, [
+    { lang: 'vi', text: 'Câu 1.' },
+    { lang: 'en', text: `${q.question} A: Optron Tech, Sam Young and Vita Link. B: Day shift. C: Night shift. D: Wear protective clothing.` },
+  ]);
+
+  advance();
+  assert.equal(spoken[1].narrationKey, quiz.narrationKey());
+  assert.notEqual(spoken[1].narrationKey, spoken[0].narrationKey);
+  assert.deepEqual(spoken[1].segments, [
+    { lang: 'vi', text: 'Đáp án đúng là A:' },
+    { lang: 'en', text: 'Optron Tech, Sam Young and Vita Link.' },
+  ]);
+  assert.equal(quiz.getState().question.correctIndex, 0);
+});
+
+test('quiz narration points to displayed letter puzzles instead of spelling the clues', () => {
+  let now = 0;
+  const spoken = [];
+  const q = {
+    id: 'puzzle', topic: 't1', question: 'Tên công ty nào khớp mẫu _ _ T _ _ _ T _ _ (9 ký tự)?',
+    options: ['Vitalink', 'Dongyang', 'Innovation', 'OPTRONTEC'], correctIndex: 3,
+  };
+  const quiz = createQuiz({
+    config: { intermissionMs: 10, spinningMs: 10, narration: { english: { Optrontec: 'Optron Tech' } } },
+    bank: { getSnapshot: () => ({ questions: [q] }) },
+    nowFn: () => now,
+    speak: (text) => spoken.push(text),
+  });
+  now = 10;
+  quiz.tick();
+  now = 20;
+  quiz.tick();
+  assert.equal(quiz.getState().question.text, q.question);
+  assert.match(spoken[0], /khớp mẫu trên màn hình \(9 ký tự\)\?/);
+  assert.doesNotMatch(spoken[0], /_/);
+});
+
+test('quiz gives long narration time to finish only in the matching phase', () => {
+  const bank = { getSnapshot: () => ({
+    questions: [{ id: 'q1', topic: 't1', question: 'Which company?', options: ['A1', 'B1', 'C1', 'D1'], correctIndex: 0 }],
+  }) };
+  let now = 0;
+  const quiz = createQuiz({ config: { narration: {} }, bank, nowFn: () => now });
+  quiz.handleAction({ action: 'skip' });
+  quiz.handleAction({ action: 'skip' });
+  assert.equal(quiz.getState().timeLeftMs, 20000);
+  const questionKey = quiz.narrationKey();
+
+  now = 500;
+  quiz.allowNarrationToFinish(questionKey, 10000);
+  assert.equal(quiz.getState().timeLeftMs, 19500, 'short audio keeps the original deadline');
+  quiz.allowNarrationToFinish(questionKey, 27000);
+  assert.equal(quiz.getState().timeLeftMs, 28000);
+  assert.equal(quiz.getState().questionDurationMs, 28500);
+  now = 20000;
+  quiz.tick();
+  assert.equal(quiz.getState().phase, 'question');
+  now = 28500;
+  quiz.tick();
+  assert.equal(quiz.getState().phase, 'reveal');
+  quiz.allowNarrationToFinish(questionKey, 27000);
+  assert.equal(quiz.getState().timeLeftMs, 8000, 'a late question clip cannot extend the reveal');
+  quiz.allowNarrationToFinish(quiz.narrationKey(), 7900);
+  assert.equal(quiz.getState().timeLeftMs, 8900);
+});
+
 test('seed questions.json exists with 6 topics and 10 valid KCN questions', () => {
   const dir = tmpDir();
   const file = path.join(dir, 'quiz-bank.json');

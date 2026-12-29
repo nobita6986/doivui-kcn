@@ -166,6 +166,7 @@
   let awardSilent = false;
   let lastTickSec = -1;
   const ttsQueue = [];
+  let pendingNarration = null;
   let ttsPlaying = false;
   let ttsSubtitle = '';
   let lastTtsEl = null;
@@ -377,6 +378,11 @@
     const gateSeq = audioBoundarySeq != null ? audioBoundarySeq : Number(window.Live?.audioGate?.boundarySeq || 0);
     if (!opts.fromBuffer && gateSeq && Number(ev.seq || 0) > 0 && Number(ev.seq) <= gateSeq) return;
     if (awardSilent) return; // Màn trao quà không phát và không đổi dải MC
+    if (ev.narrationKey && ev.narrationKey !== latestQuiz?.narrationKey) {
+      // WebView có thể nhận âm thanh trước snapshot câu hỏi từ trang cha.
+      pendingNarration = ev;
+      return;
+    }
     if (isMuted()) {
       if (ev.text) setMcSubtitle(ev.text, false);
       return;
@@ -419,9 +425,9 @@
     el.volume = Math.max(0.05, Math.min(1, v / 100));
     let done = false;
     const finish = () => {
-      if (done) return;
+      if (done || lastTtsEl !== el) return;
       done = true;
-      if (lastTtsEl === el) lastTtsEl = null;
+      lastTtsEl = null;
       ttsPlaying = false;
       ttsSubtitle = '';
       mcStrip.classList.remove('speaking');
@@ -451,8 +457,9 @@
     });
     el.onended = el.onerror = finish;
     el.play()
-      .then(() => { audioUnlockBtn.style.display = 'none'; })
+      .then(() => { if (lastTtsEl === el) audioUnlockBtn.style.display = 'none'; })
       .catch(() => {
+        if (lastTtsEl !== el) return;
         metric.state = 'error';
         metric.errorAt = performance.now();
         syncAudioMetrics();
@@ -478,6 +485,7 @@
   function stopTtsPlayback() {
     ttsQueue.length = 0;
     pendingTts.length = 0;
+    pendingNarration = null;
     if (lastTtsEl) {
       const el = lastTtsEl;
       lastTtsEl = null;
@@ -1236,6 +1244,7 @@
       return;
     }
 
+    const narrationChanged = latestQuiz?.narrationKey !== q.narrationKey;
     latestQuiz = q;
     const phase = q.phase || 'intermission';
     // Operator "Chốt trao quà": a finalized reward session wins over the live phase
@@ -1266,7 +1275,7 @@
     const questionChanged = Boolean(itemPreview.id && itemPreview.id !== lastQuestionId);
 
     // Clear stale TTS subtitle/audio whenever phase or question changes so MC strip never freezes on old answers
-    if (phaseChanged || questionChanged) {
+    if (phaseChanged || questionChanged || narrationChanged) {
       flyLayoutCache = null;
       ttsQueue.length = 0;
       if (lastTtsEl) {
@@ -1281,6 +1290,11 @@
     // MC Subtitle (don't clobber active TTS sentence; màn trao quà giữ câu thông báo riêng)
     if (!finalSnap && !ttsPlaying && q.mcSubtitle) {
       setMcSubtitle(q.mcSubtitle, false);
+    }
+    if (pendingNarration && pendingNarration.narrationKey === q.narrationKey) {
+      const ev = pendingNarration;
+      pendingNarration = null;
+      enqueueTts(ev);
     }
 
     // SFX on phase/milestone transitions (suppressed while the final screen overrides the view)
