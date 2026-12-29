@@ -4,6 +4,7 @@
   const TIMER_CIRC = 2 * Math.PI * 47;
   const SPIN_DURATION_MS = 4100;
   const SPIN_EASING = 'cubic-bezier(0.16, 1, 0.3, 1)';
+  const QUIZ_READ_RATE = 1.18;
 
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = (n) => Number(n || 0).toLocaleString('vi-VN');
@@ -431,6 +432,11 @@
     ttsSubtitle = item.text;
     if (ttsSubtitle) setMcSubtitle(ttsSubtitle, true);
     const el = new Audio(item.url);
+    // The phase key also covers hints; only question/options and answer clips read faster.
+    if (item.narrationKey && /^(?:Câu \d+\.|Đáp án đúng là [A-D]:)/.test(item.text)) {
+      el.playbackRate = QUIZ_READ_RATE;
+      el.preservesPitch = true;
+    }
     lastTtsEl = el;
     const v = Number(window.Live?.settings?.voiceVolume ?? 90);
     el.volume = Math.max(0.05, Math.min(1, v / 100));
