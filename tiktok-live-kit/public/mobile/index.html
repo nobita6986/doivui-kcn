@@ -1256,6 +1256,56 @@
     height: var(--studio-visible-height, 100dvh);
   }
   body.studio-mode .sheet { max-height: calc(var(--studio-visible-height, 100dvh) - 28px); }
+
+  /* Keep the operator's buttons readable in a small window and on screen after F8. */
+  body.studio-mode.template-b:not(.studio-output) {
+    --studio-controls-top: max(calc(var(--template-top) + 12 * var(--template-px)),
+      calc(var(--studio-visible-top, 0px) + 8px), env(safe-area-inset-top));
+    --studio-controls-left: max(8px, calc(var(--template-left) + 14 * var(--template-px)));
+    --studio-controls-height: max(34px, calc(29 * var(--template-px)));
+    --studio-controls-gap: max(6px, calc(8 * var(--template-px)));
+    --studio-menu-width: max(72px, calc(67 * var(--template-px)));
+    --studio-pause-width: max(104px, calc(96 * var(--template-px)));
+    --studio-pause-left: calc(var(--studio-controls-left) + var(--studio-menu-width) + var(--studio-controls-gap));
+    --studio-controls-end: var(--studio-pause-left);
+    --studio-status-right: max(8px, calc(var(--template-right) + 14 * var(--template-px)));
+  }
+  body.studio-mode.template-b:not(.studio-output):has(.game-pause-btn:not([hidden])) {
+    --studio-controls-end: calc(var(--studio-pause-left) + var(--studio-pause-width) + var(--studio-controls-gap));
+  }
+  body.studio-mode.template-b :is(#btnOpenMenu, #btnStageQuizPause) {
+    top: var(--studio-controls-top);
+    height: var(--studio-controls-height);
+    line-height: 1.2;
+  }
+  body.studio-mode.template-b #btnOpenMenu {
+    left: var(--studio-controls-left);
+    width: var(--studio-menu-width);
+    padding: 0;
+    font-size: max(13px, calc(11 * var(--template-px)));
+  }
+  body.studio-mode.template-b #btnStageQuizPause {
+    left: var(--studio-pause-left);
+    width: var(--studio-pause-width);
+    gap: max(5px, calc(6 * var(--template-px)));
+    font-size: max(13px, calc(12 * var(--template-px)));
+  }
+  body.studio-mode.template-b #btnStageQuizPause svg {
+    flex: none;
+    width: max(12px, calc(12 * var(--template-px)));
+    height: max(12px, calc(12 * var(--template-px)));
+  }
+  body.studio-mode.template-b:not(.studio-output) #liveStatusBar {
+    top: var(--studio-controls-top);
+    right: var(--studio-status-right);
+    min-height: var(--studio-controls-height);
+    max-width: max(0px, calc(100% - var(--studio-controls-end) - var(--studio-status-right)));
+  }
+  body.studio-mode.template-b:not(.studio-output):not(.start-gate-open) > #toast {
+    top: var(--studio-controls-top);
+    left: var(--studio-controls-end);
+    right: 8px;
+  }
   body.studio-output :is(#drawerWrap, #resultsReview, #commentsReader, #btnOpenMenu, #btnStageQuizPause, #toast, .start-card button) {
     display: none !important;
   }

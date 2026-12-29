@@ -106,6 +106,14 @@ test('clean stage keeps compact Menu top-left clear of logo, Camera MC and game 
   assert.doesNotMatch(closeBlock, /setCleanMode|applyStageSrc|connectWs/);
 });
 
+test('Studio keeps both game buttons inside the visible part of the operator window', () => {
+  const operatorRules = html.match(/body\.studio-mode\.template-b:not\(\.studio-output\) \{([^}]+)\}/)?.[1] || '';
+  assert.match(operatorRules, /--studio-controls-top:\s*max\([^;]*var\(--studio-visible-top,\s*0px\)/);
+  assert.match(html, /\.studio-mode\.template-b :is\(#btnOpenMenu, #btnStageQuizPause\) \{[^}]*top: var\(--studio-controls-top\)/);
+  assert.match(html, /\.studio-mode\.template-b #btnStageQuizPause \{[^}]*left: var\(--studio-pause-left\)/);
+  assert.match(html, /body\.studio-output :is\([^)]*#btnOpenMenu, #btnStageQuizPause[^)]*\) \{\s*display: none !important;/);
+});
+
 test('restart match uses newMatch, clear confirmation, single POST guard and closes menu after success', () => {
   assert.match(html, /id="btnRestartMatch"[^>]*data-qact="newMatch"[^>]*>↻ Chơi lại từ đầu</);
   assert.doesNotMatch(html, />[^<]*Trận mới</);
