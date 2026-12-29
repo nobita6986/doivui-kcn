@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="310" viewBox="0 0 320 310">
+  <defs>
+    <linearGradient id="fur" x2=".38" y2="1">
+      <stop stop-color="#596575"/>
+      <stop offset=".6" stop-color="#303645"/>
+      <stop offset="1" stop-color="#1b202b"/>
+    </linearGradient>
+    <radialGradient id="blush">
+      <stop stop-color="#f79cb1" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#ffb7c6" stop-opacity="0"/>
+    </radialGradient>
+    <g id="ear">
+      <ellipse rx="41" ry="37" fill="url(#fur)" stroke="#ddd9d9" stroke-width="2.3"/>
+      <ellipse cy="4" rx="23" ry="20" fill="#29303d" stroke="#535b68" stroke-width="2"/>
+      <path d="M-28-13q7-12 18-15" fill="none" stroke="#ecedf4" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+    </g>
+  </defs>
+  <use href="#ear" transform="translate(62 99) rotate(-16)"/>
+  <use href="#ear" transform="translate(258 99) rotate(16)"/>
+  <ellipse cx="89" cy="244" rx="34" ry="19" fill="url(#blush)"/>
+  <ellipse cx="231" cy="244" rx="34" ry="19" fill="url(#blush)"/>
+  <path d="M143 239q2-8 17-8t17 8c1 5-10 14-17 15-7-1-18-10-17-15Z"
+    fill="url(#fur)" stroke="#edebee" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M150 237q7-4 13-2" fill="none" stroke="#e6e6ed" stroke-width="2.4" stroke-linecap="round" opacity=".78"/>
+</svg>

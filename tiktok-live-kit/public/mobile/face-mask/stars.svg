@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="280" viewBox="0 0 320 280">
+  <defs>
+    <linearGradient id="gold" x2=".36" y2="1">
+      <stop stop-color="#fffada"/>
+      <stop offset="1" stop-color="#ffbd60"/>
+    </linearGradient>
+    <path id="star" d="M0-17C2-6 6-2 17 0 6 2 2 6 0 17-2 6-6 2-17 0-6-2-2-6 0-17Z"
+      fill="url(#gold)" stroke="#fff3d7" stroke-width="1.7" stroke-linejoin="round"/>
+  </defs>
+  <use href="#star" transform="translate(71 179) rotate(-12)"/>
+  <use href="#star" transform="translate(254 188) rotate(8)"/>
+  <use href="#star" transform="translate(52 203) scale(.56)"/>
+  <use href="#star" transform="translate(275 166) scale(.54)"/>
+  <use href="#star" transform="translate(86 210) scale(.43)"/>
+  <use href="#star" transform="translate(234 218) scale(.52)"/>
+  <g fill="#fff2c8" opacity=".9">
+    <circle cx="58" cy="161" r="3"/>
+    <circle cx="87" cy="160" r="2.5"/>
+    <circle cx="68" cy="226" r="2"/>
+    <circle cx="260" cy="217" r="3"/>
+    <circle cx="273" cy="200" r="2.5"/>
+    <circle cx="237" cy="165" r="2"/>
+  </g>
+</svg>

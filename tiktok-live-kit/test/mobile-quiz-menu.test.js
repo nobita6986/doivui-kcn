@@ -269,6 +269,48 @@ test('mobile resumes Camera MC after Android WebView background/freeze and expla
   assert.match(inlineScript, /refreshLiveBadges/);
 });
 
+test('Camera MC accepts saved beauty levels and migrates the old on/off preference', () => {
+  const picker = html.match(/<select id="camBeautyLevel">([\s\S]+?)<\/select>/)?.[1] || '';
+  const beautyLevels = new Set([...picker.matchAll(/value="([^"]+)"/g)].map(([, value]) => value));
+  assert.deepEqual([...beautyLevels], ['off', 'light', 'natural', 'strong']);
+  const resolveLevel = inlineScript.match(/function getBeautyLevel\(prefs\) \{[\s\S]+?\n  \}/)?.[0];
+  assert.ok(resolveLevel);
+  const getBeautyLevel = vm.runInNewContext(`${resolveLevel}\ngetBeautyLevel`, { beautyLevels });
+  assert.equal(getBeautyLevel({ beauty: true }), 'natural');
+  assert.equal(getBeautyLevel({ beauty: false }), 'off');
+  assert.equal(getBeautyLevel({ beautyLevel: 'strong', beauty: true }), 'strong');
+  assert.equal(getBeautyLevel({ beautyLevel: 'strong', beauty: false }), 'off');
+  assert.equal(getBeautyLevel({ beautyLevel: 'light' }), 'light');
+  assert.equal(getBeautyLevel({ beautyLevel: 'unknown' }), 'off');
+});
+
+test('Camera MC shares a pending camera request and releases it if disabled before permission arrives', async () => {
+  const code = inlineScript.match(/async function ensureCameraStream\(facing\) \{[\s\S]+?\n  \}/)?.[0];
+  assert.ok(code);
+  const pending = [];
+  const scope = {
+    camStream: null, camStreamFacing: null, pendingCamera: null, studioMode: false,
+    stopCameraStream() { scope.camStream = scope.camStreamFacing = scope.pendingCamera = null; },
+    navigator: { mediaDevices: { getUserMedia: () => new Promise((resolve) => pending.push(resolve)) } },
+  };
+  const ensure = vm.runInNewContext(`${code}\nensureCameraStream`, scope);
+  const first = ensure('user');
+  const second = ensure('user');
+  assert.equal(pending.length, 1);
+  const stream = {};
+  pending[0](stream);
+  assert.deepEqual(await Promise.all([first, second]), [stream, stream]);
+
+  const switching = ensure('environment');
+  assert.equal(pending.length, 2);
+  scope.stopCameraStream();
+  let released = false;
+  pending[1]({ getTracks: () => [{ stop() { released = true; } }] });
+  assert.equal(await switching, null);
+  assert.equal(released, true);
+  assert.equal(scope.camStream, null);
+});
+
 test('mobile LIVE auth settings saves Euler API key and proxy through /api/live/proxy', () => {
   assert.match(html, /id="liveAuthDetails"/);
   assert.match(html, /id="eulerKeyInput"[^>]*type="password"|type="password"[^>]*id="eulerKeyInput"/);

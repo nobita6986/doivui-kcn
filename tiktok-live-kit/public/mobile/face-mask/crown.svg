@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="340" viewBox="0 0 320 340">
+  <defs>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#fff3b2"/>
+      <stop offset=".48" stop-color="#fdd170"/>
+      <stop offset="1" stop-color="#d48a27"/>
+    </linearGradient>
+    <linearGradient id="jewel" x2=".25" y2="1">
+      <stop stop-color="#ffb5cb"/>
+      <stop offset="1" stop-color="#da537b"/>
+    </linearGradient>
+  </defs>
+  <path d="m85 89 41 26 34-46 34 46 41-26-16 55q-59 11-118 0Z"
+    fill="url(#metal)" stroke="#a86127" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M103 136q57 10 114 0" fill="none" stroke="#fff4c5" stroke-width="3" stroke-linecap="round"/>
+  <path d="m160 102 11 14-11 15-11-15Z" fill="url(#jewel)" stroke="#fff1cf" stroke-width="2.2" stroke-linejoin="round"/>
+  <g fill="#fff2b2" stroke="#b67024" stroke-width="2">
+    <circle cx="85" cy="89" r="6.5"/>
+    <circle cx="160" cy="68" r="7.5"/>
+    <circle cx="235" cy="89" r="6.5"/>
+  </g>
+  <circle cx="124" cy="130" r="3.3" fill="#fff4c5"/>
+  <circle cx="196" cy="130" r="3.3" fill="#fff4c5"/>
+</svg>

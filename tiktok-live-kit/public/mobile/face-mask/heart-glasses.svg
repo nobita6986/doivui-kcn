@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240">
+  <defs>
+    <linearGradient id="frame" x2=".2" y2="1">
+      <stop stop-color="#ffd1de"/>
+      <stop offset=".54" stop-color="#ef6494"/>
+      <stop offset="1" stop-color="#a92d67"/>
+    </linearGradient>
+    <linearGradient id="lens" x2=".3" y2="1">
+      <stop stop-color="#db4084" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#ffd5e2" stop-opacity=".06"/>
+    </linearGradient>
+    <g id="rim">
+      <path d="M0 30C-9 25-41 8-41-11s24-24 41-6c17-18 41-13 41 6S9 25 0 30Z"
+        fill="url(#lens)" stroke="#692646" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M0 30C-9 25-41 8-41-11s24-24 41-6c17-18 41-13 41 6S9 25 0 30Z"
+        fill="none" stroke="url(#frame)" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M-33-10q3-8 11-9" fill="none" stroke="#fff4fa" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+    </g>
+  </defs>
+  <path d="M70 171 54 166m197 5 15-5m-116 7q10-12 20 0" fill="none" stroke="#e46796" stroke-width="5" stroke-linecap="round"/>
+  <use href="#rim" x="110" y="174"/>
+  <use href="#rim" x="210" y="174"/>
+</svg>

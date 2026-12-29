@@ -3,6 +3,11 @@
   const FRAME_INTERVAL = 1000 / 24;
   const MAX_WIDTH = 360;
   const MAX_HEIGHT = 480;
+  const PRESETS = {
+    light: { radius: 2.4, smoothing: 0.48, lighting: 0.025 },
+    natural: { radius: 3.8, smoothing: 0.74, lighting: 0.06 },
+    strong: { radius: 5.2, smoothing: 0.94, lighting: 0.10 },
+  };
   const VERTEX = `
     attribute vec2 position;
     varying vec2 imageUv;
@@ -16,15 +21,21 @@
     uniform sampler2D camera;
     uniform vec2 crop;
     uniform vec2 sampleStep;
+    uniform float smoothing;
+    uniform float lighting;
     varying vec2 imageUv;
 
+    float luminance(vec3 color) {
+      return dot(color, vec3(0.299, 0.587, 0.114));
+    }
+
     float skinWeight(vec3 color) {
-      float luma = dot(color, vec3(0.299, 0.587, 0.114));
+      float luma = luminance(color);
       float cb = (color.b - luma) * 0.564 + 0.5;
       float cr = (color.r - luma) * 0.713 + 0.5;
-      return smoothstep(0.12, 0.24, luma)
-        * smoothstep(0.32, 0.37, cb) * (1.0 - smoothstep(0.49, 0.53, cb))
-        * smoothstep(0.515, 0.548, cr) * (1.0 - smoothstep(0.66, 0.72, cr));
+      return smoothstep(0.06, 0.18, luma)
+        * smoothstep(0.31, 0.38, cb) * (1.0 - smoothstep(0.49, 0.53, cb))
+        * smoothstep(0.51, 0.545, cr) * (1.0 - smoothstep(0.66, 0.72, cr));
     }
 
     void main() {
@@ -43,12 +54,15 @@
         for (int x = -1; x <= 1; x++) {
           if (x == 0 && y == 0) continue;
           vec3 nearby = texture2D(camera, uv + vec2(float(x), float(y)) * sampleStep).rgb;
-          float weight = skinWeight(nearby) * (1.0 - smoothstep(0.08, 0.29, distance(center, nearby)));
+          float weight = skinWeight(nearby) * (1.0 - smoothstep(0.055, 0.19, distance(center, nearby)));
           total += nearby * weight;
           sum += weight;
         }
       }
-      gl_FragColor = vec4(mix(center, total / sum, skin * 0.82), 1.0);
+      vec3 smoothed = mix(center, total / sum, skin * smoothing);
+      // Lift shadows on skin without raising highlights or brightening the entire camera frame.
+      float lift = skin * lighting * (1.0 - smoothstep(0.35, 0.90, luminance(smoothed)));
+      gl_FragColor = vec4(mix(smoothed, vec3(1.0), lift), 1.0);
     }
   `;
 
@@ -93,10 +107,12 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     const crop = gl.getUniformLocation(program, 'crop');
     const sampleStep = gl.getUniformLocation(program, 'sampleStep');
+    const smoothing = gl.getUniformLocation(program, 'smoothing');
+    const lighting = gl.getUniformLocation(program, 'lighting');
     let sourceWidth = 0;
     let sourceHeight = 0;
 
-    return (video, width, height) => {
+    return (video, width, height, preset) => {
       const scale = Math.min(devicePixelRatio || 1, MAX_WIDTH / width, MAX_HEIGHT / height);
       const outputWidth = Math.max(1, Math.round(width * scale));
       const outputHeight = Math.max(1, Math.round(height * scale));
@@ -108,8 +124,13 @@
       const ratio = (width / height) / (video.videoWidth / video.videoHeight);
       const cropX = Math.min(1, ratio);
       const cropY = Math.min(1, 1 / ratio);
+      // Reference the cropped camera image so both Windows views use the same smoothing radius.
+      const shortSide = Math.min(cropX * video.videoWidth, cropY * video.videoHeight);
+      const radius = preset.radius * shortSide / 240;
       gl.uniform2f(crop, cropX, cropY);
-      gl.uniform2f(sampleStep, 3.5 * cropX / outputWidth, 3.5 * cropY / outputHeight);
+      gl.uniform2f(sampleStep, radius / video.videoWidth, radius / video.videoHeight);
+      gl.uniform1f(smoothing, preset.smoothing);
+      gl.uniform1f(lighting, preset.lighting);
       if (video.videoWidth !== sourceWidth || video.videoHeight !== sourceHeight) {
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
         sourceWidth = video.videoWidth;
@@ -125,7 +146,7 @@
     const requestFrame = video.requestVideoFrameCallback?.bind(video) || window.requestAnimationFrame.bind(window);
     const cancelFrame = video.cancelVideoFrameCallback?.bind(video) || window.cancelAnimationFrame.bind(window);
     let draw = null;
-    let enabled = false;
+    let preset = null;
     let frameId = null;
     let nextFrameAt = 0;
 
@@ -136,25 +157,25 @@
     }
 
     function fail() {
-      enabled = false;
+      preset = null;
       hide();
       onUnavailable();
     }
 
     function schedule() {
-      if (enabled && !document.hidden && frameId === null) frameId = requestFrame(render);
+      if (preset && !document.hidden && frameId === null) frameId = requestFrame(render);
     }
 
     function render(now) {
       frameId = null;
-      if (!enabled || document.hidden) return;
+      if (!preset || document.hidden) return;
       if (now >= nextFrameAt && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && video.videoWidth) {
         nextFrameAt = Math.max(nextFrameAt, now - FRAME_INTERVAL) + FRAME_INTERVAL;
         const width = video.clientWidth;
         const height = video.clientHeight;
         if (width && height) {
           try {
-            draw(video, width, height);
+            draw(video, width, height, preset);
             canvas.hidden = false;
           } catch {
             fail();
@@ -168,17 +189,20 @@
     canvas.addEventListener('webglcontextlost', (event) => {
       event.preventDefault();
       draw = null;
-      if (enabled) fail();
+      if (preset) fail();
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) hide();
       else schedule();
     });
 
-    return function setEnabled(next) {
-      if (enabled === next) return;
-      enabled = next;
-      if (!next) {
+    return function setLevel(level) {
+      // An older page can still pass the on/off value during a release.
+      const name = level === true ? 'natural' : level;
+      const next = Object.hasOwn(PRESETS, name) ? PRESETS[name] : null;
+      if (preset === next) return;
+      preset = next;
+      if (!preset) {
         hide();
         return;
       }
