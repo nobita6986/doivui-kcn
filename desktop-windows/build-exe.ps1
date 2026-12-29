@@ -11,8 +11,8 @@ $publishDirectory = Join-Path $PSScriptRoot 'build\portable'
 & $DotNet publish $project --configuration Release --output $publishDirectory --nologo
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed (exit code $LASTEXITCODE)." }
 
-$file = Get-Item -LiteralPath (Join-Path $publishDirectory 'DoVuiKCN-Windows-x64.exe')
+$file = Get-Item -LiteralPath (Join-Path $publishDirectory 'DoVuiKCN-LIVEStudio-Windows-x64.exe')
 $output = New-Item -ItemType Directory -Path $OutputDirectory -Force
-$destination = Join-Path $output.FullName $file.Name
+$destination = Join-Path $output.FullName ($file.BaseName + '-unsigned.exe')
 Copy-Item -LiteralPath $file.FullName -Destination $destination
 Write-Output $destination

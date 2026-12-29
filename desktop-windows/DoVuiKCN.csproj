@@ -7,12 +7,12 @@
     <ApplicationIcon>AppIcon.ico</ApplicationIcon>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyName>DoVuiKCN-Windows-x64</AssemblyName>
+    <AssemblyName>DoVuiKCN-LIVEStudio-Windows-x64</AssemblyName>
     <RootNamespace>DoVuiKCN</RootNamespace>
     <Product>Đố vui KCN</Product>
     <Company>HR Partner</Company>
-    <Description>Đố vui KCN cho Windows</Description>
-    <Version>1.0.0</Version>
+    <Description>Đố vui KCN cho TikTok LIVE Studio</Description>
+    <Version>1.1.0</Version>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>

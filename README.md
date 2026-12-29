@@ -42,7 +42,7 @@ Sao chép `mobile-android/keystore.properties.example` thành `mobile-android/ke
 File xuất ra: `dist/DoVuiKCN-Mobile-Android.apk`.
 
 ## Đóng gói Windows EXE
-Chạy `.\desktop-windows\build-exe.ps1` với .NET 10 SDK. File xuất ra: `dist/DoVuiKCN-Windows-x64.exe`. Xem [hướng dẫn Windows](desktop-windows/README.vi.md).
+Chạy `.\desktop-windows\build-exe.ps1` với .NET 10 SDK. File xuất ra: `dist/DoVuiKCN-LIVEStudio-Windows-x64-unsigned.exe`. Xem [hướng dẫn TikTok LIVE Studio](desktop-windows/README.vi.md).
 
 ## Biến môi trường triển khai VPS
 Xem `deploy/ubuntu/.env.example`. Các biến chính:

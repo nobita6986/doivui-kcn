@@ -12,6 +12,12 @@ internal sealed class GameForm : Form
     private static readonly Color StageBackground = Color.FromArgb(7, 17, 36);
 
     private readonly WebView2 webView = new() { Dock = DockStyle.Fill, DefaultBackgroundColor = StageBackground };
+    private readonly ToolStrip stageTools = new()
+    {
+        Dock = DockStyle.Top,
+        GripStyle = ToolStripGripStyle.Hidden,
+        BackColor = Color.FromArgb(23, 35, 54),
+    };
     private readonly TableLayoutPanel statusPanel = new()
     {
         Dock = DockStyle.Fill,
@@ -34,10 +40,14 @@ internal sealed class GameForm : Form
         Anchor = AnchorStyles.None,
         Margin = new Padding(0, 16, 0, 0),
     };
+    private bool liveFrame;
+    private Rectangle normalBounds;
+    private Size normalMinimumSize;
+    private FormWindowState normalWindowState;
 
     public GameForm()
     {
-        Text = "Đố vui KCN";
+        Text = "Đố vui KCN — TikTok LIVE Studio";
         Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         BackColor = StageBackground;
         AutoScaleDimensions = new SizeF(96, 96);
@@ -53,12 +63,61 @@ internal sealed class GameForm : Form
         statusPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
         statusPanel.Controls.Add(status, 0, 1);
         statusPanel.Controls.Add(retry, 0, 2);
-        Controls.Add(webView);
-        Controls.Add(statusPanel);
+        var gamePanel = new Panel { Dock = DockStyle.Fill };
+        gamePanel.Controls.Add(webView);
+        gamePanel.Controls.Add(statusPanel);
         statusPanel.BringToFront();
+
+        var liveButton = new ToolStripButton("Khung LIVE 9:16 (F11)") { ForeColor = Color.White };
+        liveButton.Click += (_, _) => ToggleLiveFrame();
+        stageTools.Items.Add(liveButton);
+        Controls.Add(gamePanel);
+        Controls.Add(stageTools);
+        stageTools.BringToFront();
 
         retry.Click += async (_, _) => await OpenGameAsync();
         Shown += async (_, _) => await OpenGameAsync();
+    }
+
+    protected override bool ProcessCmdKey(ref Message message, Keys keyData)
+    {
+        if (keyData != Keys.F11) return base.ProcessCmdKey(ref message, keyData);
+        ToggleLiveFrame();
+        return true;
+    }
+
+    private void ToggleLiveFrame()
+    {
+        if (Disposing || IsDisposed) return;
+        if (liveFrame)
+        {
+            FormBorderStyle = FormBorderStyle.Sizable;
+            MinimumSize = normalMinimumSize;
+            stageTools.Show();
+            Bounds = normalBounds;
+            WindowState = normalWindowState;
+            liveFrame = false;
+        }
+        else
+        {
+            normalWindowState = WindowState;
+            normalBounds = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
+            normalMinimumSize = MinimumSize;
+            var workArea = Screen.FromControl(this).WorkingArea;
+            var units = Math.Min(120, Math.Min(workArea.Width / 9, workArea.Height / 16));
+            var width = 9 * units;
+            var height = 16 * units;
+            var left = Math.Clamp(normalBounds.Left + (normalBounds.Width - width) / 2, workArea.Left, workArea.Right - width);
+            var top = Math.Clamp(normalBounds.Top + (normalBounds.Height - height) / 2, workArea.Top, workArea.Bottom - height);
+
+            WindowState = FormWindowState.Normal;
+            MinimumSize = Size.Empty;
+            stageTools.Hide();
+            FormBorderStyle = FormBorderStyle.None;
+            SetBounds(left, top, width, height);
+            liveFrame = true;
+        }
+        if (!statusPanel.Visible) webView.Focus();
     }
 
     private async Task OpenGameAsync()
@@ -78,7 +137,8 @@ internal sealed class GameForm : Form
                 await webView.EnsureCoreWebView2Async(environment);
                 if (Disposing || IsDisposed) return;
                 browser = webView.CoreWebView2 ?? throw new InvalidOperationException("WebView2 failed to initialize.");
-                ConfigureBrowser(browser);
+                await ConfigureBrowserAsync(browser);
+                if (Disposing || IsDisposed) return;
             }
 
             browser.Navigate(GameUrl.AbsoluteUri);
@@ -93,13 +153,17 @@ internal sealed class GameForm : Form
         }
     }
 
-    private void ConfigureBrowser(CoreWebView2 browser)
+    private Task ConfigureBrowserAsync(CoreWebView2 browser)
     {
         browser.Settings.AreHostObjectsAllowed = false;
-        browser.Settings.IsWebMessageEnabled = false;
         browser.Settings.IsStatusBarEnabled = false;
         browser.Settings.IsBuiltInErrorPageEnabled = false;
 
+        browser.WebMessageReceived += (_, args) =>
+        {
+            if (IsGameOrigin(args.Source) && args.WebMessageAsJson == "\"toggle-live-frame\"")
+                BeginInvoke(ToggleLiveFrame);
+        };
         browser.NavigationStarting += (_, args) =>
         {
             if (IsGameOrigin(args.Uri)) return;
@@ -138,6 +202,17 @@ internal sealed class GameForm : Form
             else if (args.ProcessFailedKind == CoreWebView2ProcessFailedKind.RenderProcessExited)
                 ShowStatus("Màn hình trò chơi đã dừng. Bấm Thử lại khi anh sẵn sàng.", canRetry: true);
         };
+
+        // WebView2 has its own keyboard focus. This message only toggles the native window.
+        return browser.AddScriptToExecuteOnDocumentCreatedAsync("""
+            if (window === window.top && location.origin === 'https://live.hrpartner.vn') {
+                document.addEventListener('keydown', (event) => {
+                    if (event.key !== 'F11' || event.altKey || event.ctrlKey || event.shiftKey || event.metaKey) return;
+                    event.preventDefault();
+                    if (!event.repeat) window.chrome.webview.postMessage('toggle-live-frame');
+                }, true);
+            }
+            """);
     }
 
     private void ShowStatus(string message, bool canRetry)
