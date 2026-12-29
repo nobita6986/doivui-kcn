@@ -1256,6 +1256,9 @@
     height: var(--studio-visible-height, 100dvh);
   }
   body.studio-mode .sheet { max-height: calc(var(--studio-visible-height, 100dvh) - 28px); }
+  body.studio-output :is(#drawerWrap, #resultsReview, #commentsReader, #btnOpenMenu, #btnStageQuizPause, #toast, .start-card button) {
+    display: none !important;
+  }
 </style>
 </head>
 <body class="start-gate-open">
@@ -1512,9 +1515,16 @@
 <script src="/mobile/camera-beauty.js"></script>
 <script src="/mobile/camera-cat-mask.js"></script>
 <script>
-  if (typeof KitNav !== 'undefined') KitNav.recordPage();
-  const studioMode = new URLSearchParams(location.search).get('studio') === '1';
+  const pageParams = new URLSearchParams(location.search);
+  const studioMode = pageParams.get('studio') === '1';
+  const studioOutput = studioMode && pageParams.get('output') === '1';
+  const studioPreviewChanged = 'kcn-studio-preview-changed';
+  function notifyStudioPreview() {
+    if (studioMode && !studioOutput) window.dispatchEvent(new Event(studioPreviewChanged));
+  }
+  if (!studioOutput && typeof KitNav !== 'undefined') KitNav.recordPage();
   document.body.classList.toggle('studio-mode', studioMode);
+  document.body.classList.toggle('studio-output', studioOutput);
   const drawerWrap = document.getElementById('drawerWrap');
   const stageFrame = document.getElementById('stageFrame');
   const liveStatusBar = document.getElementById('liveStatusBar');
@@ -1697,7 +1707,7 @@
     } catch {}
   }
   function applyStageSrc(extra = '') {
-    const muteQ = ttsMuted ? '&mute=1' : '';
+    const muteQ = ttsMuted || studioOutput ? '&mute=1' : '';
     const camQ = camPrefs.mode === 'bg' ? '&camBg=1' : '';
     stageFrame.src = `/overlay?obs=1&fit=contain${muteQ}${camQ}${extra}`;
   }
@@ -1711,7 +1721,7 @@
     } catch {}
   }
   function notifyStartGateToFrame() {
-    if (!gameStarted) return;
+    if (!gameStarted || studioOutput) return;
     try {
       stageFrame.contentWindow?.postMessage({ type: 'kcn-start-game' }, location.origin);
     } catch {}
@@ -1721,6 +1731,10 @@
     stageFrame.contentWindow?.postMessage({ type: 'kcn-quiz-state', quiz: quizState }, location.origin);
   }
   stageFrame.addEventListener('load', () => {
+    if (studioOutput) {
+      stageFrame.contentDocument?.querySelectorAll('#muteBtn, #audioUnlockBtn, #finalNewSessionBtn')
+        .forEach((button) => button.style.setProperty('display', 'none', 'important'));
+    }
     syncCamSlotFromOverlay();
     notifyCamBgToFrame();
     notifyStageFitToFrame();
@@ -1731,6 +1745,7 @@
       setTimeout(applyPipPosition, 80);
     }
   });
+  if (studioOutput) document.body.inert = true;
   btnTtsToggle.addEventListener('click', () => {
     ttsMuted = !ttsMuted;
     btnTtsToggle.textContent = ttsMuted ? '🔇 Tắt' : '🔊 Tiếng';
@@ -1788,9 +1803,11 @@
     }
   } catch {}
   function saveCamPrefs() {
+    if (studioOutput) return;
     try {
       localStorage.setItem(CAM_PREFS_KEY, JSON.stringify({ ...camPrefs, catMask: camPrefs.faceEffect === 'cat' }));
     } catch {}
+    notifyStudioPreview();
   }
 
   let camStream = null;
@@ -1826,13 +1843,14 @@
   function stopCameraStream() {
     setCameraBeauty?.(false);
     setCameraFaceEffect?.('off');
-    if (camStream) {
+    if (camStream && !studioOutput) {
       camStream.getTracks().forEach((t) => { try { t.stop(); } catch {} });
-      camStream = null;
-      camStreamFacing = null;
     }
+    camStream = null;
+    camStreamFacing = null;
     camBgVideo.srcObject = null;
     camPipVideo.srcObject = null;
+    notifyStudioPreview();
   }
 
   function friendlyCamError(err) {
@@ -2037,6 +2055,7 @@
     }
     syncCameraEffects();
     notifyCamBgToFrame();
+    notifyStudioPreview();
   }
 
   async function ensureCameraStream(facing) {
@@ -2058,6 +2077,9 @@
     });
     camStream = stream;
     camStreamFacing = facing;
+    if (studioMode) {
+      stream.getVideoTracks().forEach((track) => track.addEventListener('ended', notifyStudioPreview, { once: true }));
+    }
     return stream;
   }
 
@@ -2182,7 +2204,7 @@
   // as soon as the app becomes visible again, so Camera MC never stays frozen.
   let cameraResumeBusy = false;
   function resumeCameraOnReturn() {
-    if (camPrefs.mode === 'off' || cameraResumeBusy) return;
+    if (studioOutput || camPrefs.mode === 'off' || cameraResumeBusy) return;
     const video = camPrefs.mode === 'bg' ? camBgVideo : camPipVideo;
     const hasLiveTrack = Boolean(camStream && camStream.getVideoTracks().some((t) => t.readyState === 'live'));
     if (!hasLiveTrack) {
@@ -2202,9 +2224,10 @@
   }
 
   syncCamSlotFromOverlay();
+  if (studioOutput) applyStageSrc();
 
   // Attempt silent restore if user previously enabled Camera MC
-  if (camPrefs.mode === 'pip' || camPrefs.mode === 'bg') {
+  if (!studioOutput && (camPrefs.mode === 'pip' || camPrefs.mode === 'bg')) {
     setCameraMode(camPrefs.mode, { silent: true });
   } else {
     renderCameraUI();
@@ -2279,6 +2302,7 @@
       document.body.classList.remove('start-gate-open');
       // Mở khóa toàn bộ audio trong overlay, không reload iframe và không nối lại LIVE.
       notifyStartGateToFrame();
+      notifyStudioPreview();
     }
     // Màn game thường: ẩn bảng điều khiển nhưng vẫn hiện nút ☰ Menu.
     // Không bật clean-stage ở đây — chỉ nút "Lên Sóng Sạch" mới chuyển sang chế độ gọn.
@@ -2668,6 +2692,7 @@
     if (saved && typeof saved === 'object' && typeof saved.showOnGame === 'boolean') commentPrefs.showOnGame = saved.showOnGame;
   } catch {}
   function saveCommentPrefs() {
+    if (studioOutput) return;
     try { localStorage.setItem(COMMENTS_PREFS_KEY, JSON.stringify(commentPrefs)); } catch {}
   }
 
@@ -2920,6 +2945,7 @@
     document.body.classList.toggle('show-game-comments', Boolean(commentPrefs.showOnGame));
     if (chkShowGameComments) chkShowGameComments.checked = Boolean(commentPrefs.showOnGame);
     renderGameComments();
+    notifyStudioPreview();
   }
 
   function openCommentsReader() {
@@ -2967,7 +2993,53 @@
   renderComments({ forceScroll: true });
   applyCommentsPrefs();
 
+  // The two WebViews are opened as same-origin windows. Share the live camera
+  // object locally so the source never opens the webcam a second time.
+  if (studioMode && !studioOutput) {
+    window.getKcnStudioPreviewState = () => ({
+      gameStarted,
+      stream: camStream,
+      camera: camPrefs,
+      showComments: commentPrefs.showOnGame,
+    });
+  }
+  if (studioOutput) {
+    document.querySelector('.start-sub').textContent = 'Đang chờ MC bắt đầu từ cửa sổ điều khiển.';
+    const controller = window.opener;
+    let cameraKey = '';
+    const syncPreview = () => {
+      let preview;
+      try { preview = controller?.getKcnStudioPreviewState?.(); } catch {}
+      const stream = preview?.stream?.getVideoTracks().some((track) => track.readyState === 'live')
+        ? preview.stream : null;
+      const nextKey = preview ? JSON.stringify(preview.camera) : cameraKey;
+      if (stream !== camStream || nextKey !== cameraKey) {
+        if (!stream) stopCameraStream();
+        camStream = stream;
+        if (preview && nextKey !== cameraKey) camPrefs = { ...preview.camera };
+        cameraKey = nextKey;
+        renderCameraUI();
+      }
+      if (!preview) return;
+      if (preview.gameStarted !== gameStarted) {
+        gameStarted = preview.gameStarted;
+        startGate.classList.toggle('hidden', gameStarted);
+        document.body.classList.toggle('start-gate-open', !gameStarted);
+      }
+      if (preview.showComments !== commentPrefs.showOnGame) {
+        commentPrefs.showOnGame = preview.showComments;
+        applyCommentsPrefs();
+      }
+    };
+    try { controller?.addEventListener(studioPreviewChanged, syncPreview); } catch {}
+    syncPreview();
+    window.addEventListener('pagehide', () => {
+      try { controller?.removeEventListener(studioPreviewChanged, syncPreview); } catch {}
+    }, { once: true });
+  }
+
   function sendWs(payload) {
+    if (studioOutput) return false;
     if (ws && ws.readyState === 1) {
       ws.send(JSON.stringify(payload));
       return true;
@@ -3305,6 +3377,7 @@
   });
 
   async function postJson(url, body, okMsg, signal) {
+    if (studioOutput) return null;
     try {
       const r = await fetch(url, {
         method: 'POST',
@@ -3367,7 +3440,7 @@
       return null;
     }
   }
-  appEntryGameInit = prepareQuizForStartGate();
+  if (!studioOutput) appEntryGameInit = prepareQuizForStartGate();
 
   // Quiz buttons: one confirmation sends at most one action; ignore double taps while in flight.
   const quizActionBusy = new Set();

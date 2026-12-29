@@ -58,6 +58,33 @@ test('reopening the APP resets the quiz to Trận 1 paused until Start is presse
   assert.match(inlineScript, /action: 'startGame'/);
 });
 
+test('the Studio output can open during a paused quiz without resetting or writing to it', async () => {
+  const pageMode = inlineScript.match(/  const pageParams =[\s\S]*?\n  const studioOutput =[^\n]+/)?.[0];
+  const prepareOnOpen = inlineScript.match(/  [^\n]*appEntryGameInit = prepareQuizForStartGate\(\);\r?\n\r?\n  \/\/ Quiz buttons/)?.[0];
+  const send = inlineScript.match(/  function sendWs\(payload\) \{[\s\S]*?\n  \}/)?.[0];
+  const post = inlineScript.match(/  async function postJson\([^\n]+\{[\s\S]*?\n  \}/)?.[0];
+  assert.ok(pageMode && prepareOnOpen && send && post);
+
+  const writes = [];
+  const scope = {
+    location: { search: '?studio=1&output=1' },
+    URLSearchParams,
+    appEntryGameInit: null,
+    prepareQuizForStartGate: () => writes.push('resetToStart'),
+    ws: { readyState: 1, send: () => writes.push('control command') },
+    fetch: async () => { writes.push('POST'); return { json: async () => ({ ok: true }) }; },
+  };
+  await vm.runInNewContext(`${pageMode}\n${prepareOnOpen}\n${send}\n${post}\n
+    sendWs({ type: 'disconnect' });
+    postJson('/api/quiz/action', { action: 'resume' });
+  `, scope);
+  assert.deepEqual(writes, []);
+
+  scope.location.search = '?studio=1';
+  vm.runInNewContext(`${pageMode}\n${prepareOnOpen}`, { ...scope });
+  assert.deepEqual(writes, ['resetToStart']);
+});
+
 test('clean stage keeps compact Menu top-left clear of logo, Camera MC and game content', () => {
   assert.match(html, /body\.template-b \.game-menu-btn \{[^}]*top: max\(calc\(var\(--template-top\) \+ 12 \* var\(--template-px\)\)[^}]*left: calc\(var\(--template-left\) \+ 14 \* var\(--template-px\)\);[^}]*height: calc\(29 \* var\(--template-px\)\);/);
   assert.match(html, /body\.clean-stage:not\(\.template-b\) \.game-menu-btn::before \{\s*content: '☰';/);
