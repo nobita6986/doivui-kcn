@@ -11,6 +11,8 @@ data/
 *.keystore
 *.pem
 *.key
+*.p12
+*.mobileprovision
 keystore.properties
 local.properties
 
@@ -22,6 +24,9 @@ build/
 **/.gradle/
 *.apk
 *.aab
+*.ipa
+*.xcarchive/
+xcuserdata/
 *.exe
 *.zip
 

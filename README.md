@@ -23,6 +23,7 @@ Game show trắc nghiệm tương tác **9:16** cho TikTok LIVE, thiết kế ri
 - `tiktok-live-kit/` — Backend Node.js (Express-free HTTP + WebSocket), Quiz Engine, Question Bank, TTS, `/mobile/`, `/app/`, `/quiz-admin/`
 - `xuong-soi-kinh/themes/thanh-pho-kcn/` — Theme **Đố vui KCN** (9:16 overlay, vòng quay, câu hỏi seed, assets)
 - `mobile-android/` — Dự án Android WebView native (trỏ mặc định về `https://live.hrpartner.vn`, cấp quyền Camera & cookie bền vững)
+- `mobile-ios/` — Dự án iPhone dùng chung giao diện Đố vui KCN, yêu cầu iOS 16 trở lên
 - `deploy/ubuntu/` — Mẫu triển khai Ubuntu VPS 24/7 + Nginx + `.env.example`
 
 ## Chạy cục bộ (Development)
@@ -39,6 +40,9 @@ Sao chép `mobile-android/keystore.properties.example` thành `mobile-android/ke
 .\mobile-android\build-apk.ps1 -ServerUrl "https://live.hrpartner.vn"
 ```
 File xuất ra: `dist/DoVuiKCN-Mobile-Android.apk`.
+
+## Đóng gói iPhone IPA (iOS 16+)
+Chạy `bash mobile-ios/build-ipa.sh` với Xcode trên macOS để tạo IPA chưa ký. Xem [cách ký và cài thử trên iPhone](mobile-ios/README.vi.md).
 
 ## Biến môi trường triển khai VPS
 Xem `deploy/ubuntu/.env.example`. Các biến chính:
