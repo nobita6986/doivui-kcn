@@ -148,7 +148,16 @@
     display: block;
     pointer-events: none;
   }
-  #camPipVideo.mirrored { transform: scaleX(-1); }
+  :is(#camPipVideo, #camPipBeauty).mirrored { transform: scaleX(-1); }
+  #camPipBeauty {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  #camPipBeauty[hidden], #btnCamBeauty[hidden] { display: none; }
+  #btnCamBeauty { grid-column: 1 / -1; }
   .cam-pip-badge {
     position: absolute;
     bottom: 6px;
@@ -1234,6 +1243,7 @@
 
   <div id="camPipWrap" class="shape-circle size-md" title="Kéo thả để di chuyển khung Camera MC">
     <video id="camPipVideo" autoplay playsinline muted></video>
+    <canvas id="camPipBeauty" aria-hidden="true" hidden></canvas>
     <div class="cam-pip-badge"><span class="cam-pip-dot"></span>MC</div>
   </div>
 
@@ -1384,6 +1394,7 @@
           <button class="btn btn-sm" id="btnCamSize">📐 Cỡ: M</button>
           <button class="btn btn-sm active" id="btnCamMirror">🪞 Gương: Bật</button>
           <button class="btn btn-sm" id="btnCamFacing">🔄 Cam Trước</button>
+          <button class="btn btn-sm" id="btnCamBeauty" type="button" aria-pressed="false" hidden>Làm mịn da: Tắt</button>
         </div>
         <div class="tip-note" style="font-size:11.5px;">
           <b>Lưu ý:</b> Camera chỉ lấy hình (không lấy mic) để giữ mic cho TikTok LIVE. Khi bật Camera ở đây, hãy <b>tắt Camera phụ của TikTok</b> để tránh 2 app tranh quyền. Ở chế độ <b>Khung MC</b> có thể kéo thả tự do.
@@ -1460,6 +1471,7 @@
   <div id="toast"></div>
 
 <script src="/sdk/back-nav.js"></script>
+<script src="/mobile/camera-beauty.js"></script>
 <script>
   if (typeof KitNav !== 'undefined') KitNav.recordPage();
   const drawerWrap = document.getElementById('drawerWrap');
@@ -1691,12 +1703,14 @@
   const camBgVideo = document.getElementById('camBgVideo');
   const camPipWrap = document.getElementById('camPipWrap');
   const camPipVideo = document.getElementById('camPipVideo');
+  const camPipBeauty = document.getElementById('camPipBeauty');
   const camSubControls = document.getElementById('camSubControls');
   const camStateBadge = document.getElementById('camStateBadge');
   const btnCamShape = document.getElementById('btnCamShape');
   const btnCamSize = document.getElementById('btnCamSize');
   const btnCamMirror = document.getElementById('btnCamMirror');
   const btnCamFacing = document.getElementById('btnCamFacing');
+  const btnCamBeauty = document.getElementById('btnCamBeauty');
 
   const defaultCamPrefs = {
     mode: 'off',       // 'off' | 'pip' | 'bg'
@@ -1704,6 +1718,7 @@
     size: 'md',        // 'sm' | 'md' | 'lg'
     mirror: true,
     facing: 'user',    // 'user' | 'environment'
+    beauty: false,
     x: null,
     y: null,
   };
@@ -1719,6 +1734,7 @@
         size: ['sm', 'md', 'lg'].includes(saved.size) ? saved.size : 'md',
         mirror: typeof saved.mirror === 'boolean' ? saved.mirror : true,
         facing: ['user', 'environment'].includes(saved.facing) ? saved.facing : 'user',
+        beauty: saved.beauty === true,
       };
     }
   } catch {}
@@ -1728,8 +1744,24 @@
 
   let camStream = null;
   let camStreamFacing = null;
+  const setCameraBeauty = window.createCameraBeautyFilter?.(camPipVideo, camPipBeauty, () => {
+    camPrefs.beauty = false;
+    saveCamPrefs();
+    syncCameraBeauty();
+    showToast('Thiết bị chưa bật được làm mịn da. Khung MC vẫn hoạt động.');
+  });
+
+  function syncCameraBeauty() {
+    const available = Boolean(setCameraBeauty && camStream && camPrefs.mode === 'pip');
+    btnCamBeauty.hidden = !available;
+    setCameraBeauty?.(available && camPrefs.beauty);
+    btnCamBeauty.textContent = `Làm mịn da: ${camPrefs.beauty ? 'Bật' : 'Tắt'}`;
+    btnCamBeauty.setAttribute('aria-pressed', String(camPrefs.beauty));
+    btnCamBeauty.classList.toggle('active', camPrefs.beauty);
+  }
 
   function stopCameraStream() {
+    setCameraBeauty?.(false);
     if (camStream) {
       camStream.getTracks().forEach((t) => { try { t.stop(); } catch {} });
       camStream = null;
@@ -1911,6 +1943,7 @@
 
     camBgVideo.classList.toggle('mirrored', camPrefs.mirror);
     camPipVideo.classList.toggle('mirrored', camPrefs.mirror);
+    camPipBeauty.classList.toggle('mirrored', camPrefs.mirror);
     camPipWrap.classList.remove('shape-circle', 'shape-card', 'size-sm', 'size-md', 'size-lg');
     camPipWrap.classList.add('shape-' + camPrefs.shape, 'size-' + camPrefs.size);
 
@@ -1937,6 +1970,7 @@
       camStateBadge.textContent = 'Đang tắt';
       camStateBadge.style.color = '#94a3b8';
     }
+    syncCameraBeauty();
     notifyCamBgToFrame();
   }
 
@@ -2011,6 +2045,11 @@
     camPrefs.mirror = !camPrefs.mirror;
     saveCamPrefs();
     renderCameraUI();
+  });
+  btnCamBeauty.addEventListener('click', () => {
+    camPrefs.beauty = !camPrefs.beauty;
+    saveCamPrefs();
+    syncCameraBeauty();
   });
   btnCamFacing.addEventListener('click', async () => {
     const nextFacing = camPrefs.facing === 'user' ? 'environment' : 'user';
