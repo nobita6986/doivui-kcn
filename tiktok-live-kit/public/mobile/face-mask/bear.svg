@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="294" viewBox="0 -14 320 294">
+  <defs>
+    <linearGradient id="fur" x2=".25" y2="1">
+      <stop stop-color="#ffe8bd"/>
+      <stop offset="1" stop-color="#d89962"/>
+    </linearGradient>
+    <g id="ear">
+      <path d="M76 116c-28-6-45-31-41-57 4-25 23-42 48-40 26 1 46 21 47 47 1 23-22 53-54 50Z"
+        fill="url(#fur)" stroke="#815138" stroke-width="6"/>
+      <ellipse cx="81" cy="69" rx="26" ry="25" fill="#d79577"/>
+      <path d="M58 63c5-12 14-17 24-18" fill="none" stroke="#ffecc9" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="cheek">
+      <ellipse cx="95" cy="225" rx="20" ry="10" fill="#f7a184" opacity=".65"/>
+      <g fill="#a7614e">
+        <circle cx="89" cy="223" r="2"/>
+        <circle cx="97" cy="225" r="2"/>
+        <circle cx="105" cy="222" r="2"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#ear"/>
+  <use href="#ear" transform="translate(320 0) scale(-1 1)"/>
+  <use href="#cheek"/>
+  <use href="#cheek" transform="translate(320 0) scale(-1 1)"/>
+  <path d="M113 80c-6-8-17-5-17 3 0 6 10 13 17 17 7-4 17-11 17-17 0-8-11-11-17-3Z"
+    fill="#ffd175" stroke="#a36c40" stroke-width="3"/>
+  <ellipse cx="160" cy="217" rx="25" ry="15" fill="#ffe4bd" opacity=".82"/>
+  <path d="M144 214c0-7 32-7 32 0 0 6-11 11-16 11s-16-5-16-11Z" fill="#654038"/>
+  <path d="M151 212c4-2 8-2 12-2" fill="none" stroke="#a57e6a" stroke-width="2.8" stroke-linecap="round"/>
+</svg>
