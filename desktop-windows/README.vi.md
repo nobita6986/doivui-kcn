@@ -12,19 +12,23 @@ có thể mở [bản web cho Studio](https://live.hrpartner.vn/mobile/?studio=1
 
 ## Dùng với TikTok LIVE Studio
 
-1. Sau khi đăng nhập, chọn **Full HD dọc (Shift+F11)** để tạo nguồn gốc
-   **1080×1920**, hoặc **Vừa màn hình 9:16 (F11)** để nhìn trọn game trên máy.
-   Hai chế độ đều bỏ thanh công cụ và giữ kích thước nguồn. Trên màn ngang,
-   **F8** chuyển phần trên/dưới của khung Full HD mà không đổi kích thước ghi.
-   **F11** thoát chế độ ghi về cửa sổ thường.
-2. Trong cảnh **Dọc 9:16** của LIVE Studio, chọn **Thêm nguồn → Ghi cửa sổ** và
-   chọn **Đố vui KCN — TikTok LIVE Studio**. Căn vừa khung dọc một lần. Giữ cửa
-   sổ mở, và dùng **Xem trên điện thoại** để kiểm tra trước khi phát.
-3. Bật **Lên Sóng Sạch** nếu cần. Bình luận hiện bên dưới game, kể cả khi lên
-   sóng sạch. Mục **Menu → Bình luận** cho biết trạng thái và số tin nhận được.
+1. Sau khi đăng nhập, bấm **Nguồn Full HD** hoặc **F9**. Cửa sổ điều khiển giữ
+   kích thước mặc định. App mở thêm **Đố vui KCN — Nguồn LIVE Full HD**, dựng
+   khung dọc **1080×1920** và đặt sát mép màn hình để chừa chỗ thao tác.
+2. Trong cảnh **Dọc 9:16** của LIVE Studio, chọn **Thêm nguồn → Ghi cửa sổ →
+   Đố vui KCN — Nguồn LIVE Full HD**. Căn vừa khung dọc, giữ nguồn mở và dùng
+   **Xem trên điện thoại** để kiểm tra trước khi phát.
+3. Bấm **Bắt đầu**, chỉnh **Camera MC** và đọc bình luận ở cửa sổ điều khiển.
+   Nguồn Full HD hiển thị cùng trận, camera và bình luận. Nguồn vẫn giữ nguyên
+   kích thước khi thu/phóng cửa sổ điều khiển.
    Bắt đầu phát bằng LIVE Studio rồi **Kết nối LIVE** đúng `@kênh` trong game.
-4. Kiểm tra tiếng game trong **Bộ trộn âm thanh** của LIVE Studio; chọn thiết bị
-   đang phát tiếng game và thêm micro riêng nếu cần.
+4. Trong **Bộ trộn âm thanh**, chọn thiết bị đang phát tiếng từ cửa sổ điều
+   khiển và thêm micro riêng nếu cần. Cửa sổ nguồn Full HD chỉ cung cấp hình.
+   Khi phát xong, dùng mũi tên cạnh **Nguồn Full HD** → **Đóng nguồn Full HD**.
+
+Nếu dùng một cửa sổ, **F11** bật **Vừa màn hình 9:16**, **Shift+F11** bật
+Full HD trực tiếp. Trong Full HD trực tiếp, **F8** chuyển phần xem trên/dưới
+trên màn hình ngang. **F11** đưa cửa sổ về chế độ thường.
 
 Chất lượng tới người xem phụ thuộc cả nguồn ghi, bộ mã hóa và mạng. Chế độ
 **Vừa màn hình** có thể nhỏ hơn 1080×1920; chỉnh 1080p trong Studio sẽ phóng to

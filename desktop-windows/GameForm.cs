@@ -10,25 +10,21 @@ internal sealed class GameForm : Form
 {
     private const string GameOrigin = "https://live.hrpartner.vn";
     private static readonly Uri GameUrl = new(GameOrigin + "/mobile/?studio=1");
-    private static readonly Color StageBackground = Color.FromArgb(7, 17, 36);
-    private static readonly Size FullHdPortrait = new(1080, 1920);
-    private const int WmGetMinMaxInfo = 0x24;
-    private const int WmWindowPosChanging = 0x46;
-    private const int WmSysCommand = 0x112;
-    private const int LayeredStyle = 0x80000;
-    private const int ExtendedStyleIndex = -20;
+    private static readonly Uri OutputUrl = new(GameOrigin + "/mobile/?studio=1&output=1");
 
-    private readonly WebView2 webView = new() { Dock = DockStyle.Fill, DefaultBackgroundColor = StageBackground };
+    private readonly WebView2 webView = new() { Dock = DockStyle.Fill, DefaultBackgroundColor = CaptureWindow.Background };
     private readonly ToolStrip stageTools = new()
     {
         Dock = DockStyle.Top,
         GripStyle = ToolStripGripStyle.Hidden,
         BackColor = Color.FromArgb(23, 35, 54),
     };
+    private readonly ToolStripSplitButton outputButton = new("Nguồn Full HD (F9)") { ForeColor = Color.White };
+    private readonly ToolStripMenuItem closeOutputItem = new("Đóng nguồn Full HD") { Enabled = false };
     private readonly TableLayoutPanel statusPanel = new()
     {
         Dock = DockStyle.Fill,
-        BackColor = StageBackground,
+        BackColor = CaptureWindow.Background,
         ColumnCount = 1,
         RowCount = 4,
         Padding = new Padding(24),
@@ -55,6 +51,8 @@ internal sealed class GameForm : Form
     private Rectangle normalBounds;
     private Size normalMinimumSize;
     private FormWindowState normalWindowState;
+    private StudioOutputForm? outputWindow;
+    private bool openingOutput;
 
     private enum CaptureMode { Off, Fit, FullHd }
 
@@ -62,7 +60,7 @@ internal sealed class GameForm : Form
     {
         Text = "Đố vui KCN — TikTok LIVE Studio";
         Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-        BackColor = StageBackground;
+        BackColor = CaptureWindow.Background;
         AutoScaleDimensions = new SizeF(96, 96);
         AutoScaleMode = AutoScaleMode.Dpi;
         ClientSize = new Size(420, 780);
@@ -83,11 +81,13 @@ internal sealed class GameForm : Form
 
         var fitButton = new ToolStripButton("Vừa màn hình 9:16 (F11)") { ForeColor = Color.White };
         fitButton.Click += (_, _) => SetLiveFrame(CaptureMode.Fit);
-        var fullHdButton = new ToolStripButton("Full HD dọc (Shift+F11)") { ForeColor = Color.White };
-        fullHdButton.ToolTipText = "Nguồn 1080×1920. F8 đổi phần trên/dưới trên màn hình thấp.";
-        fullHdButton.Click += (_, _) => SetLiveFrame(CaptureMode.FullHd);
+        outputButton.ToolTipText = "Tạo cửa sổ phát riêng 1080×1920, giữ cửa sổ điều khiển hiện tại.";
+        outputButton.ButtonClick += async (_, _) => await OpenStudioOutputAsync();
+        outputButton.DropDownItems.Add("Full HD trực tiếp (Shift+F11)", null, (_, _) => SetLiveFrame(CaptureMode.FullHd));
+        outputButton.DropDownItems.Add(closeOutputItem);
+        closeOutputItem.Click += (_, _) => outputWindow?.Close();
         stageTools.Items.Add(fitButton);
-        stageTools.Items.Add(fullHdButton);
+        stageTools.Items.Add(outputButton);
         Controls.Add(gamePanel);
         Controls.Add(stageTools);
         stageTools.BringToFront();
@@ -113,6 +113,9 @@ internal sealed class GameForm : Form
                 return true;
             case Keys.F8 when captureMode == CaptureMode.FullHd && captureSize.Height > captureArea.Height:
                 BeginInvoke(PanFullHd);
+                return true;
+            case Keys.F9:
+                BeginInvoke(async () => await OpenStudioOutputAsync());
                 return true;
             default:
                 return false;
@@ -143,7 +146,7 @@ internal sealed class GameForm : Form
 
         var units = Math.Min(120, Math.Min(captureArea.Width / 9, captureArea.Height / 16));
         var fitted = new Size(9 * units, 16 * units);
-        captureSize = mode == CaptureMode.FullHd ? FullHdPortrait : fitted;
+        captureSize = mode == CaptureMode.FullHd ? CaptureWindow.FullHdPortrait : fitted;
         captureMode = mode;
         showBottom = false;
         // A layered window retains the pixels below a landscape monitor for Windows Graphics Capture.
@@ -181,8 +184,7 @@ internal sealed class GameForm : Form
     {
         var left = captureArea.Left + Math.Max(0, (captureArea.Width - captureSize.Width) / 2);
         var top = showBottom ? captureArea.Bottom - captureSize.Height : captureArea.Top + Math.Max(0, (captureArea.Height - captureSize.Height) / 2);
-        const uint keepActivationAndOrder = 0x10 | 0x04;
-        NativeMethods.SetWindowPos(Handle, 0, left, top, captureSize.Width, captureSize.Height, keepActivationAndOrder);
+        CaptureWindow.Position(Handle, new Point(left, top), captureSize);
         UpdateVisibleArea();
     }
 
@@ -202,34 +204,106 @@ internal sealed class GameForm : Form
     private bool SetLayeredCapture(bool enabled)
     {
         if (layeredCapture == enabled) return true;
-        var style = NativeMethods.GetWindowLongPtr(Handle, ExtendedStyleIndex);
-        NativeMethods.SetWindowLongPtr(Handle, ExtendedStyleIndex, enabled ? style | LayeredStyle : style & ~LayeredStyle);
         layeredCapture = enabled;
-        const uint useAlpha = 2;
-        return !enabled || NativeMethods.SetLayeredWindowAttributes(Handle, 0, 255, useAlpha);
+        return CaptureWindow.SetLayered(Handle, enabled);
     }
 
     protected override void WndProc(ref Message message)
     {
-        if (captureMode != CaptureMode.Off && message.Msg == WmSysCommand)
-        {
-            var command = message.WParam.ToInt64() & 0xFFF0;
-            if (command is 0xF000 or 0xF020 or 0xF030) return; // Size, minimize, maximize.
-        }
+        if (captureMode != CaptureMode.Off && CaptureWindow.IsSizingCommand(message)) return;
         base.WndProc(ref message);
-        if (captureMode == CaptureMode.Off) return;
-        if (message.Msg == WmGetMinMaxInfo)
+        if (captureMode != CaptureMode.Off) CaptureWindow.LockSize(ref message, captureSize);
+    }
+
+    protected override void OnFormClosing(FormClosingEventArgs args)
+    {
+        base.OnFormClosing(args);
+        if (!args.Cancel) outputWindow?.Close();
+    }
+
+    private async Task OpenStudioOutputAsync()
+    {
+        if (openingOutput || outputWindow is not null || Disposing || IsDisposed) return;
+        var browser = webView.CoreWebView2;
+        if (browser is null || !IsOperatorPage(browser.Source))
         {
-            var constraints = Marshal.PtrToStructure<NativeMethods.MinMaxInfo>(message.LParam);
-            constraints.MinTrackSize = constraints.MaxTrackSize = captureSize;
-            Marshal.StructureToPtr(constraints, message.LParam, false);
+            MessageBox.Show(this, "Đăng nhập và mở màn hình Đố vui KCN trước khi tạo nguồn Full HD.", Text);
+            return;
         }
-        else if (message.Msg == WmWindowPosChanging)
+
+        openingOutput = true;
+        outputButton.Enabled = false;
+        try
         {
-            var position = Marshal.PtrToStructure<NativeMethods.WindowPosition>(message.LParam);
-            position.Width = captureSize.Width;
-            position.Height = captureSize.Height;
-            Marshal.StructureToPtr(position, message.LParam, false);
+            var compatible = await browser.ExecuteScriptAsync($$"""
+                if (typeof window.getKcnStudioPreviewState === 'function') {
+                    window.open('{{OutputUrl.AbsoluteUri}}', '_blank');
+                    true;
+                } else {
+                    false;
+                }
+                """);
+            if (Disposing || IsDisposed) return;
+            if (compatible != "true")
+            {
+                MessageBox.Show(this, "Nguồn Full HD cần giao diện web mới. Hãy mở lại ứng dụng trước phiên LIVE tiếp theo.", Text);
+                return;
+            }
+            if (outputWindow is null)
+                MessageBox.Show(this, "Chưa mở được nguồn Full HD. Anh có thể bấm F9 để thử lại.", Text);
+        }
+        catch (Exception error) when (error is COMException or InvalidOperationException)
+        {
+            if (!Disposing && !IsDisposed)
+                MessageBox.Show(this, "Chưa mở được nguồn Full HD. Anh có thể bấm F9 để thử lại.", Text);
+        }
+        finally
+        {
+            openingOutput = false;
+            if (!Disposing && !IsDisposed) outputButton.Enabled = true;
+        }
+    }
+
+    private async Task CreateStudioOutputAsync(CoreWebView2 browser, CoreWebView2NewWindowRequestedEventArgs args)
+    {
+        if (!openingOutput || outputWindow is not null || !IsOperatorPage(browser.Source))
+        {
+            args.Handled = true;
+            return;
+        }
+        var deferral = args.GetDeferral();
+        var attached = false;
+        var output = new StudioOutputForm(OutputUrl, IsGameOrigin);
+        outputWindow = output;
+        output.FormClosed += (_, _) =>
+        {
+            outputWindow = null;
+            if (Disposing || IsDisposed) return;
+            outputButton.Text = "Nguồn Full HD (F9)";
+            closeOutputItem.Enabled = false;
+        };
+        try
+        {
+            output.Show();
+            var target = await output.InitializeAsync(browser.Environment);
+            if (Disposing || IsDisposed || output.IsDisposed || !IsOperatorPage(browser.Source))
+            {
+                output.Close();
+                return;
+            }
+            args.NewWindow = target;
+            attached = true;
+            outputButton.Text = "Nguồn Full HD: Bật";
+            closeOutputItem.Enabled = true;
+        }
+        catch (Exception error) when (error is COMException or InvalidOperationException)
+        {
+            output.Close();
+        }
+        finally
+        {
+            if (!attached) args.Handled = true;
+            deferral.Complete();
         }
     }
 
@@ -281,6 +355,11 @@ internal sealed class GameForm : Form
         };
         browser.NavigationStarting += (_, args) =>
         {
+            if (args.Uri == OutputUrl.AbsoluteUri)
+            {
+                args.Cancel = true;
+                return;
+            }
             if (IsGameOrigin(args.Uri))
             {
                 var url = new Uri(args.Uri);
@@ -294,8 +373,13 @@ internal sealed class GameForm : Form
             args.Cancel = true;
             if (args.IsUserInitiated && !args.IsRedirected) OpenExternalLink(args.Uri);
         };
-        browser.NewWindowRequested += (_, args) =>
+        browser.NewWindowRequested += async (_, args) =>
         {
+            if (args.Uri == OutputUrl.AbsoluteUri)
+            {
+                await CreateStudioOutputAsync(browser, args);
+                return;
+            }
             args.Handled = true;
             if (!args.IsUserInitiated) return;
             if (IsGameOrigin(args.Uri)) browser.Navigate(args.Uri);
@@ -343,6 +427,8 @@ internal sealed class GameForm : Form
         && url.Scheme == Uri.UriSchemeHttps && url.IdnHost == GameUrl.IdnHost
         && url.IsDefaultPort && string.IsNullOrEmpty(url.UserInfo);
 
+    private static bool IsOperatorPage(string target) => IsGameOrigin(target) && new Uri(target) == GameUrl;
+
     private void OpenExternalLink(string target)
     {
         if (!Uri.TryCreate(target, UriKind.Absolute, out var url)
@@ -355,37 +441,5 @@ internal sealed class GameForm : Form
         {
             BeginInvoke(() => MessageBox.Show(this, "Không mở được trình duyệt mặc định.", Text));
         }
-    }
-
-    private static class NativeMethods
-    {
-        [StructLayout(LayoutKind.Sequential)]
-        internal struct MinMaxInfo
-        {
-            public Point Reserved, MaxSize, MaxPosition;
-            public Size MinTrackSize, MaxTrackSize;
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        internal struct WindowPosition
-        {
-            public nint Window, After;
-            public int X, Y, Width, Height;
-            public uint Flags;
-        }
-
-        [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")]
-        internal static extern nint GetWindowLongPtr(nint window, int index);
-
-        [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")]
-        internal static extern nint SetWindowLongPtr(nint window, int index, nint value);
-
-        [DllImport("user32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        internal static extern bool SetLayeredWindowAttributes(nint window, uint color, byte opacity, uint flags);
-
-        [DllImport("user32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        internal static extern bool SetWindowPos(nint window, nint after, int x, int y, int width, int height, uint flags);
     }
 }
