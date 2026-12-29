@@ -1241,6 +1241,21 @@
   }
   body.template-b .game-comment-row :is(.comment-name, .comment-sep) { color: #97dffc; }
   body.template-b .game-comment-row .comment-text { padding-left: .28em; color: #f6fbff; }
+  body.studio-mode.template-b #gameComments {
+    justify-content: center;
+    background: #071b26;
+  }
+  body.studio-mode.template-b #gameComments :is(.game-comment-row, .game-join-row, .game-comment-empty) {
+    flex: 0 0 auto;
+    font-size: calc(12.5 * var(--template-px));
+    line-height: 1.35;
+  }
+  body.studio-mode :is(#drawerWrap, #startGate, #commentsReader, #resultsReview) {
+    top: var(--studio-visible-top, 0px);
+    bottom: auto;
+    height: var(--studio-visible-height, 100dvh);
+  }
+  body.studio-mode .sheet { max-height: calc(var(--studio-visible-height, 100dvh) - 28px); }
 </style>
 </head>
 <body class="start-gate-open">
@@ -1498,6 +1513,8 @@
 <script src="/mobile/camera-cat-mask.js"></script>
 <script>
   if (typeof KitNav !== 'undefined') KitNav.recordPage();
+  const studioMode = new URLSearchParams(location.search).get('studio') === '1';
+  document.body.classList.toggle('studio-mode', studioMode);
   const drawerWrap = document.getElementById('drawerWrap');
   const stageFrame = document.getElementById('stageFrame');
   const liveStatusBar = document.getElementById('liveStatusBar');
@@ -2156,7 +2173,7 @@
   window.addEventListener('resize', () => {
     if (templateBFrame) return; // live-stage-fit báo sau khi iframe đã co giãn.
     if (camPrefs.mode === 'pip') applyPipPosition();
-    layoutGameComments();
+    renderGameComments();
   });
   window.addEventListener('pagehide', () => stopCameraStream());
 
@@ -2639,7 +2656,7 @@
   // - giữ list ngắn trong RAM phía client; dedupe theo id; sắp xếp cũ -> mới (mới nhất ở cuối).
   // - "Hiện bình luận & người mới tham gia LIVE trên màn game" lưu localStorage, mặc định bật;
   //   khung hiện ở vùng đáy đang chừa của cả màn game thường và Lên Sóng Sạch.
-  const COMMENTS_PREFS_KEY = 'kcn_comments_prefs';
+  const COMMENTS_PREFS_KEY = 'kcn_comments_prefs' + (studioMode ? '_studio' : '');
   const COMMENTS_MAX = 80;
   const JOIN_ALERTS_MAX = 20;
   const JOIN_ALERT_TTL_MS = 12000;
@@ -2661,9 +2678,11 @@
   let joinExpiryTimer = null;
 
   const chatModeLabel = () => {
+    if (liveState === 'reconnecting') return 'Đang nối lại TikTok';
+    if (liveState === 'connecting') return 'Đang kết nối TikTok';
     if (chatFeedMode === 'demo') return 'Demo';
-    if (chatFeedMode === 'live' || liveState === 'connected') return 'LIVE';
-    return 'Chưa LIVE';
+    if (liveState === 'connected') return 'Đã kết nối LIVE';
+    return 'Chưa kết nối LIVE';
   };
 
   function normalizeChatItem(raw, fallbackSource) {
@@ -2723,7 +2742,7 @@
   }
 
   function layoutGameComments() {
-    if (templateBFrame) return 3;
+    if (templateBFrame) return studioMode ? 2 : 3;
     // Các theme cũ không khai báo ô bình luận: giữ cách canh theo đáy khung T0.
     const stage = stageViewportRect();
     const scaleInStage = stage.width / STAGE_W;
@@ -2810,19 +2829,15 @@
   function renderGameComments() {
     if (!gameComments) return;
     const limit = layoutGameComments();
-    const joins = activeJoinItems();
-    const latestComments = chatItems.slice(-limit);
-    let shownJoins = joins;
-    let shownComments = latestComments;
-    if (limit === 1) {
-      shownJoins = joins.slice(-1);
-      shownComments = shownJoins.length ? [] : latestComments;
-    } else if (joins.length) {
-      shownJoins = joins.slice(-Math.min(limit - 1, 2));
-      shownComments = chatItems.slice(-(limit - shownJoins.length));
-    }
+    // Keep the newest comment visible even when a short window only has room for one row.
+    const reservedComments = studioMode ? Math.min(chatItems.length, limit) : Number(chatItems.length > 0);
+    const joinLimit = Math.min(2, limit - reservedComments);
+    const shownJoins = joinLimit ? activeJoinItems().slice(-joinLimit) : [];
+    const remaining = limit - shownJoins.length;
+    const shownComments = remaining ? chatItems.slice(-remaining) : [];
     if (!shownJoins.length && !shownComments.length) {
-      gameComments.innerHTML = '<div class="game-comment-empty">💬 Chưa có bình luận — tin mới sẽ hiện tại đây</div>';
+      const message = liveState === 'connected' || chatFeedMode === 'demo' ? 'Đang chờ bình luận' : chatModeLabel();
+      gameComments.innerHTML = `<div class="game-comment-empty">💬 ${escHtml(message)}</div>`;
     } else {
       const joinHtml = shownJoins.map((it) =>
         `<div class="game-join-row" data-join-id="${escHtml(it.id)}"><span class="join-icon">👋</span><span class="join-text"><b>${escHtml(it.name)}</b> vừa tham gia LIVE</span></div>`).join('');
@@ -2908,6 +2923,7 @@
   }
 
   function openCommentsReader() {
+    refreshControlState();
     renderComments({ forceScroll: true });
     readerOpen = true;
     // Ẩn toast cũ để không che tiêu đề/nút Quay lại của màn đọc bình luận.
@@ -2965,6 +2981,7 @@
     lastStateMsg = st;
     const live = st.live || {};
     const s = live.state || 'idle';
+    const liveChanged = liveState !== s;
     liveState = s;
     const viewers = st.viewers ?? live.viewerCount ?? 0;
     const likes = st.totals?.likes ?? live.likeCount ?? 0;
@@ -3006,6 +3023,7 @@
     }
     syncLiveStatusBar();
     updateCommentsMeta();
+    if (liveChanged && !chatItems.length) renderGameComments();
 
     if (startStatusText && startStatusDot) {
       if (s === 'connected') {
