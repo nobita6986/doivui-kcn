@@ -7,7 +7,7 @@ mkdir -p "$output_dir"
 output_dir="$(cd "$output_dir" && pwd)"
 
 archive="${output_dir}/DoVuiKCN.xcarchive"
-xcodebuild \
+xcodebuild -quiet \
   -project "${project_dir}/DoVuiKCN.xcodeproj" \
   -scheme DoVuiKCN \
   -configuration Release \
@@ -24,7 +24,7 @@ if [[ "$minimum_os" != "16.0" || "$platform" != "iPhoneOS" ]]; then
   echo "Expected an iPhone app with minimum iOS 16.0, got $platform $minimum_os." >&2
   exit 1
 fi
-xcrun lipo -verify_arch arm64 "${app}/DoVuiKCN"
+xcrun lipo "${app}/DoVuiKCN" -verify_arch arm64
 
 staging="$(mktemp -d)"
 trap 'rm -rf "$staging"' EXIT
